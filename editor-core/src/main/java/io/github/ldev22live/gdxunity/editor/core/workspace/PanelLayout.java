@@ -128,6 +128,19 @@ public final class PanelLayout {
         return true;
     }
 
+    /**
+     * Hides the right Details / Properties panel in one step (TD-112 collapse button).
+     *
+     * @return whether the mode changed
+     */
+    public boolean hideDetails() {
+        if (getDetailsMode() == DetailsMode.HIDDEN) {
+            return false;
+        }
+        config.setDetailsMode(DetailsMode.HIDDEN.name());
+        return true;
+    }
+
     /** Steps Details to its next mode and returns it. */
     public DetailsMode cycleDetails() {
         DetailsMode next = getDetailsMode().next();

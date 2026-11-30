@@ -58,6 +58,17 @@ class EditorDrawersTest {
     }
 
     @Test
+    void shouldShareConsoleDrawerStateBetweenScriptsTabAndConsoleStatusLink() {
+        EditorDrawers.Drawer consoleDrawer = EditorDrawers.tabs().stream()
+            .filter(d -> PanelLayout.TOGGLE_CONSOLE.equals(d.actionId()))
+            .findFirst()
+            .orElseThrow();
+        assertEquals("Scripts", consoleDrawer.label(), "top workspace bar shows Scripts");
+        assertEquals("Console", consoleDrawer.statusBarLabel(), "bottom status bar shows Console");
+        assertTrue(EditorDrawers.docked().contains(consoleDrawer), "both controls reference the exact same Drawer and PanelLayout action");
+    }
+
+    @Test
     void shouldRefuseADrawerThatIsNeitherOnTheMapNorDocked() {
         assertThrows(IllegalArgumentException.class, () -> new EditorDrawers.Drawer("Lost", EditorDrawers.Place.MAP, null, null));
         assertThrows(IllegalArgumentException.class,

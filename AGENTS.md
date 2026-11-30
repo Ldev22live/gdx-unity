@@ -1,27 +1,34 @@
-# AGENTS.md — Forgeroom Engineering Rules
+# AGENTS.md — urGameForge Engineering Rules
 
-Concrete rules for AI agents (Windsurf, Claude Code, others) and humans working in this repository.
-The product vision and full engineering brief live in [`docs/design-doc.md.txt`](docs/design-doc.md.txt);
-this file is the operational subset. When the two disagree, the repository's actual state wins and the
-discrepancy must be reported, not silently resolved.
+Concrete rules for all AI coding agents (Antigravity, Claude Code, Codex, Windsurf, and others) and humans working in this repository (**urGameForge**, formerly Forgeroom / GdxUnity).
+The single authoritative documentation directory is [`docs/consolidated-urgameforge/`](docs/consolidated-urgameforge/README.md). When any document disagrees with the repository's actual state, the repository's actual state wins and the discrepancy must be reported, not silently resolved.
 
 Reusable step-by-step workflows live in [`.windsurf/workflows/`](.windsurf/workflows/).
 
-## 0. Read before changing anything
+## 0. Mandatory Agent Startup Procedure (Read before changing anything)
 
-| Document | Why it matters |
+Follow this exact sequence before starting any task (do **not** scan the entire documentation tree on every task, and never create a competing roadmap or per-agent handover):
+
+1. Read this file (`AGENTS.md`).
+2. Read [`docs/consolidated-urgameforge/README.md`](docs/consolidated-urgameforge/README.md).
+3. Read [`docs/consolidated-urgameforge/project-status.md`](docs/consolidated-urgameforge/project-status.md).
+4. Read [`docs/consolidated-urgameforge/todo-list.md`](docs/consolidated-urgameforge/todo-list.md).
+5. Read [`docs/consolidated-urgameforge/agent-handover.md`](docs/consolidated-urgameforge/agent-handover.md).
+6. Read the target milestone section in [`docs/consolidated-urgameforge/milestone-roadmap.md`](docs/consolidated-urgameforge/milestone-roadmap.md) and applicable binding decisions in [`docs/consolidated-urgameforge/technical-decisions.md`](docs/consolidated-urgameforge/technical-decisions.md).
+7. Continue the highest-priority authorized outstanding task, and update `todo-list.md`, `project-status.md`, `feature-matrix.md`, and `agent-handover.md` after meaningful implementation work.
+
+| Authoritative Document | Why it matters |
 |---|---|
-| [`docs/TECHNICAL_DECISIONS.md`](docs/TECHNICAL_DECISIONS.md) | **Approved decisions TD-001…TD-019 are binding.** Changing one needs a new decision record and user approval. |
-| [`docs/FEATURE_TEST_MATRIX.md`](docs/FEATURE_TEST_MATRIX.md) | What is implemented, integrated and tested, and the known gaps. |
-| [`docs/ALL_IN_ONE_STUDIO_ROADMAP.md`](docs/ALL_IN_ONE_STUDIO_ROADMAP.md) | Phase 12–15 deliverables, planned module topology, consolidated task checklist (§6). |
-| [`docs/TEST_STRATEGY.md`](docs/TEST_STRATEGY.md) | Test levels, naming, per-milestone smoke tests, headless vs graphics strategy. |
-| [`docs/AI_AGENT_ARCHITECTURE_AUDIT.md`](docs/AI_AGENT_ARCHITECTURE_AUDIT.md) | Agent tool layer, structured plan schema, provider strategy. |
-| `docs/milestones/*.md`, `docs/PHASE_*`, `docs/reports/*` | Per-milestone design and **manual smoke-test checklists** (e.g. gizmos: `milestones/milestone-6-transform-gizmos.md` §7). |
-| [`docs/INDEX.md`](docs/INDEX.md) | Entry point and phase status table. |
+| [`docs/consolidated-urgameforge/technical-decisions.md`](docs/consolidated-urgameforge/technical-decisions.md) | **Approved decisions (`TD-001`–`TD-113`, including `TD-112` & `TD-113`) are binding.** Changing one needs a new decision record and owner approval. |
+| [`docs/consolidated-urgameforge/milestone-roadmap.md`](docs/consolidated-urgameforge/milestone-roadmap.md) | Unified authoritative roadmap (`V00`–`V09`, `A00`–`A21`, and historical cross-reference). |
+| [`docs/consolidated-urgameforge/todo-list.md`](docs/consolidated-urgameforge/todo-list.md) | Primary operational task list with stable IDs, priorities, dependencies, and known defects. |
+| [`docs/consolidated-urgameforge/project-status.md`](docs/consolidated-urgameforge/project-status.md) | Verified current checkpoint and honest implementation/manual-verification state. |
+| [`docs/consolidated-urgameforge/feature-matrix.md`](docs/consolidated-urgameforge/feature-matrix.md) | Desktop vs. web capabilities, automated tests, manual verification status, and known gaps. |
+| [`docs/consolidated-urgameforge/testing-strategy.md`](docs/consolidated-urgameforge/testing-strategy.md) | Test levels, naming, smoke tests, headless vs. graphics strategy, and web Playwright/Vitest gates. |
+| [`docs/consolidated-urgameforge/known-issues.md`](docs/consolidated-urgameforge/known-issues.md) | Pre-existing failures, deferred polish, technical debt, and external blockers. |
+| [`docs/consolidated-urgameforge/milestones/`](docs/consolidated-urgameforge/milestones/) & [`reports/`](docs/consolidated-urgameforge/reports/) | Per-milestone guides, verification reports, and **manual smoke-test checklists** (e.g. gizmos: `milestones/milestone-6-transform-gizmos.md` §7). |
 
-Status reports dated before 2026-10-29 sometimes call work "complete/validated" without in-app evidence;
-verify against the source (§9). `docs/porject-suggestions.md` is an intentional mirror of
-`docs/project-suggestions.md`. `docs/swgb.md` and `docs/blender-report.md` are reference research, not specs.
+Status reports dated before 2026-10-29 sometimes call work "complete/validated" without in-app evidence; verify against the source (§9). Do not restore obsolete legacy documentation as authoritative.
 
 ---
 
@@ -176,7 +183,7 @@ test counts per module.
   `./gradlew :editor-desktop:run`. An agent that cannot see the screen must record the check as
   **Manually Not Verified (Headless Environment)**, as in `docs/reports/phase-11a-desktop-visual-acceptance.md`,
   and never describe what it did not observe.
-- Update [`docs/FEATURE_TEST_MATRIX.md`](docs/FEATURE_TEST_MATRIX.md) whenever a feature or its tests change.
+- Update [`docs/consolidated-urgameforge/feature-matrix.md`](docs/consolidated-urgameforge/feature-matrix.md), [`todo-list.md`](docs/consolidated-urgameforge/todo-list.md), and [`agent-handover.md`](docs/consolidated-urgameforge/agent-handover.md) whenever a feature or its tests change.
 
 ## 9. Documentation and honesty
 
@@ -187,18 +194,18 @@ test counts per module.
 - Never call a feature complete, validated, or production-ready when it is only unit-tested, not wired in,
   or a placeholder. State the gap.
 - Use repository-relative links in docs, never `file:///C:/...` absolute paths.
-- Record significant decisions in `docs/TECHNICAL_DECISIONS.md` / `docs/adr/`.
+- Record significant decisions in `docs/consolidated-urgameforge/technical-decisions.md`.
 
 ## 10. Milestone acceptance
 
-A milestone is done only when all of the following are true and evidenced in a report under `docs/reports/`:
+A milestone is done only when all of the following are true and evidenced in a report under `docs/consolidated-urgameforge/reports/`:
 
 1. Acceptance criteria listed and each marked met / not met with evidence.
 2. Exact commands run, exit codes, and per-module test counts (before and after).
 3. New failures investigated; pre-existing failures distinguished from regressions.
 4. Diff reviewed; no unrelated changes; user's pre-existing changes untouched or explicitly listed.
-5. `docs/FEATURE_TEST_MATRIX.md` and `docs/INDEX.md` updated.
+5. `docs/consolidated-urgameforge/project-status.md`, `todo-list.md`, `milestone-roadmap.md`, `feature-matrix.md`, and `agent-handover.md` updated.
 6. Known limitations and next steps listed.
 7. Explicit statement that no commit, push or destructive Git operation was performed (unless authorized).
 
-Do not start the next milestone (e.g. Phase 13) without explicit instruction.
+Do not start the next milestone without explicit instruction.

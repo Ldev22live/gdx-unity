@@ -156,7 +156,7 @@ public class EditorLauncher {
 
     public static Lwjgl3ApplicationConfiguration getDefaultConfiguration() {
         Lwjgl3ApplicationConfiguration configuration = new Lwjgl3ApplicationConfiguration();
-        configuration.setTitle("Forgeroom Editor");
+        configuration.setTitle(io.github.ldev22live.gdxunity.editor.core.workspace.WorldShell.BRAND_NAME);
         configuration.setWindowIcon(WINDOW_ICONS);
         configuration.useVsync(true);
         configuration.setForegroundFPS(60);

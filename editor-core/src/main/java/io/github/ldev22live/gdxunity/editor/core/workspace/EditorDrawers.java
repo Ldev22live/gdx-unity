@@ -42,6 +42,10 @@ public final class EditorDrawers {
                 throw new IllegalArgumentException(label + ": a map drawer has a World strip section and no action, a docked one an action");
             }
         }
+        /** Label shown on the bottom drawer shortcut bar (TD-112: Console for the log/profiler drawer, matching Assets | Layers | Console). */
+        public String statusBarLabel() {
+            return PanelLayout.TOGGLE_CONSOLE.equals(actionId) ? "Console" : label;
+        }
     }
 
     /** The AI Assistant's open and close action (registered by the editor, which owns the assistant). */

@@ -1,13 +1,13 @@
-# Forgeroom
+# urGameForge
 
-A Java-first game engine and integrated editor built on [libGDX](https://libgdx.com/), modelled on the
-workflows and toolset of Unreal Engine 5 (an original implementation, not affiliated with Epic Games), with an
-AI-controllable editor workflow as a core goal.
+An offline-capable, Java-first 2D/2.5D/3D game engine and world-first creative studio built on [libGDX](https://libgdx.com/) paired with a Babylon.js web creator and player (`engine-babylon`), inspired by modular Unreal Engine workflows (`TD-020`, original implementation, not affiliated with Epic Games).
 
 - **Engineering rules for contributors and AI agents:** [`AGENTS.md`](AGENTS.md)
-- **Product brief:** [`docs/design-doc.md.txt`](docs/design-doc.md.txt)
-- **Documentation index:** [`docs/INDEX.md`](docs/INDEX.md)
-- **What is actually implemented and tested:** [`docs/FEATURE_TEST_MATRIX.md`](docs/FEATURE_TEST_MATRIX.md)
+- **Authoritative documentation hub:** [`docs/consolidated-urgameforge/README.md`](docs/consolidated-urgameforge/README.md)
+- **Current project status:** [`docs/consolidated-urgameforge/project-status.md`](docs/consolidated-urgameforge/project-status.md)
+- **Active operational TODO list:** [`docs/consolidated-urgameforge/todo-list.md`](docs/consolidated-urgameforge/todo-list.md)
+- **Unified milestone roadmap:** [`docs/consolidated-urgameforge/milestone-roadmap.md`](docs/consolidated-urgameforge/milestone-roadmap.md)
+- **Feature matrix:** [`docs/consolidated-urgameforge/feature-matrix.md`](docs/consolidated-urgameforge/feature-matrix.md)
 
 ## Requirements
 

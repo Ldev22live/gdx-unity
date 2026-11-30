@@ -91,6 +91,17 @@ public class LevelPalette extends Table {
     /** Width of the palette's search box and of its licence line. */
     private static final float SEARCH_WIDTH = 220f;
     private static final float LICENCE_WIDTH = 360f;
+    /** Compact side-panel dimensions (TD-112, V01): fit cleanly inside a 260-280 px inspector at 1280x720 with zero horizontal overflow. */
+    private static final float COMPACT_LABEL_WIDTH = 66f;
+    private static final float COMPACT_SLIDER_WIDTH = 112f;
+    private static final float COMPACT_VALUE_WIDTH = 38f;
+    private static final float COMPACT_SELECT_WIDTH = 220f;
+    private static final float COMPACT_SUB_SELECT_WIDTH = 148f;
+    private static final int COMPACT_TILES_PER_ROW = 2;
+    private static final float COMPACT_TILE_WIDTH = 106f;
+    private static final float COMPACT_THUMBNAIL_SIZE = 54f;
+    private static final float COMPACT_LICENCE_WIDTH = 224f;
+    private static final float COMPACT_GROUP_GAP = 8f;
     /** Space between the group buttons, which have no frame of their own. */
     private static final float GROUP_GAP = 12f;
     /** Thumbnail size in the World layout's palette row (TD-107), smaller so a tile fits the row's height. */
@@ -111,7 +122,17 @@ public class LevelPalette extends Table {
     /** True in the World layout's palette row: see the constructor. */
     private final boolean inRow;
     private final Map<LevelSession.Tool, TextButton> toolButtons = new EnumMap<>(LevelSession.Tool.class);
+    /** Compact side-panel tool dropdown and ordered tools backing it (TD-112, V01). */
+    private SelectBox<String> toolSelect;
+    private List<LevelSession.Tool> offeredTools = List.of();
     private final Map<Surface, TextButton> baseButtons = new EnumMap<>(Surface.class);
+    /** Compact side-panel base ground selector (TD-112, V01). */
+    private SelectBox<String> baseSurfaceSelect;
+    /** Collapsible wrapper for Map & Ground Options in the compact side panel (TD-112, V01). */
+    private final Table mapOptionsSection;
+    private TextButton mapOptionsHeader;
+    private Cell<Table> mapOptionsBodyCell;
+    private boolean mapOptionsOpen;
     private final Table context;
     private final Label status;
     private final List<TextButton> objectButtons = new ArrayList<>();
@@ -178,16 +199,18 @@ public class LevelPalette extends Table {
         }
 
         title = new Table(skin);
-        titleLabel = new Label(level.getFocus().getLabel(), skin);
+        titleLabel = new Label(level.getFocus().getLabel(), skin, "section");
         title.add(titleLabel).left().padRight(8);
-        title.add(button("New Level", "primary", () -> level.createLevel(Surface.GRASS))).height(BUTTON_HEIGHT);
+        if (inRow) {
+            title.add(button("New Level", "primary", () -> level.createLevel(Surface.GRASS))).height(BUTTON_HEIGHT);
+        }
         titleCell = add(title).left();
         row();
         mapControls = new Table(skin);
         mapSize = new SelectBox<>(skin);
+        mapSize.setItems(MapSize.values());
+        mapSize.setSelected(MapSize.STANDARD);
         if (inRow) {
-            mapSize.setItems(MapSize.values());
-            mapSize.setSelected(MapSize.STANDARD);
             mapControls.add(new Label("New map size", skin)).left();
             mapControls.add(mapSize).left();
             mapControls.add(button("New Level", "primary", () -> level.createLevel(Surface.GRASS, mapSize.getSelected())));
@@ -204,59 +227,125 @@ public class LevelPalette extends Table {
         }
 
         base = new Table(skin);
-        base.add(new Label("Ground", skin, "muted")).width(LABEL_WIDTH).left();
-        for (Surface surface : GROUNDS) {
-            // With no ground yet, choosing one starts a level on it; otherwise it changes the ground's base
-            TextButton b = button(surface.getLabel(), "flat", () -> {
-                if (level.findGround() == null) {
-                    level.createLevel(surface, inRow && level.getFocus() == LevelSession.Focus.ALL ? mapSize.getSelected() : MapSize.STANDARD);
-                } else {
-                    level.setBaseSurface(surface);
+        base.left();
+        if (inRow) {
+            base.add(new Label("Ground", skin, "muted")).width(LABEL_WIDTH).left();
+            for (Surface surface : GROUNDS) {
+                // With no ground yet, choosing one starts a level on it; otherwise it changes the ground's base
+                TextButton b = button(surface.getLabel(), "flat", () -> applyBaseSurface(surface));
+                baseButtons.put(surface, b);
+                base.add(b).height(BUTTON_HEIGHT).padRight(buttonGap());
+            }
+            // The water level of the ground (roadmap M3.4): each button is one undo step
+            base.row();
+            base.add(new Label("Water", skin, "muted")).width(LABEL_WIDTH).left();
+            Table water = new Table(skin);
+            water.add(button("Add", "flat", level::addWater)).height(BUTTON_HEIGHT).padRight(buttonGap());
+            water.add(button("Up", "flat", () -> level.moveWater(1))).height(BUTTON_HEIGHT).padRight(buttonGap());
+            water.add(button("Down", "flat", () -> level.moveWater(-1))).height(BUTTON_HEIGHT).padRight(buttonGap());
+            water.add(button("Remove", "flat", () -> level.setWaterLevel(Float.NaN))).height(BUTTON_HEIGHT);
+            base.add(water).colspan(GROUNDS.length).left().padTop(2);
+            // Heightmap PNG import and export (roadmap M3.5)
+            base.row();
+            base.add(new Label("Heightmap", skin, "muted")).width(LABEL_WIDTH).left();
+            Table heightmap = new Table(skin);
+            heightmap.add(button("Import...", "flat", () -> actions.test(LevelActions.IMPORT_HEIGHTMAP))).height(BUTTON_HEIGHT).padRight(buttonGap());
+            heightmap.add(button("Export...", "flat", () -> actions.test(LevelActions.EXPORT_HEIGHTMAP))).height(BUTTON_HEIGHT);
+            base.add(heightmap).colspan(GROUNDS.length).left().padTop(2);
+            // The scene's sky, fog and weather (roadmap M3.9, TD-090): choosing a preset is one undo step. In the palette row it sits
+            // beside Heightmap, so the ground settings take three rows and fit the row's height
+            base.add(new Label("Sky", skin, "muted")).left().padLeft(ROW_SECTION_GAP).padRight(8);
+            skySelect = new SelectBox<>(skin);
+            skySelect.setItems(skyChoices());
+            skySelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    applySky(skySelect.getSelected());
                 }
             });
-            baseButtons.put(surface, b);
-            base.add(b).height(BUTTON_HEIGHT).padRight(buttonGap());
-        }
-        // The water level of the ground (roadmap M3.4): each button is one undo step
-        base.row();
-        base.add(new Label("Water", skin, "muted")).width(LABEL_WIDTH).left();
-        Table water = new Table(skin);
-        water.add(button("Add", "flat", level::addWater)).height(BUTTON_HEIGHT).padRight(buttonGap());
-        water.add(button("Up", "flat", () -> level.moveWater(1))).height(BUTTON_HEIGHT).padRight(buttonGap());
-        water.add(button("Down", "flat", () -> level.moveWater(-1))).height(BUTTON_HEIGHT).padRight(buttonGap());
-        water.add(button("Remove", "flat", () -> level.setWaterLevel(Float.NaN))).height(BUTTON_HEIGHT);
-        base.add(water).colspan(GROUNDS.length).left().padTop(2);
-        // Heightmap PNG import and export (roadmap M3.5)
-        base.row();
-        base.add(new Label("Heightmap", skin, "muted")).width(LABEL_WIDTH).left();
-        Table heightmap = new Table(skin);
-        heightmap.add(button("Import...", "flat", () -> actions.test(LevelActions.IMPORT_HEIGHTMAP))).height(BUTTON_HEIGHT).padRight(buttonGap());
-        heightmap.add(button("Export...", "flat", () -> actions.test(LevelActions.EXPORT_HEIGHTMAP))).height(BUTTON_HEIGHT);
-        base.add(heightmap).colspan(GROUNDS.length).left().padTop(2);
-        // The scene's sky, fog and weather (roadmap M3.9, TD-090): choosing a preset is one undo step. In the palette row it sits
-        // beside Heightmap, so the ground settings take three rows and fit the row's height
-        if (inRow) {
-            base.add(new Label("Sky", skin, "muted")).left().padLeft(ROW_SECTION_GAP).padRight(8);
+            base.add(skySelect).colspan(1).left().padTop(2).height(BUTTON_HEIGHT).width(SKY_WIDTH);
         } else {
-            base.row();
-            base.add(new Label("Sky", skin, "muted")).width(LABEL_WIDTH).left();
-        }
-        skySelect = new SelectBox<>(skin);
-        skySelect.setItems(skyChoices());
-        skySelect.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                applySky(skySelect.getSelected());
+            // Compact side-panel ground & map options (TD-112, V01): fits within 224 px with zero horizontal overflow
+            Table newMapRow = new Table(skin);
+            newMapRow.left();
+            newMapRow.add(mapSize).width(126f).height(BUTTON_HEIGHT).padRight(4f);
+            newMapRow.add(button("New Level", "primary", () -> level.createLevel(Surface.GRASS, mapSize.getSelected())))
+                .height(BUTTON_HEIGHT);
+            base.add(newMapRow).colspan(2).left().padBottom(4f).row();
+
+            base.add(new Label("Ground", skin, "muted")).width(COMPACT_LABEL_WIDTH).left();
+            baseSurfaceSelect = new SelectBox<>(skin);
+            String[] groundNames = new String[GROUNDS.length + 1];
+            groundNames[0] = "Mixed";
+            for (int i = 0; i < GROUNDS.length; i++) {
+                groundNames[i + 1] = GROUNDS[i].getLabel();
             }
-        });
-        base.add(skySelect).colspan(inRow ? 1 : GROUNDS.length).left().padTop(2).height(BUTTON_HEIGHT).width(SKY_WIDTH);
+            baseSurfaceSelect.setItems(groundNames);
+            baseSurfaceSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    String selected = baseSurfaceSelect.getSelected();
+                    for (Surface surface : GROUNDS) {
+                        if (surface.getLabel().equals(selected)) {
+                            applyBaseSurface(surface);
+                            return;
+                        }
+                    }
+                }
+            });
+            base.add(baseSurfaceSelect).width(COMPACT_SUB_SELECT_WIDTH).height(BUTTON_HEIGHT).left().padBottom(3f).row();
+
+            base.add(new Label("Water", skin, "muted")).width(COMPACT_LABEL_WIDTH).left();
+            Table water = new Table(skin);
+            water.add(button("Add", "flat", level::addWater)).height(BUTTON_HEIGHT).padRight(2f);
+            water.add(button("Up", "flat", () -> level.moveWater(1))).height(BUTTON_HEIGHT).padRight(2f);
+            water.add(button("Dn", "flat", () -> level.moveWater(-1))).height(BUTTON_HEIGHT).padRight(2f);
+            water.add(button("Off", "flat", () -> level.setWaterLevel(Float.NaN))).height(BUTTON_HEIGHT);
+            base.add(water).left().padBottom(3f).row();
+
+            base.add(new Label("Heightmap", skin, "muted")).width(COMPACT_LABEL_WIDTH).left();
+            Table heightmap = new Table(skin);
+            heightmap.add(button("Import...", "flat", () -> actions.test(LevelActions.IMPORT_HEIGHTMAP))).height(BUTTON_HEIGHT).padRight(4f);
+            heightmap.add(button("Export...", "flat", () -> actions.test(LevelActions.EXPORT_HEIGHTMAP))).height(BUTTON_HEIGHT);
+            base.add(heightmap).left().padBottom(3f).row();
+
+            base.add(new Label("Sky", skin, "muted")).width(COMPACT_LABEL_WIDTH).left();
+            skySelect = new SelectBox<>(skin);
+            skySelect.setItems(skyChoices());
+            skySelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    applySky(skySelect.getSelected());
+                }
+            });
+            base.add(skySelect).width(COMPACT_SUB_SELECT_WIDTH).height(BUTTON_HEIGHT).left();
+        }
         watchSky(level.getEditorState());
-        baseCell = add(base).left().padTop(2);
-        row();
+
+        mapOptionsSection = new Table(skin);
+        mapOptionsSection.left();
+        if (!inRow) {
+            mapOptionsHeader = new TextButton("", skin, "flat");
+            mapOptionsHeader.getLabel().setAlignment(Align.left);
+            mapOptionsHeader.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    setMapOptionsOpen(!mapOptionsOpen);
+                }
+            });
+            mapOptionsSection.add(mapOptionsHeader).width(COMPACT_SELECT_WIDTH).left().row();
+            mapOptionsBodyCell = mapOptionsSection.add((Table) null).left().padTop(3f);
+            setMapOptionsOpen(false);
+        }
+
+        Cell<Table> resolvedBaseCell = null;
+        if (inRow) {
+            resolvedBaseCell = add(base).left().padTop(2);
+            row();
+        }
 
         tools = new Table(skin);
         add(tools).left().padTop(2).row();
-        buildTools();
 
         context = new Table(skin) {
             @Override
@@ -269,11 +358,50 @@ public class LevelPalette extends Table {
         if (inRow) {
             context.defaults().padRight(ROW_SECTION_GAP).top();
         }
-        add(context).left().padTop(2).row();
+        add(context).left().padTop(4).row();
 
         status = new Label("", skin, "muted");
-        add(status).left().padTop(2);
+        if (!inRow) {
+            status.setWrap(true);
+            add(status).width(COMPACT_LICENCE_WIDTH).left().padTop(4).row();
+            resolvedBaseCell = add(mapOptionsSection).left().padTop(6);
+        } else {
+            add(status).left().padTop(2);
+        }
+        this.baseCell = resolvedBaseCell;
+        buildTools();
         pack();
+    }
+
+    /** Changes the terrain base surface, or creates a new terrain on it if the scene has no ground yet. */
+    private void applyBaseSurface(Surface surface) {
+        if (level.findGround() == null) {
+            level.createLevel(surface, mapSize.getSelected());
+        } else {
+            level.setBaseSurface(surface);
+        }
+    }
+
+    /** Opens or folds the compact side-panel Map & Ground Options section (TD-112, V01). */
+    public void setMapOptionsOpen(boolean open) {
+        mapOptionsOpen = open;
+        if (mapOptionsHeader != null) {
+            mapOptionsHeader.setText((open ? "v " : "> ") + "Map & Ground Options");
+        }
+        if (mapOptionsBodyCell != null) {
+            mapOptionsBodyCell.setActor(open ? base : null);
+            invalidateHierarchy();
+        }
+    }
+
+    /** Whether the compact side-panel Map & Ground Options section is currently open. */
+    public boolean isMapOptionsOpen() {
+        return mapOptionsOpen;
+    }
+
+    /** Whether this palette uses the compact side-panel layout (true) or the wide horizontal row layout (false). */
+    public boolean isCompactSidePanel() {
+        return !inRow;
     }
 
     /** The gap after a button in a row of buttons: wider in the palette row; the side panel keeps its compact spacing. */
@@ -347,21 +475,47 @@ public class LevelPalette extends Table {
         titleCell.setActor(inRow && focus == LevelSession.Focus.ALL ? mapControls : title);
         tools.clearChildren();
         toolButtons.clear();
+        toolSelect = null;
+        List<LevelSession.Tool> toolsForFocus = new ArrayList<>();
+        for (LevelSession.Tool tool : LevelSession.Tool.values()) {
+            if (focus.offers(tool)) {
+                toolsForFocus.add(tool);
+            }
+        }
+        offeredTools = List.copyOf(toolsForFocus);
         if (inRow) {
             tools.add(new Label("Tool", skin, "muted")).left().padRight(8);
-        } else {
-            tools.add(new Label("Tool", skin, "muted")).width(LABEL_WIDTH).left();
-        }
-        for (LevelSession.Tool tool : LevelSession.Tool.values()) {
-            if (!focus.offers(tool)) {
-                continue;
+            for (LevelSession.Tool tool : offeredTools) {
+                TextButton b = button(tool.getLabel(), "flat", () -> level.setTool(tool));
+                toolButtons.put(tool, b);
+                tools.add(b).height(BUTTON_HEIGHT).padRight(buttonGap());
             }
-            TextButton b = button(tool.getLabel(), "flat", () -> level.setTool(tool));
-            toolButtons.put(tool, b);
-            tools.add(b).height(BUTTON_HEIGHT).padRight(buttonGap());
+        } else {
+            // Compact side-panel tool dropdown (TD-112, V01): matches urGameForge target hierarchy without horizontal overflow
+            tools.add(new Label(focus.getLabel() + " Tool", skin, "muted")).left().padBottom(2f).row();
+            toolSelect = new SelectBox<>(skin);
+            String[] labels = offeredTools.stream().map(LevelSession.Tool::getLabel).toArray(String[]::new);
+            toolSelect.setItems(labels);
+            int selectedIndex = offeredTools.indexOf(level.getTool());
+            if (selectedIndex >= 0) {
+                toolSelect.getSelection().setProgrammaticChangeEvents(false);
+                toolSelect.setSelectedIndex(selectedIndex);
+                toolSelect.getSelection().setProgrammaticChangeEvents(true);
+            }
+            toolSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    int idx = toolSelect.getSelectedIndex();
+                    if (idx >= 0 && idx < offeredTools.size()) {
+                        level.setTool(offeredTools.get(idx));
+                    }
+                }
+            });
+            tools.add(toolSelect).width(COMPACT_SELECT_WIDTH).height(BUTTON_HEIGHT).left();
         }
-        baseCell.setActor(focus == LevelSession.Focus.OBJECTS || focus == LevelSession.Focus.CHARACTERS
-            || focus == LevelSession.Focus.BUILDINGS ? null : base);
+        boolean hideBase = focus == LevelSession.Focus.OBJECTS || focus == LevelSession.Focus.CHARACTERS
+            || focus == LevelSession.Focus.BUILDINGS;
+        baseCell.setActor(hideBase ? null : (inRow ? base : mapOptionsSection));
         titleLabel.setText(focus.getLabel());
         shownFocus = focus;
         shownTool = null;
@@ -379,9 +533,17 @@ public class LevelPalette extends Table {
         licenceShownFor = null;
         paintButtons.clear();
         LevelSession.Tool tool = level.getTool();
+        // In the compact side panel (TD-112), brush sliders sit directly under the tool dropdown, followed by Material swatches
+        if (!inRow && tool.isBrush()) {
+            buildBrushSliders(tool);
+        }
         if (tool == LevelSession.Tool.PAINT) {
-            // The ground as colour swatches, as in the reference layout (UI M3b); each says its name as a tool tip
-            context.add(new Label("Material", skin, "muted")).width(LABEL_WIDTH).left().top();
+            // The ground as colour swatches, as in the reference layout (UI M3b, TD-112); each says its name as a tool tip
+            if (inRow) {
+                context.add(new Label("Material", skin, "muted")).width(LABEL_WIDTH).left().top();
+            } else {
+                context.add(new Label("Material", skin, "muted")).left().padTop(6f).padBottom(2f).row();
+            }
             Table swatches = new Table(skin);
             int column = 0;
             for (Surface surface : GROUNDS) {
@@ -396,22 +558,62 @@ public class LevelPalette extends Table {
             context.row();
         } else if (tool == LevelSession.Tool.PATH) {
             // Roads, rivers and cliffs (roadmap M3.7): what the selected path is, its points, what stands beside it, Apply
-            context.add(new Label("Path", skin, "muted")).width(LABEL_WIDTH).left();
-            for (TerrainPath.Kind kind : TerrainPath.Kind.values()) {
-                String label = kind.name().charAt(0) + kind.name().substring(1).toLowerCase(Locale.ROOT);
-                context.add(button(label, "flat", () -> level.setPathKind(kind))).height(BUTTON_HEIGHT).padRight(2);
+            if (inRow) {
+                context.add(new Label("Path", skin, "muted")).width(LABEL_WIDTH).left();
+                for (TerrainPath.Kind kind : TerrainPath.Kind.values()) {
+                    String label = kind.name().charAt(0) + kind.name().substring(1).toLowerCase(Locale.ROOT);
+                    context.add(button(label, "flat", () -> level.setPathKind(kind))).height(BUTTON_HEIGHT).padRight(2);
+                }
+                context.add(button("Undo Point", "flat", level::removeLastPathPoint)).height(BUTTON_HEIGHT).padRight(2);
+                context.add(button("New Path", "flat", level::startNewPath)).height(BUTTON_HEIGHT).padRight(2);
+                context.add(button("Apply", "primary", level::applyPath)).height(BUTTON_HEIGHT);
+                context.row();
+                Table beside = new Table(skin);
+                beside.add(new Label("Beside", skin, "muted")).width(LABEL_WIDTH).left();
+                beside.add(button("Nothing", "flat", () -> level.setPathPrefab(""))).height(BUTTON_HEIGHT).padRight(2);
+                for (String path : level.listObjects(LevelSession.OBJECT_FOLDER)) {
+                    beside.add(button(LevelSession.objectLabel(path), "flat", () -> level.setPathPrefab(path))).height(BUTTON_HEIGHT).padRight(2);
+                }
+                context.add(beside).colspan(TerrainPath.Kind.values().length + 4).left().row();
+            } else {
+                Table pathKinds = new Table(skin);
+                pathKinds.left();
+                for (TerrainPath.Kind kind : TerrainPath.Kind.values()) {
+                    String label = kind.name().charAt(0) + kind.name().substring(1).toLowerCase(Locale.ROOT);
+                    pathKinds.add(button(label, "flat", () -> level.setPathKind(kind))).height(BUTTON_HEIGHT).padRight(4f);
+                }
+                context.add(pathKinds).left().padBottom(3f).row();
+                Table pathActions = new Table(skin);
+                pathActions.left();
+                pathActions.add(button("Undo Pt", "flat", level::removeLastPathPoint)).height(BUTTON_HEIGHT).padRight(4f);
+                pathActions.add(button("New", "flat", level::startNewPath)).height(BUTTON_HEIGHT).padRight(4f);
+                pathActions.add(button("Apply", "primary", level::applyPath)).height(BUTTON_HEIGHT);
+                context.add(pathActions).left().padBottom(4f).row();
+                List<String> prefabs = level.listObjects(LevelSession.OBJECT_FOLDER);
+                SelectBox<String> besideSelect = new SelectBox<>(skin);
+                List<String> labels = new ArrayList<>();
+                List<String> paths = new ArrayList<>();
+                labels.add("Nothing");
+                paths.add("");
+                for (String path : prefabs) {
+                    labels.add(LevelSession.objectLabel(path));
+                    paths.add(path);
+                }
+                besideSelect.setItems(labels.toArray(String[]::new));
+                besideSelect.addListener(new ChangeListener() {
+                    @Override
+                    public void changed(ChangeEvent event, Actor actor) {
+                        int idx = besideSelect.getSelectedIndex();
+                        if (idx >= 0 && idx < paths.size()) {
+                            level.setPathPrefab(paths.get(idx));
+                        }
+                    }
+                });
+                Table besideRow = new Table(skin);
+                besideRow.add(new Label("Beside", skin, "muted")).width(COMPACT_LABEL_WIDTH).left();
+                besideRow.add(besideSelect).width(COMPACT_SUB_SELECT_WIDTH).height(BUTTON_HEIGHT).left();
+                context.add(besideRow).left().row();
             }
-            context.add(button("Undo Point", "flat", level::removeLastPathPoint)).height(BUTTON_HEIGHT).padRight(2);
-            context.add(button("New Path", "flat", level::startNewPath)).height(BUTTON_HEIGHT).padRight(2);
-            context.add(button("Apply", "primary", level::applyPath)).height(BUTTON_HEIGHT);
-            context.row();
-            Table beside = new Table(skin);
-            beside.add(new Label("Beside", skin, "muted")).width(LABEL_WIDTH).left();
-            beside.add(button("Nothing", "flat", () -> level.setPathPrefab(""))).height(BUTTON_HEIGHT).padRight(2);
-            for (String path : level.listObjects(LevelSession.OBJECT_FOLDER)) {
-                beside.add(button(LevelSession.objectLabel(path), "flat", () -> level.setPathPrefab(path))).height(BUTTON_HEIGHT).padRight(2);
-            }
-            context.add(beside).colspan(TerrainPath.Kind.values().length + 4).left().row();
         } else if (tool == LevelSession.Tool.PLACE && level.getFocus() != LevelSession.Focus.CHARACTERS) {
             buildObjectBrowser();
         } else if (tool == LevelSession.Tool.SCATTER) {
@@ -421,59 +623,90 @@ public class LevelPalette extends Table {
             List<String> objects = level.listObjects();
             boolean characters = level.getFocus() == LevelSession.Focus.CHARACTERS;
             boolean buildings = level.getFocus() == LevelSession.Focus.BUILDINGS;
-            context.add(new Label(characters ? "Place" : buildings ? "Building" : "Object", skin, "muted")).width(LABEL_WIDTH).left();
-            if (objects.isEmpty()) {
-                context.add(new Label("No prefabs in " + level.getObjectFolder(), skin, "muted")).left();
+            if (inRow) {
+                context.add(new Label(characters ? "Place" : buildings ? "Building" : "Object", skin, "muted")).width(LABEL_WIDTH).left();
+                if (objects.isEmpty()) {
+                    context.add(new Label("No prefabs in " + level.getObjectFolder(), skin, "muted")).left();
+                }
+                for (String path : objects) {
+                    TextButton b = button(LevelSession.objectLabel(path), "flat", () -> level.setObjectPath(path));
+                    objectButtons.add(b);
+                    objectPaths.add(path);
+                    context.add(b).height(BUTTON_HEIGHT).padRight(2);
+                }
+                context.row();
+            } else {
+                context.add(new Label(characters ? "Place" : buildings ? "Building" : "Object", skin, "muted")).left().padBottom(2f).row();
+                if (objects.isEmpty()) {
+                    Label none = new Label("No prefabs in " + level.getObjectFolder(), skin, "muted");
+                    none.setWrap(true);
+                    context.add(none).width(COMPACT_LICENCE_WIDTH).left().row();
+                } else {
+                    Table list = new Table(skin);
+                    list.left();
+                    int col = 0;
+                    for (String path : objects) {
+                        TextButton b = button(LevelSession.objectLabel(path), "flat", () -> level.setObjectPath(path));
+                        objectButtons.add(b);
+                        objectPaths.add(path);
+                        list.add(b).width(COMPACT_TILE_WIDTH).height(BUTTON_HEIGHT).pad(1f);
+                        if (++col % COMPACT_TILES_PER_ROW == 0) {
+                            list.row();
+                        }
+                    }
+                    context.add(list).left().row();
+                }
             }
-            for (String path : objects) {
-                TextButton b = button(LevelSession.objectLabel(path), "flat", () -> level.setObjectPath(path));
-                objectButtons.add(b);
-                objectPaths.add(path);
-                context.add(b).height(BUTTON_HEIGHT).padRight(2);
-            }
-            context.row();
             if (!objects.isEmpty() && level.getObjectPath().isEmpty()) {
                 level.setObjectPath(objects.get(0));
             }
         }
-        if (tool.isBrush()) {
-            TerrainBrush brush = level.getTerrainSession().getBrush();
-            // Brush Size and Strength as sliders with their values, as in the reference layout (UI M3b). The size slider is
-            // logarithmic, so small brushes are as easy to set as large ones
-            Table size = new Table(skin);
-            size.add(new Label("Brush Size", skin, "muted")).width(LABEL_WIDTH).left();
-            Label radiusValue = new Label(Integer.toString(Math.round(brush.getRadius())), skin);
-            Slider radius = new Slider(0f, 1f, 0.001f, false, skin);
-            radius.setValue(sizeToSlider(brush.getRadius()));
-            radius.addListener(new ChangeListener() {
-                @Override
-                public void changed(ChangeEvent event, Actor actor) {
-                    brush.setRadius(sliderToSize(radius.getValue()));
-                    radiusValue.setText(Integer.toString(Math.round(brush.getRadius())));
-                }
-            });
-            size.add(radius).width(SLIDER_WIDTH).padRight(6);
-            size.add(radiusValue).width(VALUE_WIDTH).left().row();
-            if (tool != LevelSession.Tool.HOLE) {
-                // Paint uses the strength too since its edges are soft (TD-089)
-                size.add(new Label("Strength", skin, "muted")).width(LABEL_WIDTH).left();
-                Label strengthValue = new Label(percent(brush.getStrength()), skin);
-                Slider strength = new Slider(STRENGTH_STEP, 1f, 0.01f, false, skin);
-                strength.setValue(brush.getStrength());
-                strength.addListener(new ChangeListener() {
-                    @Override
-                    public void changed(ChangeEvent event, Actor actor) {
-                        brush.setStrength(strength.getValue());
-                        strengthValue.setText(percent(brush.getStrength()));
-                    }
-                });
-                size.add(strength).width(SLIDER_WIDTH).padRight(6);
-                size.add(strengthValue).width(VALUE_WIDTH).left().row();
-            }
-            context.add(size).left().row();
+        if (inRow && tool.isBrush()) {
+            buildBrushSliders(tool);
         }
         shownTool = tool;
         pack();
+    }
+
+    /** Adds the logarithmic Brush Size slider and (when applicable) Strength slider for the active brush tool. */
+    private void buildBrushSliders(LevelSession.Tool tool) {
+        TerrainBrush brush = level.getTerrainSession().getBrush();
+        float labelW = inRow ? LABEL_WIDTH : COMPACT_LABEL_WIDTH;
+        float sliderW = inRow ? SLIDER_WIDTH : COMPACT_SLIDER_WIDTH;
+        float valueW = inRow ? VALUE_WIDTH : COMPACT_VALUE_WIDTH;
+        // Brush Size and Strength as sliders with their values, as in the reference layout (UI M3b, TD-112). The size slider is
+        // logarithmic, so small brushes are as easy to set as large ones
+        Table size = new Table(skin);
+        size.add(new Label("Brush Size", skin, "muted")).width(labelW).left();
+        Label radiusValue = new Label(Integer.toString(Math.round(brush.getRadius())), skin);
+        Slider radius = new Slider(0f, 1f, 0.001f, false, skin);
+        radius.setValue(sizeToSlider(brush.getRadius()));
+        radius.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                brush.setRadius(sliderToSize(radius.getValue()));
+                radiusValue.setText(Integer.toString(Math.round(brush.getRadius())));
+            }
+        });
+        size.add(radius).width(sliderW).padRight(4f);
+        size.add(radiusValue).width(valueW).left().row();
+        if (tool != LevelSession.Tool.HOLE) {
+            // Paint uses the strength too since its edges are soft (TD-089)
+            size.add(new Label("Strength", skin, "muted")).width(labelW).left();
+            Label strengthValue = new Label(percent(brush.getStrength()), skin);
+            Slider strength = new Slider(STRENGTH_STEP, 1f, 0.01f, false, skin);
+            strength.setValue(brush.getStrength());
+            strength.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    brush.setStrength(strength.getValue());
+                    strengthValue.setText(percent(brush.getStrength()));
+                }
+            });
+            size.add(strength).width(sliderW).padRight(4f);
+            size.add(strengthValue).width(valueW).left().row();
+        }
+        context.add(size).left().row();
     }
 
     @Override
@@ -491,9 +724,25 @@ public class LevelPalette extends Table {
         for (Map.Entry<LevelSession.Tool, TextButton> entry : toolButtons.entrySet()) {
             entry.getValue().setColor(skin.getColor(entry.getKey() == level.getTool() ? "accent" : "text-primary"));
         }
+        if (toolSelect != null) {
+            int toolIndex = offeredTools.indexOf(level.getTool());
+            if (toolIndex >= 0 && toolSelect.getSelectedIndex() != toolIndex) {
+                toolSelect.getSelection().setProgrammaticChangeEvents(false);
+                toolSelect.setSelectedIndex(toolIndex);
+                toolSelect.getSelection().setProgrammaticChangeEvents(true);
+            }
+        }
         Surface base = baseOfGround();
         for (Map.Entry<Surface, TextButton> entry : baseButtons.entrySet()) {
             entry.getValue().setColor(skin.getColor(entry.getKey() == base ? "accent" : "text-primary"));
+        }
+        if (baseSurfaceSelect != null) {
+            String baseName = base == null ? "Mixed" : base.getLabel();
+            if (!baseName.equals(baseSurfaceSelect.getSelected())) {
+                baseSurfaceSelect.getSelection().setProgrammaticChangeEvents(false);
+                baseSurfaceSelect.setSelected(baseName);
+                baseSurfaceSelect.getSelection().setProgrammaticChangeEvents(true);
+            }
         }
         for (Map.Entry<Surface, Button> entry : paintButtons.entrySet()) {
             entry.getValue().setProgrammaticChangeEvents(false);
@@ -632,10 +881,10 @@ public class LevelPalette extends Table {
                 browser.add(column).top().padRight(ROW_SECTION_GAP);
                 browser.add(objectGrid).top();
             } else {
-                browser.add(search).width(SEARCH_WIDTH).padBottom(3).row();
+                browser.add(search).width(COMPACT_SELECT_WIDTH).padBottom(3).row();
                 browser.add(categoryRow).padBottom(3).row();
                 browser.add(objectGrid).row();
-                browser.add(licenceLabel).width(LICENCE_WIDTH).padTop(3).row();
+                browser.add(licenceLabel).width(COMPACT_LICENCE_WIDTH).padTop(3).row();
             }
             fillObjectGrid();
             if (level.getObjectPath().isEmpty() || !objects.contains(level.getObjectPath())) {
@@ -647,10 +896,11 @@ public class LevelPalette extends Table {
 
     /** Fills the group buttons and the tiles for the group and search text chosen now. */
     private void fillObjectGrid() {
+        float gap = inRow ? GROUP_GAP : COMPACT_GROUP_GAP;
         categoryRow.clearChildren();
-        categoryRow.add(categoryButton("All", null)).height(BUTTON_HEIGHT).padRight(GROUP_GAP);
+        categoryRow.add(categoryButton("All", null)).height(BUTTON_HEIGHT).padRight(gap);
         for (ObjectPalette.Category category : ObjectPalette.categories(paletteItems)) {
-            categoryRow.add(categoryButton(category.label(), category)).height(BUTTON_HEIGHT).padRight(GROUP_GAP);
+            categoryRow.add(categoryButton(category.label(), category)).height(BUTTON_HEIGHT).padRight(gap);
         }
         objectGrid.clearChildren();
         objectTiles.clear();
@@ -660,12 +910,14 @@ public class LevelPalette extends Table {
             objectGrid.add(new Label("Nothing matches \"" + paletteQuery.trim() + "\"", skin, "muted"));
         }
         int column = 0;
+        int tilesPerRow = inRow ? TILES_PER_ROW : COMPACT_TILES_PER_ROW;
+        float tileWidth = inRow ? ROW_TILE_WIDTH : COMPACT_TILE_WIDTH;
         for (ObjectPalette.Item item : shown) {
             Button tile = tile(item);
             objectTiles.add(tile);
             tilePaths.add(item.path());
-            objectGrid.add(tile).width(inRow ? ROW_TILE_WIDTH : TILE_WIDTH).top().pad(1);
-            if (++column % TILES_PER_ROW == 0 && !inRow) {
+            objectGrid.add(tile).width(tileWidth).top().pad(1);
+            if (++column % tilesPerRow == 0 && !inRow) {
                 objectGrid.row();
             }
         }
@@ -683,14 +935,16 @@ public class LevelPalette extends Table {
 
     /** One object: its thumbnail (or its group's name when it has none) over its name; the checked look marks the chosen one. */
     private Button tile(ObjectPalette.Item item) {
+        float thumbSize = inRow ? ROW_THUMBNAIL_SIZE : COMPACT_THUMBNAIL_SIZE;
+        float tileWidth = inRow ? ROW_TILE_WIDTH : COMPACT_TILE_WIDTH;
         Button button = new Button(skin.get("flat", TextButton.TextButtonStyle.class));
         Texture texture = thumbnail(item.thumbnail());
         if (texture != null) {
             Image image = new Image(texture);
             image.setScaling(Scaling.fit);
-            button.add(image).size(inRow ? ROW_THUMBNAIL_SIZE : THUMBNAIL_SIZE).row();
+            button.add(image).size(thumbSize).row();
         } else {
-            button.add(new Label(item.category().label(), skin, "muted")).height(inRow ? ROW_THUMBNAIL_SIZE : THUMBNAIL_SIZE).row();
+            button.add(new Label(item.category().label(), skin, "muted")).height(thumbSize).row();
         }
         Label name = new Label(item.label(), skin);
         if (inRow) {
@@ -699,7 +953,7 @@ public class LevelPalette extends Table {
             name.setWrap(true);
         }
         name.setAlignment(Align.center);
-        button.add(name).width((inRow ? ROW_TILE_WIDTH : TILE_WIDTH) - 6f);
+        button.add(name).width(tileWidth - 6f);
         button.pad(2f);
         button.addListener(new TextTooltip(item.label() + "\n" + item.licence(), skin));
         button.addListener(new ChangeListener() {
@@ -806,7 +1060,10 @@ public class LevelPalette extends Table {
     /** One labelled slider whose value label follows it. */
     private void settingRow(Table rows, String name, float value, float min, float max, float step,
                             Consumer<Float> apply, Supplier<String> shown) {
-        rows.add(new Label(name, skin, "muted")).width(LABEL_WIDTH).left();
+        float labelW = inRow ? LABEL_WIDTH : COMPACT_LABEL_WIDTH;
+        float sliderW = inRow ? SLIDER_WIDTH : COMPACT_SLIDER_WIDTH;
+        float valueW = inRow ? VALUE_WIDTH : COMPACT_VALUE_WIDTH;
+        rows.add(new Label(name, skin, "muted")).width(labelW).left();
         Label valueLabel = new Label(shown.get(), skin);
         Slider slider = new Slider(min, max, step, false, skin);
         slider.setValue(Math.max(min, Math.min(max, value)));
@@ -817,8 +1074,8 @@ public class LevelPalette extends Table {
                 valueLabel.setText(shown.get());
             }
         });
-        rows.add(slider).width(SLIDER_WIDTH).padRight(6);
-        rows.add(valueLabel).width(VALUE_WIDTH).left().row();
+        rows.add(slider).width(sliderW).padRight(4f);
+        rows.add(valueLabel).width(valueW).left().row();
     }
 
     /** The ground's lowest and highest point, or 0 to 1 when there is no ground. */

@@ -25,26 +25,27 @@ allprojects {
   }
 }
 
+// From https://lyze.dev/2021/04/29/libGDX-Internal-Assets-List/
+// Generate assets/assets.txt once during task execution (not configuration) so subprojects share a single up-to-date output.
+if (file("${rootDir}/assets").exists()) {
+  tasks.register('generateAssetList') {
+    File assetsFolder = file("${rootDir}/assets")
+    File assetsFile = new File(assetsFolder, 'assets.txt')
+    inputs.files(fileTree(assetsFolder) { exclude 'assets.txt' })
+    outputs.file(assetsFile)
+    doLast {
+      List<String> entries = fileTree(assetsFolder) { exclude 'assets.txt' }
+        .collect { assetsFolder.relativePath(it) }
+        .sort()
+      assetsFile.setText(entries.isEmpty() ? '' : entries.join('\n') + '\n', 'UTF-8')
+    }
+  }
+}
+
 configure(subprojects) {
-  // From https://lyze.dev/2021/04/29/libGDX-Internal-Assets-List/
-  // The article can be helpful when using assets.txt in your project.
-  // Only apply asset generation to projects that have the assets directory
   if (file("${project.rootDir}/assets").exists()) {
     tasks.register('generateAssetList') {
-      inputs.dir("${project.rootDir}/assets/")
-      // projectFolder/assets
-      File assetsFolder = new File("${project.rootDir}/assets/")
-      // projectFolder/assets/assets.txt
-      File assetsFile = new File(assetsFolder, "assets.txt")
-      // delete that file in case we've already created it
-      assetsFile.delete()
-
-      // iterate through all files inside that folder
-      // convert it to a relative path
-      // and append it to the file assets.txt
-      fileTree(assetsFolder).collect { assetsFolder.relativePath(it) }.sort().each {
-        assetsFile.append(it + "\n")
-      }
+      dependsOn rootProject.tasks.named('generateAssetList')
     }
     afterEvaluate {
       if (tasks.findByName('processResources')) {

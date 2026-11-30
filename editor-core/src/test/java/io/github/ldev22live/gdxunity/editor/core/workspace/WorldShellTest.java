@@ -60,9 +60,46 @@ class WorldShellTest {
         assertEquals(PanelLayout.DetailsMode.HIDDEN, panels.getDetailsMode());
         assertFalse(panels.isConsoleShown());
         assertFalse(panels.isAssetLibraryShown());
-        assertEquals(WorldShell.Style.WORLD, WorldShell.Style.parse(null));
+        assertEquals(WorldShell.Style.STUDIO, WorldShell.Style.parse(null));
+        assertEquals(WorldShell.Style.STUDIO, WorldShell.Style.parse("  "));
+        assertEquals(WorldShell.Style.WORLD, WorldShell.Style.parse("world"));
         assertEquals(WorldShell.Style.CLASSIC, WorldShell.Style.parse(" Classic "));
         assertThrows(IllegalArgumentException.class, () -> WorldShell.Style.parse("tabs"));
+    }
+
+    @Test
+    void shouldMeetStudioViewportShareTargetCollapsedAndReportExpandedShare() {
+        for (float[] size : new float[][] {{1280f, 720f}, {1920f, 1080f}}) {
+            float collapsed = WorldShell.studioViewportShare(size[0], size[1], false, false);
+            float expanded = WorldShell.studioViewportShare(size[0], size[1], true, false);
+            float withBottom = WorldShell.studioViewportShare(size[0], size[1], true, true);
+            assertTrue(collapsed >= WorldShell.MIN_VIEWPORT_SHARE,
+                "collapsed viewport share must be >= 70% at " + size[0] + "x" + size[1] + ": " + collapsed);
+            assertTrue(expanded < collapsed && expanded > 0.50f,
+                "expanded inspector share is below collapsed and still dominant: " + expanded);
+            assertTrue(withBottom < expanded && withBottom > 0.35f,
+                "opening bottom drawer reduces share predictably: " + withBottom);
+        }
+        assertThrows(IllegalArgumentException.class, () -> WorldShell.studioViewportShare(0f, 720f, false, false));
+        assertThrows(IllegalArgumentException.class, () -> WorldShell.studioViewportShare(1280f, -1f, false, false));
+    }
+
+    @Test
+    void shouldStartStudioStyleWithDrawersClosedAndHideRevealDetailsCleanly() {
+        PanelLayout panels = new PanelLayout(WorldShell.studioFirstRunLayout());
+        assertFalse(panels.isOutlinerShown());
+        assertFalse(panels.isConsoleShown());
+        assertFalse(panels.isAssetLibraryShown());
+        assertEquals(PanelLayout.DetailsMode.WITH_SELECTION, panels.getDetailsMode());
+
+        assertTrue(panels.hideDetails(), "one click hides Properties");
+        assertEquals(PanelLayout.DetailsMode.HIDDEN, panels.getDetailsMode());
+        assertFalse(panels.hideDetails(), "hiding twice is a no-op");
+
+        assertTrue(panels.revealDetails(), "revealing restores Properties");
+        assertEquals(PanelLayout.DetailsMode.WITH_SELECTION, panels.getDetailsMode());
+        assertEquals("urGameForge", WorldShell.BRAND_NAME);
+        assertFalse(WorldShell.AI_ASSISTANT_DISABLED_REASON.isBlank());
     }
 
     @Test

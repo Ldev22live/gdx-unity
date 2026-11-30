@@ -21,18 +21,24 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Cell;
 import com.badlogic.gdx.scenes.scene2d.ui.Container;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.ui.Value;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.utils.DragAndDrop;
 import io.github.ldev22live.gdxunity.editor.core.profile.ProfilerReport;
 import io.github.ldev22live.gdxunity.editor.core.asset.SpriteReload;
@@ -251,6 +257,13 @@ public class EditorApplication extends ApplicationAdapter {
     private static final float LOGO_SIZE = 26f;
     /** Size of the header's Save, Undo and Redo icon buttons. */
     private static final float HEADER_ICON_SIZE = 32f;
+    /** Size of the circular Play / Stop button in the urGameForge studio header (TD-112, V01). */
+    private static final float STUDIO_PLAY_BUTTON_SIZE = 34f;
+    /** Height reserved for the tabbed World Settings drawer (General, Players, Rules) inside Properties (TD-112, V01). */
+    private static final float STUDIO_WORLD_SETTINGS_HEIGHT = 210f;
+    private static final int WORLD_SETTINGS_TAB_GENERAL = 0;
+    private static final int WORLD_SETTINGS_TAB_PLAYERS = 1;
+    private static final int WORLD_SETTINGS_TAB_RULES = 2;
     /** Width of the tab row's view drop-down. */
     private static final float VIEW_SELECT_WIDTH = 150f;
     /** Size of a tool rail button, and the gap between the tools and the view toggles. */
@@ -331,8 +344,12 @@ public class EditorApplication extends ApplicationAdapter {
     private boolean playOnFirstFrame;
     /** The drawers the testing aid {@link #DRAWER_VARIABLE} opens on the first frame, or null. */
     private String drawerAid;
-    /** The World layout's category bar, or null in the classic layout. */
+    /** The World layout's category bar, or null in the studio and classic layouts. */
     private WorldCategories worldCategories;
+    /** The Properties panel in the studio layout (TD-112), used to expand World Settings on demand. */
+    private PropertiesPanel studioPropertiesPanel;
+    /** Sub-tabs inside World Settings in the studio layout: General, Players and Rules (TD-112). */
+    private TabbedPanel studioWorldSettingsTabs;
 
     private final io.github.ldev22live.gdxunity.editor.core.agent.service.AssistantService assistantService;
     private io.github.ldev22live.gdxunity.editor.desktop.ui.AssistantPanel assistantPanel;
@@ -483,7 +500,8 @@ public class EditorApplication extends ApplicationAdapter {
         this.projectsDir = directories.projectsDir();
         this.launchOptions = Objects.requireNonNull(launchOptions, "launchOptions cannot be null");
         this.layoutConfigFile = new File(directories.settingsDir(),
-            layoutStyle == WorldShell.Style.WORLD ? WorldShell.LAYOUT_FILE_NAME : LAYOUT_FILE_NAME);
+            layoutStyle == WorldShell.Style.STUDIO ? WorldShell.STUDIO_LAYOUT_FILE_NAME
+                : layoutStyle == WorldShell.Style.WORLD ? WorldShell.LAYOUT_FILE_NAME : LAYOUT_FILE_NAME);
         this.assetLibraryCacheDir = new File(new File(directories.settingsDir(), "cache"), "asset-library");
         this.editorState = new EditorState();
         this.sceneCamera = OrthographicCamera2D.createScreenFilling(DEFAULT_VIEW_CENTER_X, DEFAULT_VIEW_CENTER_Y);
@@ -614,8 +632,11 @@ public class EditorApplication extends ApplicationAdapter {
         // Workspace and Layout initialization
         this.workspaceManager = new io.github.ldev22live.gdxunity.editor.core.workspace.DefaultWorkspaceManager(() -> editorState);
         this.layoutSerializer = new io.github.ldev22live.gdxunity.editor.core.workspace.WorkspaceLayoutSerializer();
-        this.layoutConfig = layoutStyle == WorldShell.Style.WORLD && !layoutConfigFile.isFile()
-            ? WorldShell.firstRunLayout() : layoutSerializer.loadFromFile(layoutConfigFile);
+        this.layoutConfig = !layoutConfigFile.isFile() && layoutStyle == WorldShell.Style.STUDIO
+            ? WorldShell.studioFirstRunLayout()
+            : !layoutConfigFile.isFile() && layoutStyle == WorldShell.Style.WORLD
+                ? WorldShell.firstRunLayout()
+                : layoutSerializer.loadFromFile(layoutConfigFile);
         // Which panels are open is part of the saved layout (World layout by default, TD-085)
         this.panelLayout = new PanelLayout(layoutConfig);
         this.themeManager = new io.github.ldev22live.gdxunity.editor.core.theme.EditorThemeManager(
@@ -762,6 +783,9 @@ public class EditorApplication extends ApplicationAdapter {
                 sculptSession.setSculptMode(false);
                 if (centerTabs != null) {
                     centerTabs.select(0);
+                }
+                if (panelLayout != null && layoutStyle == WorldShell.Style.STUDIO) {
+                    panelLayout.revealDetails();
                 }
             }
         });
@@ -985,23 +1009,28 @@ public class EditorApplication extends ApplicationAdapter {
     }
 
     private void buildUi() {
-        // TD-107 (approved 2026-11-25): the scenario-editor layout of docs/Screenshot 2026-11-25 113907.png; CLASSIC is UI M3b
+        // TD-112 (approved 2026-11-30): urGameForge studio shell is the default; TD-107 WORLD stays available as a fallback; CLASSIC is UI M3b
+        boolean studio = layoutStyle == WorldShell.Style.STUDIO;
         boolean world = layoutStyle == WorldShell.Style.WORLD;
+        this.worldCategories = null;
+        this.studioPropertiesPanel = null;
+        this.studioWorldSettingsTabs = null;
         Table root = new Table();
         root.setFillParent(true);
         uiStage.addActor(root);
 
-        // 1. The header of the reference layout (UI M3b, docs/ForgeRoom Isometric World Editor.png): the logo, "ForgeRoom / <world>",
-        //    and on the right Create, Save, Undo, Redo, Compile Scripts, the play controls, Project and Settings. Filled in below,
-        //    once the toolbar exists.
+        // 1. The header (TD-112, UI M3b): logo, "urGameForge / <world>", and on the right Create, Undo, Redo, Save,
+        //    prominent Play/Stop, Project and Settings. Filled in below once the toolbar exists.
         Table menuRow = new Table(skin);
+        menuRow.setBackground("header-bg");
+        isolateViewportHover(menuRow);
         if (logoTexture == null) {
             logoTexture = new com.badlogic.gdx.graphics.Texture(Gdx.files.classpath(LOGO_RESOURCE));
             logoTexture.setFilter(com.badlogic.gdx.graphics.Texture.TextureFilter.Linear,
                 com.badlogic.gdx.graphics.Texture.TextureFilter.Linear);
         }
         menuRow.add(new com.badlogic.gdx.scenes.scene2d.ui.Image(logoTexture)).size(LOGO_SIZE).padLeft(10).padRight(8);
-        Label brand = new Label("ForgeRoom", new Label.LabelStyle(skin.getFont("heading"), skin.getColor("text-primary")));
+        Label brand = new Label(WorldShell.BRAND_NAME, new Label.LabelStyle(skin.getFont("heading"), skin.getColor("text-primary")));
         menuRow.add(brand).padRight(6);
 
         // 3. Outliner | Scene view | Details (+ optional AI Assistant), Content Browser below
@@ -1144,63 +1173,93 @@ public class EditorApplication extends ApplicationAdapter {
             menuRow.add(new ActionTextButton(skin, actionRegistry, DefaultEditorActions.FILE_OPEN_SCENE, "Open", null))
                 .height(BAR_BUTTON_HEIGHT).padRight(10);
         }
-        menuRow.add(new EditorMenuBar(actionRegistry, List.of(DefaultEditorActions.MENU_CREATE), skin)).padRight(10);
-        menuRow.add(headerIcon(DefaultEditorActions.FILE_SAVE_SCENE, "save")).size(HEADER_ICON_SIZE).padRight(2);
-        menuRow.add(headerIcon(DefaultEditorActions.EDIT_UNDO, "undo")).size(HEADER_ICON_SIZE).padRight(2);
-        menuRow.add(headerIcon(DefaultEditorActions.EDIT_REDO, "redo")).size(HEADER_ICON_SIZE).padRight(8);
-        if (!world) {
-            // The World layout's footer holds Play (TD-107 point 2); Play compiles scripts, Settings → Tools compiles on demand
-            menuRow.add(toolbar).padRight(4);
-            menuRow.add(toolbar.getPlayControls()).padRight(8);
+        menuRow.add(new EditorMenuBar(actionRegistry, List.of(DefaultEditorActions.MENU_CREATE), skin)).padRight(8);
+        if (studio) {
+            menuRow.add(headerIcon(DefaultEditorActions.EDIT_UNDO, "undo")).size(HEADER_ICON_SIZE).padRight(2);
+            menuRow.add(headerIcon(DefaultEditorActions.EDIT_REDO, "redo")).size(HEADER_ICON_SIZE).padRight(2);
+            menuRow.add(headerIcon(DefaultEditorActions.FILE_SAVE_SCENE, "save")).size(HEADER_ICON_SIZE).padRight(10);
+            menuRow.add(studioPlayControls()).padRight(10);
+        } else {
+            menuRow.add(headerIcon(DefaultEditorActions.FILE_SAVE_SCENE, "save")).size(HEADER_ICON_SIZE).padRight(2);
+            menuRow.add(headerIcon(DefaultEditorActions.EDIT_UNDO, "undo")).size(HEADER_ICON_SIZE).padRight(2);
+            menuRow.add(headerIcon(DefaultEditorActions.EDIT_REDO, "redo")).size(HEADER_ICON_SIZE).padRight(8);
+            if (!world) {
+                // The World layout's footer holds Play (TD-107 point 2); Play compiles scripts, Settings -> Tools compiles on demand
+                menuRow.add(toolbar).padRight(4);
+                menuRow.add(toolbar.getPlayControls()).padRight(8);
+            }
         }
         menuRow.add(EditorMenuBar.header(actionRegistry, skin)).padRight(8);
-        root.add(ScrollingBar.around(menuRow, skin)).growX().minWidth(0).height(world ? WorldShell.HEADER_HEIGHT : HEADER_HEIGHT).row();
+        root.add(ScrollingBar.around(menuRow, skin)).growX().minWidth(0)
+            .height(studio ? WorldShell.STUDIO_HEADER_HEIGHT : world ? WorldShell.HEADER_HEIGHT : HEADER_HEIGHT).row();
 
-        // 2. The tab row (UI M3b): the map's drawers (the World strip's sections for the scene's game mode), then Assets, Layers,
-        //    Scripts and AI Assistant (EditorDrawers.tabs()), each lit while open; the view drop-down at the right. A closed drawer
-        //    can always be reopened from here (TD-085)
+        // 2. The tab row (TD-112, UI M3b): the map's drawers (the World strip's sections for the scene's game mode), then Assets,
+        //    Layers, Scripts and AI Assistant (EditorDrawers.tabs()), each lit while open; the view drop-down at the right.
         if (!world) {
             Table tabRow = new Table(skin);
+            tabRow.setBackground("subheader-bg");
+            isolateViewportHover(tabRow);
             tabRow.add(worldStrip).left().padLeft(8);
             for (EditorDrawers.Drawer drawer : EditorDrawers.tabs()) {
-                tabRow.add(drawerTab(drawer)).height(WorldStripBar.TAB_HEIGHT).padRight(WorldStripBar.TAB_GAP);
+                tabRow.add(drawerTab(drawer, studio)).height(WorldStripBar.TAB_HEIGHT).padRight(WorldStripBar.TAB_GAP);
             }
             tabRow.add().expandX();
             tabRow.add(viewSelector()).height(WorldStripBar.TAB_HEIGHT).width(VIEW_SELECT_WIDTH).padRight(8);
-            root.add(ScrollingBar.around(tabRow, skin)).growX().minWidth(0).height(TAB_ROW_HEIGHT).row();
+            root.add(ScrollingBar.around(tabRow, skin)).growX().minWidth(0)
+                .height(studio ? WorldShell.STUDIO_TAB_ROW_HEIGHT : TAB_ROW_HEIGHT).row();
         }
 
         // Game Genre and Game Mode are fed by the genre registry Play uses (M3b.4, TD-088), so they cannot disagree about what plays.
-        // They, Play's fixes and Customize are in the Properties panel's World Settings now (UI M3b), not a footer
+        // They, Play's fixes and Customize are in the Properties panel's World Settings (UI M3b, TD-112).
         GameGenres genres = playModeController.getProfileStep().getProfiles().getGenres();
         GameGenreSelector genreSelector = new GameGenreSelector(editorState, genres, skin);
         Table worldSettings = new Table(skin);
+        worldSettings.top().left();
         worldSettings.defaults().left().padBottom(4);
-        worldSettings.add(new Label("Game Genre", skin, "muted")).padRight(8);
+        worldSettings.add(new Label("Game Genre", skin, "muted")).padRight(6);
         worldSettings.add(genreSelector).growX().row();
         worldSettings.add(genreSelector.getStatusLabel()).colspan(2).row();
-        worldSettings.add(new Label("Game Mode", skin, "muted")).padRight(8);
+        worldSettings.add(new Label("Game Mode", skin, "muted")).padRight(6);
         worldSettings.add(new GameModeSelector(editorState, genres, skin)).row();
         worldSettings.add(new ProfileFixButtons(editorState, playModeController.getProfileStep(), skin)).colspan(2).row();
         worldSettings.add(createCustomizeGateway()).colspan(2).row();
 
-        // 3. The tool rail at the left of the map (UI M3b): the transform tools, Frame, Sculpt and Level, then the view toggles; each an
-        //    icon with its name and shortcut as a tool tip, lit while on. Only where the World's tools apply (M3b.6, M1b.4)
+        Actor studioWorldSettingsContent = null;
+        if (studio) {
+            ScrollPane generalScroll = new ScrollPane(worldSettings, skin);
+            generalScroll.setFadeScrollBars(false);
+            generalScroll.setScrollingDisabled(true, false);
+            PlayersPanel studioPlayers = new PlayersPanel(skin, editorState, scenarioEditor, levelSession);
+            RulesPanel studioRules = new RulesPanel(skin, editorState, rulesEditor, () -> new Vector3(viewCentre()));
+            TabbedPanel wsTabs = new TabbedPanel(skin, List.of("General", "Players", "Rules"),
+                List.of(generalScroll, ScrollingBar.panel(studioPlayers, skin), ScrollingBar.panel(studioRules, skin)), 0, null);
+            this.studioWorldSettingsTabs = wsTabs;
+            Table wsBox = new Table(skin);
+            wsBox.add(wsTabs).grow().height(STUDIO_WORLD_SETTINGS_HEIGHT);
+            studioWorldSettingsContent = wsBox;
+        }
+
+        // 3. The tool rail at the left of the map (TD-112: 7 focused icons in STUDIO; UI M3b: 11 icons in CLASSIC).
         Table rail = new Table(skin);
         rail.setBackground("card-bg");
         rail.top();
-        railButton(rail, DefaultEditorActions.TOOL_SELECT, "select", () -> editorState.getToolMode() == ToolMode.SELECT);
-        railButton(rail, DefaultEditorActions.TOOL_MOVE, "move", () -> editorState.getToolMode() == ToolMode.MOVE);
-        railButton(rail, DefaultEditorActions.TOOL_ROTATE, "rotate", () -> editorState.getToolMode() == ToolMode.ROTATE);
-        railButton(rail, DefaultEditorActions.TOOL_SCALE, "scale", () -> editorState.getToolMode() == ToolMode.SCALE);
-        railButton(rail, ACTION_FOCUS_SELECTION, "focus", null);
-        railButton(rail, SculptActions.TOGGLE_MODE, "sculpt", sculptSession::isSculptMode);
-        railButton(rail, LevelActions.TOGGLE, "level", levelSession::isActive);
-        rail.add(new Label("", skin)).height(RAIL_GAP).row();
-        railButton(rail, ACTION_TOGGLE_GRID, "grid", null);
-        railButton(rail, ACTION_TOGGLE_PHYSICS_DEBUG, "physics", null);
-        railButton(rail, ACTION_RESET_VIEW, "reset_view", null);
-        railButton(rail, DefaultEditorActions.VIEW_TOGGLE_2D_3D, "view_mode", null);
+        isolateViewportHover(rail);
+        if (studio) {
+            buildStudioRail(rail);
+        } else {
+            railButton(rail, DefaultEditorActions.TOOL_SELECT, "select", () -> editorState.getToolMode() == ToolMode.SELECT);
+            railButton(rail, DefaultEditorActions.TOOL_MOVE, "move", () -> editorState.getToolMode() == ToolMode.MOVE);
+            railButton(rail, DefaultEditorActions.TOOL_ROTATE, "rotate", () -> editorState.getToolMode() == ToolMode.ROTATE);
+            railButton(rail, DefaultEditorActions.TOOL_SCALE, "scale", () -> editorState.getToolMode() == ToolMode.SCALE);
+            railButton(rail, ACTION_FOCUS_SELECTION, "focus", null);
+            railButton(rail, SculptActions.TOGGLE_MODE, "sculpt", sculptSession::isSculptMode);
+            railButton(rail, LevelActions.TOGGLE, "level", levelSession::isActive);
+            rail.add(new Label("", skin)).height(RAIL_GAP).row();
+            railButton(rail, ACTION_TOGGLE_GRID, "grid", null);
+            railButton(rail, ACTION_TOGGLE_PHYSICS_DEBUG, "physics", null);
+            railButton(rail, ACTION_RESET_VIEW, "reset_view", null);
+            railButton(rail, DefaultEditorActions.VIEW_TOGGLE_2D_3D, "view_mode", null);
+        }
         Table mapWithRail = new Table(skin) {
             private final Cell<Table> railCell = add(rail).top().padRight(6f).padLeft(4f).padTop(4f);
             private final Cell<TabbedPanel> mapCell = add(centerTabs).grow();
@@ -1217,6 +1276,7 @@ public class EditorApplication extends ApplicationAdapter {
             }
         };
 
+        isolateViewportHover(hierarchyPanel);
         com.badlogic.gdx.scenes.scene2d.ui.SplitPane leftSplit =
             new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(hierarchyPanel, mapWithRail, false, skin);
         leftSplit.setSplitAmount(layoutConfig.getSplitRatioLeft());
@@ -1231,10 +1291,22 @@ public class EditorApplication extends ApplicationAdapter {
         componentCatalog.register(new ComponentCatalog.Entry("Animator", "Animation", AnimatorComponent.class, false,
             this::createAnimator));
         InspectorPanel inspectorPanel = new InspectorPanel(editorState, skin, detailEditors, componentCatalog);
-        // The Properties panel (UI M3b): the open map tool's settings, else the selection's components; World Settings below
+        // The Properties panel (TD-112, UI M3b): the open map tool's settings, else the selection's components; World Settings below
         PropertiesPanel propertiesPanel = world
             ? new PropertiesPanel(skin, new Table(), inspectorPanel, () -> false, new Table())
-            : new PropertiesPanel(skin, levelPalette, inspectorPanel, levelSession::isActive, worldSettings);
+            : studio
+                ? new PropertiesPanel(skin, levelPalette, inspectorPanel, levelSession::isActive, studioWorldSettingsContent)
+                : new PropertiesPanel(skin, levelPalette, inspectorPanel, levelSession::isActive, worldSettings);
+        isolateViewportHover(propertiesPanel);
+        if (studio) {
+            this.studioPropertiesPanel = propertiesPanel;
+            propertiesPanel.setWorldSettingsOpen(false);
+            propertiesPanel.setOnCollapse(() -> {
+                if (panelLayout.hideDetails()) {
+                    editorState.setStatusMessage("Properties: hidden", false);
+                }
+            });
+        }
         this.assistantPanel = new io.github.ldev22live.gdxunity.editor.desktop.ui.AssistantPanel(assistantService, skin);
         this.rightSplit = new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(propertiesPanel,
             new com.badlogic.gdx.scenes.scene2d.ui.Container<>(assistantPanel).minHeight(0f).fill(), true, skin);
@@ -1366,7 +1438,9 @@ public class EditorApplication extends ApplicationAdapter {
                 }
             });
         this.assetLibraryTabs = assetLibrary;
+        isolateViewportHover(assetLibrary);
         TabbedPanel console = createConsole();
+        isolateViewportHover(console);
         com.badlogic.gdx.scenes.scene2d.ui.SplitPane bottomSplit =
             new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(assetLibrary, console, false, skin);
         bottomSplit.setSplitAmount(BOTTOM_DRAWERS_SPLIT);
@@ -1443,13 +1517,14 @@ public class EditorApplication extends ApplicationAdapter {
             return;
         }
 
-        // 4. The status bar of the reference layout (UI M3b): links that open Assets, Layers, Scripts and Properties, the status line,
+        // 4. The status bar (TD-112, UI M3b): links that open Assets, Layers, Console/Scripts and Properties, the status line,
         //    and on the right the ground's size and whether the world is saved
         Table statusRow = new Table(skin);
         statusRow.setBackground("header-bg");
+        isolateViewportHover(statusRow);
         for (EditorDrawers.Drawer drawer : EditorDrawers.docked()) {
             if (!drawer.actionId().equals(EditorDrawers.TOGGLE_ASSISTANT)) {
-                statusRow.add(drawerButton(drawer)).height(BAR_BUTTON_HEIGHT).padLeft(4);
+                statusRow.add(drawerButton(drawer, studio)).height(BAR_BUTTON_HEIGHT).padLeft(4);
             }
         }
         statusRow.add(new EditorStatusBar(editorState, skin)).growX().minWidth(0).padLeft(8);
@@ -1464,7 +1539,7 @@ public class EditorApplication extends ApplicationAdapter {
                 }
             }
         }).padLeft(8).padRight(10);
-        root.add(statusRow).growX().minWidth(0).height(FOOTER_HEIGHT);
+        root.add(statusRow).growX().minWidth(0).height(studio ? WorldShell.STUDIO_STATUS_BAR_HEIGHT : FOOTER_HEIGHT);
     }
 
     /**
@@ -1522,14 +1597,14 @@ public class EditorApplication extends ApplicationAdapter {
         }
     }
 
-    /** Settings → Panels → Classic Layout: switches between the TD-107 layout and the UI M3b one, rebuilding the UI. */
+    /** Settings -> Panels -> Switch Studio / World Layout: switches between the TD-112 studio layout and TD-107 world fallback. */
     private void toggleLayoutStyle() {
-        layoutStyle = layoutStyle == WorldShell.Style.WORLD ? WorldShell.Style.CLASSIC : WorldShell.Style.WORLD;
+        layoutStyle = layoutStyle == WorldShell.Style.STUDIO ? WorldShell.Style.WORLD : WorldShell.Style.STUDIO;
         if (uiStage != null) {
             uiStage.clear();
             buildUi();
         }
-        editorState.setStatusMessage("Layout: " + (layoutStyle == WorldShell.Style.WORLD ? "World (scenario editor)" : "Classic"), false);
+        editorState.setStatusMessage("Layout: " + (layoutStyle == WorldShell.Style.STUDIO ? "urGameForge Studio" : "World (scenario fallback)"), false);
     }
 
     /** Settings → Tools → Compile Scripts: compiles the project's scripts now (Play also compiles them). */
@@ -1578,17 +1653,25 @@ public class EditorApplication extends ApplicationAdapter {
             String label = parts[0].trim();
             Optional<EditorDrawers.Drawer> drawer = EditorDrawers.ALL.stream().filter(d -> d.label().equalsIgnoreCase(label)).findFirst();
             if (label.equalsIgnoreCase(WorldShell.RULES.label())) {
-                if (worldCategories == null) {
-                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": Rules is a category of the World layout only");
-                } else {
+                if (worldCategories != null) {
                     worldCategories.openRules();
+                } else if (studioPropertiesPanel != null && studioWorldSettingsTabs != null) {
+                    panelLayout.revealDetails();
+                    studioPropertiesPanel.setWorldSettingsOpen(true);
+                    studioWorldSettingsTabs.select(WORLD_SETTINGS_TAB_RULES);
+                } else {
+                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": Rules is not available in the Classic layout");
                 }
             } else if (label.equalsIgnoreCase(WorldShell.PLAYERS.label())) {
-                // The World layout's Players category (A04); the classic layout has no category bar
-                if (worldCategories == null) {
-                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": Players is a category of the World layout only");
-                } else {
+                // Available in both the Studio World Settings drawer (TD-112) and the World layout category bar (A04)
+                if (worldCategories != null) {
                     worldCategories.openPlayers();
+                } else if (studioPropertiesPanel != null && studioWorldSettingsTabs != null) {
+                    panelLayout.revealDetails();
+                    studioPropertiesPanel.setWorldSettingsOpen(true);
+                    studioWorldSettingsTabs.select(WORLD_SETTINGS_TAB_PLAYERS);
+                } else {
+                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": Players is not available in the Classic layout");
                 }
             } else if (drawer.isEmpty()) {
                 editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": no drawer named " + label);
@@ -1605,6 +1688,9 @@ public class EditorApplication extends ApplicationAdapter {
                         editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": no level tool named " + parts[1].trim());
                     }
                 }
+            } else if (drawer.get().actionId().equals(PanelLayout.CYCLE_DETAILS) && parts.length == 2
+                && ("off".equalsIgnoreCase(parts[1].trim()) || "hidden".equalsIgnoreCase(parts[1].trim()))) {
+                panelLayout.hideDetails();
             } else {
                 if (!drawerOpenState(drawer.get()).getAsBoolean()) {
                     actionRegistry.execute(drawer.get().actionId());
@@ -1626,8 +1712,8 @@ public class EditorApplication extends ApplicationAdapter {
     }
 
     /**
-     * The status bar's world summary (UI M3b): the size of the ground's grid when the scene has a terrain, then "Saved" or "Unsaved
-     * changes".
+     * The status bar's world summary (TD-112, UI M3b): the size of the ground's grid when the scene has a terrain, then
+     * "Saved ✓" or "Unsaved ●".
      */
     private String worldSummary() {
         String size = "";
@@ -1645,11 +1731,11 @@ public class EditorApplication extends ApplicationAdapter {
                 }
             }
         }
-        return size + (sceneFiles.isDirty() ? "Unsaved changes" : "Saved");
+        return size + (sceneFiles.isDirty() ? "Unsaved ●" : "Saved ✓");
     }
 
-    /** A drawer tab of the tab row (UI M3b): its icon and name; it runs the drawer's action and is lit while the drawer is open. */
-    private ImageTextButton drawerTab(EditorDrawers.Drawer drawer) {
+    /** A drawer tab of the tab row (TD-112, UI M3b): its icon and name; it runs the drawer's action and is lit while open. */
+    private ImageTextButton drawerTab(EditorDrawers.Drawer drawer, boolean studio) {
         String icon = switch (drawer.actionId()) {
             case PanelLayout.TOGGLE_BOTTOM_PANEL -> "assets";
             case PanelLayout.TOGGLE_OUTLINER -> "layers";
@@ -1657,6 +1743,19 @@ public class EditorApplication extends ApplicationAdapter {
             case EditorDrawers.TOGGLE_ASSISTANT -> "assistant";
             default -> throw new IllegalStateException("No tab icon for the drawer " + drawer.label());
         };
+        if (studio && EditorDrawers.TOGGLE_ASSISTANT.equals(drawer.actionId())) {
+            // TD-112 / V01: keep AI Assistant honestly disabled in the studio tab row until A18/A19 local agent orchestration ships
+            ImageTextButton disabledTab = new ImageTextButton(drawer.label(), skin, EditorSkinFactory.DRAWER_STYLE_PREFIX + icon);
+            disabledTab.setDisabled(true);
+            disabledTab.addListener(new TextTooltip(WorldShell.AI_ASSISTANT_DISABLED_REASON, skin));
+            disabledTab.addListener(new ClickListener() {
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    editorState.setStatusMessage(WorldShell.AI_ASSISTANT_DISABLED_REASON, false);
+                }
+            });
+            return disabledTab;
+        }
         java.util.function.BooleanSupplier open = drawerOpenState(drawer);
         ImageTextButton tab = new ImageTextButton(drawer.label(), skin, EditorSkinFactory.DRAWER_STYLE_PREFIX + icon) {
             @Override
@@ -1673,6 +1772,165 @@ public class EditorApplication extends ApplicationAdapter {
             }
         });
         return tab;
+    }
+
+    /** Prominent green circular Play / red Stop button (with Pause while running) for the urGameForge header (TD-112, V01). */
+    private Table studioPlayControls() {
+        Table box = new Table(skin);
+        ImageButton playButton = new ImageButton(skin, "play-circle");
+        playButton.addListener(new TextTooltip("Play scene", skin));
+        playButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                if (playModeController.isPaused()) {
+                    playModeController.resume();
+                } else if (playModeController.isStopped()) {
+                    playModeController.play();
+                }
+            }
+        });
+        ImageButton stopButton = new ImageButton(skin, "stop-circle");
+        stopButton.addListener(new TextTooltip("Stop scene", skin));
+        stopButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                playModeController.stop();
+            }
+        });
+        TextButton pauseButton = new TextButton("Pause", skin, "flat");
+        pauseButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                if (playModeController.isPlaying()) {
+                    playModeController.pause();
+                } else if (playModeController.isPaused()) {
+                    playModeController.resume();
+                }
+            }
+        });
+        Table holder = new Table(skin) {
+            private PlayModeState shown;
+
+            @Override
+            public void act(float delta) {
+                PlayModeState state = playModeController.getState();
+                if (state != shown) {
+                    shown = state;
+                    clearChildren();
+                    if (state == PlayModeState.STOPPED) {
+                        add(playButton).size(STUDIO_PLAY_BUTTON_SIZE);
+                    } else {
+                        pauseButton.setText(state == PlayModeState.PAUSED ? "Resume" : "Pause");
+                        add(pauseButton).height(BAR_BUTTON_HEIGHT).padRight(4f);
+                        add(stopButton).size(STUDIO_PLAY_BUTTON_SIZE);
+                    }
+                    invalidateHierarchy();
+                }
+                super.act(delta);
+            }
+        };
+        box.add(holder);
+        return box;
+    }
+
+    /** Focused 7-icon contextual tool rail for the urGameForge studio shell (TD-112, V01). */
+    private void buildStudioRail(Table rail) {
+        studioRailButton(rail, "select", actionTip(DefaultEditorActions.TOOL_SELECT),
+            () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.SELECT,
+            () -> {
+                if (levelSession.isActive()) {
+                    levelSession.setActive(false);
+                }
+                actionRegistry.execute(DefaultEditorActions.TOOL_SELECT);
+            });
+        studioRailButton(rail, "level", "Paint Terrain Material",
+            () -> levelSession.isActive() && levelSession.getTool() == LevelSession.Tool.PAINT,
+            () -> activateStudioTerrainTool(LevelSession.Tool.PAINT));
+        studioRailButton(rail, "terrain", "Sculpt Terrain (Raise)",
+            () -> levelSession.isActive() && levelSession.getTool() == LevelSession.Tool.RAISE,
+            () -> activateStudioTerrainTool(LevelSession.Tool.RAISE));
+        studioRailButton(rail, "move", actionTip(DefaultEditorActions.TOOL_MOVE),
+            () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.MOVE,
+            () -> {
+                if (levelSession.isActive()) {
+                    levelSession.setActive(false);
+                }
+                actionRegistry.execute(DefaultEditorActions.TOOL_MOVE);
+            });
+        studioRailButton(rail, "rotate", actionTip(DefaultEditorActions.TOOL_ROTATE),
+            () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.ROTATE,
+            () -> {
+                if (levelSession.isActive()) {
+                    levelSession.setActive(false);
+                }
+                actionRegistry.execute(DefaultEditorActions.TOOL_ROTATE);
+            });
+        studioRailButton(rail, "scale", actionTip(DefaultEditorActions.TOOL_SCALE),
+            () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.SCALE,
+            () -> {
+                if (levelSession.isActive()) {
+                    levelSession.setActive(false);
+                }
+                actionRegistry.execute(DefaultEditorActions.TOOL_SCALE);
+            });
+        studioRailButton(rail, "erase", "Erase Object / Delete Selection",
+            () -> levelSession.isActive() && levelSession.getTool() == LevelSession.Tool.ERASE,
+            this::activateStudioErase);
+    }
+
+    private void studioRailButton(Table rail, String icon, String tip, java.util.function.BooleanSupplier lit, Runnable action) {
+        ImageButton button = new ImageButton(skin, EditorSkinFactory.TOOL_STYLE_PREFIX + icon) {
+            @Override
+            public void act(float delta) {
+                setProgrammaticChangeEvents(false);
+                setChecked(lit != null && lit.getAsBoolean());
+                super.act(delta);
+            }
+        };
+        button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                action.run();
+            }
+        });
+        button.addListener(new TextTooltip(tip, skin));
+        rail.add(button).size(RAIL_BUTTON_SIZE).pad(2f).row();
+    }
+
+    private void activateStudioTerrainTool(LevelSession.Tool tool) {
+        if (!levelSession.isActive()) {
+            actionRegistry.execute(LevelActions.TOGGLE);
+        }
+        levelSession.setFocus(LevelSession.Focus.TERRAIN);
+        levelSession.setTool(tool);
+        panelLayout.revealDetails();
+    }
+
+    private void activateStudioErase() {
+        if (levelSession.isActive()) {
+            levelSession.setFocus(LevelSession.Focus.OBJECTS);
+            levelSession.setTool(LevelSession.Tool.ERASE);
+            panelLayout.revealDetails();
+        } else if (editorState.getSelectedEntity() != null) {
+            actionRegistry.execute(DefaultEditorActions.EDIT_DELETE);
+        } else {
+            actionRegistry.execute(LevelActions.TOGGLE);
+            levelSession.setFocus(LevelSession.Focus.OBJECTS);
+            levelSession.setTool(LevelSession.Tool.ERASE);
+            panelLayout.revealDetails();
+        }
+    }
+
+    /** Clears active viewport hover previews whenever the pointer enters chrome, drawers or inspector panels (V01). */
+    private void isolateViewportHover(Actor uiSurface) {
+        uiSurface.addListener(new InputListener() {
+            @Override
+            public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
+                if (pointer == -1 && viewportInteraction != null) {
+                    viewportInteraction.hoverEnded();
+                }
+            }
+        });
     }
 
     /** A tool rail button (UI M3b): the action's icon, its name and shortcut as a tool tip, lit while {@code lit} says so. */
@@ -1773,18 +2031,20 @@ public class EditorApplication extends ApplicationAdapter {
     }
 
     /**
-     * A docked drawer's button in the top row (UI M3): it runs the drawer's action and is lit while the drawer is open. Details steps
-     * through its modes, so its button says which ("Details: auto", "Details: on", "Details: off").
+     * A docked drawer's button in the status bar (TD-112, UI M3): it runs the drawer's action and is lit while the drawer is open.
+     * In the studio layout the Console drawer uses its status-bar label ("Console"), sharing the exact same PanelLayout toggle as the
+     * top "Scripts" tab. Details steps through its modes ("Properties: auto", "Properties: on", "Properties: off").
      */
-    private ActionTextButton drawerButton(EditorDrawers.Drawer drawer) {
+    private ActionTextButton drawerButton(EditorDrawers.Drawer drawer, boolean studio) {
         String actionId = drawer.actionId();
+        String label = studio ? drawer.statusBarLabel() : drawer.label();
         if (PanelLayout.CYCLE_DETAILS.equals(actionId)) {
-            return new ActionTextButton(skin, actionRegistry, actionId, drawer.label(),
+            return new ActionTextButton(skin, actionRegistry, actionId, label,
                 () -> panelLayout.isDetailsShown(editorState.getSelectedEntity() != null)) {
                 @Override
                 public void act(float delta) {
                     super.act(delta);
-                    String text = drawer.label() + ": " + switch (panelLayout.getDetailsMode()) {
+                    String text = label + ": " + switch (panelLayout.getDetailsMode()) {
                         case WITH_SELECTION -> "auto";
                         case ALWAYS -> "on";
                         case HIDDEN -> "off";
@@ -1795,7 +2055,7 @@ public class EditorApplication extends ApplicationAdapter {
                 }
             };
         }
-        return new ActionTextButton(skin, actionRegistry, actionId, drawer.label(), drawerOpenState(drawer));
+        return new ActionTextButton(skin, actionRegistry, actionId, label, drawerOpenState(drawer));
     }
 
     /**
@@ -2069,8 +2329,8 @@ public class EditorApplication extends ApplicationAdapter {
                 () -> Gdx.app.postRunnable(this::toggleTheme))
             .menu(DefaultEditorActions.MENU_WINDOW, 2)
             .build());
-        // TD-107: the classic layout stays one click away until A02 is signed off; deferred like the theme (the UI is rebuilt)
-        actionRegistry.register(EditorAction.builder(HeaderMenus.LAYOUT_TOGGLE_CLASSIC, "Switch World / Classic Layout",
+        // TD-112 / TD-107: the TD-107 World layout stays one click away until V09 sign-off; deferred like theme (the UI is rebuilt)
+        actionRegistry.register(EditorAction.builder(HeaderMenus.LAYOUT_TOGGLE_CLASSIC, "Switch Studio / World Layout",
                 () -> Gdx.app.postRunnable(this::toggleLayoutStyle))
             .menu(DefaultEditorActions.MENU_WINDOW, 3)
             .build());

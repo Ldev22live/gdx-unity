@@ -79,7 +79,7 @@ public final class EditorSkinFactory implements Disposable {
     private static final float BAR_BUTTON_PAD_X = 10f;
     private static final float BAR_BUTTON_PAD_Y = 3f;
     /** Typographic characters used in editor text beyond FreeType's default Latin-1 set. */
-    private static final String EXTRA_CHARACTERS = "—–…•·←→↑↓›";
+    private static final String EXTRA_CHARACTERS = "—–…•·←→↑↓›✓▾";
 
     public Skin createSkin() {
         return createSkin(EditorThemePalette.createDarkPalette());
@@ -270,6 +270,17 @@ public final class EditorSkinFactory implements Disposable {
         skin.add("play", iconButtonStyle(btnStyle, createIconDrawable(EditorIcon.PLAY, iconColor)));
         skin.add("pause", iconButtonStyle(btnStyle, createIconDrawable(EditorIcon.PAUSE, iconColor)));
         skin.add("stop", iconButtonStyle(btnStyle, createIconDrawable(EditorIcon.STOP, iconColor)));
+        // Circular header Play / Stop icon buttons for the urGameForge Studio shell (TD-112, V01)
+        ImageButton.ImageButtonStyle playCircleStyle = new ImageButton.ImageButtonStyle();
+        playCircleStyle.over = createRoundedDrawable(palette.getSurfaceElevated(), 14, 2f, 2f);
+        playCircleStyle.down = createRoundedDrawable(palette.getPlayTint(), 14, 2f, 2f);
+        playCircleStyle.imageUp = createCircleIconDrawable(EditorIcon.PLAY, palette.getSuccess(), 24);
+        skin.add("play-circle", playCircleStyle);
+        ImageButton.ImageButtonStyle stopCircleStyle = new ImageButton.ImageButtonStyle();
+        stopCircleStyle.over = createRoundedDrawable(palette.getSurfaceElevated(), 14, 2f, 2f);
+        stopCircleStyle.down = createRoundedDrawable(palette.getSurfaceVariant(), 14, 2f, 2f);
+        stopCircleStyle.imageUp = createCircleIconDrawable(EditorIcon.STOP, palette.getError(), 24);
+        skin.add("stop-circle", stopCircleStyle);
 
         // Tool-strip icon buttons: the icon is drawn white and tinted by the button colour (accent when active)
         for (EditorIcon icon : EditorIcon.values()) {
@@ -294,12 +305,14 @@ public final class EditorSkinFactory implements Disposable {
                 drawerStyle.font = font;
                 drawerStyle.fontColor = palette.getTextPrimary();
                 drawerStyle.checkedFontColor = palette.getTextOnAccent();
+                drawerStyle.disabledFontColor = palette.getDisabled();
                 drawerStyle.up = tabUp;
                 drawerStyle.over = tabOver;
                 drawerStyle.down = tabOn;
                 drawerStyle.checked = tabOn;
                 drawerStyle.imageUp = createIconDrawable(icon, palette.getTextPrimary(), DRAWER_ICON_SIZE);
                 drawerStyle.imageChecked = createIconDrawable(icon, palette.getTextOnAccent(), DRAWER_ICON_SIZE);
+                drawerStyle.imageDisabled = createIconDrawable(icon, palette.getDisabled(), DRAWER_ICON_SIZE);
                 skin.add(DRAWER_STYLE_PREFIX + icon.name().toLowerCase(java.util.Locale.ROOT), drawerStyle);
             }
         }
@@ -391,7 +404,7 @@ public final class EditorSkinFactory implements Disposable {
         PHYSICS(true), RESET_VIEW(true), SCULPT(true),
         // The reference layout (UI M3b): drawer tabs, the tool rail and the header; drawn here, original to ForgeRoom
         TERRAIN(true), OBJECTS(true), BUILDINGS(true), CHARACTERS(true), TILES(true), SPRITES(true), ASSETS(true), LAYERS(true),
-        SCRIPTS(true), ASSISTANT(true), SAVE(true), SETTINGS(true), UNDO(true), REDO(true), LEVEL(true);
+        SCRIPTS(true), ASSISTANT(true), SAVE(true), SETTINGS(true), UNDO(true), REDO(true), LEVEL(true), ERASE(true);
 
         /** True for the icons of the viewport tool strip. */
         final boolean tool;
@@ -591,6 +604,15 @@ public final class EditorSkinFactory implements Disposable {
                 triangle(pixmap, max, 0.44f, 0.56f, 0.06f, 0.94f, 0.3f, 0.7f);
                 triangle(pixmap, max, 0.44f, 0.56f, 0.06f, 0.94f, 0.2f, 0.66f);
             }
+            case ERASE -> {
+                // An angled eraser block with a ground wipe line (TD-112, V01 left tool rail)
+                thickLine(pixmap, max, 0.36f, 0.16f, 0.86f, 0.44f, w);
+                thickLine(pixmap, max, 0.86f, 0.44f, 0.54f, 0.84f, w);
+                thickLine(pixmap, max, 0.54f, 0.84f, 0.14f, 0.62f, w);
+                thickLine(pixmap, max, 0.14f, 0.62f, 0.36f, 0.16f, w);
+                thickLine(pixmap, max, 0.28f, 0.46f, 0.68f, 0.68f, w);
+                thickLine(pixmap, max, 0.12f, 0.88f, 0.90f, 0.88f, w);
+            }
             default -> throw new IllegalArgumentException("Not a tool icon: " + icon);
         }
     }
@@ -657,6 +679,37 @@ public final class EditorSkinFactory implements Disposable {
             }
             case STOP -> pixmap.fillRectangle(inset, inset, far - inset + 1, far - inset + 1);
             default -> drawToolIcon(pixmap, icon, size, color);
+        }
+        Texture texture = new Texture(pixmap);
+        texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        pixmap.dispose();
+        ownedResources.add(texture);
+        TextureRegionDrawable drawable = new TextureRegionDrawable(new TextureRegion(texture));
+        drawable.setMinSize(iconSize, iconSize);
+        return drawable;
+    }
+
+    /** Draws a circular outline around a Play or Stop symbol for the urGameForge Studio header (TD-112). */
+    private Drawable createCircleIconDrawable(EditorIcon icon, Color color, int iconSize) {
+        float density = uiDensity();
+        int size = Math.max(12, Math.round(iconSize * density));
+        Pixmap pixmap = new Pixmap(size, size, Pixmap.Format.RGBA8888);
+        pixmap.setBlending(Pixmap.Blending.None);
+        pixmap.setColor(0f, 0f, 0f, 0f);
+        pixmap.fill();
+        pixmap.setColor(color);
+        int ringWidth = Math.max(2, Math.round(size * 0.09f));
+        ring(pixmap, size, 0.46f, ringWidth, color);
+        if (icon == EditorIcon.PLAY) {
+            int left = Math.round(size * 0.39f);
+            int right = Math.round(size * 0.70f);
+            int top = Math.round(size * 0.28f);
+            int bottom = Math.round(size * 0.72f);
+            pixmap.fillTriangle(left, top, left, bottom, right, size / 2);
+        } else {
+            int inset = Math.round(size * 0.34f);
+            int side = Math.max(4, size - 2 * inset);
+            pixmap.fillRectangle(inset, inset, side, side);
         }
         Texture texture = new Texture(pixmap);
         texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);

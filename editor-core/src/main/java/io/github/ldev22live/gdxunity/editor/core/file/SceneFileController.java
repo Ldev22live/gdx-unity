@@ -55,7 +55,7 @@ public class SceneFileController {
     public interface AssetOpener {
         String open(File file, AssetType type);
     }
-    public static final String APPLICATION_NAME = "Forgeroom Editor";
+    public static final String APPLICATION_NAME = "urGameForge";
     static final String UNTITLED_NAME = "Untitled";
 
     /** Notified when the file, dirty flag or title changes. */

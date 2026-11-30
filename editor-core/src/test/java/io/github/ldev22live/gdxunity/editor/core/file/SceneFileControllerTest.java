@@ -42,11 +42,11 @@ class SceneFileControllerTest {
     @Test
     void shouldStartCleanAndBecomeDirtyOnEditorCommands() {
         assertFalse(files.isDirty());
-        assertEquals("Untitled - Forgeroom Editor", files.getWindowTitle());
+        assertEquals("Untitled - urGameForge", files.getWindowTitle());
 
         editorState.createEntity("Thing");
         assertTrue(files.isDirty());
-        assertEquals("Untitled* - Forgeroom Editor", files.getWindowTitle());
+        assertEquals("Untitled* - urGameForge", files.getWindowTitle());
     }
 
     @Test
@@ -72,7 +72,7 @@ class SceneFileControllerTest {
         assertTrue(saved.isFile());
         assertEquals(saved, files.getCurrentFile());
         assertFalse(files.isDirty());
-        assertEquals("level1.json - Forgeroom Editor", files.getWindowTitle());
+        assertEquals("level1.json - urGameForge", files.getWindowTitle());
 
         // Second save goes straight to the same file
         editorState.createEntity("Another");
@@ -95,7 +95,7 @@ class SceneFileControllerTest {
 
         assertNotNull(editorState.getActiveScene().findEntityByName("Shipped"));
         assertNull(files.getCurrentFile(), "a sample opens as a copy without a file");
-        assertEquals("Untitled - Forgeroom Editor", files.getWindowTitle());
+        assertEquals("Untitled - urGameForge", files.getWindowTitle());
         editorState.createEntity("Mine");
         dialogs.nextSaveFile = tempDir.resolve("mine.json").toFile();
         assertTrue(files.save(), "Save asks for a place for the copy");
@@ -285,7 +285,7 @@ class SceneFileControllerTest {
         List<String> titles = new ArrayList<>();
         files.addListener(controller -> titles.add(controller.getWindowTitle()));
         editorState.createEntity("Thing");
-        assertEquals(List.of("Untitled* - Forgeroom Editor"), titles);
+        assertEquals(List.of("Untitled* - urGameForge"), titles);
     }
 
     @Test
