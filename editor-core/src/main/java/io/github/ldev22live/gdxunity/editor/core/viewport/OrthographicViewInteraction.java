@@ -29,6 +29,7 @@ public final class OrthographicViewInteraction implements ViewportInteraction {
 
     private boolean panning;
     private int panButton = -1;
+    private boolean hasPointer;
     private float lastX;
     private float lastY;
     private float panelWidth = 1f;
@@ -58,6 +59,7 @@ public final class OrthographicViewInteraction implements ViewportInteraction {
         panelHeight = height;
         lastX = x;
         lastY = y;
+        hasPointer = true;
         boolean panGesture = button == Input.Buttons.MIDDLE || button == Input.Buttons.RIGHT
             || (button == Input.Buttons.LEFT && (modifiers & EditorKeyboardDispatcher.MOD_ALT) != 0);
         if (panGesture) {
@@ -123,9 +125,20 @@ public final class OrthographicViewInteraction implements ViewportInteraction {
     }
 
     @Override
+    public void hovered(float localX, float localY, float width, float height) {
+        panelWidth = width;
+        panelHeight = height;
+        lastX = localX;
+        lastY = localY;
+        hasPointer = true;
+    }
+
+    @Override
     public boolean scrolled(float amountY) {
-        // Scrolling up (negative) zooms in
-        view.zoomAt((float) Math.pow(ZOOM_STEP, -amountY), lastX, lastY);
+        // Scrolling up (negative) zooms in around the live pointer (or pane center if no pointer event yet)
+        float zoomX = hasPointer ? lastX : panelWidth * 0.5f;
+        float zoomY = hasPointer ? lastY : panelHeight * 0.5f;
+        view.zoomAt((float) Math.pow(ZOOM_STEP, -amountY), zoomX, zoomY);
         return true;
     }
 

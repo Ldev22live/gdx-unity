@@ -33,14 +33,14 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SampleInventoryTest {
     private static final File ASSETS = new File("../assets");
     private static final File REPOSITORY = new File("..");
-    private static final File REPORT = new File("../docs/reports/sample-asset-migration-inventory.md");
+    private static final File REPORT = new File("../docs/consolidated-urgameforge/reports/sample-asset-migration-inventory.md");
     private static final String SCENES_BEGIN = "<!-- sample-inventory:scenes:begin -->";
     private static final String SCENES_END = "<!-- sample-inventory:scenes:end -->";
     private static final String ASSETS_BEGIN = "<!-- sample-inventory:assets:begin -->";
     private static final String ASSETS_END = "<!-- sample-inventory:assets:end -->";
     private static final String REPLACEMENTS_BEGIN = "<!-- sample-inventory:replacements:begin -->";
     private static final String REPLACEMENTS_END = "<!-- sample-inventory:replacements:end -->";
-    private static final File LEDGER = new File("../docs/migration/sample-migrations.json");
+    private static final File LEDGER = new File("../docs/consolidated-urgameforge/evidence/migration/sample-migrations.json");
 
     @TempDir
     Path project;
@@ -275,7 +275,7 @@ class SampleInventoryTest {
         Set<String> web = SampleInventory.babylonComponents(
             REPOSITORY.toPath().resolve("engine-babylon").resolve("src").resolve("runtime").resolve("SceneBuilder.ts"));
         Set<String> baseline = SampleInventory.baselineScenes(
-            REPOSITORY.toPath().resolve("docs").resolve("performance").resolve("baseline-windows.tsv"));
+            REPOSITORY.toPath().resolve("docs").resolve("consolidated-urgameforge").resolve("evidence").resolve("performance").resolve("baseline-windows.tsv"));
         return new SampleInventory(new SampleInventory.Sources(REPOSITORY, ASSETS, web, baseline), serializer());
     }
 

@@ -36,7 +36,7 @@ class TemplateMatrixTest {
     private static final String BEGIN = "<!-- template-matrix:begin -->";
     private static final String END = "<!-- template-matrix:end -->";
     private static final File ASSETS = new File("../assets");
-    private static final File MATRIX = new File("../docs/FEATURE_TEST_MATRIX.md");
+    private static final File MATRIX = new File("../docs/consolidated-urgameforge/specifications/feature-test-matrix.md");
 
     @TempDir
     Path root;

@@ -56,7 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class SampleMigrationsTest {
     private static final File REPOSITORY = new File("..");
     private static final File ASSETS = new File("../assets");
-    private static final File LEDGER = new File("../docs/migration/sample-migrations.json");
+    private static final File LEDGER = new File("../docs/consolidated-urgameforge/evidence/migration/sample-migrations.json");
     private static final List<String> EVIDENCE_TESTS = List.of("behaviour", "collision", "load", "undoRedo", "export");
     /** Evidence a slice may name besides, checked the same way when it does (M2b.6's done-when: reopen and Play isolation). */
     private static final List<String> OPTIONAL_EVIDENCE_TESTS = List.of("reopen", "playIsolation", "provenance");

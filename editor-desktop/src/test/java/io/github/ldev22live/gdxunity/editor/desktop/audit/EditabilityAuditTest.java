@@ -39,7 +39,7 @@ class EditabilityAuditTest {
     private static final String END = "<!-- editability-audit:end -->";
     /** Tests run in the module folder; the project's assets and docs are one level up. */
     private static final File ASSETS = new File("../assets");
-    private static final File MATRIX = new File("../docs/FEATURE_TEST_MATRIX.md");
+    private static final File MATRIX = new File("../docs/consolidated-urgameforge/specifications/feature-test-matrix.md");
 
     /**
      * Samples whose behaviour is still Java source the graph editor cannot show (roadmap R1: convert them to graphs, or accept them as

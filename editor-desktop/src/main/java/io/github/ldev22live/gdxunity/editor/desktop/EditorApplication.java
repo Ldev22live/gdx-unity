@@ -206,7 +206,9 @@ public class EditorApplication extends ApplicationAdapter {
     static final float BAR_BUTTON_GAP = 4f;
 
     static final String ACTION_RESET_VIEW = "view.reset";
+    static final String ACTION_FIT_WORLD = "view.fit-world";
     static final String ACTION_TOGGLE_GRID = "window.toggle-grid";
+    static final String ACTION_TOGGLE_SNAP = "window.toggle-snap";
     static final String ACTION_TOGGLE_PHYSICS_DEBUG = "window.toggle-physics-debug";
     /** The AI Assistant drawer's action; the same id as {@link EditorDrawers#TOGGLE_ASSISTANT} (a test checks it). */
     static final String ACTION_TOGGLE_ASSISTANT = "window.toggle-assistant";
@@ -336,6 +338,10 @@ public class EditorApplication extends ApplicationAdapter {
     /** The open project (TD-033): asset root, scene dialogs and scripts are inside it. */
     private final EditorProject project;
     private final EditorLaunchOptions launchOptions;
+    /** Last sculpt tool picked in the STUDIO shell so switching away and back to Sculpt resumes it (V02-003). */
+    private LevelSession.Tool lastStudioSculptTool = LevelSession.Tool.RAISE;
+    /** Testing aid (V02): optional tool mode (and :focus suffix) applied on first frame for live gizmo verification. */
+    private String toolAid;
     /** Frames rendered so far; only counted in smoke-test mode. */
     private int smokeTestFramesRendered;
     /** Errors seen when a smoke test ended; read by the launcher after the application loop returns. */
@@ -759,6 +765,8 @@ public class EditorApplication extends ApplicationAdapter {
                 editorState.setSelectedEntity(toSelect);
             }
         }
+        String toolEnv = System.getenv(TOOL_VARIABLE);
+        this.toolAid = toolEnv == null || toolEnv.isBlank() ? null : toolEnv.trim();
 
         // Editor actions drive menus, toolbars, shortcuts and automation
         DefaultEditorActions.registerFileActions(actionRegistry, editorState, sceneFiles, () -> {
@@ -912,6 +920,7 @@ public class EditorApplication extends ApplicationAdapter {
         }
         this.multiViewport = new MultiViewportArea(skin, viewportLayout, scenePaneFactory);
         multiViewport.setOnLayoutChanged(this::saveViewportLayout);
+        multiViewport.setCompactSinglePaneOverlay(layoutStyle == WorldShell.Style.STUDIO);
 
         // 4. Build UI layout
         buildUi();
@@ -1204,6 +1213,14 @@ public class EditorApplication extends ApplicationAdapter {
                 tabRow.add(drawerTab(drawer, studio)).height(WorldStripBar.TAB_HEIGHT).padRight(WorldStripBar.TAB_GAP);
             }
             tabRow.add().expandX();
+            if (studio) {
+                tabRow.add(studioViewToggle("Grid", ACTION_TOGGLE_GRID, () -> editorState.isGridVisible()))
+                    .height(WorldStripBar.TAB_HEIGHT).padRight(4);
+                tabRow.add(studioViewToggle("Snap", ACTION_TOGGLE_SNAP, () -> editorState.getSnapSettings().isEnabled()))
+                    .height(WorldStripBar.TAB_HEIGHT).padRight(4);
+                tabRow.add(studioViewToggle("Fit", ACTION_FIT_WORLD, null))
+                    .height(WorldStripBar.TAB_HEIGHT).padRight(6);
+            }
             tabRow.add(viewSelector()).height(WorldStripBar.TAB_HEIGHT).width(VIEW_SELECT_WIDTH).padRight(8);
             root.add(ScrollingBar.around(tabRow, skin)).growX().minWidth(0)
                 .height(studio ? WorldShell.STUDIO_TAB_ROW_HEIGHT : TAB_ROW_HEIGHT).row();
@@ -1229,10 +1246,13 @@ public class EditorApplication extends ApplicationAdapter {
             ScrollPane generalScroll = new ScrollPane(worldSettings, skin);
             generalScroll.setFadeScrollBars(false);
             generalScroll.setScrollingDisabled(true, false);
-            PlayersPanel studioPlayers = new PlayersPanel(skin, editorState, scenarioEditor, levelSession);
+            PlayersPanel studioPlayers = new PlayersPanel(skin, editorState, scenarioEditor, levelSession, true);
+            ScrollPane playersScroll = new ScrollPane(studioPlayers, skin);
+            playersScroll.setFadeScrollBars(false);
+            playersScroll.setScrollingDisabled(true, false);
             RulesPanel studioRules = new RulesPanel(skin, editorState, rulesEditor, () -> new Vector3(viewCentre()));
             TabbedPanel wsTabs = new TabbedPanel(skin, List.of("General", "Players", "Rules"),
-                List.of(generalScroll, ScrollingBar.panel(studioPlayers, skin), ScrollingBar.panel(studioRules, skin)), 0, null);
+                List.of(generalScroll, playersScroll, ScrollingBar.panel(studioRules, skin)), 0, null);
             this.studioWorldSettingsTabs = wsTabs;
             Table wsBox = new Table(skin);
             wsBox.add(wsTabs).grow().height(STUDIO_WORLD_SETTINGS_HEIGHT);
@@ -1600,6 +1620,9 @@ public class EditorApplication extends ApplicationAdapter {
     /** Settings -> Panels -> Switch Studio / World Layout: switches between the TD-112 studio layout and TD-107 world fallback. */
     private void toggleLayoutStyle() {
         layoutStyle = layoutStyle == WorldShell.Style.STUDIO ? WorldShell.Style.WORLD : WorldShell.Style.STUDIO;
+        if (multiViewport != null) {
+            multiViewport.setCompactSinglePaneOverlay(layoutStyle == WorldShell.Style.STUDIO);
+        }
         if (uiStage != null) {
             uiStage.clear();
             buildUi();
@@ -1833,49 +1856,83 @@ public class EditorApplication extends ApplicationAdapter {
         return box;
     }
 
-    /** Focused 7-icon contextual tool rail for the urGameForge studio shell (TD-112, V01). */
+    /** Focused 7-icon contextual tool rail for the urGameForge studio shell (TD-112, V01/V02). */
     private void buildStudioRail(Table rail) {
         studioRailButton(rail, "select", actionTip(DefaultEditorActions.TOOL_SELECT),
             () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.SELECT,
-            () -> {
-                if (levelSession.isActive()) {
-                    levelSession.setActive(false);
-                }
-                actionRegistry.execute(DefaultEditorActions.TOOL_SELECT);
-            });
+            () -> activateStudioTransformTool(DefaultEditorActions.TOOL_SELECT));
         studioRailButton(rail, "level", "Paint Terrain Material",
             () -> levelSession.isActive() && levelSession.getTool() == LevelSession.Tool.PAINT,
             () -> activateStudioTerrainTool(LevelSession.Tool.PAINT));
-        studioRailButton(rail, "terrain", "Sculpt Terrain (Raise)",
-            () -> levelSession.isActive() && levelSession.getTool() == LevelSession.Tool.RAISE,
-            () -> activateStudioTerrainTool(LevelSession.Tool.RAISE));
+        studioRailButton(rail, "terrain", "Sculpt Terrain",
+            () -> levelSession.isActive() && isStudioSculptTool(levelSession.getTool()),
+            this::activateStudioSculptTool);
         studioRailButton(rail, "move", actionTip(DefaultEditorActions.TOOL_MOVE),
             () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.MOVE,
-            () -> {
-                if (levelSession.isActive()) {
-                    levelSession.setActive(false);
-                }
-                actionRegistry.execute(DefaultEditorActions.TOOL_MOVE);
-            });
+            () -> activateStudioTransformTool(DefaultEditorActions.TOOL_MOVE));
         studioRailButton(rail, "rotate", actionTip(DefaultEditorActions.TOOL_ROTATE),
             () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.ROTATE,
-            () -> {
-                if (levelSession.isActive()) {
-                    levelSession.setActive(false);
-                }
-                actionRegistry.execute(DefaultEditorActions.TOOL_ROTATE);
-            });
+            () -> activateStudioTransformTool(DefaultEditorActions.TOOL_ROTATE));
         studioRailButton(rail, "scale", actionTip(DefaultEditorActions.TOOL_SCALE),
             () -> !levelSession.isActive() && editorState.getToolMode() == ToolMode.SCALE,
-            () -> {
-                if (levelSession.isActive()) {
-                    levelSession.setActive(false);
-                }
-                actionRegistry.execute(DefaultEditorActions.TOOL_SCALE);
-            });
+            () -> activateStudioTransformTool(DefaultEditorActions.TOOL_SCALE));
         studioRailButton(rail, "erase", "Erase Object / Delete Selection",
             () -> levelSession.isActive() && levelSession.getTool() == LevelSession.Tool.ERASE,
             this::activateStudioErase);
+    }
+
+    /** True for terrain sculpt tools mapped to the Studio left-rail Sculpt button (V02-003). */
+    public static boolean isStudioSculptTool(LevelSession.Tool tool) {
+        return tool == LevelSession.Tool.RAISE
+            || tool == LevelSession.Tool.LOWER
+            || tool == LevelSession.Tool.SMOOTH
+            || tool == LevelSession.Tool.FLATTEN
+            || tool == LevelSession.Tool.NOISE
+            || tool == LevelSession.Tool.RAMP
+            || tool == LevelSession.Tool.HOLE;
+    }
+
+    private void activateStudioTransformTool(String toolActionId) {
+        if (levelSession.isActive()) {
+            if (isStudioSculptTool(levelSession.getTool())) {
+                lastStudioSculptTool = levelSession.getTool();
+            }
+            levelSession.setActive(false);
+        }
+        actionRegistry.execute(toolActionId);
+        if (editorState.getSelectedEntity() != null && panelLayout != null) {
+            panelLayout.revealDetails();
+        }
+    }
+
+    private void activateStudioSculptTool() {
+        LevelSession.Tool target = (levelSession.isActive() && isStudioSculptTool(levelSession.getTool()))
+            ? levelSession.getTool()
+            : lastStudioSculptTool;
+        activateStudioTerrainTool(target);
+    }
+
+    /** Compact view-control button in the STUDIO top tab bar beside the camera selector (V02-001, V02-002). */
+    private TextButton studioViewToggle(String label, String actionId, java.util.function.BooleanSupplier lit) {
+        TextButton button = new TextButton(label, skin, lit != null ? "toggle" : "flat") {
+            @Override
+            public void act(float delta) {
+                if (lit != null) {
+                    setProgrammaticChangeEvents(false);
+                    setChecked(lit.getAsBoolean());
+                    setProgrammaticChangeEvents(true);
+                }
+                super.act(delta);
+            }
+        };
+        button.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                actionRegistry.execute(actionId);
+            }
+        });
+        button.addListener(new TextTooltip(actionTip(actionId), skin));
+        return button;
     }
 
     private void studioRailButton(Table rail, String icon, String tip, java.util.function.BooleanSupplier lit, Runnable action) {
@@ -2315,8 +2372,17 @@ public class EditorApplication extends ApplicationAdapter {
         actionRegistry.register(EditorAction.builder(ACTION_RESET_VIEW, "Reset View", this::resetView)
             .menu(DefaultEditorActions.MENU_TOOLS, 1)
             .build());
+        actionRegistry.register(EditorAction.builder(ACTION_FIT_WORLD, "Fit World", this::fitWorld)
+            .menu(DefaultEditorActions.MENU_TOOLS, 1)
+            .shortcut(Input.Keys.HOME, 0)
+            .build());
         actionRegistry.register(EditorAction.builder(ACTION_TOGGLE_GRID, "Grid", this::toggleGrid)
             .menu(DefaultEditorActions.MENU_WINDOW, 0)
+            .shortcut(Input.Keys.G, 0)
+            .build());
+        actionRegistry.register(EditorAction.builder(ACTION_TOGGLE_SNAP, "Snap", this::toggleSnap)
+            .menu(DefaultEditorActions.MENU_WINDOW, 0)
+            .shortcut(Input.Keys.X, 0)
             .build());
         actionRegistry.register(EditorAction.builder(ACTION_TOGGLE_PHYSICS_DEBUG, "Physics Debug", this::togglePhysicsDebug)
             .menu(DefaultEditorActions.MENU_WINDOW, 0)
@@ -2628,12 +2694,53 @@ public class EditorApplication extends ApplicationAdapter {
         editorState.setStatusMessage(isAssistantVisible ? "AI Assistant panel opened" : "AI Assistant panel minimized", false);
     }
 
-    public void toggleGrid() {
-        if (sceneEditorWorkspace != null && sceneEditorWorkspace.getGridRenderer() != null) {
-            boolean newState = !sceneEditorWorkspace.getGridRenderer().isEnabled();
-            sceneEditorWorkspace.getGridRenderer().setEnabled(newState);
-            editorState.setStatusMessage("Scene View grid " + (newState ? "enabled" : "disabled"), false);
+    /** Fits the entire active world into the current viewport (Isometric, Perspective, Axis, or 2D; V02-001). */
+    public void fitWorld() {
+        if (editorState.getViewportMode() == ViewportMode.VIEW_3D) {
+            if (multiViewport != null) {
+                multiViewport.frameWorld();
+            } else {
+                reset3DView();
+            }
+        } else {
+            List<com.badlogic.gdx.math.collision.BoundingBox> boxes =
+                io.github.ldev22live.gdxunity.editor.core.viewport.WorldBounds.boxes(
+                    editorState.getActiveScene(), terrainSession.getLibrary()::get);
+            if (boxes.isEmpty()) {
+                sceneCamera.setPosition(DEFAULT_VIEW_CENTER_X, DEFAULT_VIEW_CENTER_Y, 0f);
+                sceneCamera.setZoom(1.0f);
+            } else {
+                com.badlogic.gdx.math.collision.BoundingBox union = new com.badlogic.gdx.math.collision.BoundingBox(boxes.get(0));
+                for (int i = 1; i < boxes.size(); i++) {
+                    union.ext(boxes.get(i));
+                }
+                Vector3 center = union.getCenter(new Vector3());
+                Vector3 dims = union.getDimensions(new Vector3());
+                sceneCamera.setPosition(center.x, center.y, sceneCamera.getPosition().z);
+                if (sceneViewport != null && sceneViewport.getWidth() > 0f && sceneViewport.getHeight() > 0f) {
+                    sceneCamera.setZoom(ViewportFocus.orthographicZoom(
+                        Math.max(dims.x, ViewportFocus.DEFAULT_FOCUS_RADIUS * 2f),
+                        Math.max(dims.y, ViewportFocus.DEFAULT_FOCUS_RADIUS * 2f),
+                        sceneViewport.getWidth(), sceneViewport.getHeight()));
+                }
+            }
+            sceneCamera.update();
         }
+        editorState.setStatusMessage("Fitted world to view", false);
+    }
+
+    public void toggleGrid() {
+        boolean newState = editorState.toggleGridVisible();
+        if (sceneEditorWorkspace != null && sceneEditorWorkspace.getGridRenderer() != null) {
+            sceneEditorWorkspace.getGridRenderer().setEnabled(newState);
+        }
+        editorState.setStatusMessage("Scene View grid " + (newState ? "enabled" : "disabled"), false);
+    }
+
+    /** Toggles transform and placement snapping independently of viewport grid visibility (V02-002). */
+    public void toggleSnap() {
+        boolean newState = editorState.getSnapSettings().toggle();
+        editorState.setStatusMessage("Transform & placement snapping " + (newState ? "enabled" : "disabled"), false);
     }
 
     public void togglePhysicsDebug() {
@@ -2673,6 +2780,10 @@ public class EditorApplication extends ApplicationAdapter {
         if (drawerAid != null) {
             openDrawersForTesting(drawerAid);
             drawerAid = null;
+        }
+        if (toolAid != null) {
+            applyToolAidForTesting(toolAid);
+            toolAid = null;
         }
         if (librarySearchAid != null && polyHavenPanel != null) {
             String words = librarySearchAid;
@@ -2981,6 +3092,8 @@ public class EditorApplication extends ApplicationAdapter {
     private static final String START_TAB_VARIABLE = "GDXUNITY_EDITOR_TAB";
     private static final String START_FOLDER_VARIABLE = "GDXUNITY_EDITOR_FOLDER";
     private static final String SELECT_VARIABLE = "GDXUNITY_EDITOR_SELECT";
+    /** Testing aid (V02): GDXUNITY_EDITOR_TOOL=<select|move|rotate|scale>[:focus][:snap][:nogrid] activates a tool on frame 1. */
+    private static final String TOOL_VARIABLE = "GDXUNITY_EDITOR_TOOL";
     /**
      * Testing aid (UI M3b): GDXUNITY_EDITOR_DRAWER=<label>[:<tool>][,<label>...] opens those drawers on the first frame, by their tab
      * names (Terrain, Objects, Buildings, Characters, Assets, Layers, Scripts, AI Assistant), a map drawer with that level tool in
@@ -3002,6 +3115,31 @@ public class EditorApplication extends ApplicationAdapter {
     private static final String PROFILER_VARIABLE = "GDXUNITY_EDITOR_PROFILER";
     /** Frames the Edit 3D Model aid waits, so the view is laid out and drawn first, as it is when a person clicks Customize. */
     private static final int EDIT_MODEL_AID_DELAY_FRAMES = 10;
+
+    /** Applies {@value #TOOL_VARIABLE} on the first rendered frame for live V02 gizmo/inspector captures. */
+    private void applyToolAidForTesting(String spec) {
+        String[] parts = spec.toLowerCase(java.util.Locale.ROOT).split(":");
+        String tool = parts[0].trim();
+        switch (tool) {
+            case "select" -> activateStudioTransformTool(DefaultEditorActions.TOOL_SELECT);
+            case "move" -> activateStudioTransformTool(DefaultEditorActions.TOOL_MOVE);
+            case "rotate" -> activateStudioTransformTool(DefaultEditorActions.TOOL_ROTATE);
+            case "scale" -> activateStudioTransformTool(DefaultEditorActions.TOOL_SCALE);
+            default -> editorLog.error(LOG_SOURCE, TOOL_VARIABLE + ": unknown tool " + tool);
+        }
+        for (int i = 1; i < parts.length; i++) {
+            String opt = parts[i].trim();
+            if ("focus".equals(opt) && editorState.getSelectedEntity() != null) {
+                focusSelection(true);
+            } else if ("snap".equals(opt)) {
+                editorState.getSnapSettings().setEnabled(true);
+            } else if ("nogrid".equals(opt) && editorState.isGridVisible()) {
+                toggleGrid();
+            } else if ("fitworld".equals(opt)) {
+                fitWorld();
+            }
+        }
+    }
 
     private static int centerTabIndex(String name) {
         return switch (name.trim().toLowerCase(java.util.Locale.ROOT)) {

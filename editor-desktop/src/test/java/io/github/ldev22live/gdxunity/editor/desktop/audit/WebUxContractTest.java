@@ -43,7 +43,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Boot"). Refresh the section with {@code GDXUNITY_UPDATE_AUDIT=1}.
  */
 class WebUxContractTest {
-    private static final File SPEC = new File("../docs/web-ui-ux-spec.md");
+    private static final File SPEC = new File("../docs/consolidated-urgameforge/specifications/web-ui-ux-spec.md");
     private static final File ROOT = new File("..");
     private static final String BEGIN = "<!-- ux-contract:begin -->";
     private static final String END = "<!-- ux-contract:end -->";

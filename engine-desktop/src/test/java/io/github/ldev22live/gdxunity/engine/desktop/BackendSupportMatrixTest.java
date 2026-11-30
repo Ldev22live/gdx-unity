@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Every row of the other tables (features, release checks) also needs a valid status per column.
  */
 class BackendSupportMatrixTest {
-    private static final Path MATRIX = Path.of("..", "docs", "BACKEND_SUPPORT_MATRIX.md");
+    private static final Path MATRIX = Path.of("..", "docs", "consolidated-urgameforge", "specifications", "backend-support-matrix.md");
     private static final Path BABYLON_BUILDER = Path.of("..", "engine-babylon", "src", "runtime", "SceneBuilder.ts");
     /** The status words a cell may start with, as the matrix's legend defines them. */
     private static final Set<String> STATUSES = Set.of("Works", "Partial", "Read only", "No", "Blocked", "Unchecked", "Not applicable");

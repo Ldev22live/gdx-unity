@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.scenes.scene2d.ui.WidgetGroup;
@@ -24,6 +25,7 @@ import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.Orienta
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.PaneInfo;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.PaneRect;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -69,6 +71,7 @@ public final class MultiViewportArea extends WidgetGroup implements Disposable {
     private Arrangement arrangement = new Arrangement(List.of(), List.of());
     private long builtRevision = -1L;
     private int draggedSplit = -1;
+    private boolean compactSinglePaneOverlay;
     private Runnable onLayoutChanged = () -> { };
 
     /** Creates the area; panes appear when it is first laid out. */
@@ -93,6 +96,40 @@ public final class MultiViewportArea extends WidgetGroup implements Disposable {
     /** Called after the user changed the layout (not when the code changes it), for example to save it. */
     public void setOnLayoutChanged(Runnable onLayoutChanged) {
         this.onLayoutChanged = Objects.requireNonNull(onLayoutChanged, "onLayoutChanged cannot be null");
+    }
+
+    /**
+     * When true, a single non-maximized pane omits the duplicated view-kind name and redundant Max/Close buttons
+     * (because the Studio top bar already provides the camera selector, V02-006). Splitting restores full headers.
+     */
+    public void setCompactSinglePaneOverlay(boolean compactSinglePaneOverlay) {
+        if (this.compactSinglePaneOverlay == compactSinglePaneOverlay) {
+            return;
+        }
+        this.compactSinglePaneOverlay = compactSinglePaneOverlay;
+        rebuildHeaders();
+        invalidate();
+    }
+
+    /** Whether single-pane corner overlays omit duplicated view-kind and Max/Close buttons (V02-006). */
+    public boolean isCompactSinglePaneOverlay() {
+        return compactSinglePaneOverlay;
+    }
+
+    /** Package-private helper for UI verification: button labels shown on the first pane's corner overlay. */
+    public List<String> primaryHeaderButtonLabels() {
+        syncIfChanged();
+        if (entries.isEmpty()) {
+            return List.of();
+        }
+        Table header = entries.values().iterator().next().header;
+        List<String> labels = new ArrayList<>();
+        for (Actor child : header.getChildren()) {
+            if (child instanceof TextButton button) {
+                labels.add(button.getText().toString());
+            }
+        }
+        return labels;
     }
 
     /** Draws every pane's scene into its own frame buffer. */
@@ -217,24 +254,33 @@ public final class MultiViewportArea extends WidgetGroup implements Disposable {
         Table header = new Table(skin);
         header.setBackground("elevated-bg");
         header.pad(1f);
-        header.add(headerButton(kind.getDisplayName(), () -> layout.setKind(paneId, layout.getKind(paneId).next())))
-            .height(20f);
+        boolean singleCompact = compactSinglePaneOverlay
+            && layout.getPanes().size() == 1
+            && layout.getMaximizedPaneId() < 0;
+        if (!singleCompact) {
+            header.add(headerButton(kind.getDisplayName(), "Switch Camera View",
+                () -> layout.setKind(paneId, layout.getKind(paneId).next()))).height(20f);
+        }
         if (kind.canTurn()) {
             // Turn the map a quarter round, as isometric map editors do
-            header.add(headerButton("<", () -> turn(paneId, 1))).height(20f).width(22f);
-            header.add(headerButton(">", () -> turn(paneId, -1))).height(20f).width(22f);
+            header.add(headerButton("<", "Turn Isometric Left 90°", () -> turn(paneId, 1))).height(20f).width(22f);
+            header.add(headerButton(">", "Turn Isometric Right 90°", () -> turn(paneId, -1))).height(20f).width(22f);
         }
-        header.add(headerButton("|", () -> split(paneId, Orientation.SIDE_BY_SIDE))).height(20f).width(22f);
-        header.add(headerButton("-", () -> split(paneId, Orientation.STACKED))).height(20f).width(22f);
-        boolean maximized = layout.getMaximizedPaneId() == paneId;
-        header.add(headerButton(maximized ? "Restore" : "Max", () -> {
-            if (layout.getMaximizedPaneId() == paneId) {
-                layout.restore();
-            } else {
-                layout.maximize(paneId);
-            }
-        })).height(20f);
-        header.add(headerButton("x", () -> layout.close(paneId))).height(20f).width(22f);
+        header.add(headerButton("|", "Split Viewport Side-by-Side", () -> split(paneId, Orientation.SIDE_BY_SIDE)))
+            .height(20f).width(22f);
+        header.add(headerButton("-", "Split Viewport Stacked", () -> split(paneId, Orientation.STACKED)))
+            .height(20f).width(22f);
+        if (!singleCompact) {
+            boolean maximized = layout.getMaximizedPaneId() == paneId;
+            header.add(headerButton(maximized ? "Restore" : "Max", maximized ? "Restore Panes" : "Maximize Pane", () -> {
+                if (layout.getMaximizedPaneId() == paneId) {
+                    layout.restore();
+                } else {
+                    layout.maximize(paneId);
+                }
+            })).height(20f);
+            header.add(headerButton("x", "Close Pane", () -> layout.close(paneId))).height(20f).width(22f);
+        }
         return header;
     }
 
@@ -252,8 +298,11 @@ public final class MultiViewportArea extends WidgetGroup implements Disposable {
     }
 
     /** A header button; the change is applied after the click, because it rebuilds the button that was clicked. */
-    private TextButton headerButton(String text, Runnable change) {
+    private TextButton headerButton(String text, String tooltip, Runnable change) {
         TextButton button = new TextButton(text, skin, "flat");
+        if (tooltip != null && !tooltip.isEmpty()) {
+            button.addListener(new TextTooltip(tooltip, skin));
+        }
         button.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {

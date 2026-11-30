@@ -129,13 +129,15 @@ public class GizmoInteractionController {
         Transform transform = selected.getTransform();
         ToolMode mode = editorState.getToolMode();
 
+        TransformSnapSettings snap = editorState.getSnapSettings();
         switch (mode) {
             case MOVE -> {
                 Vector3 newLocalPos = TransformGizmoMath.calculateMovedLocalPosition(
                     initialSnapshot,
                     activeHandle,
                     dragStartWorldPos,
-                    currentWorldPos
+                    currentWorldPos,
+                    snap
                 );
                 transform.setLocalPosition(newLocalPos);
             }
@@ -144,7 +146,8 @@ public class GizmoInteractionController {
                     initialSnapshot,
                     activeHandle,
                     dragStartWorldPos,
-                    currentWorldPos
+                    currentWorldPos,
+                    snap
                 );
                 transform.setLocalRotation(newLocalRot);
             }
@@ -154,7 +157,8 @@ public class GizmoInteractionController {
                     activeHandle,
                     dragStartWorldPos,
                     currentWorldPos,
-                    scaleFactor
+                    scaleFactor,
+                    snap
                 );
                 transform.setLocalScale(newLocalScale);
             }
@@ -220,9 +224,10 @@ public class GizmoInteractionController {
         }
 
         Transform transform = selected.getTransform();
+        TransformSnapSettings snap = editorState.getSnapSettings();
         switch (editorState.getToolMode()) {
             case MOVE -> transform.setLocalPosition(
-                TransformGizmoMath.calculateMoved3DLocalPosition(initialSnapshot, activeHandle, dragStartPoint3D, current));
+                TransformGizmoMath.calculateMoved3DLocalPosition(initialSnapshot, activeHandle, dragStartPoint3D, current, snap));
             case ROTATE -> {
                 Vector3 normal = TransformGizmoMath.handlePlaneNormal(activeHandle);
                 if (normal == null) {
@@ -230,10 +235,10 @@ public class GizmoInteractionController {
                 }
                 float angle = TransformGizmoMath.signedAngleDegrees(
                     new Vector3(dragStartPoint3D).sub(origin), new Vector3(current).sub(origin), normal);
-                transform.setLocalRotation(TransformGizmoMath.calculateRotated3DLocalRotation(initialSnapshot, activeHandle, angle));
+                transform.setLocalRotation(TransformGizmoMath.calculateRotated3DLocalRotation(initialSnapshot, activeHandle, angle, snap));
             }
             case SCALE -> transform.setLocalScale(TransformGizmoMath.calculateScaled3DLocalScale(
-                initialSnapshot, activeHandle, new Vector3(current).sub(dragStartPoint3D), scaleFactor));
+                initialSnapshot, activeHandle, new Vector3(current).sub(dragStartPoint3D), scaleFactor, snap));
             default -> {}
         }
         editorState.notifyEntityTransformModified(selected);

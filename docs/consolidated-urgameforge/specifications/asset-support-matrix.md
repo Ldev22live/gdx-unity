@@ -41,20 +41,16 @@ Nothing else reaches the web.
 | `characters/` | 4 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
 | `graphs/` | 1 | Works | Not applicable | editor data: the Examples menu's list |
 | `graphs/` | 20 | Works | Partial | the web node set; physics, navigation and some Java method nodes refused |
-| `kenney_building-kit/` | 237 | No | No | source format, not served; the web loads glTF and GLB |
+| `kenney_building-kit/` | 158 | No | No | source format, not served; the web loads glTF and GLB |
 | `kenney_building-kit/` | 5 | Not applicable | Not applicable | documentation, licence text, link or archive |
-| `kenney_building-kit/` | 165 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
-| `kenney_nature-kit/` | 1645 | No | No | source format, not served; the web loads glTF and GLB |
+| `kenney_building-kit/` | 164 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `kenney_nature-kit/` | 4 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `kenney_nature-kit/` | 1969 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `licenses/` | 2 | Works | Not applicable | editor data: licence record |
 | `materials/` | 14 | Works | Works | on mesh primitives (M2.5) |
 | `models/` | 3 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
-| `models/DAE format/` | 329 | No | No | source format, not served; the web loads glTF and GLB |
-| `models/FBX format/` | 329 | No | No | source format, not served; the web loads glTF and GLB |
 | `models/GLTF format/` | 329 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
 | `models/OBJ format/` | 658 | No | No | source format, not served; the web loads glTF and GLB |
-| `models/STL format/` | 329 | No | No | source format, not served; the web loads glTF and GLB |
 | `models/landscape/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `models/landscape/` | 29 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
 | `models/thirdparty/` | 11 | Works | Unchecked | varies (see the per-file table) |

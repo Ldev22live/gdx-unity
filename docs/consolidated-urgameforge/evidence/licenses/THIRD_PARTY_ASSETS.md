@@ -1,6 +1,6 @@
 # Third-party assets
 
-The [project manifest](../../assets/licenses/manifest.json) records creators, source URLs, conversion details and SHA-256 for the seven runtime files added in this pass. The [inventory](opengameart-inventory.md) links each source listing and records the local file disposition. CC0 permits redistribution. Creator credit is preserved in the manifest. [CC0 legal text](https://creativecommons.org/publicdomain/zero/1.0/legalcode)
+The [project manifest](../../../../assets/licenses/manifest.json) records creators, source URLs, conversion details and SHA-256 for the seven runtime files added in this pass. The archived inventory (`opengameart-inventory.md`, backed up outside active docs) links each source listing and records the local file disposition. CC0 permits redistribution. Creator credit is preserved in the manifest. [CC0 legal text](https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 
 - atornity created Detective Bunny. ForgeRoom exports a subset of the supplied actions and uses the original embedded artwork.
 - CDmir and TinyWorlds created Rabbit. ForgeRoom retained the source skin, fur and normal maps and rebuilt their shader links.
@@ -16,4 +16,4 @@ Fox Bases requires author attribution under its CC BY 4.0 option and a decision 
 - **Thin Zombie**, by Rosswet Mobile. ForgeRoom converted the rigged character to GLB with the source texture and six selected actions. The range uses the authored idle action on a decorative observer. [Source](https://opengameart.org/content/thin-zombie-awake-zombie-asset)
 - **Horror sci-fi 3d map kit**, by Rosswet Mobile. ForgeRoom imported the room and cover OBJ meshes, rebuilt their material bindings with the supplied textures and exported GLBs for the range. [Source](https://opengameart.org/content/horror-sci-fi-3d-map-kit)
 
-[CC BY 3.0 license](https://creativecommons.org/licenses/by/3.0/) ? [Runtime asset manifest](../../assets/licenses/manifest.json) ? [Integration report](../reports/cc-by-sample-art.md)
+[CC BY 3.0 license](https://creativecommons.org/licenses/by/3.0/) ? [Runtime asset manifest](../../../../assets/licenses/manifest.json) ? Integration report (`cc-by-sample-art.md`, archived in backup)

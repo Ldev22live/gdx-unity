@@ -48,7 +48,7 @@ dependencies {
 test {
   useJUnitPlatform()
   // BackendSupportMatrixTest (roadmap M9.4) reads these, so editing either reruns it
-  inputs.file(rootProject.file('docs/BACKEND_SUPPORT_MATRIX.md')).withPropertyName('backendSupportMatrix')
+  inputs.file(rootProject.file('docs/consolidated-urgameforge/specifications/backend-support-matrix.md')).withPropertyName('backendSupportMatrix')
   inputs.file(rootProject.file('engine-babylon/src/runtime/SceneBuilder.ts')).withPropertyName('babylonSceneBuilder')
 }
 
@@ -103,7 +103,7 @@ tasks.register('perfCompare', JavaExec) {
   mainClass = 'io.github.ldev22live.gdxunity.engine.desktop.PerformanceBaseline'
   def os = System.properties['os.name'].toLowerCase(Locale.ROOT)
   def osName = os.contains('win') ? 'windows' : os.contains('mac') ? 'macos' : 'linux'
-  def baseline = project.findProperty('perfBaselineFile') ?: rootProject.file("docs/performance/baseline-${osName}.tsv").path
+  def baseline = project.findProperty('perfBaselineFile') ?: rootProject.file("docs/consolidated-urgameforge/evidence/performance/baseline-${osName}.tsv").path
   def current = project.findProperty('perfCurrent') ?: file('build/perf/current.tsv').path
   args = ['compare', file(baseline).path, file(current).path]
 }

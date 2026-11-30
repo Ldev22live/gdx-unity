@@ -121,11 +121,11 @@ public class TransformGizmoRenderer {
         sr.setColor(activeHandle == GizmoHandle.MOVE_CENTER ? COLOR_HIGHLIGHT : COLOR_CENTER);
         sr.box(ox - centerRadius * 0.5f, oy - centerRadius * 0.5f, oz + centerRadius * 0.5f, centerRadius, centerRadius, centerRadius);
 
-        // Planar drag quads (XY, XZ, YZ); only hit-testable in a perspective viewport
+        // Planar drag quads (XY, XZ, YZ); only hit-testable in a perspective or full-3D orthographic viewport
         if (perspective) {
             float planeSize = axisLen * TransformGizmoMath.PLANE_HANDLE_SIZE_RATIO;
             sr.setColor(activeHandle == GizmoHandle.MOVE_PLANE_XY ? COLOR_HIGHLIGHT : COLOR_PLANE_XY);
-            sr.rect(ox, oy, planeSize, planeSize);
+            sr.box(ox, oy, oz, planeSize, planeSize, 0f);
 
             sr.setColor(activeHandle == GizmoHandle.MOVE_PLANE_XZ ? COLOR_HIGHLIGHT : COLOR_PLANE_XZ);
             sr.box(ox, oy, oz + planeSize, planeSize, 0f, planeSize);
@@ -179,9 +179,16 @@ public class TransformGizmoRenderer {
         float oz = origin.z;
 
         sr.begin(ShapeRenderer.ShapeType.Line);
-        // Z ring (XY plane)
+        int segments = 48;
+        float angleStep = 360f / segments;
+        // Z ring (XY plane at entity's actual Z depth so 3D/isometric gizmos stay centered on origin)
         sr.setColor(activeHandle == GizmoHandle.ROTATE_Z ? COLOR_HIGHLIGHT : COLOR_Z);
-        sr.circle(ox, oy, rotRadius, 48);
+        for (int i = 0; i < segments; i++) {
+            float a1 = (float) Math.toRadians(i * angleStep);
+            float a2 = (float) Math.toRadians((i + 1) * angleStep);
+            sr.line(ox + (float) Math.cos(a1) * rotRadius, oy + (float) Math.sin(a1) * rotRadius, oz,
+                    ox + (float) Math.cos(a2) * rotRadius, oy + (float) Math.sin(a2) * rotRadius, oz);
+        }
 
         if (!perspective) {
             // X and Y rings are edge-on in a 2D view and cannot be hit-tested there
@@ -191,8 +198,6 @@ public class TransformGizmoRenderer {
 
         // X ring (YZ plane)
         sr.setColor(activeHandle == GizmoHandle.ROTATE_X ? COLOR_HIGHLIGHT : COLOR_X);
-        int segments = 48;
-        float angleStep = 360f / segments;
         for (int i = 0; i < segments; i++) {
             float a1 = (float) Math.toRadians(i * angleStep);
             float a2 = (float) Math.toRadians((i + 1) * angleStep);

@@ -1156,6 +1156,21 @@ public final class LevelSession {
         Entity ground = findGround();
         Vector3 world = new Vector3(localX, localY, localZ)
             .mul(ground.getTransform().getWorldMatrix());
+        if (editorState.getSnapSettings().isEnabled()) {
+            world.x = editorState.getSnapSettings().snapTranslation(world.x);
+            world.z = editorState.getSnapSettings().snapTranslation(world.z);
+            TerrainComponent terrainComponent = ground.getComponent(TerrainComponent.class);
+            Terrain terrain = terrainComponent != null && terrainComponent.getTerrainPath() != null
+                ? terrainSession.getLibrary().get(terrainComponent.getTerrainPath()) : null;
+            if (terrain != null) {
+                Vector3 localSnapped = new Vector3(world).mul(new Matrix4(ground.getTransform().getWorldMatrix()).inv());
+                float snappedHeight = terrain.heightAt(localSnapped.x, localSnapped.z);
+                if (!Float.isNaN(snappedHeight)) {
+                    localSnapped.y = snappedHeight;
+                    world.set(localSnapped).mul(ground.getTransform().getWorldMatrix());
+                }
+            }
+        }
         if (objectPath.startsWith(CHARACTER_FOLDER + "/")) {
             return placeCharacter(prefabs, world);
         }

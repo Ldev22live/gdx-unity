@@ -114,21 +114,35 @@ public final class TransformGizmoMath {
         Vector2 startWorldPos,
         Vector2 currentWorldPos
     ) {
+        return calculateMovedLocalPosition(snapshot, handle, startWorldPos, currentWorldPos, null);
+    }
+
+    /**
+     * Calculates the new local position during a MOVE gizmo drag, applying {@code snap} to moved world axes when enabled.
+     */
+    public static Vector3 calculateMovedLocalPosition(
+        TransformSnapshot snapshot,
+        GizmoHandle handle,
+        Vector2 startWorldPos,
+        Vector2 currentWorldPos,
+        TransformSnapSettings snap
+    ) {
         if (snapshot == null || handle == null || startWorldPos == null || currentWorldPos == null) {
             return snapshot != null ? snapshot.localPosition() : new Vector3();
         }
 
         float deltaX = currentWorldPos.x - startWorldPos.x;
         float deltaY = currentWorldPos.y - startWorldPos.y;
+        boolean doSnap = snap != null && snap.isEnabled();
 
         Vector3 targetWorldPos = new Vector3(snapshot.worldPosition());
 
         switch (handle) {
-            case MOVE_X -> targetWorldPos.x += deltaX;
-            case MOVE_Y -> targetWorldPos.y += deltaY;
+            case MOVE_X -> targetWorldPos.x = doSnap ? snap.snapTranslation(targetWorldPos.x + deltaX) : targetWorldPos.x + deltaX;
+            case MOVE_Y -> targetWorldPos.y = doSnap ? snap.snapTranslation(targetWorldPos.y + deltaY) : targetWorldPos.y + deltaY;
             case MOVE_CENTER -> {
-                targetWorldPos.x += deltaX;
-                targetWorldPos.y += deltaY;
+                targetWorldPos.x = doSnap ? snap.snapTranslation(targetWorldPos.x + deltaX) : targetWorldPos.x + deltaX;
+                targetWorldPos.y = doSnap ? snap.snapTranslation(targetWorldPos.y + deltaY) : targetWorldPos.y + deltaY;
             }
             default -> {
                 return snapshot.localPosition();
@@ -148,6 +162,19 @@ public final class TransformGizmoMath {
         Vector2 startWorldPos,
         Vector2 currentWorldPos
     ) {
+        return calculateRotatedLocalRotation(snapshot, handle, startWorldPos, currentWorldPos, null);
+    }
+
+    /**
+     * Calculates the new local rotation (Quaternion) during a ROTATE_Z gizmo drag, snapping angular delta when {@code snap} is enabled.
+     */
+    public static Quaternion calculateRotatedLocalRotation(
+        TransformSnapshot snapshot,
+        GizmoHandle handle,
+        Vector2 startWorldPos,
+        Vector2 currentWorldPos,
+        TransformSnapSettings snap
+    ) {
         if (snapshot == null || handle != GizmoHandle.ROTATE_Z || startWorldPos == null || currentWorldPos == null) {
             return snapshot != null ? snapshot.localRotation() : new Quaternion();
         }
@@ -159,6 +186,9 @@ public final class TransformGizmoMath {
         float currentAngle = MathUtils.atan2(currentWorldPos.y - oy, currentWorldPos.x - ox) * MathUtils.radDeg;
 
         float deltaAngleDeg = currentAngle - startAngle;
+        if (snap != null && snap.isEnabled()) {
+            deltaAngleDeg = snap.snapAngleDegrees(deltaAngleDeg);
+        }
 
         // Apply delta rotation around Z axis to snapshot world rotation
         Quaternion deltaRot = new Quaternion().setFromAxis(0f, 0f, 1f, deltaAngleDeg);
@@ -178,6 +208,20 @@ public final class TransformGizmoMath {
         Vector2 currentWorldPos,
         float scaleFactor
     ) {
+        return calculateScaledLocalScale(snapshot, handle, startWorldPos, currentWorldPos, scaleFactor, null);
+    }
+
+    /**
+     * Calculates the new local scale during a SCALE gizmo drag, snapping scaled axes when {@code snap} is enabled.
+     */
+    public static Vector3 calculateScaledLocalScale(
+        TransformSnapshot snapshot,
+        GizmoHandle handle,
+        Vector2 startWorldPos,
+        Vector2 currentWorldPos,
+        float scaleFactor,
+        TransformSnapSettings snap
+    ) {
         if (snapshot == null || handle == null || startWorldPos == null || currentWorldPos == null) {
             return snapshot != null ? snapshot.localScale() : new Vector3(1f, 1f, 1f);
         }
@@ -185,6 +229,7 @@ public final class TransformGizmoMath {
         float effectiveScale = (scaleFactor <= 0f) ? 1.0f : scaleFactor;
         float axisLen = DEFAULT_AXIS_LENGTH * effectiveScale;
         if (axisLen == 0f) axisLen = 1f;
+        boolean doSnap = snap != null && snap.isEnabled();
 
         Vector3 newLocalScale = new Vector3(snapshot.localScale());
 
@@ -194,20 +239,22 @@ public final class TransformGizmoMath {
         switch (handle) {
             case SCALE_X -> {
                 float factor = 1.0f + (deltaX / axisLen);
-                float targetScaleX = snapshot.localScale().x * factor;
-                newLocalScale.x = sanitizeScale(targetScaleX);
+                float targetScaleX = sanitizeScale(snapshot.localScale().x * factor);
+                newLocalScale.x = doSnap ? snap.snapScale(targetScaleX) : targetScaleX;
             }
             case SCALE_Y -> {
                 float factor = 1.0f + (deltaY / axisLen);
-                float targetScaleY = snapshot.localScale().y * factor;
-                newLocalScale.y = sanitizeScale(targetScaleY);
+                float targetScaleY = sanitizeScale(snapshot.localScale().y * factor);
+                newLocalScale.y = doSnap ? snap.snapScale(targetScaleY) : targetScaleY;
             }
             case SCALE_UNIFORM -> {
                 // Average delta along both axes
                 float deltaUniform = (deltaX + deltaY) * 0.5f;
                 float factor = 1.0f + (deltaUniform / axisLen);
-                newLocalScale.x = sanitizeScale(snapshot.localScale().x * factor);
-                newLocalScale.y = sanitizeScale(snapshot.localScale().y * factor);
+                float sx = sanitizeScale(snapshot.localScale().x * factor);
+                float sy = sanitizeScale(snapshot.localScale().y * factor);
+                newLocalScale.x = doSnap ? snap.snapScale(sx) : sx;
+                newLocalScale.y = doSnap ? snap.snapScale(sy) : sy;
             }
             default -> {}
         }
@@ -331,28 +378,42 @@ public final class TransformGizmoMath {
         Vector3 startWorldPos,
         Vector3 currentWorldPos
     ) {
+        return calculateMoved3DLocalPosition(snapshot, handle, startWorldPos, currentWorldPos, null);
+    }
+
+    /**
+     * Calculates the new local position during a 3D MOVE gizmo drag, snapping moved world axes when {@code snap} is enabled.
+     */
+    public static Vector3 calculateMoved3DLocalPosition(
+        TransformSnapshot snapshot,
+        GizmoHandle handle,
+        Vector3 startWorldPos,
+        Vector3 currentWorldPos,
+        TransformSnapSettings snap
+    ) {
         if (snapshot == null || handle == null || startWorldPos == null || currentWorldPos == null) {
             return snapshot != null ? snapshot.localPosition() : new Vector3();
         }
 
         Vector3 delta = new Vector3(currentWorldPos).sub(startWorldPos);
         Vector3 targetWorldPos = new Vector3(snapshot.worldPosition());
+        boolean doSnap = snap != null && snap.isEnabled();
 
         switch (handle) {
-            case MOVE_X -> targetWorldPos.x += delta.x;
-            case MOVE_Y -> targetWorldPos.y += delta.y;
-            case MOVE_Z -> targetWorldPos.z += delta.z;
+            case MOVE_X -> targetWorldPos.x = doSnap ? snap.snapTranslation(targetWorldPos.x + delta.x) : targetWorldPos.x + delta.x;
+            case MOVE_Y -> targetWorldPos.y = doSnap ? snap.snapTranslation(targetWorldPos.y + delta.y) : targetWorldPos.y + delta.y;
+            case MOVE_Z -> targetWorldPos.z = doSnap ? snap.snapTranslation(targetWorldPos.z + delta.z) : targetWorldPos.z + delta.z;
             case MOVE_CENTER, MOVE_PLANE_XY -> {
-                targetWorldPos.x += delta.x;
-                targetWorldPos.y += delta.y;
+                targetWorldPos.x = doSnap ? snap.snapTranslation(targetWorldPos.x + delta.x) : targetWorldPos.x + delta.x;
+                targetWorldPos.y = doSnap ? snap.snapTranslation(targetWorldPos.y + delta.y) : targetWorldPos.y + delta.y;
             }
             case MOVE_PLANE_XZ -> {
-                targetWorldPos.x += delta.x;
-                targetWorldPos.z += delta.z;
+                targetWorldPos.x = doSnap ? snap.snapTranslation(targetWorldPos.x + delta.x) : targetWorldPos.x + delta.x;
+                targetWorldPos.z = doSnap ? snap.snapTranslation(targetWorldPos.z + delta.z) : targetWorldPos.z + delta.z;
             }
             case MOVE_PLANE_YZ -> {
-                targetWorldPos.y += delta.y;
-                targetWorldPos.z += delta.z;
+                targetWorldPos.y = doSnap ? snap.snapTranslation(targetWorldPos.y + delta.y) : targetWorldPos.y + delta.y;
+                targetWorldPos.z = doSnap ? snap.snapTranslation(targetWorldPos.z + delta.z) : targetWorldPos.z + delta.z;
             }
             default -> {
                 return snapshot.localPosition();
@@ -370,6 +431,18 @@ public final class TransformGizmoMath {
         GizmoHandle handle,
         float deltaAngleDeg
     ) {
+        return calculateRotated3DLocalRotation(snapshot, handle, deltaAngleDeg, null);
+    }
+
+    /**
+     * Calculates the new local rotation during a 3D ROTATE gizmo drag around an axis, snapping angle when {@code snap} is enabled.
+     */
+    public static Quaternion calculateRotated3DLocalRotation(
+        TransformSnapshot snapshot,
+        GizmoHandle handle,
+        float deltaAngleDeg,
+        TransformSnapSettings snap
+    ) {
         if (snapshot == null || handle == null) {
             return snapshot != null ? snapshot.localRotation() : new Quaternion();
         }
@@ -384,7 +457,8 @@ public final class TransformGizmoMath {
             }
         }
 
-        Quaternion deltaRot = new Quaternion().setFromAxis(axis, deltaAngleDeg);
+        float effectiveAngle = (snap != null && snap.isEnabled()) ? snap.snapAngleDegrees(deltaAngleDeg) : deltaAngleDeg;
+        Quaternion deltaRot = new Quaternion().setFromAxis(axis, effectiveAngle);
         Quaternion newWorldRot = new Quaternion(deltaRot).mul(snapshot.worldRotation());
         return worldToLocalRotation(newWorldRot, snapshot);
     }
@@ -398,6 +472,19 @@ public final class TransformGizmoMath {
         Vector3 delta,
         float scaleFactor
     ) {
+        return calculateScaled3DLocalScale(snapshot, handle, delta, scaleFactor, null);
+    }
+
+    /**
+     * Calculates the new local scale during a 3D SCALE gizmo drag, snapping scaled axes when {@code snap} is enabled.
+     */
+    public static Vector3 calculateScaled3DLocalScale(
+        TransformSnapshot snapshot,
+        GizmoHandle handle,
+        Vector3 delta,
+        float scaleFactor,
+        TransformSnapSettings snap
+    ) {
         if (snapshot == null || handle == null || delta == null) {
             return snapshot != null ? snapshot.localScale() : new Vector3(1f, 1f, 1f);
         }
@@ -405,28 +492,35 @@ public final class TransformGizmoMath {
         float effectiveScale = (scaleFactor <= 0f) ? 1.0f : scaleFactor;
         float axisLen = DEFAULT_AXIS_LENGTH * effectiveScale;
         if (axisLen == 0f) axisLen = 1f;
+        boolean doSnap = snap != null && snap.isEnabled();
 
         Vector3 newLocalScale = new Vector3(snapshot.localScale());
 
         switch (handle) {
             case SCALE_X -> {
                 float factor = 1.0f + (delta.x / axisLen);
-                newLocalScale.x = sanitizeScale(snapshot.localScale().x * factor);
+                float sx = sanitizeScale(snapshot.localScale().x * factor);
+                newLocalScale.x = doSnap ? snap.snapScale(sx) : sx;
             }
             case SCALE_Y -> {
                 float factor = 1.0f + (delta.y / axisLen);
-                newLocalScale.y = sanitizeScale(snapshot.localScale().y * factor);
+                float sy = sanitizeScale(snapshot.localScale().y * factor);
+                newLocalScale.y = doSnap ? snap.snapScale(sy) : sy;
             }
             case SCALE_Z -> {
                 float factor = 1.0f + (delta.z / axisLen);
-                newLocalScale.z = sanitizeScale(snapshot.localScale().z * factor);
+                float sz = sanitizeScale(snapshot.localScale().z * factor);
+                newLocalScale.z = doSnap ? snap.snapScale(sz) : sz;
             }
             case SCALE_UNIFORM -> {
                 float deltaUniform = (delta.x + delta.y + delta.z) / 3f;
                 float factor = 1.0f + (deltaUniform / axisLen);
-                newLocalScale.x = sanitizeScale(snapshot.localScale().x * factor);
-                newLocalScale.y = sanitizeScale(snapshot.localScale().y * factor);
-                newLocalScale.z = sanitizeScale(snapshot.localScale().z * factor);
+                float sx = sanitizeScale(snapshot.localScale().x * factor);
+                float sy = sanitizeScale(snapshot.localScale().y * factor);
+                float sz = sanitizeScale(snapshot.localScale().z * factor);
+                newLocalScale.x = doSnap ? snap.snapScale(sx) : sx;
+                newLocalScale.y = doSnap ? snap.snapScale(sy) : sy;
+                newLocalScale.z = doSnap ? snap.snapScale(sz) : sz;
             }
             default -> {}
         }

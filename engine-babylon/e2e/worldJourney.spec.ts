@@ -81,7 +81,7 @@ test("a browser-only user makes, plays, saves and reopens a small scenario", asy
   expect(owned.components.find((c) => c.type === "OwnerComponent")!.data["player"]).toBe(playerOne);
   await page.keyboard.press("Escape");
   // Evidence for the report: the World shell with the placed, owned object (an automated capture, not a person's check)
-  await page.screenshot({ path: "../docs/reports/alpha-a14/world-shell-1280x720-placed.png" });
+  await page.screenshot({ path: "../docs/consolidated-urgameforge/evidence/alpha-a14/world-shell-1280x720-placed.png" });
 
   // 5. A rule: after 1 second, show a message
   await category(page, "Rules");
@@ -97,7 +97,7 @@ test("a browser-only user makes, plays, saves and reopens a small scenario", asy
   // 6. Play: the rule fires and its message shows over the game; Stop brings the editor back
   await page.locator("#world-play").click();
   await expect(page.locator(".hud-message")).toHaveText("Welcome to the valley", { timeout: 15_000 });
-  await page.screenshot({ path: "../docs/reports/alpha-a14/play-1280x720-rule-message.png" });
+  await page.screenshot({ path: "../docs/consolidated-urgameforge/evidence/alpha-a14/play-1280x720-rule-message.png" });
   await page.locator("#world-play").click();
   await expect(page.locator(".hud-message")).toHaveCount(0);
 

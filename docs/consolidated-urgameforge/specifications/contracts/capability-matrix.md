@@ -3,7 +3,7 @@
 Capability ids for `project-manifest.json` (`capabilities.required` and `optional`).
 - **Desktop** is this repository's editor and game runtime.
 - **Web** is `engine-babylon` (player and editor).
-- Statuses describe **today** (2026-11-25, updated after A12), from [BACKEND_SUPPORT_MATRIX.md](../BACKEND_SUPPORT_MATRIX.md) and [alpha-a01-ux-audit.md](../reports/alpha-a01-ux-audit.md).
+- Statuses describe **today** (2026-11-25, updated after A12), from [backend-support-matrix.md](../backend-support-matrix.md) and [alpha-a01-ux-audit.md](../../reports/alpha-a01-ux-audit.md).
 - **Read** means the client loads and plays it. **Edit** means it can change and save it.
 - A target column is the Alpha proposal, subject to owner approval (roadmap A14).
 

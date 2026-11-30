@@ -91,9 +91,9 @@ public class LevelPalette extends Table {
     /** Width of the palette's search box and of its licence line. */
     private static final float SEARCH_WIDTH = 220f;
     private static final float LICENCE_WIDTH = 360f;
-    /** Compact side-panel dimensions (TD-112, V01): fit cleanly inside a 260-280 px inspector at 1280x720 with zero horizontal overflow. */
-    private static final float COMPACT_LABEL_WIDTH = 66f;
-    private static final float COMPACT_SLIDER_WIDTH = 112f;
+    /** Compact side-panel dimensions (TD-112, V01/V02): crisp Brush Size label gap inside a 260-280 px inspector with zero horizontal overflow. */
+    static final float COMPACT_LABEL_WIDTH = 74f;
+    static final float COMPACT_SLIDER_WIDTH = 104f;
     private static final float COMPACT_VALUE_WIDTH = 38f;
     private static final float COMPACT_SELECT_WIDTH = 220f;
     private static final float COMPACT_SUB_SELECT_WIDTH = 148f;

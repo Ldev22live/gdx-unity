@@ -31,7 +31,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class TemplateAuditTest {
     private static final File ASSETS = new File("../assets");
     private static final File REPOSITORY = new File("..");
-    private static final File REPORT = new File("../docs/reports/fully-editable-template-audit.md");
+    private static final File REPORT = new File("../docs/consolidated-urgameforge/reports/fully-editable-template-audit.md");
 
     @TempDir
     Path project;
@@ -185,6 +185,6 @@ class TemplateAuditTest {
     }
 
     private static Set<String> baseline() throws IOException {
-        return SampleInventory.baselineScenes(REPOSITORY.toPath().resolve("docs").resolve("performance").resolve("baseline-windows.tsv"));
+        return SampleInventory.baselineScenes(REPOSITORY.toPath().resolve("docs").resolve("consolidated-urgameforge").resolve("evidence").resolve("performance").resolve("baseline-windows.tsv"));
     }
 }

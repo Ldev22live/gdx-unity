@@ -35,8 +35,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class AssetSupportMatrixTest {
     private static final File ASSETS = new File("../assets");
     private static final File REPOSITORY = new File("..");
-    private static final File TSV = new File("../docs/migration/asset-support.tsv");
-    private static final File PAGE = new File("../docs/ASSET_SUPPORT_MATRIX.md");
+    private static final File TSV = new File("../docs/consolidated-urgameforge/evidence/migration/asset-support.tsv");
+    private static final File PAGE = new File("../docs/consolidated-urgameforge/specifications/asset-support-matrix.md");
     private static final File SYNC = new File("../engine-babylon/scripts/sync-samples.mjs");
     private static final String SUMMARY_BEGIN = "<!-- asset-support:summary:begin -->";
     private static final String SUMMARY_END = "<!-- asset-support:summary:end -->";
@@ -61,7 +61,7 @@ class AssetSupportMatrixTest {
         Set<String> web = SampleInventory.babylonComponents(
             REPOSITORY.toPath().resolve("engine-babylon").resolve("src").resolve("runtime").resolve("SceneBuilder.ts"));
         Set<String> baseline = SampleInventory.baselineScenes(
-            REPOSITORY.toPath().resolve("docs").resolve("performance").resolve("baseline-windows.tsv"));
+            REPOSITORY.toPath().resolve("docs").resolve("consolidated-urgameforge").resolve("evidence").resolve("performance").resolve("baseline-windows.tsv"));
         SampleInventory inventory = new SampleInventory(new SampleInventory.Sources(REPOSITORY, ASSETS, web, baseline),
             new SceneSerializer(registry));
         List<EditabilityAudit.Row> audit = TemplateMatrixTest.editorAudit().auditAll(new File(ASSETS, "samples"));
@@ -96,7 +96,7 @@ class AssetSupportMatrixTest {
     }
 
     @Test
-    void shouldCallTheRefreshedValleysKenneyModelsWorkingOnTheWebAndTheirSourceFormatsNot() {
+    void shouldCallTheRefreshedValleysKenneyModelsWorkingOnTheWebAndTheirSourceFormatsNot() throws IOException {
         for (String model : List.of("tree_oak.glb", "tree_pineTallA.glb", "rock_tallA.glb", "plant_bushLarge.glb")) {
             AssetSupportMatrix.Row row = row("thirdparty/kenney/nature-kit/Models/GLTF format/" + model);
             assertEquals(AssetSupportMatrix.Status.WORKS, row.desktop().status(), model);
@@ -104,7 +104,15 @@ class AssetSupportMatrixTest {
             assertEquals("download, CC0-1.0", row.record(), model);
             assertTrue(row.usedBy().contains("samples") && row.usedBy().contains("palette"), model + ": " + row.usedBy());
         }
-        AssetSupportMatrix.Row fbx = realRows.stream().filter(r -> r.format().equals("fbx")).findFirst().orElseThrow();
+        AssetSupportMatrix.Row sourceFormat = realRows.stream()
+            .filter(r -> Set.of("fbx", "obj", "mtl", "dae", "stl").contains(r.format()))
+            .findFirst().orElseThrow();
+        assertEquals(AssetSupportMatrix.Status.NO, sourceFormat.desktop().status());
+        assertEquals(AssetSupportMatrix.Status.NO, sourceFormat.web().status());
+        Files.createDirectories(temp.resolve("thirdparty/kenney/nature-kit/Models/FBX format"));
+        Files.writeString(temp.resolve("thirdparty/kenney/nature-kit/Models/FBX format/tree_oak.fbx"), "x");
+        AssetSupportMatrix.Row fbx = new AssetSupportMatrix(temp.toFile(), Map.of()).rows().stream()
+            .filter(r -> r.format().equals("fbx")).findFirst().orElseThrow();
         assertEquals(AssetSupportMatrix.Status.NO, fbx.desktop().status());
         assertEquals(AssetSupportMatrix.Status.NO, fbx.web().status());
         AssetSupportMatrix.Row door = realRows.stream()

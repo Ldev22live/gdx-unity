@@ -1,5 +1,6 @@
 package io.github.ldev22live.gdxunity.editor.core;
 
+import io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapSettings;
 import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabService;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.GameMode;
@@ -42,6 +43,8 @@ public class EditorState {
     private io.github.ldev22live.gdxunity.engine.core.asset.AssetReference selectedAsset;
     private ToolMode toolMode = ToolMode.SELECT;
     private ViewportMode viewportMode = ViewportMode.VIEW_2D;
+    private boolean gridVisible = true;
+    private final TransformSnapSettings snapSettings = new TransformSnapSettings();
     private String statusMessage = "Ready";
     private boolean statusIsError = false;
 
@@ -662,5 +665,26 @@ public class EditorState {
 
     public SceneSerializer getSerializer() {
         return serializer;
+    }
+
+    /** Whether the scene viewport reference grid is visible (independent of {@link #getSnapSettings()}, V02). */
+    public boolean isGridVisible() {
+        return gridVisible;
+    }
+
+    /** Shows or hides the scene viewport reference grid without affecting transform snapping (V02). */
+    public void setGridVisible(boolean gridVisible) {
+        this.gridVisible = gridVisible;
+    }
+
+    /** Toggles viewport grid visibility and returns the new state (independent of snapping, V02). */
+    public boolean toggleGridVisible() {
+        this.gridVisible = !this.gridVisible;
+        return this.gridVisible;
+    }
+
+    /** Authoritative transform and placement snapping settings, independent of {@link #isGridVisible()} (V02). */
+    public TransformSnapSettings getSnapSettings() {
+        return snapSettings;
     }
 }

@@ -129,13 +129,13 @@
       "newFiles": [],
       "downloadedAssets": [],
       "evidence": {
-        "screenshots": ["docs/reports/mp-3/platformer-2d.png", "docs/reports/mp-3/platformer-tiles-2d.png"],
+        "screenshots": ["docs/consolidated-urgameforge/evidence/mp-3/platformer-2d.png", "docs/consolidated-urgameforge/evidence/mp-3/platformer-tiles-2d.png"],
         "behaviour": "SampleGamesTest#shouldPlayTheTiledPlatformerExactlyLikeTheOriginal",
         "collision": "SampleGamesTest#shouldPlayTheTiledPlatformerExactlyLikeTheOriginal",
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "SampleMigrationsTest#shouldPaintTheMigratedTileMapAndUndoAndRedoItWithItsCollision",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/mp-3-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/mp-3-performance.tsv"
       }
     },
     {
@@ -149,13 +149,13 @@
       "newFiles": ["terrains/Platformer Ground.terrain"],
       "downloadedAssets": [],
       "evidence": {
-        "screenshots": ["docs/reports/mp-3/platformer-profile-25d.png", "docs/reports/mp-3/platformer-profile-terrain-25d.png"],
+        "screenshots": ["docs/consolidated-urgameforge/evidence/mp-3/platformer-profile-25d.png", "docs/consolidated-urgameforge/evidence/mp-3/platformer-profile-terrain-25d.png"],
         "behaviour": "MigratedPlatformerProfileTest#shouldRunJumpAndStopLikeTheOriginal",
         "collision": "MigratedPlatformerProfileTest#shouldStandOnTheTerrainWhereTheBoxTopWas",
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "SampleMigrationsTest#shouldSculptTheMigratedTerrainAndUndoAndRedoItWithItsFile",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/mp-3-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/mp-3-performance.tsv"
       }
     },
     {
@@ -175,7 +175,7 @@
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "MigratedLandscapesTest#shouldReshapeRepaintScatterSaveReopenAndWalkTheMigratedLandscapeValley",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/m3-10-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/m3-10-performance.tsv"
       }
     },
     {
@@ -195,7 +195,7 @@
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "MigratedLandscapesTest#shouldReshapeRepaintScatterSaveReopenAndWalkTheMigratedLandscapeValley",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/m3-10-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/m3-10-performance.tsv"
       }
     },
     {
@@ -215,7 +215,7 @@
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "MigratedLandscapesTest#shouldReshapeRepaintScatterSaveReopenAndWalkTheMigratedLandscapeValley",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/m3-10-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/m3-10-performance.tsv"
       }
     },
     {
@@ -235,7 +235,7 @@
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "MigratedLandscapesTest#shouldReshapeRepaintScatterSaveReopenAndWalkTheMigratedLandscapeValley",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/m3-10-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/m3-10-performance.tsv"
       }
     },
     {
@@ -255,7 +255,7 @@
         "load": "SampleInventoryTest#shouldLoadEveryShippedSampleAndFindEachOnesDeclaredDimension",
         "undoRedo": "MigratedLandscapesTest#shouldReshapeRepaintScatterSaveReopenAndWalkTheMigratedLandscapeValley",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/m3-10-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/m3-10-performance.tsv"
       }
     },
     {
@@ -270,7 +270,7 @@
       "newFiles": ["prefabs/level/CC0 Pine Tree.prefab", "prefabs/level/CC0 Bush.prefab", "prefabs/level/CC0 Pine Tree.png", "prefabs/level/CC0 Bush.png"],
       "downloadedAssets": ["thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb", "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb", "thirdparty/kenney/nature-kit/Models/GLTF format/rock_tallA.glb", "thirdparty/kenney/nature-kit/Models/GLTF format/plant_bushLarge.glb"],
       "evidence": {
-        "screenshots": ["assets/templates/previews/landscape-terrain-3d.png", "assets/templates/previews/landscape-cc0-terrain-3d.png", "docs/reports/m2b-6/before-runtime.png", "docs/reports/m2b-6/after-runtime.png"],
+        "screenshots": ["assets/templates/previews/landscape-terrain-3d.png", "assets/templates/previews/landscape-cc0-terrain-3d.png", "docs/consolidated-urgameforge/evidence/m2b-6/before-runtime.png", "docs/consolidated-urgameforge/evidence/m2b-6/after-runtime.png"],
         "behaviour": "RefreshedLandscapeTest#shouldBlockAtEveryRefreshedTrunkAndRockInPlayLetBushesThroughAndRestoreTheSceneOnStop",
         "collision": "RefreshedLandscapeTest#shouldBlockAtEveryRefreshedTrunkAndRockInPlayLetBushesThroughAndRestoreTheSceneOnStop",
         "load": "RefreshedLandscapeTest#shouldChangeNothingWhenTheEditorSyncsTheRefreshedPrefabsOnOpening",
@@ -279,7 +279,7 @@
         "playIsolation": "RefreshedLandscapeTest#shouldBlockAtEveryRefreshedTrunkAndRockInPlayLetBushesThroughAndRestoreTheSceneOnStop",
         "provenance": "RefreshedLandscapeTest#shouldCopyTheCC0ModelsAndTheirLicenceRecordsIntoAProjectMadeFromTheRefreshedSample",
         "export": "TemplateGalleryProjectsTest#shouldOpenPlayAndExportAProjectMadeFromEveryOfferedTemplateWithoutTouchingTheSamples",
-        "performance": "docs/migration/m2b-6-performance.tsv"
+        "performance": "docs/consolidated-urgameforge/evidence/performance/m2b-6-performance.tsv"
       }
     }
   ]

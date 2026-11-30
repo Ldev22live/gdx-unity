@@ -14,6 +14,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -263,5 +264,12 @@ class ProjectContractTest {
         assertTrue(scene(root).contains("Saved Valley"));
         assertFalse(Files.exists(root.resolve(LocalProjectStore.JOURNAL)));
         assertEquals(List.of(), AssetInventory.verify(root, rolledForward.manifest()), "scene and manifest belong to one revision");
+    }
+
+    @Test
+    void shouldOrderNewlyAddedCapabilitiesDeterministicallyRegardlessOfSetOrder() {
+        Set<String> reversed = new LinkedHashSet<>(List.of("scenario/1", "ownership/1", "scene/1"));
+        List<String> required = CapabilityPolicy.requiredAfterSave(List.of("scene/1", "preserve-unknown/1"), reversed);
+        assertEquals(List.of("scene/1", "preserve-unknown/1", "ownership/1", "scenario/1"), required);
     }
 }

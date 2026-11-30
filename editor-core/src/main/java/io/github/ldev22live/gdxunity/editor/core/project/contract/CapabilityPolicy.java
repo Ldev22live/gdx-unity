@@ -85,10 +85,13 @@ public final class CapabilityPolicy {
         return new Evaluation(access, missingRequired, missingOptional, explanations);
     }
 
-    /** The {@code required} list after a save: the project's list, in order, plus {@code added} (never one removed). */
+    /**
+     * The {@code required} list after a save: the project's list, in order, plus any newly added ids in sorted order
+     * (deterministic across JVMs, never removing an existing id).
+     */
     public static List<String> requiredAfterSave(List<String> current, Set<String> added) {
         Set<String> out = new LinkedHashSet<>(current);
-        out.addAll(added);
+        added.stream().sorted().forEach(out::add);
         return new ArrayList<>(out);
     }
 }

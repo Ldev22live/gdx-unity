@@ -210,6 +210,22 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
         }
 
         @Override
+        public void frameWorld() {
+            List<BoundingBox> world = WorldBounds.boxes(editorState.getActiveScene(), terrainSession.getLibrary()::get);
+            if (world.isEmpty()) {
+                resetView();
+                return;
+            }
+            BoundingBox union = new BoundingBox(world.get(0));
+            for (int i = 1; i < world.size(); i++) {
+                union.ext(world.get(i));
+            }
+            Vector3 center = union.getCenter(new Vector3());
+            float radius = Math.max(ViewportFocus.DEFAULT_FOCUS_RADIUS, union.getDimensions(new Vector3()).len() / 2f);
+            frame(center, radius);
+        }
+
+        @Override
         public void resetView() {
             if (reset != null) {
                 reset.run();
@@ -254,7 +270,7 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
             this.grid = new AxisGridRenderer(view);
             this.overlays = new Overlays(grid::render,
                 new TransformGizmoRenderer(editorState, gizmoController, view.getCamera(), true),
-                new SelectionOutlineRenderer(editorState, view.getCamera()),
+                new SelectionOutlineRenderer(editorState, view.getCamera(), true),
                 new Collider3DRenderer(editorState, view.getCamera(), showAllColliders),
                 new SkeletonOverlayRenderer(editorState, view.getCamera(), sceneRenderer3D), axisInteraction::gizmoScale,
                 new PlacementPreviewRenderer(levelSession, view.getCamera()));
@@ -297,10 +313,8 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
 
         @Override
         public void frameWorld() {
-            if (view.getKind().canTurn()) {
-                worldFramePending = true;
-                worldFrameWait = 0;
-            }
+            worldFramePending = true;
+            worldFrameWait = 0;
         }
 
         @Override
@@ -318,7 +332,9 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
             view.setFocus(sceneCenter);
             view.setZoom(AXIS_START_ZOOM);
             // The full-map view starts by showing the whole map, once the pane knows its size
-            frameWorld();
+            if (view.getKind().canTurn()) {
+                frameWorld();
+            }
         }
 
         @Override

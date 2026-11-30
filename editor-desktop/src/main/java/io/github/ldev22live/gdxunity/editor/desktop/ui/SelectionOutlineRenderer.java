@@ -9,10 +9,12 @@ import com.badlogic.gdx.math.collision.BoundingBox;
 import io.github.ldev22live.gdxunity.editor.core.EditorState;
 import io.github.ldev22live.gdxunity.editor.core.gizmo.TransformGizmoMath;
 import io.github.ldev22live.gdxunity.editor.core.picking.ViewportPicker;
+import io.github.ldev22live.gdxunity.editor.core.workspace.ModelingHandOff;
 import io.github.ldev22live.gdxunity.engine.render.camera.Camera;
 import io.github.ldev22live.gdxunity.engine.render.camera.PerspectiveCamera3D;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
+import io.github.ldev22live.gdxunity.engine.scene.prefab.PrefabInstanceComponent;
 
 import java.util.Objects;
 import java.util.UUID;
@@ -34,11 +36,18 @@ public class SelectionOutlineRenderer {
 
     private final EditorState editorState;
     private final Camera camera;
+    /** Draw 3D bounding-box outlines also in orthographic 3D panes (Isometric and X/Y/Z axis views, V02). */
+    private final boolean full3D;
     private final Matrix4 identity = new Matrix4();
 
     public SelectionOutlineRenderer(EditorState editorState, Camera camera) {
+        this(editorState, camera, false);
+    }
+
+    public SelectionOutlineRenderer(EditorState editorState, Camera camera, boolean full3D) {
         this.editorState = Objects.requireNonNull(editorState, "editorState cannot be null");
         this.camera = Objects.requireNonNull(camera, "camera cannot be null");
+        this.full3D = full3D;
     }
 
     public void render(ShapeRenderer shapeRenderer) {
@@ -61,11 +70,15 @@ public class SelectionOutlineRenderer {
             shapeRenderer.setColor(id.equals(primaryId) ? PRIMARY_COLOR : SECONDARY_COLOR);
             Vector3 position = entity.getTransform().getWorldPosition();
             float scale = scaleAt(position);
-            BoundingBox localMeshBounds = (camera instanceof PerspectiveCamera3D) ? ViewportPicker.computeMeshLocalBounds(entity) : null;
+            boolean use3D = (camera instanceof PerspectiveCamera3D) || full3D;
+            BoundingBox localMeshBounds = use3D ? ViewportPicker.computeMeshLocalBounds(entity) : null;
+            BoundingBox prefabWorldBounds = (use3D && localMeshBounds == null) ? computePrefabWorldBounds(entity) : null;
             Rectangle bounds = ViewportPicker.computeRenderBounds(entity);
             if (localMeshBounds != null) {
                 drawOrientedBox(shapeRenderer, localMeshBounds, entity.getTransform().getWorldMatrix(),
                     entity.getTransform().getWorldScale(), OUTLINE_PADDING * scale);
+            } else if (prefabWorldBounds != null) {
+                drawOrientedBox(shapeRenderer, prefabWorldBounds, identity, Vector3.Zero.cpy().set(1f, 1f, 1f), OUTLINE_PADDING * scale);
             } else if (bounds != null) {
                 float pad = OUTLINE_PADDING * scale;
                 drawRect(shapeRenderer, bounds.x - pad, bounds.y - pad, bounds.width + 2f * pad, bounds.height + 2f * pad, position.z);
@@ -119,6 +132,21 @@ public class SelectionOutlineRenderer {
 
     private static float nonZero(float value) {
         return Math.abs(value) < 1e-6f ? 1f : Math.abs(value);
+    }
+
+    private static BoundingBox computePrefabWorldBounds(Entity entity) {
+        PrefabInstanceComponent link = entity.getComponent(PrefabInstanceComponent.class);
+        if (link == null || !link.isRoot()) {
+            return null;
+        }
+        BoundingBox combined = new BoundingBox().inf();
+        for (Entity part : ModelingHandOff.modelParts(entity)) {
+            BoundingBox box = ViewportPicker.computeMeshBounds(part);
+            if (box != null) {
+                combined.ext(box);
+            }
+        }
+        return combined.isValid() ? combined : null;
     }
 
     private static void drawMarker(ShapeRenderer sr, Vector3 p, float size) {

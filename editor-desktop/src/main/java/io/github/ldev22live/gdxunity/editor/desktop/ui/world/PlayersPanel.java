@@ -34,8 +34,11 @@ import java.util.UUID;
  */
 public class PlayersPanel extends Table {
     private static final float CARD_WIDTH = 210f;
+    /** Vertical stacked width inside the STUDIO compact World Settings -> Players sub-tab (V02-005). */
+    public static final float COMPACT_WIDTH = 228f;
     private static final float ROW_HEIGHT = 22f;
     private static final float NUMBER_WIDTH = 52f;
+    private static final float COMPACT_NUMBER_WIDTH = 44f;
     /** Seconds between checks for spawn points added or removed while the panel is open (they change the spawn lists). */
     private static final float SPAWN_RECHECK_SECONDS = 0.5f;
     /** What the panel says about runtime semantics: no fake promises. */
@@ -54,6 +57,7 @@ public class PlayersPanel extends Table {
     private final EditorState editorState;
     private final ScenarioEditor scenario;
     private final LevelSession level;
+    private final boolean compact;
     private Scene shownScene;
     private String shownScenario;
     private List<UUID> shownSpawns = List.of();
@@ -63,12 +67,26 @@ public class PlayersPanel extends Table {
     private boolean refreshing;
 
     public PlayersPanel(Skin skin, EditorState editorState, ScenarioEditor scenario, LevelSession level) {
+        this(skin, editorState, scenario, level, false);
+    }
+
+    /**
+     * @param compact true to stack sections and cards vertically within {@value #COMPACT_WIDTH} px (STUDIO World Settings);
+     *                false to lay cards out side-by-side in the WORLD horizontal bar
+     */
+    public PlayersPanel(Skin skin, EditorState editorState, ScenarioEditor scenario, LevelSession level, boolean compact) {
         super(skin);
         this.skin = Objects.requireNonNull(skin, "skin cannot be null");
         this.editorState = Objects.requireNonNull(editorState, "editorState cannot be null");
         this.scenario = Objects.requireNonNull(scenario, "scenario cannot be null");
         this.level = Objects.requireNonNull(level, "level cannot be null");
+        this.compact = compact;
         left().top();
+    }
+
+    /** Whether this panel stacks vertically for a compact side inspector (V02-005). */
+    public boolean isCompact() {
+        return compact;
     }
 
     /** The owner list for {@code setup}: Unowned first, then each player by its display name. */
@@ -119,7 +137,7 @@ public class PlayersPanel extends Table {
             Table intro = new Table(skin);
             intro.add(new Label("This scene has no players.", skin)).left().row();
             intro.add(button("Add Players", scenario::createScenario)).left().height(ROW_HEIGHT).padTop(4).row();
-            intro.add(note()).left().width(CARD_WIDTH * 2).padTop(4);
+            intro.add(note()).left().width(compact ? COMPACT_WIDTH : CARD_WIDTH * 2).padTop(4);
             add(intro).top().left();
             return;
         }
@@ -127,14 +145,22 @@ public class PlayersPanel extends Table {
         if (setup.isReadOnly()) {
             Label reason = new Label("Players cannot be edited: " + setup.readOnlyReason(), skin, "muted");
             reason.setWrap(true);
-            add(reason).width(CARD_WIDTH * 3).top().left();
+            add(reason).width(compact ? COMPACT_WIDTH : CARD_WIDTH * 3).top().left();
             return;
         }
-        add(sideColumn(setup)).top().left().padRight(8);
-        for (ScenarioSetup.PlayerSlot slot : setup.players()) {
-            add(card(setup, slot)).top().left().width(CARD_WIDTH).padRight(6);
+        if (compact) {
+            add(sideColumn(setup)).top().left().width(COMPACT_WIDTH).padBottom(6).row();
+            for (ScenarioSetup.PlayerSlot slot : setup.players()) {
+                add(card(setup, slot)).top().left().width(COMPACT_WIDTH).padBottom(6).row();
+            }
+            add(boundsCard(setup)).top().left().width(COMPACT_WIDTH).padBottom(4);
+        } else {
+            add(sideColumn(setup)).top().left().padRight(8);
+            for (ScenarioSetup.PlayerSlot slot : setup.players()) {
+                add(card(setup, slot)).top().left().width(CARD_WIDTH).padRight(6);
+            }
+            add(boundsCard(setup)).top().left().padRight(6);
         }
-        add(boundsCard(setup)).top().left().padRight(6);
     }
 
     private Label note() {
@@ -175,11 +201,13 @@ public class PlayersPanel extends Table {
                 }
             }
         });
-        column.add(placementOwner).width(CARD_WIDTH - 20f).height(ROW_HEIGHT).row();
+        float innerWidth = compact ? COMPACT_WIDTH - 4f : CARD_WIDTH - 20f;
+        column.add(placementOwner).width(innerWidth).height(ROW_HEIGHT).row();
         if (ownerGone) {
             Label gone = new Label("The chosen owner was removed: choose again", skin, "muted");
             gone.setColor(skin.getColor("warning"));
-            column.add(gone).row();
+            gone.setWrap(true);
+            column.add(gone).width(innerWidth).row();
         }
         Table buttons = new Table(skin);
         buttons.add(button("Add Player", scenario::addPlayer)).height(ROW_HEIGHT).padRight(4);
@@ -187,7 +215,7 @@ public class PlayersPanel extends Table {
         column.add(buttons).padTop(4).row();
         Label note = note();
         note.setFontScale(0.85f);
-        column.add(note).width(CARD_WIDTH - 20f).padTop(2);
+        column.add(note).width(innerWidth).padTop(2);
         return column;
     }
 
@@ -279,15 +307,16 @@ public class PlayersPanel extends Table {
         TextField minZ = numberField(bounds.map(b -> b.minZ()).orElse(null));
         TextField maxX = numberField(bounds.map(b -> b.maxX()).orElse(null));
         TextField maxZ = numberField(bounds.map(b -> b.maxZ()).orElse(null));
+        float numberW = compact ? COMPACT_NUMBER_WIDTH : NUMBER_WIDTH;
         card.add(new Label(bounds.isPresent() ? "Map bounds" : "Map bounds (none)", skin, "muted")).colspan(4).left().row();
         card.add(new Label("X", skin, "muted")).padRight(2);
-        card.add(minX).width(NUMBER_WIDTH).height(ROW_HEIGHT).padRight(2);
+        card.add(minX).width(numberW).height(ROW_HEIGHT).padRight(2);
         card.add(new Label("to", skin, "muted")).padRight(2);
-        card.add(maxX).width(NUMBER_WIDTH).height(ROW_HEIGHT).row();
+        card.add(maxX).width(numberW).height(ROW_HEIGHT).row();
         card.add(new Label("Z", skin, "muted")).padRight(2);
-        card.add(minZ).width(NUMBER_WIDTH).height(ROW_HEIGHT).padRight(2);
+        card.add(minZ).width(numberW).height(ROW_HEIGHT).padRight(2);
         card.add(new Label("to", skin, "muted")).padRight(2);
-        card.add(maxZ).width(NUMBER_WIDTH).height(ROW_HEIGHT).row();
+        card.add(maxZ).width(numberW).height(ROW_HEIGHT).row();
         Table buttons = new Table(skin);
         buttons.add(button("Set", () -> {
             try {

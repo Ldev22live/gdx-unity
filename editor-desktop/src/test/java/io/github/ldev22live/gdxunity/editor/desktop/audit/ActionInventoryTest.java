@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * (refresh it with {@code GDXUNITY_UPDATE_AUDIT=1}). Nothing may be hidden or moved before it has a home here (Appendix E, R1b).
  */
 class ActionInventoryTest {
-    private static final File REPORT = new File("../docs/reports/world-first-ux-audit.md");
+    private static final File REPORT = new File("../docs/consolidated-urgameforge/reports/world-first-ux-audit.md");
     private static final File APPLICATION = new File("src/main/java/io/github/ldev22live/gdxunity/editor/desktop/EditorApplication.java");
     private static final String BEGIN = "<!-- action-inventory:begin -->";
     private static final String END = "<!-- action-inventory:end -->";
@@ -135,9 +135,11 @@ class ActionInventoryTest {
         home("tools.sculpt-stronger", "", "Customize > 3D Modeling: brush strip (and =)");
         home("tools.sculpt-weaker", "", "Customize > 3D Modeling: brush strip (and -)");
         home("view.focus-selection", "tool rail Frame icon", "Tool rail and selection context menu (and F)");
+        home("view.fit-world", "tab row Fit button", "Studio tab bar Fit button (and Home)");
         // View and window
         home("view.toggle-2d-3d", "tool rail icon", "Tool rail (editor view, not the game mode: Appendix E, decision 11)");
-        home("window.toggle-grid", "tool rail icon", "Tool rail");
+        home("window.toggle-grid", "tool rail icon; tab row Grid toggle", "Tool rail and Studio tab bar (and G)");
+        home("window.toggle-snap", "tab row Snap toggle", "Studio tab bar Snap toggle (and X)");
         home("window.toggle-physics-debug", "tool rail icon", "Tool rail");
         home("view.reset", "tool rail icon", "Tool rail");
         home("view.toggle-shadows", "", "Header > Settings: graphics");
@@ -222,7 +224,7 @@ class ActionInventoryTest {
             assertTrue(id != null, "no id constant for " + builder.group(1));
             actions.put(id, new String[]{builder.group(2), menuName, shortcut.find() ? shortcut.group(1) : ""});
         }
-        assertEquals(10, actions.size(), "EditorApplication registers ten actions of its own; update this test if that changes");
+        assertEquals(12, actions.size(), "EditorApplication registers twelve actions of its own; update this test if that changes");
         return actions;
     }
 
@@ -239,9 +241,9 @@ class ActionInventoryTest {
 
         assertEquals(Set.of(), withoutHome, "every action needs a planned home before the layout changes (M1b.1)");
         assertEquals(Set.of(), stale, "the plan names actions that no longer exist");
-        assertEquals(78, registered.size(), "the editor registers 78 actions (69 at M1b.1, the three panel actions of M1b.2 "
-            + "stage 4, New Game of M1.4, the two heightmap actions of M3.5, the Console drawer of UI M3 and Copy and Paste of A03); "
-            + "a change here means the "
+        assertEquals(80, registered.size(), "the editor registers 80 actions (69 at M1b.1, the three panel actions of M1b.2 "
+            + "stage 4, New Game of M1.4, the two heightmap actions of M3.5, the Console drawer of UI M3, Copy and Paste of A03, and "
+            + "Snap and Fit World of V02); a change here means the "
             + "inventory needs a look");
     }
 
