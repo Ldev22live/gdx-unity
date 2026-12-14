@@ -19,7 +19,8 @@ class EditorDrawerButtonsTest {
     private static final File APPLICATION = new File("src/main/java/io/github/ldev22live/gdxunity/editor/desktop/EditorApplication.java");
 
     @Test
-    void shouldOpenTheAssistantDrawerWithTheActionTheEditorRegisters() {
+    void shouldOpenTheScriptsAndAssistantDrawersWithTheActionsTheEditorRegisters() {
+        assertEquals(EditorDrawers.TOGGLE_SCRIPTS, EditorApplication.ACTION_TOGGLE_SCRIPTS);
         assertEquals(EditorDrawers.TOGGLE_ASSISTANT, EditorApplication.ACTION_TOGGLE_ASSISTANT);
     }
 
@@ -27,10 +28,11 @@ class EditorDrawerButtonsTest {
     void shouldLightEveryDockedDrawersButtonFromItsOwnOpenState() throws IOException {
         String source = Files.readString(APPLICATION.toPath());
 
-        assertTrue(source.contains("for (EditorDrawers.Drawer drawer : EditorDrawers.tabs())"), "one tab per docked drawer (UI M3b)");
+        assertTrue(source.contains("for (EditorDrawers.Drawer drawer : EditorDrawers.tabs())"), "one tab per top bar drawer (UI M3b)");
         assertTrue(source.contains("for (EditorDrawers.Drawer drawer : EditorDrawers.docked())"), "and a status bar link");
         for (String id : new String[] {"PanelLayout.TOGGLE_OUTLINER -> panelLayout::isOutlinerShown",
             "PanelLayout.TOGGLE_BOTTOM_PANEL -> panelLayout::isAssetLibraryShown", "PanelLayout.TOGGLE_CONSOLE -> panelLayout::isConsoleShown",
+            "EditorDrawers.TOGGLE_SCRIPTS -> () -> selectedCenterTab == CENTER_TAB_GRAPH",
             "EditorDrawers.TOGGLE_ASSISTANT -> () -> isAssistantVisible"}) {
             assertTrue(source.contains("case " + id), "lit from its own state: " + id);
         }

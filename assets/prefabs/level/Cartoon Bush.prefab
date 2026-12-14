@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Cartoon Bush",
+  "rootId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+  "entities": [
+    {
+      "id": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+      "parentId": null,
+      "name": "Cartoon Bush",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+      "parentId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

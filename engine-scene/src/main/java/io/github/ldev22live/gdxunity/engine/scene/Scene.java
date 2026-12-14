@@ -3,6 +3,7 @@ package io.github.ldev22live.gdxunity.engine.scene;
 import com.badlogic.gdx.utils.Disposable;
 import io.github.ldev22live.gdxunity.engine.core.profile.FrameProfiler;
 import io.github.ldev22live.gdxunity.engine.scene.play.EntityLogicComponent;
+import io.github.ldev22live.gdxunity.engine.scene.play.PlayAs;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.ColliderGeometrySource;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.HeightFieldSource;
 import io.github.ldev22live.gdxunity.engine.scene.navigation.NavigationSystem3D;
@@ -36,6 +37,7 @@ public class Scene implements Disposable {
     private boolean active = true;
     private GameMode gameMode;
     private String gameGenre;
+    private PlayAs playAs;
     private PreservedFields preservedFields = PreservedFields.EMPTY;
     private boolean disposed = false;
     private PhysicsSystem3D physics3D;
@@ -250,6 +252,19 @@ public class Scene implements Disposable {
             throw new IllegalArgumentException("A genre id is lower case words joined by hyphens, not '" + gameGenre + "'");
         }
         this.gameGenre = gameGenre;
+    }
+
+    /**
+     * The genre and mode Play tests the scene as (TD-118), or null to play as the scene's own genre and game mode. It never changes
+     * the scene's game mode, so the editor's view stays as the world is built.
+     */
+    public PlayAs getPlayAs() {
+        return playAs;
+    }
+
+    /** Sets what Play tests the scene as (TD-118); null plays as the scene's own genre and game mode. */
+    public void setPlayAs(PlayAs playAs) {
+        this.playAs = playAs;
     }
 
     public boolean isActive() {

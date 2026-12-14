@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Ostrich (model)",
+  "rootId": "04c853d1-e8a3-5ab4-8f4a-22ae1fc16a51",
+  "entities": [
+    {
+      "id": "04c853d1-e8a3-5ab4-8f4a-22ae1fc16a51",
+      "parentId": null,
+      "name": "Ostrich (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "39004072-2b60-5baf-b69b-7c971f97f060",
+      "parentId": "04c853d1-e8a3-5ab4-8f4a-22ae1fc16a51",
+      "name": "Ostrich",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal013-pack/Ostrich.glb",
+            "importScale": 24.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

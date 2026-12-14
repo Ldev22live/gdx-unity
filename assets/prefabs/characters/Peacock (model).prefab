@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Peacock (model)",
+  "rootId": "9a348743-a50f-51d1-b33f-9c0dd4657323",
+  "entities": [
+    {
+      "id": "9a348743-a50f-51d1-b33f-9c0dd4657323",
+      "parentId": null,
+      "name": "Peacock (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "c4cce3b8-f982-572c-b0d7-faf7cf43e44f",
+      "parentId": "9a348743-a50f-51d1-b33f-9c0dd4657323",
+      "name": "Peacock",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/birds-pack/Peacock.glb",
+            "importScale": 16.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

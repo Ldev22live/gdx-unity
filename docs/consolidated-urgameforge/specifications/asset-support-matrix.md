@@ -36,9 +36,12 @@ Nothing else reaches the web.
 | `Isometric/` | 1316 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `Side/` | 322 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `animations/` | 20 | Works | Works | Animator clips |
+| `cartoon-style/` | 61 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `characters/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `characters/` | 9 | Works | Not applicable | varies (see the per-file table) |
 | `characters/` | 4 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `converted/` | 50 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `converted/` | 2 | Works | Not applicable | varies (see the per-file table) |
 | `graphs/` | 1 | Works | Not applicable | editor data: the Examples menu's list |
 | `graphs/` | 20 | Works | Partial | the web node set; physics, navigation and some Java method nodes refused |
 | `kenney_building-kit/` | 158 | No | No | source format, not served; the web loads glTF and GLB |
@@ -53,21 +56,102 @@ Nothing else reaches the web.
 | `models/OBJ format/` | 658 | No | No | source format, not served; the web loads glTF and GLB |
 | `models/landscape/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `models/landscape/` | 29 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
-| `models/thirdparty/` | 11 | Works | Unchecked | varies (see the per-file table) |
+| `models/thirdparty/` | 99 | Works | Unchecked | varies (see the per-file table) |
 | `models/thirdparty/` | 8 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
 | `music/` | 7 | Works | Partial | sampled, sfxr and SoundFont instruments silent |
-| `prefabs/` | 26 | Works | Not applicable | varies (see the per-file table) |
+| `prefabs/` | 852 | Works | Not applicable | varies (see the per-file table) |
 | `samples/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
-| `samples/` | 25 | Works | Partial | varies (see the per-file table) |
+| `samples/` | 26 | Works | Partial | varies (see the per-file table) |
 | `samples/` | 22 | Works | Unchecked | components supported; not marked web in the gallery |
 | `samples/` | 9 | Works | Works | plays (web tests; marked web in the gallery) |
+| `scenes/` | 5 | Works | Not applicable | editor data: scene |
 | `scripts/` | 33 | Works | No | Java scripts run on the desktop only; the web runs hand-ported TypeScript (TD-041) |
 | `sculpts/` | 3 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `sprites/` | 3 | Works | Works | Sprite Animator and Tile Map |
-| `templates/` | 55 | Works | Not applicable | varies (see the per-file table) |
-| `terrains/` | 10 | Works | Works | drawn with paint, holes and water (M3.11) |
+| `templates/` | 56 | Works | Not applicable | varies (see the per-file table) |
+| `terrains/` | 13 | Works | Works | drawn with paint, holes and water (M3.11) |
 | `textures/` | 4 | Works | Works | named by a material (M2.5) |
 | `textures/thirdparty/` | 12 | Works | Works | named by a material (M2.5) |
+| `thirdparty/gobkit/animal-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal006-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal006-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal006-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal007-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal007-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal007-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal008-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal008-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal008-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal009-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal009-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal009-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal010-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal010-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal010-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal011-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal011-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal011-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal012-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal012-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal012-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animal013-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animal013-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animal013-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/animalb-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/animalb-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/animalb-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/birds-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/birds-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/birds-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/dino-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/dino-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/dino-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/farm-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/farm-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/farm-pack/` | 10 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/free-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/free-pack/` | 8 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/human006-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/human006-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/human006-pack/` | 8 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/human010-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/human010-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/human010-pack/` | 8 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/insect001-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/insect001-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/insect001-pack/` | 30 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/gobkit/insect002-pack/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/gobkit/insect002-pack/` | 1 | Works | Unchecked | served beside its model and loaded only through it |
+| `thirdparty/gobkit/insect002-pack/` | 30 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/kaykit/adventurers-animated/` | 6 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/kaykit/adventurers/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/adventurers/` | 47 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/adventurers/` | 67 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/character-animations/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/character-animations/` | 17 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/city-builder-bits/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/city-builder-bits/` | 6 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/city-builder-bits/` | 83 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/dungeon-pack/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/dungeon-pack/` | 22 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/dungeon-pack/` | 423 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/forest-nature-pack/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/forest-nature-pack/` | 6 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/forest-nature-pack/` | 211 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/medieval-hexagon-pack/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/medieval-hexagon-pack/` | 45 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/medieval-hexagon-pack/` | 455 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/platformer-pack/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/platformer-pack/` | 21 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/platformer-pack/` | 745 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/prototype-bits/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/prototype-bits/` | 6 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `thirdparty/kaykit/prototype-bits/` | 145 | Works | Unchecked | varies (see the per-file table) |
+| `thirdparty/kaykit/skeletons-animated/` | 4 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
+| `thirdparty/kaykit/skeletons/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
+| `thirdparty/kaykit/skeletons/` | 44 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `thirdparty/kenney/building-kit/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `thirdparty/kenney/building-kit/` | 82 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
 | `thirdparty/kenney/building-kit/` | 83 | Works | Unchecked | varies (see the per-file table) |

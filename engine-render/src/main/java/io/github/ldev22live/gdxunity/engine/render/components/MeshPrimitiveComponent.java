@@ -26,6 +26,8 @@ public class MeshPrimitiveComponent extends BaseComponent {
     private final Vector3 size = new Vector3();
     private final Color color = new Color();
     private String materialPath = "";
+    private boolean castShadows = true;
+    private boolean receiveShadows = true;
 
     public MeshPrimitiveComponent() {
         this(Shape.BOX);
@@ -92,5 +94,23 @@ public class MeshPrimitiveComponent extends BaseComponent {
     /** Extent in world units before entity scale; a plane has no thickness along Y. */
     public Vector3 getExtent() {
         return shape == Shape.PLANE ? new Vector3(size.x, 0f, size.z) : new Vector3(size);
+    }
+
+    /** Whether this primitive casts shadows into the directional shadow map (V04). Default true. */
+    public boolean isCastShadows() {
+        return castShadows;
+    }
+
+    public void setCastShadows(boolean castShadows) {
+        this.castShadows = castShadows;
+    }
+
+    /** Whether this primitive receives directional shadows (V04). Default true. */
+    public boolean isReceiveShadows() {
+        return receiveShadows;
+    }
+
+    public void setReceiveShadows(boolean receiveShadows) {
+        this.receiveShadows = receiveShadows;
     }
 }

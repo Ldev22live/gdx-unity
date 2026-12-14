@@ -25,7 +25,7 @@
     {
       "id": "house-slice-3d",
       "slice": "3D",
-      "samples": ["action-rpg-valley-3d.json"],
+      "samples": ["action-rpg-valley-3d.json", "reference-valley-64-3d.json"],
       "replacement": "An editable house from the Kenney Building Kit (candidate 1) or a project-owned primitive house, with the Poly Haven Rollershutter Door (candidate 2) as the CC0 .blend conversion fixture",
       "sources": "Kenney Building Kit, https://kenney.nl/assets/building-kit, CC0 1.0 (recorded); Poly Haven Rollershutter Door, https://polyhaven.com, CC0 1.0 (recorded)",
       "visual": "a modular low-poly house in the valley; walls and roof reshaped in 3D Modeling once R7a exists",

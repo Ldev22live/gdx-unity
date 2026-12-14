@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Frigatebird (model)",
+  "rootId": "c524245f-8293-5a8c-bcec-2a163d852acd",
+  "entities": [
+    {
+      "id": "c524245f-8293-5a8c-bcec-2a163d852acd",
+      "parentId": null,
+      "name": "Frigatebird (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "626f23eb-a9e1-5991-a530-a3cb3498192d",
+      "parentId": "c524245f-8293-5a8c-bcec-2a163d852acd",
+      "name": "Frigatebird",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal013-pack/Frigatebird.glb",
+            "importScale": 24.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

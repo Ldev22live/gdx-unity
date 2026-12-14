@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Eyed Click Beetle (model)",
+  "rootId": "7db13203-ee5a-5e1a-9b6f-c2c2e3bb50cf",
+  "entities": [
+    {
+      "id": "7db13203-ee5a-5e1a-9b6f-c2c2e3bb50cf",
+      "parentId": null,
+      "name": "Eyed Click Beetle (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "157aa202-72ff-5087-82f1-c52d25bc3e02",
+      "parentId": "7db13203-ee5a-5e1a-9b6f-c2c2e3bb50cf",
+      "name": "Eyed Click Beetle",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/insect002-pack/EyedClickBeetle.glb",
+            "importScale": 10.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

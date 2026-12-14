@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Atlas Beetle (model)",
+  "rootId": "818f7f01-108e-553c-821a-b172df6b72a5",
+  "entities": [
+    {
+      "id": "818f7f01-108e-553c-821a-b172df6b72a5",
+      "parentId": null,
+      "name": "Atlas Beetle (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "f0a5f435-d449-5b1d-aaf9-dd8add70528d",
+      "parentId": "818f7f01-108e-553c-821a-b172df6b72a5",
+      "name": "Atlas Beetle",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/insect002-pack/AtlasBeetle.glb",
+            "importScale": 12.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ import io.github.ldev22live.gdxunity.engine.render.components.serialization.Terr
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.MeshPrimitiveComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.DynamicMeshComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.ModelComponentSerializer;
+import io.github.ldev22live.gdxunity.engine.render.components.serialization.ParallaxLayerComponentSerializer;
+import io.github.ldev22live.gdxunity.engine.render.components.serialization.CharacterAnimationComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.ShapeRendererComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.SpriteRendererComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.TextComponentSerializer;
@@ -16,10 +18,12 @@ import io.github.ldev22live.gdxunity.engine.scene.audio.EngineSoundComponentSeri
 import io.github.ldev22live.gdxunity.engine.scene.audio.MusicSourceComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.serialization.DirectionalLightComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.serialization.PointLightComponentSerializer;
+import io.github.ldev22live.gdxunity.engine.scene.lighting.serialization.SpotLightComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.environment.serialization.AtmosphereComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.environment.serialization.PostProcessVolumeComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.navigation.serialization.NavigationSerializers;
 import io.github.ldev22live.gdxunity.engine.scene.environment.serialization.WaterBodyComponentSerializer;
+import io.github.ldev22live.gdxunity.engine.scene.environment.serialization.WaterfallComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.serialization.SkyLightComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.serialization.ToneMappingComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.physics.serialization.BoxCollider2DComponentSerializer;
@@ -31,6 +35,7 @@ import io.github.ldev22live.gdxunity.engine.scene.physics3d.serialization.Convex
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.serialization.MeshCollider3DComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.serialization.TerrainCollider3DComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.play.serialization.PlayerComponentSerializer;
+import io.github.ldev22live.gdxunity.engine.scene.play.serialization.NpcBehaviourComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.play.serialization.SpawnPointComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.scenario.OwnerComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.serialization.CharacterController3DComponentSerializer;
@@ -67,6 +72,8 @@ public final class GameComponentSerializers {
         registry.register(new SpriteRendererComponentSerializer());
         registry.register(new io.github.ldev22live.gdxunity.engine.render.components.serialization.SpriteAnimatorComponentSerializer());
         registry.register(new io.github.ldev22live.gdxunity.engine.render.components.serialization.TilemapComponentSerializer());
+        registry.register(new ParallaxLayerComponentSerializer());
+        registry.register(new CharacterAnimationComponentSerializer());
         registry.register(new EntityScriptBindingComponentSerializer());
         registry.register(new RigidBody2DComponentSerializer());
         registry.register(new BoxCollider2DComponentSerializer());
@@ -74,10 +81,12 @@ public final class GameComponentSerializers {
         registry.register(new MeshPrimitiveComponentSerializer());
         registry.register(new DirectionalLightComponentSerializer());
         registry.register(new PointLightComponentSerializer());
+        registry.register(new SpotLightComponentSerializer());
         registry.register(new SkyLightComponentSerializer());
-        // Sky, fog, weather and water bodies (roadmap M3.9, TD-090)
+        // Sky, fog, weather, water bodies and bounded waterfalls (roadmap M3.9 TD-090; V05 TD-113)
         registry.register(new AtmosphereComponentSerializer());
         registry.register(new WaterBodyComponentSerializer());
+        registry.register(new WaterfallComponentSerializer());
         // Bloom, colour grading, ambient occlusion and depth of field (roadmap M6.2, TD-091)
         registry.register(new PostProcessVolumeComponentSerializer());
         // Walkable areas and agents that find their way round obstacles (roadmap M6.4, TD-092)
@@ -92,6 +101,7 @@ public final class GameComponentSerializers {
         registry.register(new TerrainCollider3DComponentSerializer());
         registry.register(new PlayerComponentSerializer());
         registry.register(new SpawnPointComponentSerializer());
+        registry.register(new NpcBehaviourComponentSerializer());
         registry.register(new OwnerComponentSerializer());
         registry.register(new CharacterController3DComponentSerializer());
         registry.register(new Joint3DComponentSerializer());

@@ -7,6 +7,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Matrix4;
 import io.github.ldev22live.gdxunity.engine.core.EngineRenderer;
+import com.badlogic.gdx.utils.Disposable;
+import io.github.ldev22live.gdxunity.engine.core.resource.ResourceDisposalException;
+import io.github.ldev22live.gdxunity.engine.core.resource.ResourceManager;
 import io.github.ldev22live.gdxunity.engine.render.camera.Camera;
 import io.github.ldev22live.gdxunity.engine.render.camera.OrthographicCamera2D;
 import io.github.ldev22live.gdxunity.engine.scene.Component;
@@ -30,6 +33,7 @@ public class SceneRenderer2D implements EngineRenderer {
 
     private ShapeRenderer shapeRenderer;
     private SpriteBatch spriteBatch;
+    private final ResourceManager ownedResources = new ResourceManager();
     private boolean depthComposite = true;
     /** Moves a renderable to its entity's Z while drawing with depth (scratch matrix, no allocation per frame). */
     private final Matrix4 zShift = new Matrix4();
@@ -69,8 +73,19 @@ public class SceneRenderer2D implements EngineRenderer {
         }
 
         this.shapeRenderer = createShapeRenderer();
+        if (this.shapeRenderer != null) {
+            registerOwnedResource(this.shapeRenderer);
+        }
         this.spriteBatch = createSpriteBatch();
+        if (this.spriteBatch != null) {
+            registerOwnedResource(this.spriteBatch);
+        }
         this.initialized = true;
+    }
+
+    /** Registers an owned {@link Disposable} so {@link #dispose()} releases all resources under TD-008. */
+    void registerOwnedResource(Disposable resource) {
+        ownedResources.register(Objects.requireNonNull(resource, "resource cannot be null"));
     }
 
     protected ShapeRenderer createShapeRenderer() {
@@ -275,6 +290,11 @@ public class SceneRenderer2D implements EngineRenderer {
         }
     }
 
+    /**
+     * Disposes all GPU resources owned by this renderer in LIFO order. Every resource is attempted even if an
+     * earlier disposal fails; any failures are thrown together as a {@link ResourceDisposalException} (TD-008).
+     * Idempotent.
+     */
     @Override
     public void dispose() {
         if (disposed) {
@@ -282,26 +302,9 @@ public class SceneRenderer2D implements EngineRenderer {
         }
         disposed = true;
         initialized = false;
-
-        if (shapeRenderer != null) {
-            try {
-                shapeRenderer.dispose();
-            } catch (Throwable t) {
-                // Ignore disposal errors on shutdown
-            } finally {
-                shapeRenderer = null;
-            }
-        }
-
-        if (spriteBatch != null) {
-            try {
-                spriteBatch.dispose();
-            } catch (Throwable t) {
-                // Ignore disposal errors on shutdown
-            } finally {
-                spriteBatch = null;
-            }
-        }
+        shapeRenderer = null;
+        spriteBatch = null;
+        ownedResources.dispose();
     }
 
     public Camera getCamera() {

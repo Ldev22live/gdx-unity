@@ -60,6 +60,20 @@ export function checkPath(path: string): void {
   }
 }
 
+/**
+ * TD-116 G10, as the desktop's `ProjectManifest`: project paths must be unique ignoring case, so a project saved in a browser or on a
+ * server cannot hold two paths that are one file in a Windows working copy. A repeated path is refused too.
+ */
+function uniqueIgnoringCase(what: string, paths: readonly string[]): void {
+  const seen = new Map<string, string>();
+  for (const path of paths) {
+    const key = path.toLowerCase();
+    const earlier = seen.get(key);
+    if (earlier !== undefined) fail(`${what} paths must be unique ignoring case: '${earlier}' and '${path}'`);
+    seen.set(key, path);
+  }
+}
+
 function fail(message: string): never {
   throw new ContractError(`project-manifest.json: ${message}`);
 }
@@ -114,6 +128,8 @@ export function parseManifest(json: string): ProjectManifest {
     if (typeof a["licence"] === "string") entry.licence = a["licence"];
     return entry;
   });
+  uniqueIgnoringCase("scene", scenes.map((s) => s.path));
+  uniqueIgnoringCase("asset", assets.map((a) => a.path));
   const capabilities = root["capabilities"] as Record<string, unknown> | undefined;
   if (!capabilities) fail("missing 'capabilities'");
   const required = strings(capabilities["required"], "capabilities.required");
@@ -254,6 +270,16 @@ export function describeUnsupported(unsupported: ReadonlyMap<string, number>): s
   if (unsupported.size === 0) return "";
   const list = [...unsupported].map(([type, n]) => (n > 1 ? `${type} x${n}` : type)).join(", ");
   return `Not shown on the web: ${list}. Their data is kept unchanged when you save; edit them in urGameForge Desktop.`;
+}
+
+/**
+ * The editor's status note for Java or Kotlin scripts the scene binds that have no web version (WEB-001): they stay bound in the file,
+ * but their game logic runs only in urGameForge Desktop.
+ */
+export function describeMissingScripts(missing: readonly string[]): string {
+  if (missing.length === 0) return "";
+  const names = missing.map((name) => name.slice(name.lastIndexOf(".") + 1));
+  return `Scripts that run on the desktop only: ${names.join(", ")}. Their logic does not run in web Play; edit and play them in urGameForge Desktop.`;
 }
 
 /**

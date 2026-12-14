@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Tower A (Green)",
+  "rootId": "251f7a98-bf15-54c5-9b77-59d9c2f2e706",
+  "entities": [
+    {
+      "id": "251f7a98-bf15-54c5-9b77-59d9c2f2e706",
+      "parentId": null,
+      "name": "Medieval Tower A (Green)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "8c5e3b63-325c-5746-8709-a889963e9488",
+      "parentId": "251f7a98-bf15-54c5-9b77-59d9c2f2e706",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_tower_A_green.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 397.3,
+            "sizeY": 876.7,
+            "sizeZ": 461.4,
+            "offsetX": -0.0,
+            "offsetY": 438.3,
+            "offsetZ": 1.3,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

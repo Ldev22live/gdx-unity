@@ -4,6 +4,7 @@ import {
   Camera,
   Color3,
   Color4,
+  Constants,
   DirectionalLight,
   HemisphericLight,
   ImageProcessingConfiguration,
@@ -11,8 +12,10 @@ import {
   MeshBuilder,
   PointLight,
   Quaternion,
+  RawTexture,
   Scene,
   ShadowGenerator,
+  SpotLight,
   StandardMaterial,
   TransformNode,
   UniversalCamera,
@@ -25,6 +28,13 @@ import { bool, num, str, type ColorData, type ComponentData, type SceneFile } fr
 import { decodeMesh, type SculptMesh } from "../sculpt/SculptMesh";
 import { parseTilemap, type TileMapData } from "../sprites/sprite";
 import { SpriteBinding } from "./SpriteBinding";
+import { createWaterfallSpray } from "./waterfallParticles";
+import { createCurtainNoiseTexture, CURTAIN_SPEED_PER_FLOW, curtainFoamIntensity, WaterfallCurtainPlugin } from "./waterfallCurtain";
+import {
+  addSunDisc, applyAtmosphere, atmosphereLook, type AtmosphereLook, RIPPLE_TEXTURE_SIZE, RIPPLE_TILES_PER_UNIT, rippleNormalPixels, rippleOffset,
+  RIPPLE_OCTAVE1_WEIGHT, rippleOctave2Strength, rippleOffset2, WaterRippleOctavePlugin,
+  reflectionStrength, rippleStrength, sunLook, WaterReflectionPlugin, waterReflectionTint, waterfallNotDrawn, waterNotDrawn,
+} from "./environmentLook";
 
 /** Component types this player draws or simulates. Anything else in a scene file is reported, not silently dropped. */
 export const SUPPORTED_COMPONENTS: ReadonlySet<string> = new Set([
@@ -36,6 +46,7 @@ export const SUPPORTED_COMPONENTS: ReadonlySet<string> = new Set([
   "CameraComponent",
   "DirectionalLightComponent",
   "PointLightComponent",
+  "SpotLightComponent",
   // 3D physics (TD-059, step 1): bodies and box, sphere and capsule colliders; hull and mesh colliders, joints (TD-064 step 2), characters and camera rigs (step 3) follow
   "RigidBody3DComponent",
   "BoxCollider3DComponent",
@@ -51,6 +62,11 @@ export const SUPPORTED_COMPONENTS: ReadonlySet<string> = new Set([
   "CameraRigComponent",
   "SkyLightComponent",
   "ToneMappingComponent",
+  // V08 (TD-113): the sky gradient and distance fog; weather, height fog and time of day are reported as not drawn
+  "AtmosphereComponent",
+  // V05 graceful translucent fallback (TD-113): renders tinted bounds without shoreline/foam shader; full visual parity in V08
+  "WaterBodyComponent",
+  "WaterfallComponent",
   "RigidBody2DComponent",
   "BoxCollider2DComponent",
   "EntityScriptBindingComponent",
@@ -70,7 +86,14 @@ export const SUPPORTED_COMPONENTS: ReadonlySet<string> = new Set([
   "PrefabInstance",
   // Which scenario player owns the entity (TD-106): data for the scenario rules (roadmap A04, A05), nothing to draw; kept as written
   "OwnerComponent",
+  // Played by the ScenePlayer: a placed character's NPC behaviour (TD-117), nothing to draw
+  "NpcBehaviourComponent",
 ]);
+
+/** Counts one more component feature the web does not draw (its data is kept unchanged, TD-106). */
+function countNotDrawn(counts: Map<string, number>, key: string): void {
+  counts.set(key, (counts.get(key) ?? 0) + 1);
+}
 
 /** Distance an orthographic game camera is pulled back along its view axis, so the z = 0 plane is in front of it. */
 export const ORTHO_BACK_OFF = 1000;
@@ -79,6 +102,9 @@ const SHAPE_LAYER_STEP = 0.01;
 /** Gap in draw order between entities' sprites and tile layers, which are transparent and so sorted by alphaIndex; it leaves room for a tile map's layers. */
 export const ALPHA_INDEX_STEP = 100;
 const SHADOW_MAP_SIZE = 2048;
+/** Water surfaces get this many cells per side, so the shoreline tint (V08) has vertices along the shore. */
+export const WATER_SUBDIVISIONS = 64;
+
 /** Shadow depth bias and normal bias; scenes are hundreds of units wide, so the defaults for small scenes show acne. */
 const SHADOW_BIAS = 0.001;
 const SHADOW_NORMAL_BIAS = 0.02;
@@ -178,6 +204,21 @@ export interface PendingTerrain {
   path: string;
 }
 
+/** Animated graceful web fallback binding for V05 WaterBodyComponent and WaterfallComponent (TD-113). */
+export interface WaterAnimationBinding {
+  kind: "water" | "waterfall";
+  entity: GameEntity;
+  mesh: Mesh;
+  material: StandardMaterial;
+  flowSpeed: number;
+  waveHeight: number;
+  waveSpeed: number;
+  /** Advances lightweight fallback surface/curtain animation for the given elapsed seconds. */
+  update(elapsedSeconds: number): void;
+  /** The component data the sky reflection reads (V08-002). */
+  reflectionData: Record<string, unknown>;
+}
+
 export interface BuiltScene {
   scene: Scene;
   game: GameScene;
@@ -209,8 +250,15 @@ export interface BuiltScene {
   shadowGenerators: ShadowGenerator[];
   /** The scene's Sprite Animators; the player advances them while the game runs. */
   sprites: SpriteBinding[];
+  /** Graceful animated fallbacks for V05 WaterBodyComponent and WaterfallComponent (TD-113). */
+  waterAnimations: WaterAnimationBinding[];
   /** Component types in the file that the player does not support, with how many components have each. */
   unsupported: Map<string, number>;
+  /**
+   * Features of water and waterfalls the web draws only in part (WEB-001), as "WaterBodyComponent ripples" with counts; the
+   * components themselves are drawn, and their data is kept unchanged.
+   */
+  notDrawn: Map<string, number>;
 }
 
 /** Builds a Babylon scene and the entity tree from a scene file. Needs an engine, but not a canvas (tests use NullEngine). */
@@ -241,7 +289,7 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
     entity.node.parent = parent.node;
   }
 
-  const builtMeshes: Mesh[] = [];
+  const builtMeshes: { mesh: Mesh; castShadows: boolean; receiveShadows: boolean }[] = [];
   const texts: TextItem[] = [];
   const sculpts = new Map<string, SculptBinding>();
   const pendingModels: PendingModel[] = [];
@@ -250,11 +298,17 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
   const pendingTerrains: PendingTerrain[] = [];
   const pendingMaterials: PendingMaterial[] = [];
   const sprites: SpriteBinding[] = [];
+  const waterAnimations: WaterAnimationBinding[] = [];
   const unsupported = new Map<string, number>();
-  const shadowLights: DirectionalLight[] = [];
+  const notDrawn = new Map<string, number>();
+  let sunLight: DirectionalLight | null = null;
+  let skyLightIntensity: number | undefined;
+  let sunCasts = false;
+  const shadowLights: { light: DirectionalLight; mapSize: number; bias: number; normalBias: number; soft: boolean }[] = [];
   let gameCamera: GameCamera | null = null;
   let hasLight = false;
   let skyColor: Color3 | null = null;
+  let atmosphere: AtmosphereLook | null = null;
 
   for (const [index, entity] of entities.entries()) {
     for (const component of entity.components) {
@@ -266,7 +320,11 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
       switch (component.type) {
         case "MeshPrimitiveComponent": {
           const mesh = createPrimitive(scene, entity, component);
-          builtMeshes.push(mesh);
+          builtMeshes.push({
+            mesh,
+            castShadows: bool(component.data, "castShadows", true),
+            receiveShadows: bool(component.data, "receiveShadows", true),
+          });
           // A material file (TD-081) replaces the colour once it has loaded (roadmap M2.5)
           const materialPath = str(component.data, "materialPath", "");
           if (materialPath !== "") {
@@ -277,7 +335,7 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
         case "SculptMeshComponent": {
           const binding = createSculpt(scene, entity, component);
           sculpts.set(entity.id, binding);
-          builtMeshes.push(binding.mesh);
+          builtMeshes.push({ mesh: binding.mesh, castShadows: true, receiveShadows: true });
           break;
         }
         case "ModelComponent": {
@@ -319,19 +377,52 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
         case "DirectionalLightComponent": {
           const light = createDirectionalLight(scene, entity, component);
           hasLight = true;
-          if (bool(component.data, "castShadows", false)) shadowLights.push(light);
+          // The sky's sun follows the shadow-casting light, or else the first one (as the desktop's SceneRenderer3D)
+          if (sunLight === null || (!sunCasts && bool(component.data, "castShadows", false))) {
+            sunLight = light;
+            sunCasts = bool(component.data, "castShadows", false);
+          }
+          if (bool(component.data, "castShadows", false)) {
+            const rawRes = num(component.data, "shadowMapResolution", 0);
+            shadowLights.push({
+              light,
+              mapSize: rawRes > 0 ? rawRes : SHADOW_MAP_SIZE,
+              bias: num(component.data, "shadowBias", SHADOW_BIAS),
+              normalBias: num(component.data, "shadowNormalBias", SHADOW_NORMAL_BIAS),
+              soft: bool(component.data, "softShadows", true),
+            });
+          }
           break;
         }
         case "PointLightComponent":
           createPointLight(scene, entity, component);
           hasLight = true;
           break;
+        case "SpotLightComponent":
+          createSpotLight(scene, entity, component);
+          hasLight = true;
+          break;
         case "SkyLightComponent":
           skyColor = createSkyLight(scene, entity, component);
+          skyLightIntensity ??= num(component.data, "intensity", 1);
           hasLight = true;
           break;
         case "ToneMappingComponent":
           applyToneMapping(scene, component);
+          break;
+        case "AtmosphereComponent": {
+          if (atmosphere) break; // the desktop draws one atmosphere: the first
+          atmosphere = atmosphereLook(component.data);
+          for (const feature of atmosphere.notDrawn) countNotDrawn(unsupported, `AtmosphereComponent ${feature}`);
+          break;
+        }
+        case "WaterBodyComponent":
+          waterAnimations.push(createWaterFallback(scene, entity, component));
+          for (const feature of waterNotDrawn(component.data)) countNotDrawn(notDrawn, `WaterBodyComponent ${feature}`);
+          break;
+        case "WaterfallComponent":
+          waterAnimations.push(createWaterfallFallback(scene, entity, component));
+          for (const feature of waterfallNotDrawn(component.data)) countNotDrawn(notDrawn, `WaterfallComponent ${feature}`);
           break;
         default:
           break; // physics and scripts are started by the player, not drawn
@@ -339,7 +430,7 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
     }
   }
 
-  if (!hasLight && builtMeshes.length > 0) {
+  if (!hasLight && (builtMeshes.length > 0 || waterAnimations.length > 0)) {
     // A 3D scene with no light of its own would render black; light it the way an editor viewport does
     new HemisphericLight("viewer light", new Vector3(0.3, 1, 0.2), scene).intensity = 1;
   }
@@ -347,21 +438,38 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
     const sky: Color3 = skyColor;
     scene.clearColor = new Color4(sky.r, sky.g, sky.b, 1);
   }
+  // The atmosphere's sky replaces the sky light's flat background colour
+  // V08-002: every water surface reflects the sky the way the desktop's water shader does
+  const reflectionTint = waterReflectionTint(atmosphere,
+    skyColor ? { color: skyColor, intensity: skyLightIntensity ?? 1 } : null);
+  for (const water of waterAnimations) {
+    if (water.kind !== "water") continue;
+    const strength = reflectionStrength(water.reflectionData);
+    if (strength > 0 && !scene.getEngine().isWebGPU) new WaterReflectionPlugin(water.material).configure(reflectionTint, strength);
+  }
+  if (atmosphere) {
+    applyAtmosphere(scene, atmosphere);
+    if (sunLight !== null) {
+      const sun = sunLook(sunLight.direction, sunLight.diffuse, sunLight.intensity * atmosphere.sunlight);
+      if (sun) addSunDisc(scene, sun);
+    }
+  }
   const generators: ShadowGenerator[] = [];
-  for (const light of shadowLights) {
-    const generator = new ShadowGenerator(SHADOW_MAP_SIZE, light);
+  for (const shadow of shadowLights) {
+    const generator = new ShadowGenerator(shadow.mapSize, shadow.light);
     generators.push(generator);
-    generator.usePercentageCloserFiltering = true;
-    generator.bias = SHADOW_BIAS;
-    generator.normalBias = SHADOW_NORMAL_BIAS;
-    for (const mesh of builtMeshes) {
-      generator.addShadowCaster(mesh);
-      mesh.receiveShadows = true;
+    generator.usePercentageCloserFiltering = shadow.soft;
+    generator.bias = shadow.bias;
+    generator.normalBias = shadow.normalBias;
+    for (const entry of builtMeshes) {
+      if (entry.castShadows) generator.addShadowCaster(entry.mesh);
+      entry.mesh.receiveShadows = entry.receiveShadows;
     }
   }
 
   game.attachFactory(createEntityFactory(scene, generators));
-  const viewerCamera = createViewerCamera(scene, builtMeshes);
+  const frameMeshes = [...builtMeshes.map((entry) => entry.mesh), ...waterAnimations.map((entry) => entry.mesh)];
+  const viewerCamera = createViewerCamera(scene, frameMeshes);
   const own: GameCamera | null = gameCamera;
   scene.activeCamera = own ? own.camera : viewerCamera;
   return {
@@ -382,7 +490,9 @@ export function buildScene(engine: AbstractEngine, file: SceneFile): BuiltScene 
     terrainFailures: [],
     shadowGenerators: generators,
     sprites,
+    waterAnimations,
     unsupported,
+    notDrawn,
   };
 }
 
@@ -466,6 +576,184 @@ export function updateSculptMesh(binding: SculptBinding): void {
   binding.mesh.updateVerticesData(VertexBuffer.PositionKind, binding.data.positions);
   binding.mesh.updateVerticesData(VertexBuffer.NormalKind, binding.data.normals);
   binding.mesh.refreshBoundingInfo();
+}
+
+/**
+ * Graceful translucent web fallback for WaterBodyComponent (V05-009, TD-113).
+ * Renders a double-sided tinted water surface with lightweight supported wave/flow animation while preserving all
+ * desktop fields on component.data; full shoreline/shader parity is scheduled for V08.
+ */
+function createWaterFallback(scene: Scene, entity: GameEntity, component: ComponentData): WaterAnimationBinding {
+  const d = component.data;
+  const width = num(d, "width", 4000);
+  const length = num(d, "length", 4000);
+  // Enough vertices for the shoreline tint (V08) to follow the shore once the terrain under it has loaded
+  const mesh = MeshBuilder.CreateGround(`${entity.name} water`, { width, height: length, subdivisions: WATER_SUBDIVISIONS }, scene);
+  const material = new StandardMaterial(`${entity.name} water material`, scene);
+  const deepR = num(d, "colorR", 0.12);
+  const deepG = num(d, "colorG", 0.38);
+  const deepB = num(d, "colorB", 0.46);
+  const shallowR = num(d, "shallowR", deepR);
+  const shallowG = num(d, "shallowG", deepG);
+  const shallowB = num(d, "shallowB", deepB);
+  const diffuse = new Color3(deepR * 0.7 + shallowR * 0.3, deepG * 0.7 + shallowG * 0.3, deepB * 0.7 + shallowB * 0.3);
+  material.diffuseColor = diffuse;
+  const roughness = num(d, "roughness", 0.12);
+  material.specularColor = new Color3(0.55 * (1 - roughness * 0.6), 0.60 * (1 - roughness * 0.6), 0.65 * (1 - roughness * 0.6));
+  const baseEmissive = new Color3(diffuse.r * 0.18, diffuse.g * 0.22, diffuse.b * 0.24);
+  material.emissiveColor = baseEmissive.clone();
+  material.alpha = num(d, "opacity", 0.7);
+  material.backFaceCulling = false;
+  material.needDepthPrePass = false;
+  mesh.material = material;
+  mesh.parent = entity.node;
+  const waveHeight = num(d, "waveHeight", 4);
+  const waveSpeed = num(d, "waveSpeed", 60);
+  const flowSpeed = num(d, "flowSpeed", 24);
+  const flowDirectionX = num(d, "flowDirectionX", 1);
+  const flowDirectionZ = num(d, "flowDirectionZ", 0);
+  // V08-002: the desktop's ripple normals (first octave), tiled in world units and carried along the flow; on WebGL also its
+  // second octave (the desktop's default MEDIUM quality draws two), with the first lowered to the desktop's mix share
+  const ripples = rippleStrength(d);
+  let rippleTexture: RawTexture | null = null;
+  let octave2: WaterRippleOctavePlugin | null = null;
+  if (ripples > 0) {
+    rippleTexture = RawTexture.CreateRGBATexture(rippleNormalPixels(), RIPPLE_TEXTURE_SIZE, RIPPLE_TEXTURE_SIZE, scene, true, false,
+      Constants.TEXTURE_TRILINEAR_SAMPLINGMODE);
+    rippleTexture.name = `${entity.name} ripples`;
+    rippleTexture.wrapU = Constants.TEXTURE_WRAP_ADDRESSMODE;
+    rippleTexture.wrapV = Constants.TEXTURE_WRAP_ADDRESSMODE;
+    rippleTexture.uScale = width * RIPPLE_TILES_PER_UNIT;
+    rippleTexture.vScale = length * RIPPLE_TILES_PER_UNIT;
+    material.bumpTexture = rippleTexture;
+    if (!scene.getEngine().isWebGPU) {
+      octave2 = new WaterRippleOctavePlugin(material);
+      octave2.configure(rippleOctave2Strength(ripples));
+    }
+    rippleTexture.level = octave2 ? ripples * RIPPLE_OCTAVE1_WEIGHT : ripples;
+  }
+  mesh.metadata = {
+    entityId: entity.id,
+    waterFallback: true,
+    presetId: str(d, "presetId", ""),
+    width,
+    length,
+    waveHeight,
+    waveSpeed,
+    flowSpeed,
+    flowDirectionX,
+    flowDirectionZ,
+  };
+  entity.meshes.push(mesh);
+  return {
+    kind: "water",
+    reflectionData: d,
+    entity,
+    mesh,
+    material,
+    flowSpeed,
+    waveHeight,
+    waveSpeed,
+    update(elapsedSeconds: number) {
+      if (rippleTexture) {
+        const offset = rippleOffset(elapsedSeconds, flowDirectionX, flowDirectionZ, flowSpeed);
+        rippleTexture.uOffset = offset.u;
+        rippleTexture.vOffset = offset.v;
+      }
+      if (octave2) {
+        const offset2 = rippleOffset2(elapsedSeconds, flowDirectionX, flowDirectionZ, flowSpeed);
+        octave2.setOffset(offset2.u, offset2.v);
+      }
+      if (waveHeight > 0 && waveSpeed > 0) {
+        const rate = Math.max(0.4, Math.min(4.0, waveSpeed * 0.025));
+        mesh.position.y = Math.sin(elapsedSeconds * rate) * Math.min(waveHeight * 0.25, 4.0);
+      }
+      if (flowSpeed > 0 || waveSpeed > 0) {
+        const pulse = 0.88 + 0.12 * Math.sin(elapsedSeconds * Math.max(0.8, (flowSpeed + waveSpeed) * 0.015));
+        material.emissiveColor.set(baseEmissive.r * pulse, baseEmissive.g * pulse, baseEmissive.b * pulse);
+      }
+    },
+  };
+}
+
+/**
+ * Graceful translucent visual-only web fallback for WaterfallComponent (V05-009, TD-113).
+ * Renders a tinted vertical falling ribbon plus optional base splash disc preserving all desktop metadata;
+ * full particle/foam shader parity is scheduled for V08.
+ */
+function createWaterfallFallback(scene: Scene, entity: GameEntity, component: ComponentData): WaterAnimationBinding {
+  const d = component.data;
+  const width = num(d, "width", 180);
+  const height = num(d, "height", 420);
+  const flowDirectionX = num(d, "flowDirectionX", 0);
+  const flowDirectionZ = num(d, "flowDirectionZ", 1);
+  const flowSpeed = num(d, "flowSpeed", 260);
+  const splashIntensity = num(d, "splashIntensity", 0.8);
+  const mesh = MeshBuilder.CreatePlane(`${entity.name} waterfall`, { width, height, sideOrientation: Mesh.DOUBLESIDE }, scene);
+  const material = new StandardMaterial(`${entity.name} waterfall material`, scene);
+  material.diffuseColor = new Color3(num(d, "colorR", 0.62), num(d, "colorG", 0.84), num(d, "colorB", 0.94));
+  const baseEmissive = new Color3(0.18, 0.25, 0.30);
+  material.emissiveColor = baseEmissive.clone();
+  material.alpha = num(d, "opacity", 0.82);
+  material.backFaceCulling = false;
+  // V08-002: the desktop curtain's falling foam, lip and base foam and soft edges (WebGL; WebGPU keeps the plain curtain)
+  const foamIntensity = curtainFoamIntensity(d);
+  let curtain: WaterfallCurtainPlugin | null = null;
+  if (foamIntensity > 0 && !scene.getEngine().isWebGPU) {
+    curtain = new WaterfallCurtainPlugin(material);
+    curtain.configure(width, height, flowSpeed * CURTAIN_SPEED_PER_FLOW, foamIntensity,
+      createCurtainNoiseTexture(scene, `${entity.name} curtain noise`));
+  }
+  mesh.material = material;
+  mesh.parent = entity.node;
+  mesh.position.set(0, height * 0.5, 0);
+  if (Math.hypot(flowDirectionX, flowDirectionZ) > 1e-5) {
+    mesh.rotation.y = Math.atan2(flowDirectionX, flowDirectionZ);
+  }
+  mesh.metadata = {
+    entityId: entity.id,
+    waterfallFallback: true,
+    width,
+    height,
+    flowDirectionX,
+    flowDirectionZ,
+    flowSpeed,
+  };
+  entity.meshes.push(mesh);
+  // V08-002: the desktop's mist and splash spray (not an entity mesh: not picked, framed or used for physics)
+  const spray = createWaterfallSpray(scene, entity.name, entity.node, d);
+  if (splashIntensity > 0.001) {
+    const splash = MeshBuilder.CreateDisc(`${entity.name} splash`, { radius: Math.max(width * 0.45, 30), tessellation: 16 }, scene);
+    const splashMat = new StandardMaterial(`${entity.name} splash material`, scene);
+    splashMat.diffuseColor = new Color3(0.86, 0.93, 0.97);
+    splashMat.emissiveColor = new Color3(0.22, 0.26, 0.28);
+    splashMat.alpha = Math.min(0.75, 0.35 * splashIntensity);
+    splashMat.backFaceCulling = false;
+    splash.material = splashMat;
+    splash.parent = entity.node;
+    splash.rotation.x = Math.PI / 2;
+    splash.position.set(0, 4, 0);
+    splash.metadata = { entityId: entity.id, waterfallSplashFallback: true };
+    entity.meshes.push(splash);
+  }
+  return {
+    kind: "waterfall",
+    reflectionData: d,
+    entity,
+    mesh,
+    material,
+    flowSpeed,
+    waveHeight: 0,
+    waveSpeed: 0,
+    update(elapsedSeconds: number) {
+      spray?.update(elapsedSeconds);
+      curtain?.setTime(elapsedSeconds);
+      if (flowSpeed > 0) {
+        const shimmer = 0.82 + 0.18 * Math.sin(elapsedSeconds * Math.max(1.5, flowSpeed * 0.02));
+        material.emissiveColor.set(baseEmissive.r * shimmer, baseEmissive.g * shimmer, baseEmissive.b * shimmer);
+      }
+    },
+  };
 }
 
 function createSculpt(scene: Scene, entity: GameEntity, component: ComponentData): SculptBinding {
@@ -591,6 +879,22 @@ function createPointLight(scene: Scene, entity: GameEntity, component: Component
   return light;
 }
 
+/** A spotlight that follows its entity with the desktop component's direction, color, intensity, range, and cone angles (V04). */
+function createSpotLight(scene: Scene, entity: GameEntity, component: ComponentData): SpotLight {
+  const d = component.data;
+  const direction = new Vector3(num(d, "directionX", 0), num(d, "directionY", -1), num(d, "directionZ", 0)).normalize();
+  const outerRad = (num(d, "outerAngle", 35) * Math.PI) / 180;
+  const innerRad = (num(d, "innerAngle", 20) * Math.PI) / 180;
+  const light = new SpotLight(entity.name, Vector3.Zero(), direction, outerRad * 2, num(d, "attenuation", 1), scene);
+  light.parent = entity.node;
+  light.innerAngle = innerRad * 2;
+  light.diffuse = new Color3(num(d, "colorR", 1), num(d, "colorG", 0.96), num(d, "colorB", 0.88));
+  light.specular = light.diffuse.scale(0.4);
+  light.intensity = num(d, "intensity", 2);
+  light.range = num(d, "range", 800);
+  return light;
+}
+
 function createSkyLight(scene: Scene, entity: GameEntity, component: ComponentData): Color3 {
   const d = component.data;
   const light = new HemisphericLight(entity.name, new Vector3(0, 1, 0), scene);
@@ -605,10 +909,17 @@ function createSkyLight(scene: Scene, entity: GameEntity, component: ComponentDa
 function applyToneMapping(scene: Scene, component: ComponentData): void {
   const config = scene.imageProcessingConfiguration;
   const operator = str(component.data, "operator");
-  config.toneMappingEnabled = true;
   config.exposure = num(component.data, "exposure", 1);
   switch (operator) {
+    case "NONE":
+      config.toneMappingEnabled = false;
+      break;
+    case "REINHARD":
+      config.toneMappingEnabled = true;
+      config.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_STANDARD;
+      break;
     case "ACES_FILMIC":
+      config.toneMappingEnabled = true;
       config.toneMappingType = ImageProcessingConfiguration.TONEMAPPING_ACES;
       break;
     default:

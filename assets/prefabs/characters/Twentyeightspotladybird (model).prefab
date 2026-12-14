@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Twentyeightspotladybird (model)",
+  "rootId": "d40685fa-8eb3-5ca3-a7a2-b5f7487b8a92",
+  "entities": [
+    {
+      "id": "d40685fa-8eb3-5ca3-a7a2-b5f7487b8a92",
+      "parentId": null,
+      "name": "Twentyeightspotladybird (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "eca4af52-735c-58ac-bd77-0aa059f63e0c",
+      "parentId": "d40685fa-8eb3-5ca3-a7a2-b5f7487b8a92",
+      "name": "Twentyeightspotladybird",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/insect002-pack/Twentyeightspotladybird.glb",
+            "importScale": 12.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

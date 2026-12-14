@@ -8,6 +8,7 @@ import io.github.ldev22live.gdxunity.editor.core.action.EditorActionRegistry;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /**
  * Which of the editor's side and bottom panels are open (roadmap Appendix E1, milestones M1b.2 and M1b.4, TD-085). The World layout
@@ -25,6 +26,14 @@ public final class PanelLayout {
     /** Opens or closes the Console drawer (Output Log and Profiler), at the bottom right (UI M3). */
     public static final String TOGGLE_CONSOLE = "window.toggle-console";
     private static final int GROUP_PANELS = 3;
+
+    /** Persisted panel properties tracked for interactive vs. testing-aid mutation handling. */
+    enum PanelField {
+        OUTLINER,
+        BOTTOM_PANEL,
+        CONSOLE,
+        DETAILS_MODE
+    }
 
     /** When Details shows. */
     public enum DetailsMode {
@@ -61,11 +70,32 @@ public final class PanelLayout {
         }
     }
 
-    private final WorkspaceLayoutConfig config;
+    private WorkspaceLayoutConfig config;
+    private Consumer<PanelField> mutationListener;
 
     /** Reads and writes the panel state of {@code config}, which is what the editor saves. */
     public PanelLayout(WorkspaceLayoutConfig config) {
         this.config = Objects.requireNonNull(config, "config cannot be null");
+    }
+
+    /** Returns the backing layout configuration currently bound to this panel controller. */
+    public WorkspaceLayoutConfig getConfig() {
+        return config;
+    }
+
+    /** Rebinds this panel controller to a different style's {@link WorkspaceLayoutConfig} on layout switch (V10-003 W-3). */
+    public void setConfig(WorkspaceLayoutConfig config) {
+        this.config = Objects.requireNonNull(config, "config cannot be null");
+    }
+
+    void setMutationListener(Consumer<PanelField> mutationListener) {
+        this.mutationListener = mutationListener;
+    }
+
+    private void notifyMutated(PanelField field) {
+        if (mutationListener != null) {
+            mutationListener.accept(field);
+        }
     }
 
     public boolean isOutlinerShown() {
@@ -102,16 +132,19 @@ public final class PanelLayout {
 
     public void toggleOutliner() {
         config.setOutlinerShown(!config.isOutlinerShown());
+        notifyMutated(PanelField.OUTLINER);
     }
 
     /** Opens or closes the Asset Library drawer (the Content Browser); the Console is not touched. */
     public void toggleBottomPanel() {
         config.setBottomPanelCollapsed(!config.isBottomPanelCollapsed());
+        notifyMutated(PanelField.BOTTOM_PANEL);
     }
 
     /** Opens or closes the Console drawer; the Asset Library is not touched. */
     public void toggleConsole() {
         config.setConsoleShown(!config.isConsoleShown());
+        notifyMutated(PanelField.CONSOLE);
     }
 
     /**
@@ -125,6 +158,7 @@ public final class PanelLayout {
             return false;
         }
         config.setDetailsMode(DetailsMode.WITH_SELECTION.name());
+        notifyMutated(PanelField.DETAILS_MODE);
         return true;
     }
 
@@ -138,6 +172,7 @@ public final class PanelLayout {
             return false;
         }
         config.setDetailsMode(DetailsMode.HIDDEN.name());
+        notifyMutated(PanelField.DETAILS_MODE);
         return true;
     }
 
@@ -145,6 +180,7 @@ public final class PanelLayout {
     public DetailsMode cycleDetails() {
         DetailsMode next = getDetailsMode().next();
         config.setDetailsMode(next.name());
+        notifyMutated(PanelField.DETAILS_MODE);
         return next;
     }
 

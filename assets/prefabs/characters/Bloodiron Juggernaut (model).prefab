@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Bloodiron Juggernaut (model)",
+  "rootId": "ebf37a94-621a-5a26-907d-acd438861f19",
+  "entities": [
+    {
+      "id": "ebf37a94-621a-5a26-907d-acd438861f19",
+      "parentId": null,
+      "name": "Bloodiron Juggernaut (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "e5c1a232-5eca-5387-b3f5-b4ef87f14ac2",
+      "parentId": "ebf37a94-621a-5a26-907d-acd438861f19",
+      "name": "Bloodiron Juggernaut",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human010-pack/BloodironJuggernaut.glb",
+            "importScale": 69.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,8 +5,9 @@ import { describe, expect, it } from "vitest";
 import { EditorModel, emptyScene } from "../src/editor/EditorModel";
 import { entriesIn, parsePrefab, placePrefab, PREFAB_LINK_TYPE, type PaletteEntry } from "../src/editor/prefabPalette";
 import {
-  CATEGORIES, genreAndMode, layoutStyle, MIN_VIEWPORT_SHARE, scenarioSummary, VIEW_ANGLES, viewportShare,
+  CATEGORIES, genreAndMode, MIN_VIEWPORT_SHARE, scenarioSummary, VIEW_ANGLES, viewportShare,
 } from "../src/editor/worldShell";
+import { layoutStyle } from "../src/editor/studioShell";
 import { parseSceneFile } from "../src/scene/types";
 import { ids, INTEROP_DIR, matchOrWrite, writeFiles } from "./projectFiles";
 
@@ -15,11 +16,10 @@ const ASSETS = join(import.meta.dirname, "..", "..", "assets");
 const prefab = (path: string) => parsePrefab(readFileSync(join(ASSETS, path), "utf8"), path);
 
 describe("web World shell (roadmap A13)", () => {
-  it("uses the World shell unless ?layout=classic asks for the earlier page", () => {
-    expect(layoutStyle("")).toBe("world");
-    expect(layoutStyle("?scene=x.json")).toBe("world");
+  it("stays selectable with ?layout=world now that the Studio shell is the default (V08, TD-112)", () => {
+    expect(layoutStyle("?layout=world")).toBe("world");
+    expect(layoutStyle("?layout=World&scene=x.json")).toBe("world");
     expect(layoutStyle("?layout=Classic")).toBe("classic");
-    expect(layoutStyle("?layout=other")).toBe("world");
   });
 
   it("offers the desktop's categories in its order and says plainly what is edited on the desktop for now", () => {

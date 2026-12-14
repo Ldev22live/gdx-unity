@@ -88,7 +88,7 @@ public final class AssetImport {
         Objects.requireNonNull(source, "source cannot be null");
         AssetType type = AssetType.fromPath(source.getName());
         if (!FOLDERS.containsKey(type)) {
-            throw new IOException(source.getName() + " is not a kind of file Forgeroom uses (models, images, sounds, songs, sprites, "
+            throw new IOException(source.getName() + " is not a kind of file urGameForge uses (models, images, sounds, songs, sprites, "
                 + "graphs, clips, prefabs, sculpts, materials and terrains are)");
         }
         if (!source.isFile()) {

@@ -1,14 +1,18 @@
-import { describeUnsupported } from "../project/contract";
+import { describeMissingScripts, describeUnsupported } from "../project/contract";
 import {
+  Camera,
   Color3,
+  Color4,
   GizmoManager,
   HighlightLayer,
   Matrix,
   Plane,
   Quaternion,
   Vector3,
+  MeshBuilder,
   type AbstractMesh,
   type ArcRotateCamera,
+  type LinesMesh,
 } from "@babylonjs/core";
 import { ScenePlayer } from "../runtime/ScenePlayer";
 import type { BuiltScene } from "../runtime/SceneBuilder";
@@ -21,6 +25,12 @@ import { ENTITY_PRESETS } from "./presets";
 import { SculptMode } from "./sculptMode";
 import { TerrainEditing } from "./terrainEditing";
 import { VIEW_ANGLES, type ViewPreset } from "./worldShell";
+import type { StudioCamera } from "./studioShell";
+import {
+  fitBounds, gridDrawn, gridStep, MAX_HALF_HEIGHT, MIN_HALF_HEIGHT, pointerNdc, screenAxes, SNAP_ROTATION_DEGREES, SNAP_SCALE, SNAP_TRANSLATION,
+  STUDIO_VIEWS, wheelZoomFactor, zoomOrthoAtPointer, zoomPerspectiveAtPoint,
+} from "./studioCamera";
+import { PLACEMENT_TURN_STEP, wrapYaw } from "./prefabPalette";
 
 export type Tool = "select" | "move" | "rotate" | "scale";
 
@@ -38,7 +48,14 @@ interface CameraState {
   beta: number;
   radius: number;
   target: Vector3;
+  /** The orthographic half-height when the Studio view is orthographic (Isometric, Top); null in perspective. */
+  halfHeight: number | null;
 }
+
+/** The Studio grid's line colour and opacity: visible on the sky and the ground without hiding either. */
+const GRID_COLOR = new Color4(0.78, 0.84, 0.95, 0.22);
+/** The Studio grid spreads this many times past the framed world on each side. */
+const GRID_EXTENT = 1.5;
 
 interface SampleEntry {
   file: string;
@@ -73,7 +90,11 @@ export class EditorApp {
   private frameWhenModelsLoad = false;
   /** While set, a click on the map places something there (the World shell's palettes) instead of selecting. */
   private placement: ((point: { x: number; y: number; z: number }) => void) | null = null;
+  private placementTurn = 0;
   private readonly updateListeners: (() => void)[] = [];
+  /** The Studio shell's view (V08, TD-112): set by {@link enableStudioControls}; null keeps the World and Classic orbit view. */
+  private studio: { camera: StudioCamera; halfHeight: number; grid: boolean; snap: boolean; erase: boolean } | null = null;
+  private gridLines: LinesMesh | null = null;
 
   constructor(player: ScenePlayer, initial: SceneFile) {
     this.player = player;
@@ -145,9 +166,12 @@ export class EditorApp {
     const report = this.player.load(structuredClone(this.model.file));
     if (frame) this.frameAll();
     this.frameWhenModelsLoad = frame;
+    // Terrains arrive after the scene is built too; the Studio view fits the world again once they are drawn
+    if (frame && this.studio) void this.player.terrainsReady.then(() => this.frameAll());
+    // ... and the panels that show the map size redraw once they are in (handled for both edit and Play loads in onSceneBuilt)
     // Components the web view does not draw or run (an atmosphere, another client's data) are named, never dropped (TD-106)
-    const notShown = describeUnsupported(report.unsupportedComponents);
-    this.setStatus(`${this.model.file.name}: ${this.model.file.entities.length} entities${notShown ? `. ${notShown}` : ""}`);
+    const notes = [describeUnsupported(new Map([...report.unsupportedComponents, ...report.notDrawnFeatures])), describeMissingScripts(report.missingScripts)].filter((n) => n !== "");
+    this.setStatus(`${this.model.file.name}: ${this.model.file.entities.length} entities${notes.map((n) => `. ${n}`).join("")}`);
   }
 
   /** Models arrive after the scene is built: outline the selected one now, and frame the scene if a frame was waiting. */
@@ -167,12 +191,28 @@ export class EditorApp {
     const built = this.player.getBuilt();
     if (!built || this.playing) return;
     const camera = built.viewerCamera;
-    this.cameraState = { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.clone() };
+    this.cameraState = { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.clone(),
+      halfHeight: camera.mode === Camera.ORTHOGRAPHIC_CAMERA && this.studio ? this.studio.halfHeight : null };
   }
 
   private onSceneBuilt(built: BuiltScene): void {
+    // Refresh toolbar/status map-size label once async terrain meshes finish loading in both Edit and Play modes (V10-OBS-001)
+    void this.player.terrainsReady.then(() => {
+      if (this.player.getBuilt() === built) this.updateToolbar();
+    });
     if (this.playing) return;
+    if (this.studio) this.installStudioCamera(built);
     if (this.cameraState) this.restoreCamera(built.viewerCamera, this.cameraState);
+    if (this.studio) {
+      // A rebuilt scene has a fresh perspective camera: give it the Studio projection (and the Studio angle the first time)
+      const view = STUDIO_VIEWS[this.studio.camera];
+      built.viewerCamera.mode = view.orthographic ? Camera.ORTHOGRAPHIC_CAMERA : Camera.PERSPECTIVE_CAMERA;
+      if (!this.cameraState) {
+        built.viewerCamera.alpha = view.alpha;
+        built.viewerCamera.beta = view.beta;
+      }
+      this.updateOrthoProjection(built);
+    }
     this.gizmos = new GizmoManager(built.scene);
     this.gizmos.usePointerToAttachGizmos = false;
     this.highlight = new HighlightLayer("selection", built.scene);
@@ -181,6 +221,7 @@ export class EditorApp {
     this.applyTool();
     this.attachSelection();
     this.installPicking(built);
+    if (this.studio) this.drawGrid();
   }
 
   private restoreCamera(camera: ArcRotateCamera, state: CameraState): void {
@@ -189,10 +230,22 @@ export class EditorApp {
     camera.alpha = state.alpha;
     camera.beta = state.beta;
     camera.radius = state.radius;
+    if (this.studio && state.halfHeight !== null) this.studio.halfHeight = state.halfHeight;
   }
 
-  /** Moves the orbit camera so everything in the scene is in view; flat 2D scenes are seen head-on. */
+  /**
+   * Moves the camera so everything in the scene is in view. The Studio view keeps its camera (Isometric, Top or Perspective) and fits
+   * the world to the window (Fit World, Home); the World and Classic views reset the orbit, seeing flat 2D scenes head-on.
+   */
   frameAll(): void {
+    if (this.studio) {
+      this.fitWorld();
+      return;
+    }
+    this.frameOrbit();
+  }
+
+  private frameOrbit(): void {
     const built = this.player.getBuilt();
     if (!built) return;
     const min = new Vector3(Infinity, Infinity, Infinity);
@@ -232,7 +285,237 @@ export class EditorApp {
     camera.beta = flat ? Math.PI / 2 : 1.1;
     camera.upperBetaLimit = Math.PI;
     camera.maxZ = Math.max(camera.maxZ, size * 40);
-    this.cameraState = { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.clone() };
+    this.cameraState = { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.clone(), halfHeight: null };
+  }
+
+  // ---- Studio view (V08): isometric camera, Fit, grid, snap, erase --------------------------------------------------------
+
+  /**
+   * Turns on the Studio shell's view (TD-112, the desktop's V02 ergonomics): the Isometric orthographic camera by default, wheel zoom that
+   * keeps the point under the pointer still, Fit World and Fit Selection that keep the camera's angle, the grid and transform snapping.
+   */
+  enableStudioControls(): void {
+    if (this.studio) return;
+    this.studio = { camera: "isometric", halfHeight: 500, grid: true, snap: false, erase: false };
+    const canvas = this.player.getBuilt()?.scene.getEngine().getRenderingCanvas();
+    canvas?.addEventListener("wheel", (event) => this.onStudioWheel(event), { passive: false });
+    const built = this.player.getBuilt();
+    if (built && !this.playing) {
+      this.installStudioCamera(built);
+      this.setStudioCamera("isometric");
+      this.drawGrid();
+      void this.player.terrainsReady.then(() => this.fitWorld());
+    }
+  }
+
+  /** The Studio view's state, or null outside the Studio shell. */
+  get studioView(): { camera: StudioCamera; halfHeight: number; grid: boolean; snap: boolean; erase: boolean } | null {
+    return this.studio ? { ...this.studio } : null;
+  }
+
+  /** Babylon's own wheel zoom is replaced by the anchored zoom; panning speed follows the zoom so a drag moves the map with the pointer. */
+  private installStudioCamera(built: BuiltScene): void {
+    const camera = built.viewerCamera;
+    camera.inputs.removeByType("ArcRotateCameraMouseWheelInput");
+    camera.panningInertia = 0;
+    camera.inertia = 0.6;
+    camera.upperBetaLimit = Math.PI / 2 - 0.01;
+    built.scene.onBeforeRenderObservable.add(() => this.updateOrthoProjection(built));
+  }
+
+  private updateOrthoProjection(built: BuiltScene): void {
+    const studio = this.studio;
+    const camera = built.viewerCamera;
+    if (!studio || this.playing || built.scene.activeCamera !== camera) return;
+    const engine = built.scene.getEngine();
+    const width = engine.getRenderWidth();
+    const height = engine.getRenderHeight();
+    if (width <= 0 || height <= 0) return;
+    if (camera.mode === Camera.ORTHOGRAPHIC_CAMERA) {
+      const aspect = width / height;
+      camera.orthoTop = studio.halfHeight;
+      camera.orthoBottom = -studio.halfHeight;
+      camera.orthoLeft = -studio.halfHeight * aspect;
+      camera.orthoRight = studio.halfHeight * aspect;
+      // One CSS pixel of drag moves the map by one pixel's worth of world
+      const cssHeight = height * engine.getHardwareScalingLevel();
+      camera.panningSensibility = cssHeight / (2 * studio.halfHeight);
+      // Far enough back that nothing in view is clipped by the near plane
+      camera.radius = Math.max(camera.radius, studio.halfHeight * 4);
+      camera.maxZ = Math.max(camera.maxZ, camera.radius * 4);
+    } else {
+      camera.panningSensibility = Math.max(1, (height * engine.getHardwareScalingLevel()) / Math.max(camera.radius, 1));
+    }
+  }
+
+  /** Switches the Studio camera (Isometric, Top: orthographic; Perspective), keeping what it looks at and how much of it shows. */
+  setStudioCamera(choice: StudioCamera): void {
+    const studio = this.studio;
+    const built = this.player.getBuilt();
+    if (!studio || !built || this.playing) return;
+    const camera = built.viewerCamera;
+    const view = STUDIO_VIEWS[choice];
+    const wasOrtho = camera.mode === Camera.ORTHOGRAPHIC_CAMERA;
+    const fovHalf = Math.tan(camera.fov / 2);
+    if (view.orthographic && !wasOrtho) studio.halfHeight = Math.max(MIN_HALF_HEIGHT, camera.radius * fovHalf);
+    if (!view.orthographic && wasOrtho) camera.radius = Math.max(10, studio.halfHeight / fovHalf);
+    camera.mode = view.orthographic ? Camera.ORTHOGRAPHIC_CAMERA : Camera.PERSPECTIVE_CAMERA;
+    camera.alpha = view.alpha;
+    camera.beta = view.beta;
+    studio.camera = choice;
+    this.updateOrthoProjection(built);
+    this.drawGrid();
+    this.rememberCamera();
+    this.updateToolbar();
+  }
+
+  /** The world-space box of every drawn mesh (or of every entity's position when nothing has geometry); null for an empty scene. */
+  private boundsOf(ids: Set<string> | null): { min: Vector3; max: Vector3 } | null {
+    const built = this.player.getBuilt();
+    if (!built) return null;
+    const min = new Vector3(Infinity, Infinity, Infinity);
+    const max = new Vector3(-Infinity, -Infinity, -Infinity);
+    for (const entity of built.game.entities) {
+      if (ids && !ids.has(entity.id)) continue;
+      for (const mesh of entity.meshes) {
+        if (mesh.getTotalVertices() === 0) continue;
+        mesh.computeWorldMatrix(true);
+        const box = mesh.getBoundingInfo().boundingBox;
+        min.minimizeInPlace(box.minimumWorld);
+        max.maximizeInPlace(box.maximumWorld);
+      }
+    }
+    if (!Number.isFinite(min.x)) {
+      for (const entity of built.game.entities) {
+        if (ids && !ids.has(entity.id)) continue;
+        const p = entity.getWorldPosition();
+        min.minimizeInPlace(p);
+        max.maximizeInPlace(p);
+      }
+    }
+    return Number.isFinite(min.x) ? { min, max } : null;
+  }
+
+  /** Fit World (Home): the whole scene fills the window from the current Studio camera angle. */
+  fitWorld(): void {
+    this.fitTo(this.boundsOf(null));
+  }
+
+  /** Fit Selection (F): the selected entity fills the window from the current Studio camera angle; nothing selected fits the world. */
+  fitSelection(): void {
+    const id = this.model.selection;
+    this.fitTo(id === null ? this.boundsOf(null) : this.boundsOf(new Set([id])));
+  }
+
+  private fitTo(bounds: { min: Vector3; max: Vector3 } | null): void {
+    const studio = this.studio;
+    const built = this.player.getBuilt();
+    if (!studio || !built || this.playing) return;
+    const camera = built.viewerCamera;
+    if (!bounds) {
+      camera.target = Vector3.Zero();
+      studio.halfHeight = 500;
+      this.rememberCamera();
+      return;
+    }
+    const engine = built.scene.getEngine();
+    const aspect = Math.max(engine.getRenderWidth(), 1) / Math.max(engine.getRenderHeight(), 1);
+    const axes = screenAxes(camera.alpha, camera.beta, built.scene.useRightHandedSystem);
+    const fit = fitBounds(bounds.min, bounds.max, axes.right, axes.up, aspect);
+    camera.target = new Vector3(fit.target.x, fit.target.y, fit.target.z);
+    studio.halfHeight = Math.min(MAX_HALF_HEIGHT, fit.halfHeight);
+    if (camera.mode === Camera.ORTHOGRAPHIC_CAMERA) {
+      camera.radius = Math.max(fit.radius * 2, studio.halfHeight * 4);
+    } else {
+      camera.radius = Math.max(fit.halfHeight / Math.tan(camera.fov / 2), 10);
+    }
+    camera.maxZ = Math.max(camera.maxZ, camera.radius * 4);
+    this.updateOrthoProjection(built);
+    this.rememberCamera();
+    if (studio.grid) this.drawGrid();
+  }
+
+  /** Wheel zoom anchored at the pointer: the point under it stays under it (orthographic exactly, perspective on the picked point). */
+  private onStudioWheel(event: WheelEvent): void {
+    const studio = this.studio;
+    const built = this.player.getBuilt();
+    if (!studio || !built || this.playing || built.scene.activeCamera !== built.viewerCamera) return;
+    event.preventDefault();
+    const camera = built.viewerCamera;
+    const factor = wheelZoomFactor(event.deltaY);
+    const canvas = event.currentTarget as HTMLCanvasElement;
+    const rect = canvas.getBoundingClientRect();
+    const ndc = pointerNdc(event.clientX - rect.left, event.clientY - rect.top, rect.width, rect.height);
+    if (camera.mode === Camera.ORTHOGRAPHIC_CAMERA) {
+      const axes = screenAxes(camera.alpha, camera.beta, built.scene.useRightHandedSystem);
+      const zoomed = zoomOrthoAtPointer({ halfHeight: studio.halfHeight, target: camera.target }, axes.right, axes.up, ndc.x, ndc.y,
+        rect.width / rect.height, factor);
+      studio.halfHeight = zoomed.halfHeight;
+      camera.target = new Vector3(zoomed.target.x, zoomed.target.y, zoomed.target.z);
+    } else {
+      const scene = built.scene;
+      const hit = scene.pick(scene.pointerX, scene.pointerY, (mesh) => mesh.isPickable && mesh.isEnabled());
+      const point = hit?.hit && hit.pickedPoint ? { x: hit.pickedPoint.x, y: hit.pickedPoint.y, z: hit.pickedPoint.z } : null;
+      const zoomed = zoomPerspectiveAtPoint({ radius: camera.radius, target: camera.target }, point, factor, 1, camera.maxZ / 2);
+      camera.radius = zoomed.radius;
+      camera.target = new Vector3(zoomed.target.x, zoomed.target.y, zoomed.target.z);
+    }
+    this.updateOrthoProjection(built);
+    this.rememberCamera();
+  }
+
+  /** Shows or hides the Studio grid (G). */
+  setGridVisible(visible: boolean): void {
+    if (!this.studio) return;
+    this.studio.grid = visible;
+    this.drawGrid();
+    this.updateToolbar();
+  }
+
+  /** Turns transform snapping on or off (X): 10 units, 15 degrees and 0.1 scale steps, the desktop's defaults. */
+  setSnap(enabled: boolean): void {
+    if (!this.studio) return;
+    this.studio.snap = enabled;
+    this.applyTool();
+    this.updateToolbar();
+  }
+
+  /** Arms the Erase tool: a click on a placed object deletes it (one undo step); the ground is never erased. */
+  setErase(enabled: boolean): void {
+    if (!this.studio) return;
+    this.studio.erase = enabled;
+    if (enabled) {
+      this.placement = null;
+      this.setTool("select");
+    }
+    this.updateToolbar();
+  }
+
+  /** The grid on the ground plane (y = 0) under the framed world, with a 1-2-5 step; rebuilt with the scene and on Fit. */
+  private drawGrid(): void {
+    this.gridLines?.dispose();
+    this.gridLines = null;
+    const built = this.player.getBuilt();
+    if (!this.studio || !gridDrawn(this.studio.grid, this.studio.camera) || !built || this.playing) return;
+    const bounds = this.boundsOf(null);
+    const centreX = bounds ? (bounds.min.x + bounds.max.x) / 2 : 0;
+    const centreZ = bounds ? (bounds.min.z + bounds.max.z) / 2 : 0;
+    const span = bounds ? Math.max(bounds.max.x - bounds.min.x, bounds.max.z - bounds.min.z, 100) : 1000;
+    const step = gridStep(span);
+    const half = Math.ceil((span * GRID_EXTENT) / step) * step;
+    const x0 = Math.round(centreX / step) * step;
+    const z0 = Math.round(centreZ / step) * step;
+    const lines: Vector3[][] = [];
+    for (let d = -half; d <= half + 1e-6; d += step) {
+      lines.push([new Vector3(x0 + d, 0, z0 - half), new Vector3(x0 + d, 0, z0 + half)]);
+      lines.push([new Vector3(x0 - half, 0, z0 + d), new Vector3(x0 + half, 0, z0 + d)]);
+    }
+    const grid = MeshBuilder.CreateLineSystem("studio grid", { lines }, built.scene);
+    grid.color = new Color3(GRID_COLOR.r, GRID_COLOR.g, GRID_COLOR.b);
+    grid.alpha = GRID_COLOR.a;
+    grid.isPickable = false;
+    grid.metadata = { studioGrid: true, step };
+    this.gridLines = grid;
   }
 
   // ---- Selection, picking, gizmos -----------------------------------------------------------------------------
@@ -255,6 +538,10 @@ export class EditorApp {
         }
         const pick = built.scene.pick(built.scene.pointerX, built.scene.pointerY, (mesh) => mesh.metadata?.entityId !== undefined);
         const id = pick?.pickedMesh?.metadata?.entityId as string | undefined;
+        if (this.studio?.erase && id !== undefined) {
+          this.eraseEntity(id);
+          return;
+        }
         this.model.select(id ?? null);
       }
     });
@@ -293,6 +580,11 @@ export class EditorApp {
     gizmos.positionGizmoEnabled = this.tool === "move";
     gizmos.rotationGizmoEnabled = this.tool === "rotate";
     gizmos.scaleGizmoEnabled = this.tool === "scale";
+    // Studio Snap (X): the desktop's TransformSnapSettings steps; 0 is free movement
+    const snapOn = this.studio?.snap === true;
+    if (gizmos.gizmos.positionGizmo) gizmos.gizmos.positionGizmo.snapDistance = snapOn ? SNAP_TRANSLATION : 0;
+    if (gizmos.gizmos.rotationGizmo) gizmos.gizmos.rotationGizmo.snapDistance = snapOn ? (SNAP_ROTATION_DEGREES * Math.PI) / 180 : 0;
+    if (gizmos.gizmos.scaleGizmo) gizmos.gizmos.scaleGizmo.snapDistance = snapOn ? SNAP_SCALE : 0;
     // Each gizmo reports the start and end of a drag; one drag becomes one undo step
     const active = [gizmos.gizmos.positionGizmo, gizmos.gizmos.rotationGizmo, gizmos.gizmos.scaleGizmo];
     for (const gizmo of active) {
@@ -364,6 +656,17 @@ export class EditorApp {
     return this.placement !== null;
   }
 
+  /** The turn the next placed prefab gets about the up axis, in degrees from 0 up to 360; [ and ] change it while placing (PP-3). */
+  get placementYaw(): number {
+    return this.placementTurn;
+  }
+
+  /** Turns the next placement by `steps` of {@link PLACEMENT_TURN_STEP} and says so in the status line. */
+  turnPlacement(steps: number): void {
+    this.placementTurn = wrapYaw(this.placementTurn + steps * PLACEMENT_TURN_STEP);
+    this.setStatus(`Placing turned to ${Math.round(this.placementTurn)}°`);
+  }
+
   get isPlaying(): boolean {
     return this.playing;
   }
@@ -433,7 +736,24 @@ export class EditorApp {
     return { x: point.x * scale, y: point.y * scale };
   }
 
+  /** Erase tool: deletes a placed object (one undo step). The ground (a Terrain) is sculpted and painted, never erased. */
+  eraseEntity(id: string): void {
+    const entity = this.model.file.entities.find((e) => e.id === id);
+    if (!entity) return;
+    if (entity.components.some((c) => c.type === "Terrain")) {
+      this.setStatus("Erase removes placed objects; the ground is changed with Paint and Sculpt", true);
+      return;
+    }
+    this.model.select(id);
+    this.deleteSelected();
+    this.setStatus(`Erased ${entity.name} (Ctrl+Z brings it back)`);
+  }
+
   focusSelected(): void {
+    if (this.studio) {
+      this.fitSelection();
+      return;
+    }
     const id = this.model.selection;
     const built = this.player.getBuilt();
     const entity = id === null ? undefined : built?.game.getById(id);
@@ -452,6 +772,7 @@ export class EditorApp {
     this.rememberCamera();
     this.gizmos?.dispose();
     this.gizmos = null;
+    this.gridLines = null;
     this.playing = true;
     document.body.classList.add("playing");
     this.player.useGameCamera = true;
@@ -507,7 +828,7 @@ export class EditorApp {
     if (!this.confirmDiscard()) return;
     const picker = (window as unknown as { showOpenFilePicker?: (o: object) => Promise<FileSystemFileHandle[]> }).showOpenFilePicker;
     if (picker) {
-      const [handle] = await picker({ types: [{ description: "Forgeroom scene", accept: { "application/json": [".json"] } }] });
+      const [handle] = await picker({ types: [{ description: "urGameForge scene", accept: { "application/json": [".json"] } }] });
       if (!handle) return;
       this.openText(await (await handle.getFile()).text(), handle);
       return;
@@ -528,7 +849,7 @@ export class EditorApp {
       if (picker) {
         this.fileHandle ??= await picker({
           suggestedName: `${this.model.file.name.replace(/[^\w-]+/g, "-").toLowerCase() || "scene"}.json`,
-          types: [{ description: "Forgeroom scene", accept: { "application/json": [".json"] } }],
+          types: [{ description: "urGameForge scene", accept: { "application/json": [".json"] } }],
         });
         const writable = await this.fileHandle.createWritable();
         await writable.write(text);
@@ -633,6 +954,11 @@ export class EditorApp {
           this.sculpt.adjustBrush(adjust[0], adjust[1]);
           return;
         }
+      }
+      if (this.placement && !ctrl && (event.key === "[" || event.key === "]")) {
+        // Turn the next placement (PP-3); while sculpting the same keys size the brush, above
+        this.turnPlacement(event.key === "]" ? 1 : -1);
+        return;
       }
       if (!ctrl && event.key.toLowerCase() === "b") {
         this.sculpt.toggle();

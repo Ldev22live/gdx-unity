@@ -23,9 +23,9 @@ const KNOWN_UNSUPPORTED: Readonly<Record<string, string[]>> = {
   "first-person-range-3d.json": ["PlayerComponent"],
   // Roadmap M3b.7, slice 4: Third-person Shooter + 3D, played by its genre profile
   "third-person-yard-3d.json": ["PlayerComponent"],
-  // TD-106 (owner, 2026-11-25): atmosphere is an optional web capability (presentation only); the web keeps its data and says it
-  // is not drawn (contract.test.ts)
-  "action-rpg-valley-3d.json": ["AtmosphereComponent", "PlayerComponent"],
+  // TD-106 (owner, 2026-11-25): atmosphere is an optional web capability (presentation only); since V08 the web draws its sky and
+  // fog (contract.test.ts)
+  "action-rpg-valley-3d.json": ["PlayerComponent"],
   "action-rpg-iso-25d.json": ["PlayerComponent", "SpawnPointComponent"],
   // Roadmap MC.4: the 2.5D hybrid's sprite hero is played by the Platformer + 2.5D profile
   "hybrid-side-scroller-25d.json": ["PlayerComponent"],
@@ -37,6 +37,8 @@ const KNOWN_UNSUPPORTED: Readonly<Record<string, string[]>> = {
   "landscape-alpine-terrain-3d.json": ["PlayerComponent"],
   "landscape-island-terrain-3d.json": ["PlayerComponent"],
   "landscape-autumn-terrain-3d.json": ["PlayerComponent"],
+  // V07: the reference valley's Hero and spawn are the Action RPG profile's; its atmosphere is drawn since V08
+  "reference-valley-64-3d.json": ["PlayerComponent", "SpawnPointComponent"],
 };
 
 describe("parseSceneFile", () => {

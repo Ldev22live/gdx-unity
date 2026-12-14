@@ -42,6 +42,7 @@ public final class TerrainViewportInteraction implements ViewportInteraction {
 
     private TerrainStroke stroke;
     private Terrain activeTerrain;
+    private Entity activeGround;
     private String activePath;
     private Matrix4 activeInverse;
     private TerrainBrush.Type activeType;
@@ -90,9 +91,11 @@ public final class TerrainViewportInteraction implements ViewportInteraction {
             stroke = new TerrainStroke(terrain);
         }
         activeTerrain = terrain;
+        activeGround = entity;
         activePath = TerrainSession.componentOf(entity).getTerrainPath();
         activeInverse = inverse;
         activeType = brush.getType();
+        updatePreviewFromHit(entity, brush);
         stroke.begin(brush, hit.x, hit.z);
         return true;
     }
@@ -113,8 +116,44 @@ public final class TerrainViewportInteraction implements ViewportInteraction {
         // When the cursor leaves the terrain the stroke simply waits for it to come back
         if (raycastLocal(activeTerrain, activeInverse, localX, localY, panelWidth, panelHeight)) {
             stroke.move(hit.x, hit.z);
+            if (activeGround != null) {
+                updatePreviewFromHit(activeGround, session.getBrush());
+            }
         }
         return true;
+    }
+
+    @Override
+    public void hovered(float localX, float localY, float panelWidth, float panelHeight) {
+        if (session.isPaintMode() && !editorState.isPlayModeActive()) {
+            Entity entity = session.strokeTarget(editorState.getSelectedEntity());
+            Terrain terrain = session.getTerrainOf(entity);
+            if (terrain != null) {
+                Matrix4 inverse = new Matrix4(entity.getTransform().getWorldMatrix()).inv();
+                if (raycastLocal(terrain, inverse, localX, localY, panelWidth, panelHeight)) {
+                    updatePreviewFromHit(entity, session.getBrush());
+                } else {
+                    session.clearBrushPreview();
+                }
+            } else {
+                session.clearBrushPreview();
+            }
+        } else {
+            session.clearBrushPreview();
+        }
+        delegate.hovered(localX, localY, panelWidth, panelHeight);
+    }
+
+    @Override
+    public void hoverEnded() {
+        session.clearBrushPreview();
+        delegate.hoverEnded();
+    }
+
+    private void updatePreviewFromHit(Entity ground, TerrainBrush brush) {
+        Vector3 world = new Vector3(hit.x, hit.y, hit.z).mul(ground.getTransform().getWorldMatrix());
+        session.setBrushPreview(new TerrainSession.BrushPreview(
+            world, hit.x, hit.z, brush.getRadius(), brush.getFalloff(), brush.getType(), brush.getSurface(), ground));
     }
 
     @Override

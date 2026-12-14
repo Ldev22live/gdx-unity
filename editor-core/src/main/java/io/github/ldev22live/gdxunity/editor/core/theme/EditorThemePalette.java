@@ -7,6 +7,11 @@ import java.util.Objects;
 /**
  * Material Design 3 semantic color tokens for the editor.
  * Provides consistent tokens for surfaces, text, borders, accents, selections, and status states.
+ *
+ * <p>UI-MD3: the tonal tokens {@code secondaryContainer} / {@code onSecondaryContainer} mark a selected or active control
+ * without the bright primary fill (only the one main action of a group is primary), {@code outline} draws the edges of fields,
+ * chips and cards, and {@code secondaryAccent} is the restrained complementary colour. They are optional in the builder: a
+ * palette that leaves them out gets its {@code selection}, {@code textPrimary}, {@code border} and {@code primary}.
  */
 public final class EditorThemePalette {
     private final Color background;
@@ -36,6 +41,10 @@ public final class EditorThemePalette {
     private final Color error;
     private final Color disabled;
     private final Color playTint;
+    private final Color secondaryContainer;
+    private final Color onSecondaryContainer;
+    private final Color outline;
+    private final Color secondaryAccent;
 
     public EditorThemePalette(Builder builder) {
         this.background = Objects.requireNonNull(builder.background, "background cannot be null");
@@ -65,6 +74,10 @@ public final class EditorThemePalette {
         this.error = Objects.requireNonNull(builder.error, "error cannot be null");
         this.disabled = Objects.requireNonNull(builder.disabled, "disabled cannot be null");
         this.playTint = Objects.requireNonNull(builder.playTint, "playTint cannot be null");
+        this.secondaryContainer = builder.secondaryContainer != null ? builder.secondaryContainer : selection;
+        this.onSecondaryContainer = builder.onSecondaryContainer != null ? builder.onSecondaryContainer : textPrimary;
+        this.outline = builder.outline != null ? builder.outline : border;
+        this.secondaryAccent = builder.secondaryAccent != null ? builder.secondaryAccent : primary;
     }
 
     public static EditorThemePalette createDarkPalette() {
@@ -97,6 +110,10 @@ public final class EditorThemePalette {
             .error(new Color(1.0f, 0.522f, 0.522f, 1f))            // #FF8585
             .disabled(new Color(0.38f, 0.39f, 0.43f, 1f))
             .playTint(new Color(0.184f, 0.435f, 0.247f, 1f))       // #2F6F3F Play button
+            .secondaryContainer(new Color(0.149f, 0.204f, 0.302f, 1f)) // #26344D tonal selected
+            .onSecondaryContainer(new Color(0.839f, 0.890f, 1.0f, 1f)) // #D6E3FF
+            .outline(new Color(0.227f, 0.247f, 0.306f, 1f))        // #3A3F4E field and card edges
+            .secondaryAccent(new Color(0.361f, 0.784f, 0.722f, 1f)) // #5CC8B8 complementary teal
             .build();
     }
 
@@ -134,6 +151,10 @@ public final class EditorThemePalette {
             .error(new Color(0.85f, 0.20f, 0.20f, 1f))
             .disabled(new Color(0.65f, 0.65f, 0.70f, 1f))
             .playTint(new Color(0.86f, 0.95f, 0.88f, 1f))
+            .secondaryContainer(new Color(0.851f, 0.894f, 0.969f, 1f)) // #D9E4F7
+            .onSecondaryContainer(new Color(0.063f, 0.188f, 0.373f, 1f)) // #10305F
+            .outline(new Color(0.722f, 0.722f, 0.761f, 1f))          // #B8B8C2
+            .secondaryAccent(new Color(0.122f, 0.541f, 0.478f, 1f))  // #1F8A7A
             .build();
     }
 
@@ -160,6 +181,14 @@ public final class EditorThemePalette {
     public Color getError() { return error; }
     public Color getDisabled() { return disabled; }
     public Color getPlayTint() { return playTint; }
+    /** Fill of a selected or active control that is not the group's main action (tonal, UI-MD3). */
+    public Color getSecondaryContainer() { return secondaryContainer; }
+    /** Text and icons on {@link #getSecondaryContainer()}. */
+    public Color getOnSecondaryContainer() { return onSecondaryContainer; }
+    /** Edges of text fields, drop-downs, chips and cards. */
+    public Color getOutline() { return outline; }
+    /** The restrained complementary accent. */
+    public Color getSecondaryAccent() { return secondaryAccent; }
 
     public static class Builder {
         private Color background;
@@ -185,6 +214,10 @@ public final class EditorThemePalette {
         private Color error;
         private Color disabled;
         private Color playTint;
+        private Color secondaryContainer;
+        private Color onSecondaryContainer;
+        private Color outline;
+        private Color secondaryAccent;
 
         public Builder background(Color color) { this.background = color; return this; }
         public Builder surface(Color color) { this.surface = color; return this; }
@@ -209,6 +242,10 @@ public final class EditorThemePalette {
         public Builder error(Color color) { this.error = color; return this; }
         public Builder disabled(Color color) { this.disabled = color; return this; }
         public Builder playTint(Color color) { this.playTint = color; return this; }
+        public Builder secondaryContainer(Color color) { this.secondaryContainer = color; return this; }
+        public Builder onSecondaryContainer(Color color) { this.onSecondaryContainer = color; return this; }
+        public Builder outline(Color color) { this.outline = color; return this; }
+        public Builder secondaryAccent(Color color) { this.secondaryAccent = color; return this; }
 
         public EditorThemePalette build() {
             return new EditorThemePalette(this);

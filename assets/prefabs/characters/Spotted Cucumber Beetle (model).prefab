@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Spotted Cucumber Beetle (model)",
+  "rootId": "c8c15319-fd19-59af-8842-f11044237f9b",
+  "entities": [
+    {
+      "id": "c8c15319-fd19-59af-8842-f11044237f9b",
+      "parentId": null,
+      "name": "Spotted Cucumber Beetle (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "4cad7bc6-0b30-5a10-b092-f42b18a85211",
+      "parentId": "c8c15319-fd19-59af-8842-f11044237f9b",
+      "name": "Spotted Cucumber Beetle",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/insect002-pack/SpottedCucumberBeetle.glb",
+            "importScale": 11.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

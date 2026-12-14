@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Fox (model)",
+  "rootId": "17c9e845-20bc-5cab-a3ff-9e5a82ab796c",
+  "entities": [
+    {
+      "id": "17c9e845-20bc-5cab-a3ff-9e5a82ab796c",
+      "parentId": null,
+      "name": "Fox (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "899a78e7-62d5-5144-80c7-ba3e593eb6c1",
+      "parentId": "17c9e845-20bc-5cab-a3ff-9e5a82ab796c",
+      "name": "Fox (OpenGameArt)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/opengameart/fox/fox.glb",
+            "importScale": 5.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "IDLE"
+          }
+        }
+      ]
+    }
+  ]
+}

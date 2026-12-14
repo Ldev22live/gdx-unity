@@ -27,6 +27,12 @@ public enum AtmospherePreset {
     /** Warm orange horizon under a violet sky, low warm light. */
     SUNSET("Sunset", rgb(0.30f, 0.27f, 0.52f), rgb(0.98f, 0.62f, 0.36f), true, rgb(0.93f, 0.66f, 0.50f),
         3000f, 26000f, AtmosphereComponent.Weather.CLEAR, 0f, 0.8f),
+    /** Warm golden late-afternoon sky and glowing amber horizon (V04, TD-113). */
+    GOLDEN_HOUR("Golden Hour", rgb(0.24f, 0.33f, 0.62f), rgb(0.99f, 0.69f, 0.38f), true, rgb(0.95f, 0.72f, 0.48f),
+        3500f, 24000f, AtmosphereComponent.Weather.CLEAR, 0f, 0.95f),
+    /** Neutral enclosed interior backdrop with fog disabled so local lights lead (V04, TD-113). */
+    INDOOR("Indoor", rgb(0.14f, 0.14f, 0.16f), rgb(0.22f, 0.21f, 0.20f), false, rgb(0.20f, 0.20f, 0.20f),
+        4000f, 20000f, AtmosphereComponent.Weather.CLEAR, 0f, 0.25f),
     /** Dark blue sky, the sun as faint moonlight. */
     NIGHT("Night", rgb(0.01f, 0.02f, 0.06f), rgb(0.06f, 0.09f, 0.17f), true, rgb(0.06f, 0.09f, 0.17f),
         1500f, 14000f, AtmosphereComponent.Weather.CLEAR, 0f, 0.15f),

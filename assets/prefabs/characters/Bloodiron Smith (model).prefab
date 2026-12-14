@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Bloodiron Smith (model)",
+  "rootId": "2319c009-eb77-546b-b091-68d2dc172551",
+  "entities": [
+    {
+      "id": "2319c009-eb77-546b-b091-68d2dc172551",
+      "parentId": null,
+      "name": "Bloodiron Smith (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "0490f562-5eb3-5617-8905-5275d3d599f3",
+      "parentId": "2319c009-eb77-546b-b091-68d2dc172551",
+      "name": "Bloodiron Smith",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human010-pack/BloodironSmith.glb",
+            "importScale": 72.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        }
+      ]
+    }
+  ]
+}

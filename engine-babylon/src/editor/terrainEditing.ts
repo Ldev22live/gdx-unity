@@ -52,6 +52,22 @@ export class TerrainEditing {
     this.setOrbitButtons(enabled);
   }
 
+  /** The grid size (points along x and z) of the first terrain drawn in the view (or cached in terrainOverrides while loading), or null when none exists. */
+  loadedResolution(): { x: number; z: number } | null {
+    const built = this.player.getBuilt();
+    for (const entity of built?.game.entities ?? []) {
+      for (const mesh of entity.meshes) {
+        const resolution = mesh.metadata?.resolution as { x: number; z: number } | undefined;
+        if (mesh.metadata?.terrain === true && resolution) return resolution;
+      }
+    }
+    for (const pending of built?.pendingTerrains ?? []) {
+      const cached = this.player.terrainOverrides.get(pending.path);
+      if (cached) return { x: cached.resolutionX, z: cached.resolutionZ };
+    }
+    return null;
+  }
+
   setType(type: BrushType): void {
     this.brush.type = type;
   }

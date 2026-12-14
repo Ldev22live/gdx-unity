@@ -1,0 +1,1838 @@
+{
+  "schemaVersion": 1,
+  "name": "V06 Scene D \u2014 Urban Environment",
+  "gameMode": "3d",
+  "active": true,
+  "entities": [
+    {
+      "id": "ce3bfe8b-c8f4-5376-84b4-5934f526352a",
+      "name": "Sun Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 1200.0,
+          "z": 400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "DirectionalLightComponent",
+          "enabled": true,
+          "data": {
+            "directionX": -0.45,
+            "directionY": -0.7,
+            "directionZ": -0.55,
+            "colorR": 0.94,
+            "colorG": 0.94,
+            "colorB": 0.96,
+            "colorA": 1.0,
+            "intensity": 1.15,
+            "castShadows": true,
+            "shadowMapResolution": 1024,
+            "shadowDistance": 4500.0,
+            "softShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "6027398b-6b3c-5252-91b1-9c580e42a238",
+      "name": "Sky Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SkyLightComponent",
+          "enabled": true,
+          "data": {
+            "skyR": 0.68,
+            "skyG": 0.72,
+            "skyB": 0.78,
+            "groundR": 0.28,
+            "groundG": 0.29,
+            "groundB": 0.31,
+            "intensity": 0.72
+          }
+        },
+        {
+          "type": "ToneMappingComponent",
+          "enabled": true,
+          "data": {
+            "exposure": 1.0,
+            "operator": "ACES_FILMIC"
+          }
+        },
+        {
+          "type": "AtmosphereComponent",
+          "enabled": true,
+          "data": {
+            "zenithR": 0.45,
+            "zenithG": 0.5,
+            "zenithB": 0.58,
+            "horizonR": 0.74,
+            "horizonG": 0.77,
+            "horizonB": 0.81,
+            "fog": true,
+            "fogR": 0.74,
+            "fogG": 0.77,
+            "fogB": 0.81,
+            "fogStart": 5000.0,
+            "fogEnd": 28000.0,
+            "weather": "CLEAR",
+            "weatherIntensity": 0.0,
+            "sunlight": 1.0,
+            "presetId": "OVERCAST"
+          }
+        }
+      ]
+    },
+    {
+      "id": "21f73602-1d78-5094-a67b-adda09597b68",
+      "name": "Ground Slab",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -20.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 5200.0,
+            "sizeY": 40.0,
+            "sizeZ": 5200.0,
+            "colorR": 0.34,
+            "colorG": 0.35,
+            "colorB": 0.37,
+            "colorA": 1.0,
+            "castShadows": false,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 5200.0,
+            "sizeY": 40.0,
+            "sizeZ": 5200.0,
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "d09fb09b-af26-5ad6-b2af-fc4bec3e762e",
+      "name": "Main Camera",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 680.0,
+          "y": 680.0,
+          "z": 1380.0
+        },
+        "rotation": {
+          "x": -0.142132,
+          "y": 0.206568,
+          "z": 0.030344,
+          "w": 0.967578
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "enabled": true,
+          "data": {
+            "projection": "PERSPECTIVE",
+            "fieldOfView": 55.0,
+            "nearPlane": 10.0,
+            "farPlane": 45000.0,
+            "orthographicHeight": 720.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "faea4256-f32c-541d-94a0-ba99c863f0c5",
+      "name": "Main Avenue NS",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 1.5,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 420.0,
+            "sizeY": 3.0,
+            "sizeZ": 3600.0,
+            "colorR": 0.2,
+            "colorG": 0.21,
+            "colorB": 0.23,
+            "colorA": 1.0,
+            "castShadows": false,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "5356f02f-612d-5911-8965-d02e1d2ea415",
+      "name": "Cross Street EW",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 2.0,
+          "z": -80.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 3600.0,
+            "sizeY": 3.0,
+            "sizeZ": 360.0,
+            "colorR": 0.2,
+            "colorG": 0.21,
+            "colorB": 0.23,
+            "colorA": 1.0,
+            "castShadows": false,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "name": "Apartment Block North",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -520.0,
+          "y": 0.0,
+          "z": -560.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 294.0,
+            "sizeY": 732.0,
+            "sizeZ": 294.0,
+            "offsetX": 0.0,
+            "offsetY": 366.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cdfa8387-365c-552a-b115-c2b540c883a0",
+      "name": "Wall Front Door",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "e73a069b-a86a-5e37-bc11-4972787e8a97",
+      "name": "Wall Back",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4f904d4-0e8e-5fbd-9bed-f72fa086a766",
+      "name": "Wall Left Win",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": -140.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "edf3b2a6-0841-5652-a35e-2a3629950398",
+      "name": "Wall Right Win",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 140.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "2240bfa9-c343-5baf-82a7-7432976987bb",
+      "name": "Roof",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 672.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "94a7134a-a745-5fdf-961b-f4d03685d761",
+      "name": "Steps",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 255.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/stairs-closed-short.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "b87e5fea-11b3-5b6c-93c8-b27c0e8c3e56",
+      "name": "Upper Front",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 336.0,
+          "z": 140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "17f1061a-6c90-55fa-83d6-71b60d3f3e00",
+      "name": "Upper Back",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 336.0,
+          "z": -140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "3b7d6326-d8b6-50b4-b656-4fd4e317f614",
+      "name": "Upper Left",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": -140.0,
+          "y": 336.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "def82745-e086-5f17-8576-31d10e2cc6fc",
+      "name": "Upper Right",
+      "active": true,
+      "parentId": "06944acf-00cc-54f8-9f8d-d61146649a1c",
+      "transform": {
+        "position": {
+          "x": 140.0,
+          "y": 336.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "656037cb-8c59-598a-a3df-e73770da9744",
+      "name": "Office Tower East",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 520.0,
+          "y": 0.0,
+          "z": -560.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 294.0,
+            "sizeY": 732.0,
+            "sizeZ": 294.0,
+            "offsetX": 0.0,
+            "offsetY": 366.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "9a7aa93e-94fc-5ae7-a897-970cd2ed1bca",
+      "name": "Wall Front Door",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dcf5fa7c-b43f-51da-a215-3fb13156c6d1",
+      "name": "Wall Back",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "763988fa-6846-52fb-a8c7-a3ac371651c7",
+      "name": "Wall Left Win",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": -140.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "89492118-c7ed-59ac-8b72-0307f7f99fb8",
+      "name": "Wall Right Win",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 140.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "a30d85a7-684b-5608-9edd-58d5344d2523",
+      "name": "Roof",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 672.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8311348-8586-54e5-89b7-8073e065b2f5",
+      "name": "Steps",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 255.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/stairs-closed-short.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "12b7d90d-c47d-5fac-b7bf-9cbf8acd896b",
+      "name": "Upper Front",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 336.0,
+          "z": 140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "57781ae5-bf12-539f-ac32-9dd871e8cec8",
+      "name": "Upper Back",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 336.0,
+          "z": -140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "a85a83c2-df14-55f2-8697-c85e3e6636a0",
+      "name": "Upper Left",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": -140.0,
+          "y": 336.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b6f35d1-4b8c-58ac-a8ac-08fd4881e3db",
+      "name": "Upper Right",
+      "active": true,
+      "parentId": "656037cb-8c59-598a-a3df-e73770da9744",
+      "transform": {
+        "position": {
+          "x": 140.0,
+          "y": 336.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "name": "Corner Shop West",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -520.0,
+          "y": 0.0,
+          "z": 440.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 294.0,
+            "sizeY": 396.0,
+            "sizeZ": 294.0,
+            "offsetX": 0.0,
+            "offsetY": 198.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "5a4f46a3-b487-5cfb-99a4-13789fa2145f",
+      "name": "Wall Front Door",
+      "active": true,
+      "parentId": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "793df023-7a78-57bf-87b7-0473e34b5c27",
+      "name": "Wall Back",
+      "active": true,
+      "parentId": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "d38c909b-bdae-5c0a-96e3-e6c516b36594",
+      "name": "Wall Left Win",
+      "active": true,
+      "parentId": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "transform": {
+        "position": {
+          "x": -140.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "7d0a6c0d-5c93-527d-ac31-908c15f8da7f",
+      "name": "Wall Right Win",
+      "active": true,
+      "parentId": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "transform": {
+        "position": {
+          "x": 140.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "7fad483b-8cdb-552d-be6b-3e39b22fc701",
+      "name": "Roof",
+      "active": true,
+      "parentId": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 336.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "2961ae1a-8bcb-5d1f-bc14-89a1392c42be",
+      "name": "Steps",
+      "active": true,
+      "parentId": "8b7b8ffb-4935-5030-b422-e1371de85feb",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 255.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/stairs-closed-short.glb",
+            "importScale": 140.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "a59c923e-6f6e-5f56-8708-c87554a96fe0",
+      "name": "Industrial Warehouse Shell",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 540.0,
+          "y": 200.0,
+          "z": 420.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 520.0,
+            "sizeY": 400.0,
+            "sizeZ": 460.0,
+            "colorR": 0.56,
+            "colorG": 0.44,
+            "colorB": 0.36,
+            "colorA": 1.0,
+            "materialPath": "materials/RedBrick03.material",
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 520.0,
+            "sizeY": 400.0,
+            "sizeZ": 460.0,
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6aa6f28-270d-5d93-9383-e2efca0d7cb4",
+      "name": "Warehouse Rollershutter Door",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 278.0,
+          "y": 0.0,
+          "z": 420.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/rollershutter_door/rollershutter_door_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "90ef8901-7d3c-5553-aa18-6afe26146e82",
+      "name": "Warehouse Rollershutter Window",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 540.0,
+          "y": 130.0,
+          "z": 188.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/rollershutter_window_01/rollershutter_window_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "bfe46923-28e7-59dc-894c-f7cec65a8a56",
+      "name": "Chainlink Fence 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 270.0,
+          "y": 0.0,
+          "z": 740.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/modular_chainlink_fence/modular_chainlink_fence_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "7acf340a-1f1a-5492-983c-21b7a5748138",
+      "name": "Chainlink Fence 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 540.0,
+          "y": 0.0,
+          "z": 740.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/modular_chainlink_fence/modular_chainlink_fence_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "74db0793-357e-5fea-a13c-21d106e8e32e",
+      "name": "Road Barrier 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -240.0,
+          "y": 0.0,
+          "z": 140.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "1492461b-a5f8-5f86-a8a8-13472ac5ad72",
+      "name": "Road Barrier 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 240.0,
+          "y": 0.0,
+          "z": -280.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "5db392f8-c4dc-52ab-a069-645c6f7b8248",
+      "name": "Street Lamp NW",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -240.0,
+          "y": 0.0,
+          "z": -280.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.382683,
+          "z": 0.0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "a302917f-1e5a-5364-a761-6ba38b93ff73",
+      "name": "Street Lamp NE",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 240.0,
+          "y": 0.0,
+          "z": -280.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.382683,
+          "z": 0.0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "0000d487-0f51-52c6-8a65-ff4cfe128f4e",
+      "name": "Street Lamp SW",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -240.0,
+          "y": 0.0,
+          "z": 180.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.92388,
+          "z": 0.0,
+          "w": 0.382683
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "845bf385-5780-51af-a1d1-7059d4d02da9",
+      "name": "Street Lamp SE",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 240.0,
+          "y": 0.0,
+          "z": 180.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.92388,
+          "z": 0.0,
+          "w": 0.382683
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4dd880b-09b6-52f2-b81b-7f03dd072806",
+      "name": "Fire Hydrant",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -235.0,
+          "y": 0.0,
+          "z": 240.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/fire_hydrant/fire_hydrant_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "d13054e8-886a-5bd2-b502-094b7a81850c",
+      "name": "Street Bench",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -260.0,
+          "y": 0.0,
+          "z": -380.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    }
+  ]
+}

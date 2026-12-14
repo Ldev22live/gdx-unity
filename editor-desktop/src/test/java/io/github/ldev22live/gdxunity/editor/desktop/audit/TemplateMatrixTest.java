@@ -219,7 +219,9 @@ class TemplateMatrixTest {
             .map(TemplateMatrix.Entry::sample).collect(Collectors.toCollection(TreeSet::new));
         assertEquals(Set.of("character-creator-3d.json", "landscape-3d.json", "landscape-alpine-3d.json", "landscape-autumn-3d.json",
             "landscape-desert-3d.json", "landscape-island-3d.json", "physics-mesh-3d.json",
-            "action-rpg-valley-3d.json", "platformer-profile-3d.json", "first-person-range-3d.json"), incomplete,
+            "action-rpg-valley-3d.json", "platformer-profile-3d.json", "first-person-range-3d.json",
+            // CART-001: the courtyard and the yard now place cartoon characters whose clips are baked into their glTF files
+            "action-rpg-iso-25d.json", "third-person-yard-3d.json"), incomplete,
             "baked grounds and clips baked into a glTF");
         for (TemplateMatrix.Entry entry : entries) {
             assertFalse(entry.label() == TemplateMatrix.Label.FULLY_CUSTOMIZABLE, entry.sample());

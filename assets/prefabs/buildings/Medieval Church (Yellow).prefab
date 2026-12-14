@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Church (Yellow)",
+  "rootId": "5d6aaaef-38ff-5210-90d6-dd9ff168c783",
+  "entities": [
+    {
+      "id": "5d6aaaef-38ff-5210-90d6-dd9ff168c783",
+      "parentId": null,
+      "name": "Medieval Church (Yellow)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "748d6b22-62d0-5dd9-88d8-e999af12e52f",
+      "parentId": "5d6aaaef-38ff-5210-90d6-dd9ff168c783",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/yellow/building_church_yellow.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 411.6,
+            "sizeY": 658.0,
+            "sizeZ": 462.0,
+            "offsetX": -0.0,
+            "offsetY": 329.0,
+            "offsetZ": 7.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

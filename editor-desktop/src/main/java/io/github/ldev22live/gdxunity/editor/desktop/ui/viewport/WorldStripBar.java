@@ -19,6 +19,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.BooleanSupplier;
 
 /**
  * The World strip at the bottom of the scene view (roadmap Appendix E1, M1b.2, TD-085): Terrain, Objects, Buildings and Characters
@@ -40,6 +41,8 @@ public class WorldStripBar extends Table {
     private final Map<WorldStrip.Section, Button> buttons = new EnumMap<>(WorldStrip.Section.class);
     /** Drawn as the tab row's icon tabs (UI M3b) rather than the strip's flat buttons; lit tabs are checked. */
     private final boolean tabs;
+    private final BooleanSupplier worldOnScreen;
+    private final Runnable ensureWorld;
     private GameMode shownMode;
 
     /**
@@ -48,7 +51,7 @@ public class WorldStripBar extends Table {
      */
     public WorldStripBar(Skin skin, EditorState editorState, LevelSession level, Runnable toggleLevel,
                          Map<WorldStrip.Section, Runnable> openers) {
-        this(skin, editorState, level, toggleLevel, openers, false);
+        this(skin, editorState, level, toggleLevel, openers, false, () -> true, () -> {});
     }
 
     /**
@@ -56,6 +59,17 @@ public class WorldStripBar extends Table {
      */
     public WorldStripBar(Skin skin, EditorState editorState, LevelSession level, Runnable toggleLevel,
                          Map<WorldStrip.Section, Runnable> openers, boolean tabs) {
+        this(skin, editorState, level, toggleLevel, openers, tabs, () -> true, () -> {});
+    }
+
+    /**
+     * @param tabs          true to draw the sections as the reference layout's icon tabs (UI M3b), the open one checked
+     * @param worldOnScreen whether the World map tab is currently shown in the centre area
+     * @param ensureWorld   switches the centre area back to the World map when a map drawer tab is clicked from another workspace
+     */
+    public WorldStripBar(Skin skin, EditorState editorState, LevelSession level, Runnable toggleLevel,
+                         Map<WorldStrip.Section, Runnable> openers, boolean tabs,
+                         BooleanSupplier worldOnScreen, Runnable ensureWorld) {
         super(skin);
         this.tabs = tabs;
         this.skin = Objects.requireNonNull(skin, "skin cannot be null");
@@ -63,6 +77,8 @@ public class WorldStripBar extends Table {
         this.level = Objects.requireNonNull(level, "level cannot be null");
         this.toggleLevel = Objects.requireNonNull(toggleLevel, "toggleLevel cannot be null");
         this.openers = Map.copyOf(Objects.requireNonNull(openers, "openers cannot be null"));
+        this.worldOnScreen = Objects.requireNonNull(worldOnScreen, "worldOnScreen cannot be null");
+        this.ensureWorld = Objects.requireNonNull(ensureWorld, "ensureWorld cannot be null");
         if (!tabs) {
             setBackground("elevated-bg");
             pad(3f);
@@ -110,9 +126,13 @@ public class WorldStripBar extends Table {
         }
     }
 
-    /** Opens the level editor on {@code focus}, or closes it when that focus is already open. */
+    /** Opens the level editor on {@code focus}, or closes it when that focus is already open on the World view. */
     private void focus(LevelSession.Focus focus) {
-        if (level.isActive() && level.getFocus() == focus) {
+        boolean wasOnWorld = worldOnScreen.getAsBoolean();
+        if (!wasOnWorld) {
+            ensureWorld.run();
+        }
+        if (wasOnWorld && level.isActive() && level.getFocus() == focus) {
             toggleLevel.run();
             return;
         }
@@ -130,8 +150,10 @@ public class WorldStripBar extends Table {
         if (mode != shownMode) {
             build(mode);
         }
+        boolean onWorld = worldOnScreen.getAsBoolean();
         for (Map.Entry<WorldStrip.Section, Button> entry : buttons.entrySet()) {
-            boolean lit = level.isActive() && (entry.getKey() == WorldStrip.Section.TERRAIN && level.getFocus() == LevelSession.Focus.TERRAIN
+            boolean lit = onWorld && level.isActive()
+                && (entry.getKey() == WorldStrip.Section.TERRAIN && level.getFocus() == LevelSession.Focus.TERRAIN
                 || entry.getKey() == WorldStrip.Section.OBJECTS && level.getFocus() == LevelSession.Focus.OBJECTS
                 || entry.getKey() == WorldStrip.Section.CHARACTERS && level.getFocus() == LevelSession.Focus.CHARACTERS
                 || entry.getKey() == WorldStrip.Section.BUILDINGS && level.getFocus() == LevelSession.Focus.BUILDINGS);

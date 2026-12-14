@@ -84,8 +84,8 @@ The rules that follow from this inventory for MP.3, M2b.6 and MC.7:
 <!-- sample-inventory:replacements:begin -->
 | Sample | Plan group | Shows now | Proposed replacement | Sources and licences | Conversion | Dependencies | Expected visual result | Editability now (M1.1) | Collision | Rollback | Migration |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `action-rpg-iso-25d.json` | hybrid-25d | 1 downloaded models (1 files); 9 shapes | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | fails: 3D models | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | first slice done (MP.3: box ground to a terrain); MC.4 done (2026-11-25): hybrid-side-scroller-25d.json, a new sample (not a migration), shows Kenney Building and Nature Kit scenery (CC0, already recorded) with ForgeRoom sprites drawn in depth order; Pixel Platformer sprites wait on M2b.5 |
-| `action-rpg-valley-3d.json` | house-slice-3d | 5 downloaded models (3 files); 2 shapes; 1 terrains | An editable house from the Kenney Building Kit (candidate 1) or a project-owned primitive house, with the Poly Haven Rollershutter Door (candidate 2) as the CC0 .blend conversion fixture | Kenney Building Kit, https://kenney.nl/assets/building-kit, CC0 1.0 (recorded); Poly Haven Rollershutter Door, https://polyhaven.com, CC0 1.0 (recorded) | a derived project-owned mesh; the downloaded original kept to glTF | MC.2, M7a.1 to M7a.5, M2b.2 (Legal) | a modular low-poly house in the valley; walls and roof reshaped in 3D Modeling once R7a exists | fails: 3D models, Animation | the CC0 House's per-piece boxes with an open doorway (M2b.4) | the original valley scene stays; the house scene is a new file | planned |
+| `action-rpg-iso-25d.json` | hybrid-25d | 23 prefab instances; 83 downloaded models (15 files); 9 shapes | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | fails: 3D models, Animation | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | first slice done (MP.3: box ground to a terrain); MC.4 done (2026-11-25): hybrid-side-scroller-25d.json, a new sample (not a migration), shows Kenney Building and Nature Kit scenery (CC0, already recorded) with ForgeRoom sprites drawn in depth order; Pixel Platformer sprites wait on M2b.5 |
+| `action-rpg-valley-3d.json` | house-slice-3d | 57 prefab instances; 64 downloaded models (16 files); 2 shapes; 1 terrains | An editable house from the Kenney Building Kit (candidate 1) or a project-owned primitive house, with the Poly Haven Rollershutter Door (candidate 2) as the CC0 .blend conversion fixture | Kenney Building Kit, https://kenney.nl/assets/building-kit, CC0 1.0 (recorded); Poly Haven Rollershutter Door, https://polyhaven.com, CC0 1.0 (recorded) | a derived project-owned mesh; the downloaded original kept to glTF | MC.2, M7a.1 to M7a.5, M2b.2 (Legal) | a modular low-poly house in the valley; walls and roof reshaped in 3D Modeling once R7a exists | fails: 3D models, Animation | the CC0 House's per-piece boxes with an open doorway (M2b.4) | the original valley scene stays; the house scene is a new file | planned |
 | `animation-samples-3d.json` | keep-characters-animation | 6 shapes | None planned: the characters are made by the Character Creator from MakeHuman CC0 data and the clips are project .anim files; the clips baked into the creator's glTF need R5 (MT.8 stage 3) | none: MakeHuman CC0 data already recorded (characters/makehuman/LICENSE-ASSETS.txt) | unchanged to unchanged | none | unchanged | every part passes | unchanged | n/a | keep |
 | `arena-fps-3d.json` | keep-primitives | 64 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: Logic, Gameplay, physics | unchanged | n/a | keep |
 | `blockworld-3d.json` | keep-primitives | 1 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: Logic, Gameplay, physics | unchanged | n/a | keep |
@@ -120,12 +120,13 @@ The rules that follow from this inventory for MP.3, M2b.6 and MC.7:
 | `pixel-adventure-2d.json` | pixel-2d | 1 shapes; 7 sprites; 1 tile maps | Kenney Pixel Platformer tiles and characters (candidate 5), cut into .sprite documents with SpriteSheet.importSheet | Kenney Pixel Platformer, https://kenney.nl/assets/pixel-platformer, CC0 1.0 (approved 2026-11-19, not yet downloaded: needs a person, robots.txt) | .sprite (one layer after import; the PNG kept as the original) to .sprite in the exported game | MP.2, M2b.5 (Legal) | 16 px pixel-art tiles and characters in place of the hand-made sprites and coloured boxes | fails: Logic, Gameplay, physics | tile map collision (Physics2D) as in MP.3 | originals stay; the tile set swap is a new .sprite and a new scene | first slice done (MP.3: platforms to a tile map); art replacement planned |
 | `platformer-2d.json` | pixel-2d | 19 shapes | Kenney Pixel Platformer tiles and characters (candidate 5), cut into .sprite documents with SpriteSheet.importSheet | Kenney Pixel Platformer, https://kenney.nl/assets/pixel-platformer, CC0 1.0 (approved 2026-11-19, not yet downloaded: needs a person, robots.txt) | .sprite (one layer after import; the PNG kept as the original) to .sprite in the exported game | MP.2, M2b.5 (Legal) | 16 px pixel-art tiles and characters in place of the hand-made sprites and coloured boxes | fails: Logic, Gameplay, physics | tile map collision (Physics2D) as in MP.3 | originals stay; the tile set swap is a new .sprite and a new scene | original kept; copy `platformer-tiles-2d.json` (MP.3) |
 | `platformer-profile-25d.json` | hybrid-25d | 9 shapes | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | every part passes | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | original kept; copy `platformer-profile-terrain-25d.json` (MP.3) |
-| `platformer-profile-3d.json` | keep-primitives | 1 downloaded models (1 files); 7 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: 3D models, Logic, Animation, Gameplay, physics | unchanged | n/a | keep |
+| `platformer-profile-3d.json` | keep-primitives | 8 downloaded models (8 files); 7 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: 3D models, Animation | unchanged | n/a | keep |
 | `platformer-profile-terrain-25d.json` | hybrid-25d | 8 shapes; 1 terrains | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | every part passes | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | migrated copy of `platformer-profile-25d.json` (MP.3) |
 | `platformer-tiles-2d.json` | pixel-2d | 11 shapes; 1 tile maps | Kenney Pixel Platformer tiles and characters (candidate 5), cut into .sprite documents with SpriteSheet.importSheet | Kenney Pixel Platformer, https://kenney.nl/assets/pixel-platformer, CC0 1.0 (approved 2026-11-19, not yet downloaded: needs a person, robots.txt) | .sprite (one layer after import; the PNG kept as the original) to .sprite in the exported game | MP.2, M2b.5 (Legal) | 16 px pixel-art tiles and characters in place of the hand-made sprites and coloured boxes | fails: Logic, Gameplay, physics | tile map collision (Physics2D) as in MP.3 | originals stay; the tile set swap is a new .sprite and a new scene | migrated copy of `platformer-2d.json` (MP.3) |
 | `polyhaven-showcase-3d.json` | keep-primitives | 2 downloaded models (2 files); 3 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: 3D models | unchanged | n/a | keep |
 | `puzzle-3d.json` | keep-primitives | 4 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: Logic, Gameplay, physics | unchanged | n/a | keep |
 | `racing-3d.json` | keep-primitives | 209 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: Logic, Gameplay, physics | unchanged | n/a | keep |
+| `reference-valley-64-3d.json` | house-slice-3d | 61 downloaded models (27 files); 3 shapes; 1 terrains | An editable house from the Kenney Building Kit (candidate 1) or a project-owned primitive house, with the Poly Haven Rollershutter Door (candidate 2) as the CC0 .blend conversion fixture | Kenney Building Kit, https://kenney.nl/assets/building-kit, CC0 1.0 (recorded); Poly Haven Rollershutter Door, https://polyhaven.com, CC0 1.0 (recorded) | a derived project-owned mesh; the downloaded original kept to glTF | MC.2, M7a.1 to M7a.5, M2b.2 (Legal) | a modular low-poly house in the valley; walls and roof reshaped in 3D Modeling once R7a exists | fails: 3D models | the CC0 House's per-piece boxes with an open doorway (M2b.4) | the original valley scene stays; the house scene is a new file | planned |
 | `ruins-runner-25d.json` | hybrid-25d | 45 shapes | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | fails: Logic, Gameplay, physics | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | first slice done (MP.3: box ground to a terrain); MC.4 done (2026-11-25): hybrid-side-scroller-25d.json, a new sample (not a migration), shows Kenney Building and Nature Kit scenery (CC0, already recorded) with ForgeRoom sprites drawn in depth order; Pixel Platformer sprites wait on M2b.5 |
 | `runner-3d.json` | keep-primitives | 24 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: Logic, Gameplay, physics | unchanged | n/a | keep |
 | `sculpted-rock-3d.json` | keep-primitives | 1 project-made models (1 files); 1 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: 3D models | unchanged | n/a | keep |
@@ -136,7 +137,7 @@ The rules that follow from this inventory for MP.3, M2b.6 and MC.7:
 | `sprite-25d.json` | hybrid-25d | 7 shapes; 7 sprites; 1 tile maps | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | fails: Logic, Gameplay, physics | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | first slice done (MP.3: box ground to a terrain); MC.4 done (2026-11-25): hybrid-side-scroller-25d.json, a new sample (not a migration), shows Kenney Building and Nature Kit scenery (CC0, already recorded) with ForgeRoom sprites drawn in depth order; Pixel Platformer sprites wait on M2b.5 |
 | `sprite-animation-2d.json` | pixel-2d | 1 shapes; 3 sprites | Kenney Pixel Platformer tiles and characters (candidate 5), cut into .sprite documents with SpriteSheet.importSheet | Kenney Pixel Platformer, https://kenney.nl/assets/pixel-platformer, CC0 1.0 (approved 2026-11-19, not yet downloaded: needs a person, robots.txt) | .sprite (one layer after import; the PNG kept as the original) to .sprite in the exported game | MP.2, M2b.5 (Legal) | 16 px pixel-art tiles and characters in place of the hand-made sprites and coloured boxes | every part passes | tile map collision (Physics2D) as in MP.3 | originals stay; the tile set swap is a new .sprite and a new scene | first slice done (MP.3: platforms to a tile map); art replacement planned |
 | `terrain-3d.json` | keep-primitives | 1 shapes; 1 terrains | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | every part passes | unchanged | n/a | keep |
-| `third-person-yard-3d.json` | keep-primitives | 9 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | every part passes | unchanged | n/a | keep |
+| `third-person-yard-3d.json` | keep-primitives | 9 prefab instances; 45 downloaded models (8 files); 9 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | fails: 3D models, Animation | unchanged | n/a | keep |
 | `three-heroes-25d.json` | hybrid-25d | 26 shapes | 3D scenery from Poly Haven (candidate 3) and the Building Kit (candidate 1), sprites from Pixel Platformer (candidate 5); terrain grounds as in MP.3 | Poly Haven and Kenney Building Kit (recorded, CC0 1.0); Kenney Pixel Platformer (approved, not downloaded) | .terrain, .sprite, glTF with kept originals to .terrain, .sprite and glTF | M2b.2 and M2b.5 (Legal) for Pixel Platformer sprites | 3D scenery behind side-on play; sprites for characters | fails: Logic, Gameplay, physics | terrain collider for the ground (MP.3); scenery static boxes | originals stay; every migrated scene is a new file | first slice done (MP.3: box ground to a terrain); MC.4 done (2026-11-25): hybrid-side-scroller-25d.json, a new sample (not a migration), shows Kenney Building and Nature Kit scenery (CC0, already recorded) with ForgeRoom sprites drawn in depth order; Pixel Platformer sprites wait on M2b.5 |
 | `tilemap-platformer-2d.json` | pixel-2d | 1 shapes; 2 sprites; 1 tile maps | Kenney Pixel Platformer tiles and characters (candidate 5), cut into .sprite documents with SpriteSheet.importSheet | Kenney Pixel Platformer, https://kenney.nl/assets/pixel-platformer, CC0 1.0 (approved 2026-11-19, not yet downloaded: needs a person, robots.txt) | .sprite (one layer after import; the PNG kept as the original) to .sprite in the exported game | MP.2, M2b.5 (Legal) | 16 px pixel-art tiles and characters in place of the hand-made sprites and coloured boxes | every part passes | tile map collision (Physics2D) as in MP.3 | originals stay; the tile set swap is a new .sprite and a new scene | first slice done (MP.3: platforms to a tile map); art replacement planned |
 | `visual-scripting-3d.json` | keep-primitives | 4 shapes | None planned: their shapes, materials, terrain and sculpt are already project-owned and editable; what they lack is graphs in place of Java logic (M1.2, not an asset migration) | none: project-made | unchanged to unchanged | none | unchanged | every part passes | unchanged | n/a | keep |
@@ -150,9 +151,9 @@ Columns: dimension and genre as the scene declares them; the gallery title; whet
 <!-- sample-inventory:scenes:begin -->
 | Sample | Dim. | Genre | Gallery title | Entities | Loads | Behaviour | Formats used | Missing | Editable parts (M1.1) | Licence basis | Web player | Tests naming it | M9.5 baseline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `action-rpg-iso-25d.json` | 2.5d | action-rpg | Action RPG Courtyard | 16 | loads | no scripts or graphs | glb 1, jpg 9, material 4, png 3 | - | World PASS, 3D models FAIL, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC-BY-3.0 (jjmoser; https://opengameart.org/content/warrior-low-poly), CC0-1.0 (Amal Kumar; https://polyhaven.com/license), CC0-1.0 (Dimitrios Savva; https://polyhaven.com/license), CC0-1.0 (KillGorack; https://opengameart.org/content/pbr-materials-rocks), CC0-1.0 (Rob Tuytel; https://polyhaven.com/license), project-made, no licence record | no: PlayerComponent, SpawnPointComponent not supported | ActionRpgIsometricProfileOnJoltTest, AssetCreditsTest, SampleEnvironmentMaterialsTest, web sceneBuilder.test.ts | - |
-| `action-rpg-valley-3d.json` | 3d | action-rpg | Action RPG Valley | 12 | loads | no scripts or graphs | glb 3, jpg 3, material 1, terrain 1 | - | World PASS, Terrain PASS, 3D models FAIL, Animation FAIL, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC0-1.0 (CDmir, TinyWorlds; https://opengameart.org/content/rabbit-0), CC0-1.0 (Dimitrios Savva; https://polyhaven.com/license), CC0-1.0 (WeaponGuy; https://opengameart.org/content/realistic-rocksboulders), CC0-1.0 (br-n518; https://opengameart.org/content/fox-0), project-made, no licence record | no: AtmosphereComponent, PlayerComponent not supported | ActionRpgValleyProfileOnJoltTest, SampleEnvironmentMaterialsTest, TemplateGalleryTest, TemplateMatrixTest, web contract.test.ts, web sceneBuilder.test.ts, web worldShell.test.ts | yes |
-| `animation-samples-3d.json` | 3d | - | Animation Clips | 9 | loads | no scripts or graphs | anim 6 | - | World PASS, Animation PASS, Materials, light PASS, UI text PASS | project-made, no licence record | components supported; not marked web in the gallery | - | - |
+| `action-rpg-iso-25d.json` | 2.5d | action-rpg | Action RPG Courtyard | 123 | loads | no scripts or graphs | glb 4, gltf 11, jpg 9, material 4, png 3, prefab 11 | - | World PASS, 3D models FAIL, Animation FAIL, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC-BY-3.0 (jjmoser; https://opengameart.org/content/warrior-low-poly), CC0-1.0 (Amal Kumar; https://polyhaven.com/license), CC0-1.0 (Dimitrios Savva; https://polyhaven.com/license), CC0-1.0 (Gobkit (Alsomind Tech Co., Ltd.); https://creativecommons.org/publicdomain/zero/1.0/legalcode), CC0-1.0 (Kay Lousberg; https://creativecommons.org/publicdomain/zero/1.0/), CC0-1.0 (KillGorack; https://opengameart.org/content/pbr-materials-rocks), CC0-1.0 (Rob Tuytel; https://polyhaven.com/license), project-made, no licence record | no: CharacterAnimationComponent, PlayerComponent, SpawnPointComponent not supported | ActionRpgIsometricProfileOnJoltTest, AssetCreditsTest, CartoonSampleUpgradeTest, CharacterAnimationSamplesTest, SampleEnvironmentMaterialsTest, TemplateMatrixTest, web sceneBuilder.test.ts | - |
+| `action-rpg-valley-3d.json` | 3d | action-rpg | Action RPG Valley | 130 | loads | no scripts or graphs | glb 7, gltf 9, jpg 3, material 1, prefab 11, terrain 1 | - | World PASS, Terrain PASS, 3D models FAIL, Animation FAIL, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC0-1.0 (CDmir, TinyWorlds; https://opengameart.org/content/rabbit-0), CC0-1.0 (Dimitrios Savva; https://polyhaven.com/license), CC0-1.0 (Gobkit (Alsomind Tech Co., Ltd.); https://creativecommons.org/publicdomain/zero/1.0/legalcode), CC0-1.0 (Kay Lousberg; https://creativecommons.org/publicdomain/zero/1.0/), CC0-1.0 (WeaponGuy; https://opengameart.org/content/realistic-rocksboulders), CC0-1.0 (br-n518; https://opengameart.org/content/fox-0), project-made, no licence record | no: CharacterAnimationComponent, PlayerComponent not supported | ActionRpgValleyProfileOnJoltTest, CartoonSampleUpgradeTest, CharacterAnimationSamplesTest, GenreConversionAcceptanceTest, GenreSwitchAcceptanceTest, GenreSwitchRenderingTest, SampleEnvironmentMaterialsTest, TemplateGalleryTest, TemplateMatrixTest, web contract.test.ts, web sceneBuilder.test.ts, web worldShell.test.ts | yes |
+| `animation-samples-3d.json` | 3d | - | Animation Clips | 9 | loads | no scripts or graphs | anim 6 | - | World PASS, Animation PASS, Materials, light PASS, UI text PASS | project-made, no licence record | components supported; not marked web in the gallery | EditorViewRepairsAndWorkflowVerificationTest | - |
 | `arena-fps-3d.json` | 3d | - | Arena Shooter | 80 | loads | Java FpsGame | java 1 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | no: Java scripts not ported | EditabilityAuditTest, web sceneBuilder.test.ts | - |
 | `blockworld-3d.json` | 3d | - | Block World | 10 | loads | Java BlockWorld | java 1 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | no: Java scripts not ported | EditabilityAuditTest | - |
 | `breakout-2d.json` | 2d | - | Breakout | 52 | loads | Java BreakoutBall; graphs BreakoutPaddle | graph 1, java 1 | - | World PASS, Logic FAIL, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | yes | EditabilityAuditTest, EditorLaunchOptionsTest, SampleGamesTest, TemplateGalleryTest, WebLauncherTest, web componentNodes.test.ts, web material.test.ts, web samples.test.ts | - |
@@ -184,14 +185,15 @@ Columns: dimension and genre as the scene declares them; the gallery title; whet
 | `physics-sandbox-2d.json` | 2d | - | 2D Physics Sandbox | 23 | loads | no scripts or graphs | - | - | World PASS, UI text PASS, Gameplay, physics PASS | project-made, no licence record | components supported; not marked web in the gallery | web gameplay.test.ts, web sceneBuilder.test.ts | - |
 | `physics-sandbox-3d.json` | 3d | - | 3D Physics Sandbox | 26 | loads | Java SandboxLauncher | java 1 | - | World PASS, Logic FAIL, Materials, light PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | no: Java scripts not ported | EditabilityAuditTest, SampleGamesTest, web physics3d.test.ts | - |
 | `pixel-adventure-2d.json` | 2d | - | Pixel Adventure | 15 | loads | Java PixelHero | java 1, sprite 3 | - | World PASS, 2D art PASS, Logic FAIL, Animation PASS, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | Apache-2.0 (this repository; licenses/originals.json), project-made, no licence record | no: Java scripts not ported | BundledPixelScenesTest, EditabilityAuditTest, web pixelHero.test.ts | - |
-| `platformer-2d.json` | 2d | - | 2D Platformer | 25 | loads | Java FollowCamera2D, PlatformerPlayer | java 2, song 1 | - | World PASS, Logic FAIL, Sound effects PASS, Music PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | yes | EditabilityAuditTest, web editorModel.test.ts, web humanoidClips.test.ts, web samples.test.ts, web sceneBuilder.test.ts | yes |
+| `platformer-2d.json` | 2d | - | 2D Platformer | 25 | loads | Java FollowCamera2D, PlatformerPlayer | java 2, song 1 | - | World PASS, Logic FAIL, Sound effects PASS, Music PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | yes | EditabilityAuditTest, GenreSwitchRenderingTest, web editorModel.test.ts, web humanoidClips.test.ts, web samples.test.ts, web sceneBuilder.test.ts | yes |
 | `platformer-profile-25d.json` | 2.5d | platformer | Platformer Profile | 13 | loads | no scripts or graphs | - | - | World PASS, Materials, light PASS, UI text PASS, Gameplay, physics PASS | project-made, no licence record | no: PlayerComponent not supported | MigratedPlatformerProfileTest, PlatformerSideProfileOnJoltTest, web sceneBuilder.test.ts | - |
-| `platformer-profile-3d.json` | 3d | platformer | Platformer Profile 3D | 13 | loads | Java CharacterVisualPlayback | glb 1, java 1, jpg 3, material 2, png 3 | - | World PASS, 3D models FAIL, Logic FAIL, Animation FAIL, Materials, light PASS, UI text PASS, Gameplay, physics FAIL | CC0-1.0 (Amal Kumar; https://polyhaven.com/license), CC0-1.0 (KillGorack; https://opengameart.org/content/pbr-materials-rocks), CC0-1.0 (atornity; https://opengameart.org/content/detective-bunny), project-made, no licence record | no: PlayerComponent not supported | EditabilityAuditTest, PlatformerChaseProfileOnJoltTest, SampleEnvironmentMaterialsTest, TemplateMatrixTest, web sceneBuilder.test.ts | - |
+| `platformer-profile-3d.json` | 3d | platformer | Platformer Profile 3D | 21 | loads | no scripts or graphs | glb 1, gltf 7, jpg 3, material 2, png 3 | - | World PASS, 3D models FAIL, Animation FAIL, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC0-1.0 (Amal Kumar; https://polyhaven.com/license), CC0-1.0 (Kay Lousberg; https://creativecommons.org/publicdomain/zero/1.0/), CC0-1.0 (KillGorack; https://opengameart.org/content/pbr-materials-rocks), project-made, no licence record | no: CharacterAnimationComponent, PlayerComponent not supported | CartoonSampleUpgradeTest, CharacterAnimationSamplesTest, PlatformerChaseProfileOnJoltTest, SampleEnvironmentMaterialsTest, TemplateMatrixTest, web sceneBuilder.test.ts | - |
 | `platformer-profile-terrain-25d.json` | 2.5d | platformer | Platformer Profile (Terrain) | 13 | loads | no scripts or graphs | jpg 9, material 4, png 3, terrain 1 | - | World PASS, Terrain PASS, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC0-1.0 (Amal Kumar; https://polyhaven.com/license), CC0-1.0 (Dimitrios Savva; https://polyhaven.com/license), CC0-1.0 (KillGorack; https://opengameart.org/content/pbr-materials-rocks), CC0-1.0 (Rob Tuytel; https://polyhaven.com/license), project-made, no licence record | no: PlayerComponent not supported | MigratedPlatformerProfileTest, SampleEnvironmentMaterialsTest, SampleMigrationsTest, web sceneBuilder.test.ts | - |
 | `platformer-tiles-2d.json` | 2d | - | 2D Platformer (Tiles) | 18 | loads | Java FollowCamera2D, PlatformerPlayer | java 2, song 1, sprite 1 | - | World PASS, 2D art PASS, Logic FAIL, Sound effects PASS, Music PASS, UI text PASS, Gameplay, physics FAIL | Apache-2.0 (this repository; licenses/originals.json), project-made, no licence record | no: Java scripts not ported | EditabilityAuditTest, SampleMigrationsTest | - |
 | `polyhaven-showcase-3d.json` | 3d | - | Poly Haven Showcase | 9 | loads | no scripts or graphs | gltf 2, jpg 9, material 3 | - | World PASS, 3D models FAIL, Materials, light PASS, UI text PASS | CC0-1.0 (Amal Kumar; https://polyhaven.com/license), CC0-1.0 (Dimitrios Savva; https://polyhaven.com/license), CC0-1.0 (MP; https://polyhaven.com/license), CC0-1.0 (Rob Tuytel; https://polyhaven.com/license), CC0-1.0 (Sebastian Platen; https://polyhaven.com/license), project-made, no licence record | components supported; not marked web in the gallery | - | - |
 | `puzzle-3d.json` | 3d | - | Crate Puzzle | 13 | loads | Java PuzzleGame | java 1 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | no: Java scripts not ported | EditabilityAuditTest | - |
 | `racing-3d.json` | 3d | - | Circuit Racer | 222 | loads | Java ChaseCamera3D, RaceGame | java 2, song 1 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, Music PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | no: EngineSound not supported | EditabilityAuditTest, TemplateGalleryTest, web sceneBuilder.test.ts | yes |
+| `reference-valley-64-3d.json` | 3d | action-rpg | Reference Valley (64x64) | 75 | loads | no scripts or graphs | glb 17, gltf 10, terrain 1 | - | World PASS, Terrain PASS, 3D models FAIL, Materials, light PASS, Gameplay, physics PASS | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license), CC0-1.0 (Greg Zaal, Rico Cilliers; https://polyhaven.com/license), CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license), CC0-1.0 (Jenelle van Heerden, Rico Cilliers; https://polyhaven.com/license), CC0-1.0 (Jenelle van Heerden; https://polyhaven.com/license), CC0-1.0 (Josh Dean; https://polyhaven.com/license), CC0-1.0 (Kenney; https://kenney.nl/support), CC0-1.0 (Kirill Sannikov; https://polyhaven.com/license), CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license), CC0-1.0 (Sebastian Platen; https://polyhaven.com/license), project-made, no licence record | no: PlayerComponent, SpawnPointComponent not supported | PlayStopCycleRegressionTest, V07ReferenceValleyAndGalleryTest, ValleyRoundTripInteropTest, web sceneBuilder.test.ts, web v07ReferenceValleyInterop.test.ts, web v08EnvironmentLook.test.ts, web v08StudioShell.test.ts, web v08SunDisc.test.ts, web v08ValleyRoundTrip.test.ts, web v08WaterReflection.test.ts, web v08WaterRipples.test.ts, web v08WaterfallCurtain.test.ts, web v08WaterfallSpray.test.ts, web web001DesktopOnlyNotices.test.ts | - |
 | `ruins-runner-25d.json` | 2.5d | - | Ruins Runner | 55 | loads | Java RuinsGame, SideCamera25D | java 2, song 1 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, Music PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | yes | EditabilityAuditTest, TemplateProjectTest, web samples.test.ts | - |
 | `runner-3d.json` | 3d | - | Lane Runner | 33 | loads | Java RunnerGame; graphs RunnerPlayer | graph 1, java 1, song 1 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, Music PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | yes | EditabilityAuditTest, SampleGraphsTest, web samples.test.ts | - |
 | `sculpted-rock-3d.json` | 3d | - | Sculpted Rock | 5 | loads | no scripts or graphs | glb 1 | - | World PASS, 3D models FAIL, Materials, light PASS | project-made, no licence record | components supported; not marked web in the gallery | SampleSculptedRockTest, TemplateMatrixTest, web sculptedModel.test.ts | - |
@@ -202,7 +204,7 @@ Columns: dimension and genre as the scene declares them; the gallery title; whet
 | `sprite-25d.json` | 2.5d | - | Sprite 2.5D | 22 | loads | Java PixelHero | java 1, sprite 3 | - | World PASS, 2D art PASS, Logic FAIL, Animation PASS, Materials, light PASS, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | Apache-2.0 (this repository; licenses/originals.json), project-made, no licence record | no: Java scripts not ported | BundledPixelScenesTest, EditabilityAuditTest, web pixelHero.test.ts | - |
 | `sprite-animation-2d.json` | 2d | - | Sprite Animation | 5 | loads | no scripts or graphs | sprite 1 | - | World PASS, 2D art PASS, Animation PASS | Apache-2.0 (this repository; licenses/originals.json), project-made, no licence record | components supported; not marked web in the gallery | web sprites.test.ts | - |
 | `terrain-3d.json` | 3d | - | Terrain Valley | 6 | loads | graphs ValleyWalker | graph 1, terrain 1 | - | World PASS, Terrain PASS, Logic PASS, Materials, light PASS, UI text PASS, Gameplay, physics PASS | project-made, no licence record | components supported; not marked web in the gallery | ErosionRampHeightmapTest, LayersHolesWaterEditingTest, RoadAcrossAHillTest, TemplateMatrixTest, TerrainValleyOnJoltTest, WeatherScenesTest, web samples.test.ts, web terrain.test.ts | yes |
-| `third-person-yard-3d.json` | 3d | third-person-shooter | Third-person Yard | 13 | loads | no scripts or graphs | - | - | World PASS, Materials, light PASS, UI text PASS, Gameplay, physics PASS | project-made, no licence record | no: PlayerComponent not supported | ThirdPersonYardProfileOnJoltTest, web sceneBuilder.test.ts | - |
+| `third-person-yard-3d.json` | 3d | third-person-shooter | Third-person Yard | 69 | loads | no scripts or graphs | glb 1, gltf 7, prefab 4 | - | World PASS, 3D models FAIL, Animation FAIL, Materials, light PASS, UI text PASS, Gameplay, physics PASS | CC0-1.0 (Kay Lousberg; https://creativecommons.org/publicdomain/zero/1.0/), project-made, no licence record | no: CharacterAnimationComponent, PlayerComponent not supported | CartoonSampleUpgradeTest, CharacterAnimationSamplesTest, TemplateMatrixTest, ThirdPersonYardProfileOnJoltTest, web sceneBuilder.test.ts | - |
 | `three-heroes-25d.json` | 2.5d | - | Three Heroes | 35 | loads | Java SideCamera25D, TrioGame | java 2 | - | World PASS, Logic FAIL, Materials, light PASS, Sound effects PASS, UI text PASS, Gameplay, physics FAIL | project-made, no licence record | yes | EditabilityAuditTest, web samples.test.ts | - |
 | `tilemap-platformer-2d.json` | 2d | - | Tilemap Level | 5 | loads | no scripts or graphs | sprite 2 | - | World PASS, 2D art PASS, Animation PASS, Gameplay, physics PASS | Apache-2.0 (this repository; licenses/originals.json), project-made, no licence record | components supported; not marked web in the gallery | BundledTilemapSceneTest, SceneTextDiffTest, web sprites.test.ts | yes |
 | `visual-scripting-3d.json` | 3d | - | Visual Scripting | 7 | loads | graphs Greeter, Hop, Spinner | graph 3 | - | World PASS, Logic PASS, Materials, light PASS, Gameplay, physics PASS | project-made, no licence record | components supported; not marked web in the gallery | VisualScriptingSamplesTest | - |
@@ -231,7 +233,7 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/bridge_stoneNarrow.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/bridge_stoneRound.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/bridge_stoneRoundNarrow.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/bridge_wood.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/bridge_wood.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/bridge_woodNarrow.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/bridge_woodRound.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/bridge_woodRoundNarrow.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -257,7 +259,7 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/cliff_blockSlopeWalls_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_blockSlope_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_blockSlope_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/cliff_block_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/cliff_block_rock.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_library_prefabs.py | project-made, no licence record | none |
 | `models/GLTF format/cliff_block_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_cave_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_cave_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -265,7 +267,7 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/cliff_cornerInnerLarge_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_cornerInnerTop_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_cornerInnerTop_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/cliff_cornerInner_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/cliff_cornerInner_rock.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_library_prefabs.py | project-made, no licence record | none |
 | `models/GLTF format/cliff_cornerInner_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_cornerLarge_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_cornerLarge_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -288,7 +290,7 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/cliff_stepsCornerInner_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_stepsCorner_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_stepsCorner_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/cliff_steps_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/cliff_steps_rock.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_library_prefabs.py | project-made, no licence record | none |
 | `models/GLTF format/cliff_steps_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_stone.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/cliff_topDiagonal_rock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -322,23 +324,23 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/crops_wheatStageB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_bend.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_bendCenter.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/fence_corner.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/fence_gate.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/fence_corner.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_library_prefabs.py | project-made, no licence record | none |
+| `models/GLTF format/fence_gate.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_library_prefabs.py, tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/fence_planks.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_planksDouble.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/fence_simple.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/fence_simple.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_library_prefabs.py, tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/fence_simpleCenter.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_simpleDiagonal.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_simpleDiagonalCenter.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_simpleHigh.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/fence_simpleLow.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/flower_purpleA.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/flower_purpleA.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/flower_purpleB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/flower_purpleC.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/flower_redA.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/flower_redB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/flower_redC.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/flower_yellowA.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/flower_yellowA.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/flower_yellowB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/flower_yellowC.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/grass.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -375,8 +377,8 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/ground_riverStraight.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/ground_riverTile.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/hanging_moss.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/lily_large.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/lily_small.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/lily_large.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
+| `models/GLTF format/lily_small.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/log.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/log_large.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/log_stack.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -494,13 +496,13 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/tree_default.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_default_dark.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_default_fall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/tree_detailed.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/tree_detailed.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/tree_detailed_dark.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_detailed_fall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_fat.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_fat_darkh.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_fat_fall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/tree_oak.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_starter_pack.py | project-made, no licence record | none |
+| `models/GLTF format/tree_oak.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py, tools/make_starter_pack.py | project-made, no licence record | none |
 | `models/GLTF format/tree_oak_dark.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_oak_fall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_palm.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -509,7 +511,7 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/tree_palmDetailedTall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_palmShort.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_palmTall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/tree_pineDefaultA.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/tree_pineDefaultA.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/tree_pineDefaultB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_pineGroundA.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_pineGroundB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -523,9 +525,9 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/tree_pineSmallB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_pineSmallC.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_pineSmallD.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/tree_pineTallA.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_profile_samples.py, tools/make_starter_pack.py | project-made, no licence record | none |
+| `models/GLTF format/tree_pineTallA.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_profile_samples.py, tools/make_reference_valley_64.py, tools/make_starter_pack.py | project-made, no licence record | none |
 | `models/GLTF format/tree_pineTallA_detailed.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/GLTF format/tree_pineTallB.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/GLTF format/tree_pineTallB.glb` | glb | none for the mesh (R7a); placement in Details | named in tools/make_reference_valley_64.py | project-made, no licence record | none |
 | `models/GLTF format/tree_pineTallB_detailed.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_pineTallC.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_pineTallC_detailed.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -546,664 +548,664 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/GLTF format/tree_thin.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_thin_dark.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/GLTF format/tree_thin_fall.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bed_floor.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bed_floor.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_stoneRound.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_stoneRound.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_wood.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_wood.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_woodRound.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_center_woodRound.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_stoneRound.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_stoneRound.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_wood.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_wood.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_woodRound.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_side_woodRound.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stoneNarrow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stoneNarrow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stoneRound.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stoneRound.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stoneRoundNarrow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_stoneRoundNarrow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_wood.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_wood.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_woodNarrow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_woodNarrow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_woodRound.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_woodRound.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_woodRoundNarrow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/bridge_woodRoundNarrow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cactus_short.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cactus_short.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cactus_tall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cactus_tall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_bricks.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_bricks.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_logs.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_logs.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_planks.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_planks.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_stones.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/campfire_stones.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/canoe.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/canoe.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/canoe_paddle.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/canoe_paddle.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockCave_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockCave_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockCave_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockCave_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockDiagonal_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockDiagonal_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockDiagonal_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockDiagonal_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockHalf_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockHalf_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockHalf_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockHalf_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockQuarter_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockQuarter_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockQuarter_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockQuarter_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeHalfWalls_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeHalfWalls_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeHalfWalls_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeHalfWalls_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeWalls_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeWalls_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeWalls_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlopeWalls_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlope_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlope_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlope_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_blockSlope_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_block_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_block_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_block_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_block_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cave_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cave_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cave_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cave_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerLarge_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerLarge_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerLarge_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerLarge_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerTop_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerTop_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerTop_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInnerTop_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInner_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInner_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInner_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerInner_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerLarge_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerLarge_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerLarge_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerLarge_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerTop_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerTop_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerTop_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_cornerTop_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_corner_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_corner_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_corner_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_corner_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_diagonal_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_diagonal_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_diagonal_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_diagonal_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCornerInner_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCornerInner_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCornerInner_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCornerInner_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCorner_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCorner_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCorner_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_halfCorner_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_half_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_half_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_half_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_half_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_large_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_large_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_large_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_large_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCornerInner_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCornerInner_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCornerInner_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCornerInner_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCorner_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCorner_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCorner_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stepsCorner_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_steps_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_steps_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_steps_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_steps_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_topDiagonal_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_topDiagonal_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_topDiagonal_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_topDiagonal_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_top_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_top_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_top_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_top_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfallTop_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfallTop_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfallTop_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfallTop_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfall_rock.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfall_rock.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfall_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/cliff_waterfall_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_carrot.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_carrot.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_melon.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_melon.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_pumpkin.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_pumpkin.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_turnip.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crop_turnip.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_bambooStageA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_bambooStageA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_bambooStageB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_bambooStageB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_cornStageD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtDoubleRow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtDoubleRow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtDoubleRowCorner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtDoubleRowCorner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtDoubleRowEnd.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtDoubleRowEnd.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtRow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtRow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtRowCorner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtRowCorner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtRowEnd.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtRowEnd.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtSingle.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_dirtSingle.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_leafsStageA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_leafsStageA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_leafsStageB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_leafsStageB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_wheatStageA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_wheatStageA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_wheatStageB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/crops_wheatStageB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_bend.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_bend.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_bendCenter.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_bendCenter.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_corner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_corner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_gate.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_gate.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_planks.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_planks.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_planksDouble.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_planksDouble.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simple.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simple.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleCenter.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleCenter.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleDiagonal.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleDiagonal.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleDiagonalCenter.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleDiagonalCenter.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleHigh.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleHigh.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleLow.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/fence_simpleLow.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_purpleA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_purpleA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_purpleB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_purpleB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_purpleC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_purpleC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_redA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_redA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_redB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_redB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_redC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_redC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_yellowA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_yellowA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_yellowB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_yellowB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_yellowC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/flower_yellowC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass_large.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass_large.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass_leafs.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass_leafs.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass_leafsLarge.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/grass_leafsLarge.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_grass.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_grass.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathBend.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathBend.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathBendBank.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathBendBank.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathCorner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathCorner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathCornerSmall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathCornerSmall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathCross.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathCross.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathEnd.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathEnd.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathEndClosed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathEndClosed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathOpen.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathOpen.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathRocks.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathRocks.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathSide.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathSide.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathSideOpen.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathSideOpen.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathSplit.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathSplit.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathStraight.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathStraight.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathTile.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_pathTile.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverBend.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverBend.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverBendBank.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverBendBank.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverCorner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverCorner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverCornerSmall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverCornerSmall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverCross.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverCross.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverEnd.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverEnd.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverEndClosed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverEndClosed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverOpen.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverOpen.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverRocks.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverRocks.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverSide.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverSide.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverSideOpen.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverSideOpen.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverSplit.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverSplit.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverStraight.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverStraight.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverTile.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/ground_riverTile.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/hanging_moss.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/hanging_moss.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/lily_large.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/lily_large.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/lily_small.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/lily_small.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log_large.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log_large.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log_stack.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log_stack.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log_stackLarge.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/log_stackLarge.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_red.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_red.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_redGroup.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_redGroup.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_redTall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_redTall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_tan.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_tan.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_tanGroup.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_tanGroup.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_tanTall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/mushroom_tanTall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stoneCircle.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stoneCircle.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stoneCorner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stoneCorner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stoneEnd.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_stoneEnd.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_wood.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_wood.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_woodCorner.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_woodCorner.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_woodEnd.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/path_woodEnd.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bush.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bush.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushDetailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushDetailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushLarge.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushLarge.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushLargeTriangle.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushLargeTriangle.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushSmall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushSmall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushTriangle.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_bushTriangle.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_flatShort.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_flatShort.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_flatTall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/plant_flatTall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/platform_beach.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/platform_beach.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/platform_grass.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/platform_grass.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/platform_stone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/platform_stone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/pot_large.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/pot_large.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/pot_small.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/pot_small.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_largeF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallFlatA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallFlatA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallFlatB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallFlatB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallFlatC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallFlatC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallG.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallG.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallH.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallH.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallI.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallI.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallTopA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallTopA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallTopB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_smallTopB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallG.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallG.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallH.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallH.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallI.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallI.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallJ.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/rock_tallJ.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/sign.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/sign.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_block.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_block.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_column.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_column.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_columnDamaged.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_columnDamaged.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_head.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_head.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_obelisk.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_obelisk.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_ring.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/statue_ring.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_largeF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallFlatA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallFlatA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallFlatB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallFlatB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallFlatC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallFlatC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallG.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallG.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallH.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallH.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallI.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallI.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallTopA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallTopA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallTopB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_smallTopB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallG.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallG.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallH.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallH.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallI.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallI.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallJ.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stone_tallJ.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_old.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_old.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_oldTall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_oldTall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_round.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_round.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_roundDetailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_roundDetailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_square.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_square.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_squareDetailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_squareDetailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_squareDetailedWide.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/stump_squareDetailedWide.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_detailedClosed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_detailedClosed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_detailedOpen.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_detailedOpen.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_smallClosed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_smallClosed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_smallOpen.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tent_smallOpen.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_blocks.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_blocks.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_blocks_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_blocks_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_blocks_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_blocks_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_cone.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_cone.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_cone_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_cone_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_cone_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_cone_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_default.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_default.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_default_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_default_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_default_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_default_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_detailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_detailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_detailed_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_detailed_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_detailed_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_detailed_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_fat.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_fat.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_fat_darkh.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_fat_darkh.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_fat_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_fat_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_oak.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_oak.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_oak_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_oak_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_oak_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_oak_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palm.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palm.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmBend.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmBend.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmDetailedShort.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmDetailedShort.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmDetailedTall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmDetailedTall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmShort.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmShort.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmTall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_palmTall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineDefaultA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineDefaultA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineDefaultB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineDefaultB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineGroundA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineGroundA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineGroundB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineGroundB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundE.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundE.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundF.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineRoundF.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineSmallD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallA.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallA.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallA_detailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallA_detailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallB.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallB.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallB_detailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallB_detailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallC.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallC.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallC_detailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallC_detailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallD.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallD.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallD_detailed.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_pineTallD_detailed.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_plateau.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_plateau.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_plateau_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_plateau_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_plateau_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_plateau_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_simple.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_simple.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_simple_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_simple_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_simple_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_simple_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_small.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_small.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_small_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_small_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_small_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_small_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_tall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_tall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_tall_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_tall_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_tall_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_tall_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_thin.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_thin.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_thin_dark.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_thin_dark.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_thin_fall.mtl` | mtl | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
-| `models/OBJ format/tree_thin_fall.obj` | obj | not a Forgeroom asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bed_floor.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bed_floor.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_stoneRound.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_stoneRound.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_wood.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_wood.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_woodRound.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_center_woodRound.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_stoneRound.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_stoneRound.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_wood.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_wood.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_woodRound.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_side_woodRound.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stoneNarrow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stoneNarrow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stoneRound.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stoneRound.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stoneRoundNarrow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_stoneRoundNarrow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_wood.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_wood.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_woodNarrow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_woodNarrow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_woodRound.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_woodRound.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_woodRoundNarrow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/bridge_woodRoundNarrow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cactus_short.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cactus_short.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cactus_tall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cactus_tall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_bricks.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_bricks.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_logs.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_logs.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_planks.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_planks.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_stones.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/campfire_stones.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/canoe.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/canoe.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/canoe_paddle.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/canoe_paddle.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockCave_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockCave_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockCave_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockCave_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockDiagonal_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockDiagonal_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockDiagonal_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockDiagonal_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockHalf_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockHalf_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockHalf_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockHalf_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockQuarter_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockQuarter_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockQuarter_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockQuarter_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeHalfWalls_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeHalfWalls_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeHalfWalls_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeHalfWalls_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeWalls_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeWalls_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeWalls_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlopeWalls_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlope_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlope_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlope_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_blockSlope_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_block_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_block_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_block_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_block_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cave_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cave_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cave_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cave_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerLarge_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerLarge_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerLarge_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerLarge_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerTop_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerTop_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerTop_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInnerTop_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInner_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInner_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInner_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerInner_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerLarge_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerLarge_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerLarge_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerLarge_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerTop_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerTop_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerTop_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_cornerTop_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_corner_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_corner_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_corner_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_corner_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_diagonal_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_diagonal_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_diagonal_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_diagonal_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCornerInner_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCornerInner_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCornerInner_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCornerInner_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCorner_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCorner_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCorner_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_halfCorner_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_half_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_half_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_half_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_half_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_large_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_large_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_large_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_large_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCornerInner_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCornerInner_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCornerInner_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCornerInner_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCorner_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCorner_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCorner_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stepsCorner_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_steps_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_steps_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_steps_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_steps_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_topDiagonal_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_topDiagonal_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_topDiagonal_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_topDiagonal_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_top_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_top_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_top_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_top_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfallTop_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfallTop_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfallTop_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfallTop_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfall_rock.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfall_rock.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfall_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/cliff_waterfall_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_carrot.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_carrot.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_melon.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_melon.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_pumpkin.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_pumpkin.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_turnip.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crop_turnip.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_bambooStageA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_bambooStageA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_bambooStageB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_bambooStageB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_cornStageD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtDoubleRow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtDoubleRow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtDoubleRowCorner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtDoubleRowCorner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtDoubleRowEnd.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtDoubleRowEnd.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtRow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtRow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtRowCorner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtRowCorner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtRowEnd.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtRowEnd.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtSingle.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_dirtSingle.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_leafsStageA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_leafsStageA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_leafsStageB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_leafsStageB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_wheatStageA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_wheatStageA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_wheatStageB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/crops_wheatStageB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_bend.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_bend.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_bendCenter.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_bendCenter.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_corner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_corner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_gate.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_gate.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_planks.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_planks.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_planksDouble.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_planksDouble.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simple.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simple.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleCenter.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleCenter.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleDiagonal.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleDiagonal.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleDiagonalCenter.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleDiagonalCenter.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleHigh.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleHigh.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleLow.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/fence_simpleLow.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_purpleA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_purpleA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_purpleB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_purpleB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_purpleC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_purpleC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_redA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_redA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_redB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_redB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_redC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_redC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_yellowA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_yellowA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_yellowB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_yellowB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_yellowC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/flower_yellowC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass_large.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass_large.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass_leafs.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass_leafs.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass_leafsLarge.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/grass_leafsLarge.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_grass.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_grass.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathBend.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathBend.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathBendBank.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathBendBank.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathCorner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathCorner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathCornerSmall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathCornerSmall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathCross.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathCross.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathEnd.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathEnd.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathEndClosed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathEndClosed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathOpen.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathOpen.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathRocks.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathRocks.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathSide.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathSide.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathSideOpen.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathSideOpen.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathSplit.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathSplit.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathStraight.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathStraight.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathTile.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_pathTile.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverBend.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverBend.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverBendBank.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverBendBank.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverCorner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverCorner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverCornerSmall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverCornerSmall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverCross.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverCross.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverEnd.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverEnd.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverEndClosed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverEndClosed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverOpen.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverOpen.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverRocks.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverRocks.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverSide.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverSide.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverSideOpen.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverSideOpen.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverSplit.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverSplit.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverStraight.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverStraight.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverTile.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/ground_riverTile.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/hanging_moss.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/hanging_moss.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/lily_large.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/lily_large.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/lily_small.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/lily_small.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log_large.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log_large.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log_stack.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log_stack.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log_stackLarge.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/log_stackLarge.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_red.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_red.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_redGroup.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_redGroup.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_redTall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_redTall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_tan.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_tan.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_tanGroup.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_tanGroup.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_tanTall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/mushroom_tanTall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stoneCircle.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stoneCircle.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stoneCorner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stoneCorner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stoneEnd.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_stoneEnd.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_wood.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_wood.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_woodCorner.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_woodCorner.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_woodEnd.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/path_woodEnd.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bush.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bush.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushDetailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushDetailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushLarge.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushLarge.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushLargeTriangle.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushLargeTriangle.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushSmall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushSmall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushTriangle.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_bushTriangle.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_flatShort.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_flatShort.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_flatTall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/plant_flatTall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/platform_beach.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/platform_beach.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/platform_grass.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/platform_grass.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/platform_stone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/platform_stone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/pot_large.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/pot_large.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/pot_small.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/pot_small.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_largeF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallFlatA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallFlatA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallFlatB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallFlatB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallFlatC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallFlatC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallG.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallG.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallH.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallH.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallI.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallI.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallTopA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallTopA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallTopB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_smallTopB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallG.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallG.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallH.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallH.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallI.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallI.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallJ.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/rock_tallJ.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/sign.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/sign.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_block.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_block.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_column.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_column.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_columnDamaged.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_columnDamaged.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_head.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_head.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_obelisk.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_obelisk.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_ring.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/statue_ring.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_largeF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallFlatA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallFlatA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallFlatB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallFlatB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallFlatC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallFlatC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallG.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallG.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallH.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallH.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallI.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallI.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallTopA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallTopA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallTopB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_smallTopB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallG.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallG.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallH.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallH.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallI.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallI.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallJ.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stone_tallJ.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_old.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_old.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_oldTall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_oldTall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_round.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_round.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_roundDetailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_roundDetailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_square.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_square.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_squareDetailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_squareDetailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_squareDetailedWide.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/stump_squareDetailedWide.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_detailedClosed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_detailedClosed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_detailedOpen.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_detailedOpen.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_smallClosed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_smallClosed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_smallOpen.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tent_smallOpen.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_blocks.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_blocks.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_blocks_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_blocks_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_blocks_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_blocks_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_cone.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_cone.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_cone_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_cone_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_cone_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_cone_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_default.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_default.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_default_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_default_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_default_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_default_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_detailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_detailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_detailed_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_detailed_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_detailed_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_detailed_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_fat.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_fat.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_fat_darkh.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_fat_darkh.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_fat_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_fat_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_oak.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_oak.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_oak_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_oak_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_oak_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_oak_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palm.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palm.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmBend.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmBend.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmDetailedShort.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmDetailedShort.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmDetailedTall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmDetailedTall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmShort.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmShort.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmTall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_palmTall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineDefaultA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineDefaultA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineDefaultB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineDefaultB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineGroundA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineGroundA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineGroundB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineGroundB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundE.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundE.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundF.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineRoundF.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineSmallD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallA.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallA.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallA_detailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallA_detailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallB.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallB.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallB_detailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallB_detailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallC.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallC.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallC_detailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallC_detailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallD.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallD.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallD_detailed.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_pineTallD_detailed.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_plateau.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_plateau.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_plateau_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_plateau_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_plateau_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_plateau_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_simple.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_simple.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_simple_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_simple_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_simple_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_simple_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_small.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_small.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_small_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_small_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_small_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_small_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_tall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_tall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_tall_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_tall_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_tall_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_tall_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_thin.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_thin.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_thin_dark.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_thin_dark.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_thin_fall.mtl` | mtl | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `models/OBJ format/tree_thin_fall.obj` | obj | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `models/SculptedRock.glb` | glb | none for the mesh (R7a); placement in Details | no record (made in the editor or by hand) | project-made, no licence record | sculpted-rock-3d |
 | `models/landscape/alpine-terrain.gltf` | gltf | none for the mesh (R7a); placement in Details | Forgeroom landscape generator (tools/make_landscape_models.py) | project-made, no licence record | landscape-alpine-3d |
 | `models/landscape/autumn-bush.gltf` | gltf | none for the mesh (R7a); placement in Details | Forgeroom landscape generator (tools/make_landscape_models.py) | project-made, no licence record | landscape-autumn-3d, landscape-autumn-terrain-3d |
@@ -1236,24 +1238,112 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `models/landscape/tropical-bush.gltf` | gltf | none for the mesh (R7a); placement in Details | Forgeroom landscape generator (tools/make_landscape_models.py) | project-made, no licence record | landscape-island-3d, landscape-island-terrain-3d |
 | `models/physics-mesh-terrain.gltf` | gltf | none for the mesh (R7a); placement in Details | Forgeroom mesh collider sample (tools/make_mesh_collider_sample.py) | project-made, no licence record | physics-mesh-3d |
 | `models/thirdparty/opengameart/boulder/boulder.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/realistic-rocksboulders on 2026-11-23 (licenses/manifest.json) | CC0-1.0 (WeaponGuy; https://opengameart.org/content/realistic-rocksboulders) | action-rpg-valley-3d |
-| `models/thirdparty/opengameart/detective-bunny/detective-bunny.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/detective-bunny on 2026-11-23 (licenses/manifest.json) | CC0-1.0 (atornity; https://opengameart.org/content/detective-bunny) | platformer-profile-3d |
+| `models/thirdparty/opengameart/detective-bunny/detective-bunny.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/detective-bunny on 2026-11-23 (licenses/manifest.json) | CC0-1.0 (atornity; https://opengameart.org/content/detective-bunny) | none |
 | `models/thirdparty/opengameart/fox/fox.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/fox-0 on 2026-11-23 (licenses/manifest.json) | CC0-1.0 (br-n518; https://opengameart.org/content/fox-0) | action-rpg-valley-3d |
 | `models/thirdparty/opengameart/horror-sci-fi-map-kit/sci-fi-cover.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/horror-sci-fi-3d-map-kit on 2026-11-23 (licenses/manifest.json) | CC-BY-3.0 (Rosswet Mobile; https://opengameart.org/content/horror-sci-fi-3d-map-kit) | first-person-range-3d |
 | `models/thirdparty/opengameart/horror-sci-fi-map-kit/sci-fi-room.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/horror-sci-fi-3d-map-kit on 2026-11-23 (licenses/manifest.json) | CC-BY-3.0 (Rosswet Mobile; https://opengameart.org/content/horror-sci-fi-3d-map-kit) | first-person-range-3d |
 | `models/thirdparty/opengameart/rabbit/rabbit.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/rabbit-0 on 2026-11-23 (licenses/manifest.json) | CC0-1.0 (CDmir, TinyWorlds; https://opengameart.org/content/rabbit-0) | action-rpg-valley-3d |
 | `models/thirdparty/opengameart/thin-zombie/thin-zombie.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/thin-zombie-awake-zombie-asset on 2026-11-23 (licenses/manifest.json) | CC-BY-3.0 (Rosswet Mobile; https://opengameart.org/content/thin-zombie-awake-zombie-asset) | first-person-range-3d |
 | `models/thirdparty/opengameart/warrior-low-poly/warrior.glb` | glb | none for the mesh (R7a); placement in Details | downloaded from https://opengameart.org/content/warrior-low-poly on 2026-11-23 (licenses/manifest.json) | CC-BY-3.0 (jjmoser; https://opengameart.org/content/warrior-low-poly) | action-rpg-iso-25d |
+| `models/thirdparty/polyhaven/concrete_road_barrier/concrete_road_barrier.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/concrete_road_barrier on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/concrete_road_barrier on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/concrete_road_barrier/textures/concrete_road_barrier_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/concrete_road_barrier on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/concrete_road_barrier/textures/concrete_road_barrier_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/concrete_road_barrier on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/concrete_road_barrier/textures/concrete_road_barrier_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/concrete_road_barrier on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/dead_quiver_branch_01/dead_quiver_branch_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/dead_quiver_branch_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/dead_quiver_branch_01/dead_quiver_branch_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/dead_quiver_branch_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/dead_quiver_branch_01/textures/dead_quiver_branch_01_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/dead_quiver_branch_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/dead_quiver_branch_01/textures/dead_quiver_branch_01_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/dead_quiver_branch_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/dead_quiver_branch_01/textures/dead_quiver_branch_01_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/dead_quiver_branch_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fern_02/fern_02.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/fern_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fern_02/fern_02_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/fern_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/fern_02/textures/fern_02_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fern_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fern_02/textures/fern_02_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fern_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fern_02/textures/fern_02_diff_1k.png` | png | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fern_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fern_02/textures/fern_02_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fern_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/fire_hydrant.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/fire_hydrant_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/textures/fire_hydrant_aged_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/textures/fire_hydrant_aged_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/textures/fire_hydrant_aged_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/textures/fire_hydrant_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/textures/fire_hydrant_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/fire_hydrant/textures/fire_hydrant_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/fire_hydrant on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Gonçalo Felício; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/grass_medium_01/grass_medium_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/grass_medium_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/grass_medium_01/grass_medium_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/grass_medium_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/grass_medium_01/textures/grass_medium_01_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/grass_medium_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/grass_medium_01/textures/grass_medium_01_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/grass_medium_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/grass_medium_01/textures/grass_medium_01_diff_1k.png` | png | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/grass_medium_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/grass_medium_01/textures/grass_medium_01_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/grass_medium_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers, Rob Tuytel; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/modular_chainlink_fence.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/modular_chainlink_fence_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/textures/modular_chainlink_fence_posts_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/textures/modular_chainlink_fence_posts_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/textures/modular_chainlink_fence_posts_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/textures/modular_chainlink_fence_wire_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/textures/modular_chainlink_fence_wire_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/modular_chainlink_fence/textures/modular_chainlink_fence_wire_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/modular_chainlink_fence on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Amal Kumar, James Ray Cock; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_boulder_02/namaqualand_boulder_02.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/namaqualand_boulder_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_boulder_02/namaqualand_boulder_02_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/namaqualand_boulder_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Rico Cilliers; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/namaqualand_boulder_02/textures/namaqualand_boulder_02_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/namaqualand_boulder_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_boulder_02/textures/namaqualand_boulder_02_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/namaqualand_boulder_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_boulder_02/textures/namaqualand_boulder_02_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/namaqualand_boulder_02 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Greg Zaal, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_cliff_01/namaqualand_cliff_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/namaqualand_cliff_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_cliff_01/namaqualand_cliff_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/namaqualand_cliff_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden, Rico Cilliers; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/namaqualand_cliff_01/textures/namaqualand_cliff_01_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/namaqualand_cliff_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_cliff_01/textures/namaqualand_cliff_01_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/namaqualand_cliff_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/namaqualand_cliff_01/textures/namaqualand_cliff_01_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/namaqualand_cliff_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/painted_wooden_bench/painted_wooden_bench.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/painted_wooden_bench on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Kirill Sannikov; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/painted_wooden_bench on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Kirill Sannikov; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/painted_wooden_bench on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Kirill Sannikov; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/painted_wooden_bench on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Kirill Sannikov; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/painted_wooden_bench on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Kirill Sannikov; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/quiver_tree_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/quiver_tree_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/quiver_tree_01/textures/quiver_tree_01_leaf_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/textures/quiver_tree_01_leaf_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/textures/quiver_tree_01_leaf_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/textures/quiver_tree_01_trunk_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/textures/quiver_tree_01_trunk_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/quiver_tree_01/textures/quiver_tree_01_trunk_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/quiver_tree_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Dario Barresi, James Ray Cock, Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rock_07/rock_07.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/rock_07 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rock_07/rock_07_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/rock_07 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/rock_07/textures/rock_07_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rock_07 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rock_07/textures/rock_07_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rock_07 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rock_07/textures/rock_07_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rock_07 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Jenelle van Heerden; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/rollershutter_door/rollershutter_door.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/rollershutter_door on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/rollershutter_door/rollershutter_door_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/rollershutter_door on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | polyhaven-showcase-3d |
 | `models/thirdparty/polyhaven/rollershutter_door/textures/rollershutter_door_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_door on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/rollershutter_door/textures/rollershutter_door_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_door on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/rollershutter_door/textures/rollershutter_door_graffiti_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_door on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/rollershutter_door/textures/rollershutter_door_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_door on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rollershutter_window_01/rollershutter_window_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/rollershutter_window_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rollershutter_window_01/rollershutter_window_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/rollershutter_window_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rollershutter_window_01/textures/rollershutter_window_01_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_window_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rollershutter_window_01/textures/rollershutter_window_01_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_window_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rollershutter_window_01/textures/rollershutter_window_01_graffiti_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_window_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/rollershutter_window_01/textures/rollershutter_window_01_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/rollershutter_window_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (MP; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/shrub_01/shrub_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/shrub_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/shrub_01/shrub_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/shrub_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/shrub_01/textures/shrub_01_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/shrub_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/shrub_01/textures/shrub_01_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/shrub_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/shrub_01/textures/shrub_01_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/shrub_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Rico Cilliers; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/stone_fire_pit/stone_fire_pit.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/stone_fire_pit on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (Sebastian Platen; https://polyhaven.com/license) | none |
-| `models/thirdparty/polyhaven/stone_fire_pit/stone_fire_pit_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/stone_fire_pit on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (Sebastian Platen; https://polyhaven.com/license) | polyhaven-showcase-3d |
+| `models/thirdparty/polyhaven/stone_fire_pit/stone_fire_pit_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/stone_fire_pit on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (Sebastian Platen; https://polyhaven.com/license) | polyhaven-showcase-3d, reference-valley-64-3d |
 | `models/thirdparty/polyhaven/stone_fire_pit/textures/stone_fire_pit_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/stone_fire_pit on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (Sebastian Platen; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/stone_fire_pit/textures/stone_fire_pit_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/stone_fire_pit on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (Sebastian Platen; https://polyhaven.com/license) | none |
 | `models/thirdparty/polyhaven/stone_fire_pit/textures/stone_fire_pit_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/stone_fire_pit on 2026-11-19 (licenses/manifest.json) | CC0-1.0 (Sebastian Platen; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/street_lamp_01/street_lamp_01.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/street_lamp_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Josh Dean; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/street_lamp_01/street_lamp_01_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/street_lamp_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Josh Dean; https://polyhaven.com/license) | reference-valley-64-3d |
+| `models/thirdparty/polyhaven/street_lamp_01/textures/street_lamp_01_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/street_lamp_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Josh Dean; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/street_lamp_01/textures/street_lamp_01_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/street_lamp_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Josh Dean; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/street_lamp_01/textures/street_lamp_01_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/street_lamp_01 on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (Josh Dean; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/wild_rooibos_bush/textures/wild_rooibos_bush_arm_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/wild_rooibos_bush on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/wild_rooibos_bush/textures/wild_rooibos_bush_diff_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/wild_rooibos_bush on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/wild_rooibos_bush/textures/wild_rooibos_bush_diff_1k.png` | png | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/wild_rooibos_bush on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/wild_rooibos_bush/textures/wild_rooibos_bush_nor_gl_1k.jpg` | jpg | none: placed as a sprite or named in a material | downloaded from https://polyhaven.com/a/wild_rooibos_bush on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/wild_rooibos_bush/wild_rooibos_bush.bin` | bin | none: data of the glTF beside it | downloaded from https://polyhaven.com/a/wild_rooibos_bush on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license) | none |
+| `models/thirdparty/polyhaven/wild_rooibos_bush/wild_rooibos_bush_1k.gltf` | gltf | none for the mesh (R7a); placement in Details | downloaded from https://polyhaven.com/a/wild_rooibos_bush on 2026-12-03 (licenses/manifest.json) | CC0-1.0 (James Ray Cock, Jenelle van Heerden; https://polyhaven.com/license) | reference-valley-64-3d |
 | `characters/Character.character.json` | character.json | Character Creator (Customize > Character) | no record (made in the editor or by hand) | CC0 base data; the baked file is project-made, no record | none |
 | `characters/Character.gltf` | gltf | none for the mesh (R7a); placement in Details | Forgeroom character creator (TD-053), body data from MakeHuman, CC0 | CC0 base data; the baked file is project-made, no record | none |
 | `characters/Old_Man.character.json` | character.json | Character Creator (Customize > Character) | no record (made in the editor or by hand) | CC0 base data; the baked file is project-made, no record | none |
@@ -1302,25 +1392,807 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `terrains/Landscape Valley.terrain` | terrain | World: Terrain | no record (made in the editor or by hand) | project-made, no licence record | landscape-cc0-terrain-3d, landscape-terrain-3d |
 | `terrains/Level 2.terrain` | terrain | World: Terrain | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `terrains/Level 3.terrain` | terrain | World: Terrain | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `terrains/Level 4.terrain` | terrain | World: Terrain | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `terrains/Level 5.terrain` | terrain | World: Terrain | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `terrains/Level.terrain` | terrain | World: Terrain | named in tools/make_journey_fixture.py | project-made, no licence record | none |
 | `terrains/Platformer Ground.terrain` | terrain | World: Terrain | named in tools/make_migrated_samples.py | project-made, no licence record | platformer-profile-terrain-25d |
+| `terrains/ReferenceValley64.terrain` | terrain | World: Terrain | named in tools/make_reference_valley_64.py, tools/make_valley_journey_fixture.py | project-made, no licence record | reference-valley-64-3d |
 | `terrains/Tropical Island.terrain` | terrain | World: Terrain | no record (made in the editor or by hand) | project-made, no licence record | landscape-island-terrain-3d |
-| `terrains/Valley.terrain` | terrain | World: Terrain | named in tools/make_profile_samples.py, tools/make_terrain_samples.py | project-made, no licence record | action-rpg-valley-3d, terrain-3d |
+| `terrains/Valley.terrain` | terrain | World: Terrain | named in tools/make_cartoon_samples.py, tools/make_profile_samples.py, tools/make_terrain_samples.py | project-made, no licence record | action-rpg-valley-3d, terrain-3d |
 | `sculpts/Sculpt 1.sculpt` | sculpt | Sculpt, after placing it | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `sculpts/Sculpt.sculpt` | sculpt | Sculpt, after placing it | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `sculpts/SculptedRock.sculpt` | sculpt | Sculpt, after placing it | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/CC0 House.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/buildings/CC0 House.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/buildings/CC0 House.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner A (inside).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner A (inside).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall Corner A (inside).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner A (outside).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner A (outside).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall Corner A (outside).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner B (inside).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner B (inside).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall Corner B (inside).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner B (outside).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner B (outside).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall Corner B (outside).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner Gate.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Corner Gate.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall Corner Gate.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Gate.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall Gate.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall Gate.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Castle Wall.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Castle Wall.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Chain-link Fence.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Chain-link Fence.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Chain-link Fence.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building A.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building A.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building A.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building B.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building B.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building B.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building C.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building C.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building C.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building D.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building D.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building D.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building E.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building E.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building E.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building F.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building F.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building F.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building G.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building G.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building G.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building H.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/City Building H.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/City Building H.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Cottage.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/buildings/Cottage.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/buildings/Cottage.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Dungeon Pillar.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Dungeon Pillar.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Dungeon Pillar.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d |
+| `prefabs/buildings/Dungeon Wall.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Dungeon Wall.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Dungeon Wall.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Fence Corner.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Fence Corner.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Fence Corner.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Fence Gate.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Fence Gate.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Fence Gate.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Archery Range (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Archery Range (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Archery Range (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Archery Range (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Archery Range (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Barracks (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Barracks (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Barracks (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Barracks (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Barracks (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Blacksmith (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Blacksmith (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Blacksmith (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Blacksmith (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Blacksmith (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Castle (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Castle (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Castle (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Castle (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Castle (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Catapult Tower (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Catapult Tower (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Catapult Tower (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Catapult Tower (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Catapult Tower (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Church (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Church (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Church (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Church (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Church (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House A (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House A (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House A (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House A (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House A (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House B (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House B (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House B (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval House B (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval House B (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Lumber Mill (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Lumber Mill (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Lumber Mill (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Lumber Mill (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Lumber Mill (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Market (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Market (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Market (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Market (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Market (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Mine (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Mine (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Mine (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Mine (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Mine (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tavern (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tavern (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tavern (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tavern (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tavern (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower A (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower A (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower A (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower A (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower A (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower B (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower B (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower B (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower B (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower B (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower Base (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower Base (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower Base (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Tower Base (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Tower Base (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Watermill (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Watermill (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Watermill (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Watermill (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Watermill (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Well (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Well (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Well (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Well (Yellow).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Well (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Blue).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Blue).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Windmill (Blue).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Green).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Green).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Windmill (Green).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Red).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Red).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Medieval Windmill (Red).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Yellow).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Medieval Windmill (Yellow).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Prototype Wall.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Prototype Wall.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Prototype Wall.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Ruined House.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Ruined House.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Scaffolding.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Scaffolding.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Bridge A.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Bridge A.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Bridge B.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Bridge B.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Fence Gate.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Fence Gate.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Fence.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Stone Fence.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Watchtower.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/buildings/Watchtower.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/buildings/Watchtower.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Water Tower.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Water Tower.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Fence Gate.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Fence Gate.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Fence Section.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Fence Section.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Fence.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Fence.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/buildings/Wooden Fence.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Stage A.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Stage A.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Stage B.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Stage B.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Stage C.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/buildings/Wooden Stage C.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Acornweevil (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Acornweevil (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Agentowl (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Agentowl (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Anglerfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Anglerfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Ankylosaurus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Ankylosaurus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Antlion Larva (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Antlion Larva (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Aphid (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Aphid (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Archerfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Archerfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Asian Elephant (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Asian Elephant (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Asian Long Horned Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Asian Long Horned Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Asianladybeetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Asianladybeetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Atlas Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Atlas Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Axolotl (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Axolotl (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Aye Aye (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Aye Aye (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Baby Gorilla (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Baby Gorilla (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Barbarian (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Barbarian (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Barn Owl (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Barn Owl (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bat (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bat (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Beaver (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Beaver (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bee (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bee (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Beetle Grub (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Beetle Grub (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bird Of Paradise (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bird Of Paradise (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Black Sheep (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Black Sheep (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Black Wolf (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Black Wolf (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Grunt (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Grunt (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Halberdier (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Halberdier (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Juggernaut (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Juggernaut (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Knight (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Knight (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Bloodiron Knight (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Shieldwall (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Shieldwall (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Smith (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bloodiron Smith (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Blue (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Blue (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Blue Swan (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Blue Swan (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Blue Tang (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Blue Tang (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Boar (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Boar (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Brahma Chicken (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Brahma Chicken (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Budgie (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Budgie (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bull (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bull (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bunnykit (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Bunnykit (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Calf (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Calf (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Capegroundsquirrel (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Capegroundsquirrel (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Cardinal Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Cardinal Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Carnotaurus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Carnotaurus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Caucasus Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Caucasus Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chick (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chick (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chihuahua (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chihuahua (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chimaera (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chimaera (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chimpanzee (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chimpanzee (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chinchilla (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chinchilla (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chubby Beaver (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Chubby Beaver (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Click Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Click Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Cockroach (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Cockroach (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Corgi (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Corgi (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Crane Fly (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Crane Fly (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Deer Horned Flower Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Deer Horned Flower Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Dingo (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Dingo (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Diving Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Diving Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Doe (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Doe (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Doe (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/characters/Duck (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Duck (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Dung Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Dung Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Eagle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Eagle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Earwig (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Earwig (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Eland (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Eland (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Elephant (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Elephant (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Elephant Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Elephant Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Elephantnose Fish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Elephantnose Fish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Eyed Click Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Eyed Click Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Five Horned Rhinoceros Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Five Horned Rhinoceros Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Flamingo (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Flamingo (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Flea (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Flea (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Flower Chafer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Flower Chafer (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Fox (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Fox (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Fox (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Frigatebird (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Frigatebird (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Fugu (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Fugu (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Giant Water Bug (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Giant Water Bug (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Giraffe Stag Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Giraffe Stag Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Giraffe Weevil (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Giraffe Weevil (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Glass Frog (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Glass Frog (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goat (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goat (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Gobkit Fox (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Gobkit Fox (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Golden Stag Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Golden Stag Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goldenpheasant (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goldenpheasant (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goldfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goldfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Golofa Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Golofa Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goose (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Goose (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Gouldian Finch (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Gouldian Finch (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Greathornbill (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Greathornbill (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Grunt Sculpin (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Grunt Sculpin (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hare (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hare (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Hare (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/characters/Harlequin Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Harlequin Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hawk Moth (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hawk Moth (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hedgehog (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hedgehog (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hercules Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hercules Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Highland Cow (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Highland Cow (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hippo (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hippo (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Holstein Cow (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Holstein Cow (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hoopoe (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hoopoe (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hoverfly (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hoverfly (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hummingbird (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Hummingbird (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Jellyfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Jellyfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Jewelbeetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Jewelbeetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Katydid (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Katydid (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Kingfisher (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Kingfisher (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Kiwi (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Kiwi (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Knight (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Knight (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Koala (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Koala (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lacewing (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lacewing (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lamb (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lamb (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Largemouth Bass (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Largemouth Bass (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leaf Insect (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leaf Insect (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leaf Rolling Weevil (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leaf Rolling Weevil (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leafbeetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leafbeetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leafcutter Ant (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Leafcutter Ant (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lesser Stag Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lesser Stag Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lion (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Lion (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Macaw (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Macaw (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mage (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mage (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Manatee (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Manatee (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Manticora (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Manticora (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Marmot (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Marmot (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mayfly (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mayfly (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Merino Ram (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Merino Ram (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion A01 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion A01 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion A02 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion A02 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion B01 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion B01 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion B02 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion B02 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion C01 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion C01 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion C02 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion C02 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion D01 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion D01 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion D02 (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minion D02 (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minotaurbeetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Minotaurbeetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mole (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mole (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mole Cricket (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mole Cricket (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Moon Horned Dung Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Moon Horned Dung Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Moorishidol (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Moorishidol (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mouflon (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Mouflon (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Narwhal (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Narwhal (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Neptune Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Neptune Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Archer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Archer (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Orc Archer (model).prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d |
+| `prefabs/characters/Orc Chain Brute (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Chain Brute (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Iron Guard (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Iron Guard (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Orc Iron Guard (model).prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d |
+| `prefabs/characters/Orc Legion Commander (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Legion Commander (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Legionary (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Legionary (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Pyromancer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Pyromancer (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Shield Bearer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Shield Bearer (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc War Drummer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc War Drummer (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc War Shaman (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc War Shaman (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Warband Champion (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orc Warband Champion (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orchid Mantis (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Orchid Mantis (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Ostrich (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Ostrich (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Oviraptor (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Oviraptor (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Owl (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Owl (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pachycephalosaurus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pachycephalosaurus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Palomino Horse (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Palomino Horse (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Parrotfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Parrotfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Peacock (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Peacock (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pelican (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pelican (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Penguin (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Penguin (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pig (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pig (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pigeon (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pigeon (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Piglet (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Piglet (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Platypus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Platypus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Player.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/characters/Player.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Plesiosaurus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Plesiosaurus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Poitoudonkey (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Poitoudonkey (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Proboscismonkey (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Proboscismonkey (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pterodactylus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Pterodactylus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Puffin (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Puffin (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Quail (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Quail (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rabbit (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rabbit (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Rabbit (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rainbow Scarab (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rainbow Scarab (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Ranger (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Ranger (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rat (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rat (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Razorbill (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Razorbill (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Red (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Red (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Redhornedowl (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Redhornedowl (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rhino (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rhino (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rockhopper Penguin (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rockhopper Penguin (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rogue (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rogue (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rogue Hooded (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rogue Hooded (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rooster (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rooster (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rosalia Longhorn (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rosalia Longhorn (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rose Chafer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Rose Chafer (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sacred Ibis (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sacred Ibis (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sacred Scarab (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sacred Scarab (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sawfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sawfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Scorpion (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Scorpion (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sea Otter (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sea Otter (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Seagull (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Seagull (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Seal (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Seal (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sebright Bantam (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sebright Bantam (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Shark (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Shark (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sheep (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sheep (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Silverfish (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Silverfish (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Mage (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Mage (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Minion (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Minion (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Rogue (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Rogue (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Warrior (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skeleton Warrior (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skull Deer (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Skull Deer (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Soldier Termite (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Soldier Termite (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spawn Point.palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/characters/Spawn Point.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spinosaurus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spinosaurus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spotted Cucumber Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spotted Cucumber Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spotted Pig (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Spotted Pig (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Squirrel (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Squirrel (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Squirrel (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/characters/Stegosaurus (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Stegosaurus (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Steller's Sea Eagle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Steller's Sea Eagle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Stick Insect (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Stick Insect (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sturgeon (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sturgeon (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sumatran Tiger (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sumatran Tiger (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sun Bear (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sun Bear (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Swallowtail (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Swallowtail (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sweetlips (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Sweetlips (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tarsier (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tarsier (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tasmanian Devil (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tasmanian Devil (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Thin Zombie (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Thin Zombie (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Thin Zombie (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tiger (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tiger (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tiger Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tiger Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Titan Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Titan Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tortoise Beetle (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Tortoise Beetle (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Toucan (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Toucan (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Treehopper (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Treehopper (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Trex (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Trex (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Triceratops (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Triceratops (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Turaco (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Turaco (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Twentyeightspotladybird (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Twentyeightspotladybird (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Warrior (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Warrior (model).png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/characters/Warrior (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Water Strider (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Water Strider (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Whale (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Whale (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Wild Boar (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Wild Boar (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Zebra (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Zebra (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Zebrafoal (model).palette.json` | json | not a urGameForge asset | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/Zebrafoal (model).prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/characters/unsupported.json` | json | not a urGameForge asset | named in tools/cartoon_palette.py | project-made, no licence record | none |
+| `prefabs/level/Barrel.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Barrel.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, third-person-yard-3d |
 | `prefabs/level/Boulder.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/level/Boulder.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/level/Bush.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
-| `prefabs/level/Bush.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | none |
+| `prefabs/level/Bush.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py, tools/make_refreshed_landscape.py | project-made, no licence record | none |
 | `prefabs/level/CC0 Bush.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/level/CC0 Bush.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | landscape-cc0-terrain-3d |
 | `prefabs/level/CC0 Oak Tree.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
@@ -1329,12 +2201,59 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `prefabs/level/CC0 Pine Tree.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | landscape-cc0-terrain-3d |
 | `prefabs/level/CC0 Rock.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/level/CC0 Rock.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | landscape-cc0-terrain-3d |
+| `prefabs/level/Cartoon Bare Tree.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Bare Tree.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/level/Cartoon Bush.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Bush.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, action-rpg-valley-3d |
+| `prefabs/level/Cartoon Oak.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Oak.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, action-rpg-valley-3d |
+| `prefabs/level/Cartoon Pine.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Pine.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/level/Cartoon Rock.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Rock.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/level/Cartoon Stacked Rocks.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Stacked Rocks.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Cartoon Umbrella Tree.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Umbrella Tree.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-valley-3d |
+| `prefabs/level/Cartoon Wide Bush.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Cartoon Wide Bush.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, action-rpg-valley-3d |
+| `prefabs/level/Fern.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Fern.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Goal Flag.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Goal Flag.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Gold Chest.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Gold Chest.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, action-rpg-valley-3d |
+| `prefabs/level/Namaqualand Boulder.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Namaqualand Boulder.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Namaqualand Cliff.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Namaqualand Cliff.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/level/Oak Tree.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/level/Oak Tree.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | none |
 | `prefabs/level/Pine Tree.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
 | `prefabs/level/Pine Tree.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | none |
+| `prefabs/level/Quiver Tree.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Quiver Tree.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Rock Cliff Block.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Rock Cliff Block.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Rock Cliff Corner.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Rock Cliff Corner.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Rock Cliff Steps.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Rock Cliff Steps.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `prefabs/level/Rock.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
-| `prefabs/level/Rock.prefab` | prefab | none: placed, changed, applied back | named in tools/make_refreshed_landscape.py | project-made, no licence record | none |
+| `prefabs/level/Rock.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py, tools/make_refreshed_landscape.py | project-made, no licence record | none |
+| `prefabs/level/Stacked Crates.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Stacked Crates.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, third-person-yard-3d |
+| `prefabs/level/Standing Torch.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Standing Torch.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, third-person-yard-3d |
+| `prefabs/level/Stone Fire Pit.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Stone Fire Pit.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Street Lamp.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Street Lamp.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/level/Training Target.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Training Target.prefab` | prefab | none: placed, changed, applied back | named in tools/make_cartoon_samples.py | project-made, no licence record | action-rpg-iso-25d, third-person-yard-3d |
+| `prefabs/level/Wooden Bench.png` | png | none: placed as a sprite or named in a material | made with tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab) (licenses/originals.json) | Apache-2.0 (this repository; licenses/originals.json) | none |
+| `prefabs/level/Wooden Bench.prefab` | prefab | none: placed, changed, applied back | no record (made in the editor or by hand) | project-made, no licence record | none |
+| `prefabs/library.json` | json | not a urGameForge asset | named in tools/make_library_prefabs.py | project-made, no licence record | none |
 | `animations/BallBounce.anim` | anim | Animation (Timeline) | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `animations/humanoid/Crouch.anim` | anim | Animation (Timeline) | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `animations/humanoid/Dance.anim` | anim | Animation (Timeline) | no record (made in the editor or by hand) | project-made, no licence record | none |
@@ -1387,7 +2306,7 @@ Every file in the content folders (`models`, `characters`, `sprites`, `textures`
 | `scripts/samples/breakout/BreakoutPaddle.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `scripts/samples/collector/CollectorGame.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | collector-3d |
 | `scripts/samples/collector/CollectorPlayer.java` | java | none: Java source, compiled by Compile Scripts | named in tools/make_collector_graph.py | project-made, no licence record | none |
-| `scripts/samples/common/CharacterVisualPlayback.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | platformer-profile-3d |
+| `scripts/samples/common/CharacterVisualPlayback.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `scripts/samples/common/FollowCamera3D.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | collector-3d, hopper-3d |
 | `scripts/samples/common/SideBody.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | none |
 | `scripts/samples/common/SideCamera25D.java` | java | none: Java source, compiled by Compile Scripts | no record (made in the editor or by hand) | project-made, no licence record | grapple-gorge-25d, ruins-runner-25d, three-heroes-25d |

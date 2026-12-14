@@ -26,6 +26,16 @@ class InputMappingTest {
     }
 
     @Test
+    void shouldWalkInsteadOfRunWhileShiftIsHeld() {
+        InputMapping keys = InputMapping.defaults();
+        GameTestProfile.MovementSetup movement =
+            new GameTestProfile.MovementSetup(GameTestProfile.MovementSetup.Kind.GROUND_WALK, 450f, 600f, 120f);
+        assertArrayEquals(new int[] {Keys.SHIFT_LEFT, Keys.SHIFT_RIGHT}, keys.keysOf(InputAction.WALK));
+        assertEquals(450f, movement.speedNow(keys, Set.<Integer>of()::contains));
+        assertEquals(450f * GameTestProfile.MovementSetup.WALK_FRACTION, movement.speedNow(keys, Set.of(Keys.SHIFT_RIGHT)::contains));
+    }
+
+    @Test
     void shouldReadAnyKeyOfAnActionFromTheSource() {
         Set<Integer> held = Set.of(Keys.RIGHT);
         InputSource fake = held::contains;

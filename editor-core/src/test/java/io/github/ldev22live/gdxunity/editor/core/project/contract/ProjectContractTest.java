@@ -117,6 +117,32 @@ class ProjectContractTest {
     }
 
     @Test
+    void shouldSaveASceneWhoseTextHoldsCharactersAFileNameCannot() throws IOException {
+        Path root = legacyProject();
+        // Rule messages, objectives and names are read as possible asset paths; on Windows these cannot name a file (V10)
+        String text = scene(root).replaceFirst("\\{", "{\"note\": \"Quest: find the key | why? <now> *\",");
+
+        ProjectStore.SaveResult saved = store(root).save(null, Map.of(SCENE, text), Set.of(), true);
+
+        ProjectManifest manifest = assertInstanceOf(ProjectStore.SaveResult.Saved.class, saved, String.valueOf(saved)).manifest();
+        assertEquals(List.of("materials/Meadow.material", SCENE), manifest.assets().stream().map(ProjectManifest.AssetEntry::path).toList(),
+            "the text is not taken for an asset");
+        assertEquals(List.of(), AssetInventory.verify(root, manifest));
+    }
+
+    @Test
+    void shouldCallTextThisFileSystemCannotNameAnUnsafePathInsteadOfFailing() throws IOException {
+        Path root = copyFixture("names");
+        // Valid on Linux and macOS (a file of that name may simply not exist); refused, not thrown, where the file system forbids it
+        try {
+            Path resolved = ProjectPaths.resolve(root, "Quest: find the key?");
+            assertTrue(resolved.startsWith(root.toRealPath()), "where the name is legal it stays inside the project");
+        } catch (ProjectPaths.UnsafePathException refused) {
+            assertTrue(refused.getMessage().contains("not a valid file name"), refused.getMessage());
+        }
+    }
+
+    @Test
     void shouldReadTheFixtureManifestAndRefuseInvalidOnes() throws IOException {
         Path root = copyFixture("valid");
         ProjectStore.OpenResult opened = store(root).open();

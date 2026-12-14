@@ -1,16 +1,15 @@
 # Forgeroom performance baseline (roadmap M9.5); medians of 3 run(s) per scene, 330 frames each, the first 30 not measured
-# Machine: Windows 11 Pro 10.0.26300 amd64, 8 processors; Java 21 (Gradle toolchain); the GPU is in each row
+# Machine: Windows 11 10.0 amd64, 8 processors; Java 21.0.11; the GPU is in each row
 # Frame times wait for the GPU to finish (glFinish), so vsync does not hide them; heap is the Java heap only, not native memory
-# Recorded 2026-11-18 in three sessions the same way (the first was stopped by the host for low memory after 7 scenes); scenes/Large.json is the M3.8 large map, engine-desktop/build/m3-8-large-map
 scene	frames	parseMs	startMs	firstFrameMs	frameMeanMs	frameP50Ms	frameP95Ms	frameMaxMs	terrainTriangles	heapPeakMb	heapRetainedMb	audioLatencyMs	audioBlockMs	audioBlockMaxMs	gpu
-samples/platformer-2d.json	300	114.87	154.29	210.35	2.00	1.64	3.66	4.90	0	15.80	4.84	37.73	0.19	3.65	Intel(R) Iris(R) Xe Graphics
-samples/tilemap-platformer-2d.json	300	94.89	86.27	350.28	1.90	1.70	2.99	3.80	0	98.03	4.46	-	-	-	Intel(R) Iris(R) Xe Graphics
-samples/hopper-3d.json	300	187.92	141.89	436.84	2.44	2.01	4.06	5.41	0	103.45	5.21	37.73	0.01	0.27	Intel(R) Iris(R) Xe Graphics
-samples/racing-3d.json	300	184.93	174.66	384.84	6.36	6.19	8.29	16.87	0	93.56	7.12	37.73	1.01	10.33	Intel(R) Iris(R) Xe Graphics
-samples/landscape-3d.json	300	131.08	74.39	453.43	3.70	3.59	4.63	5.98	0	138.12	5.07	-	-	-	Intel(R) Iris(R) Xe Graphics
-samples/materials-3d.json	300	144.60	72.84	509.74	4.45	4.29	5.47	18.82	0	101.98	5.35	-	-	-	Intel(R) Iris(R) Xe Graphics
-samples/humanoid-animations-3d.json	300	195.10	111.58	427.27	3.56	3.12	5.96	13.58	0	135.45	5.00	-	-	-	Intel(R) Iris(R) Xe Graphics
-samples/physics-mesh-3d.json	300	125.52	284.52	746.79	3.20	2.61	4.14	65.08	0	119.71	5.93	-	-	-	Intel(R) Iris(R) Xe Graphics
-samples/terrain-3d.json	300	102.36	211.17	459.01	5.27	5.15	6.68	12.44	21504	116.30	5.85	-	-	-	Intel(R) Iris(R) Xe Graphics
-samples/action-rpg-valley-3d.json	300	145.38	369.31	432.42	5.05	4.92	6.29	8.86	21504	115.15	6.10	-	-	-	Intel(R) Iris(R) Xe Graphics
-scenes/Large.json	300	147.13	84.11	1610.19	14.89	11.54	32.28	71.56	94784	84.65	27.52	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/platformer-2d.json	300	78.28	103.42	120.51	1.26	1.21	1.60	2.63	0	117.78	5.87	37.73	0.12	2.82	Intel(R) Iris(R) Xe Graphics
+samples/tilemap-platformer-2d.json	300	82.95	56.66	190.87	1.38	1.31	1.76	2.73	0	111.29	5.06	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/hopper-3d.json	300	80.77	71.99	181.43	1.63	1.55	2.22	3.80	0	119.53	5.70	37.73	0.01	0.15	Intel(R) Iris(R) Xe Graphics
+samples/racing-3d.json	300	140.37	107.32	220.52	4.39	4.18	5.89	7.53	0	95.86	7.14	37.73	0.51	5.86	Intel(R) Iris(R) Xe Graphics
+samples/landscape-3d.json	300	95.50	57.07	270.11	2.57	2.45	3.45	4.65	0	157.54	5.58	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/materials-3d.json	300	80.28	53.76	244.83	3.32	3.22	3.95	5.28	0	118.59	5.86	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/humanoid-animations-3d.json	300	99.51	62.10	172.01	2.50	2.35	3.49	8.86	0	132.95	5.57	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/physics-mesh-3d.json	300	81.90	133.74	315.98	2.24	2.14	3.17	4.39	0	131.46	6.52	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/terrain-3d.json	300	76.59	153.38	587.12	4.65	4.69	5.68	7.38	20480	155.51	6.42	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/action-rpg-valley-3d.json	300	80.05	214.45	950.03	4.99	4.91	6.38	8.49	20480	188.72	7.99	-	-	-	Intel(R) Iris(R) Xe Graphics
+scenes/Large.json	300	75.31	46.32	1319.94	8.34	8.08	11.19	15.15	93632	108.11	28.22	-	-	-	Intel(R) Iris(R) Xe Graphics

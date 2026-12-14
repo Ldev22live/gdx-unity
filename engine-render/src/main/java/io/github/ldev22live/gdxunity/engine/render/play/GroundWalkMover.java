@@ -69,7 +69,7 @@ public class GroundWalkMover extends BaseComponent implements RuntimeOnlyCompone
         float right = (keys.isActive(InputAction.MOVE_RIGHT, input) ? 1f : 0f) - (keys.isActive(InputAction.MOVE_LEFT, input) ? 1f : 0f);
         float ahead = (keys.isActive(InputAction.MOVE_FORWARD, input) ? 1f : 0f) - (keys.isActive(InputAction.MOVE_BACK, input) ? 1f : 0f);
         walkDirection(viewYaw(scene), right, ahead, direction);
-        physics.moveCharacter(getEntity(), velocity.set(direction).scl(movement.speed()));
+        physics.moveCharacter(getEntity(), velocity.set(direction).scl(movement.speedNow(keys, input)));
         if (direction.len2() > NO_DIRECTION) {
             facingYaw = turnToward(facingYaw, CameraRigComponent.yawOf(direction), movement.turnDegreesPerSec() * deltaTime);
             getEntity().getTransform().setLocalEulerAngles(facingYaw, 0f, 0f);

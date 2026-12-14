@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Rabbit (model)",
+  "rootId": "c4bf79eb-9ff6-560f-97f5-9bc177d310bf",
+  "entities": [
+    {
+      "id": "c4bf79eb-9ff6-560f-97f5-9bc177d310bf",
+      "parentId": null,
+      "name": "Rabbit (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "90e509a1-8cd1-546f-a93e-e9d411f8804f",
+      "parentId": "c4bf79eb-9ff6-560f-97f5-9bc177d310bf",
+      "name": "Rabbit (OpenGameArt)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/opengameart/rabbit/rabbit.glb",
+            "importScale": 3.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Sitting.000"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
-import { Color3, Mesh, MeshBuilder, StandardMaterial, VertexData } from "@babylonjs/core";
+import { Color3, Matrix, Mesh, MeshBuilder, StandardMaterial, Vector3, VertexBuffer, VertexData } from "@babylonjs/core";
 import { WATER_COLOR, parseTerrainFile, terrainGeometry, terrainSize, type TerrainData } from "../terrain/terrain";
+import { heightAt } from "../terrain/terrainStroke";
+import { shorelineColor, shorelineParams, SPLAT0_KIND, SPLAT1_KIND, splatBuffers, TerrainSplatPlugin } from "./environmentLook";
 import type { BuiltScene, PendingTerrain } from "./SceneBuilder";
 import type { TextFetcher } from "./SpriteLoader";
 
@@ -36,15 +38,21 @@ export function createTerrainMeshes(built: BuiltScene, pending: PendingTerrain, 
   vertexData.colors = geometry.colors;
   vertexData.indices = geometry.indices;
   vertexData.applyToMesh(ground);
+  // The six splat weights (V08, TD-113): the splat material draws each layer's tiled detail; the vertex colours stay as the fallback
+  const buffers = splatBuffers(geometry.splat);
+  ground.setVerticesData(SPLAT0_KIND, buffers.splat0, false, 4);
+  ground.setVerticesData(SPLAT1_KIND, buffers.splat1, false, 2);
   const material = new StandardMaterial(`${pending.entity.name} ground`, scene);
-  material.diffuseColor = Color3.White(); // the vertex colours are the ground
+  material.diffuseColor = Color3.White();
   material.specularColor = new Color3(GROUND_SPECULAR, GROUND_SPECULAR, GROUND_SPECULAR);
   material.backFaceCulling = false; // a hole shows the underside
+  const splat = scene.getEngine().isWebGPU ? null : new TerrainSplatPlugin(material);
   ground.material = material;
-  ground.useVertexColors = true;
+  // With the splat material the layers are the colour; without it (WebGPU) the vertex colours are
+  ground.useVertexColors = splat === null;
   ground.hasVertexAlpha = false;
   ground.parent = pending.entity.node;
-  ground.metadata = { entityId: pending.entity.id, terrain: true };
+  ground.metadata = { entityId: pending.entity.id, terrain: true, resolution: { x: data.resolutionX, z: data.resolutionZ } };
   ground.receiveShadows = built.shadowGenerators.length > 0;
   for (const generator of built.shadowGenerators) generator.addShadowCaster(ground);
   const meshes = [ground];
@@ -63,7 +71,56 @@ export function createTerrainMeshes(built: BuiltScene, pending: PendingTerrain, 
     meshes.push(water);
   }
   pending.entity.meshes.push(...meshes);
+  tintWaterOverTerrain(built, ground, data);
   return meshes;
+}
+
+/**
+ * Colours each water body that lies over {@code ground} by its depth there (V08, the desktop's V05 shoreline): shallow near the shore
+ * turning deep, a soft edge and foam at the waterline, hidden where the ground rises above the water. Returns how many it tinted.
+ */
+export function tintWaterOverTerrain(built: BuiltScene, ground: Mesh, data: TerrainData): number {
+  ground.computeWorldMatrix(true);
+  const terrainWorld = ground.getWorldMatrix();
+  const toTerrain = Matrix.Invert(terrainWorld);
+  let tinted = 0;
+  for (const binding of built.waterAnimations) {
+    if (binding.kind !== "water") continue;
+    const mesh = binding.mesh;
+    const positions = mesh.getVerticesData(VertexBuffer.PositionKind);
+    if (!positions) continue;
+    mesh.computeWorldMatrix(true);
+    const world = mesh.getWorldMatrix();
+    const params = shorelineParams(binding.entity.getComponent("WaterBodyComponent")?.data ?? {});
+    const colors = new Float32Array((positions.length / 3) * 4);
+    let over = 0;
+    const point = new Vector3();
+    const groundPoint = new Vector3();
+    for (let v = 0; v < positions.length / 3; v++) {
+      Vector3.TransformCoordinatesFromFloatsToRef(positions[v * 3]!, positions[v * 3 + 1]!, positions[v * 3 + 2]!, world, point);
+      const surface = point.y - mesh.position.y; // without the wave's current offset
+      const local = Vector3.TransformCoordinates(point, toTerrain);
+      const groundHeight = heightAt(data, local.x, local.z);
+      let depth = params.depthTransition; // beyond the terrain's edge: open water
+      if (!Number.isNaN(groundHeight)) {
+        Vector3.TransformCoordinatesFromFloatsToRef(local.x, groundHeight, local.z, terrainWorld, groundPoint);
+        depth = surface - groundPoint.y;
+        over++;
+      }
+      const c = shorelineColor(depth, params);
+      colors.set([c.r, c.g, c.b, c.a], v * 4);
+    }
+    if (over === 0) continue;
+    mesh.setVerticesData(VertexBuffer.ColorKind, colors, false, 4);
+    mesh.useVertexColors = true;
+    mesh.hasVertexAlpha = true;
+    const material = mesh.material as StandardMaterial;
+    material.diffuseColor = Color3.White();
+    material.alpha = 1; // the vertex alpha carries the opacity
+    mesh.metadata = { ...mesh.metadata, shoreline: true };
+    tinted++;
+  }
+  return tinted;
 }
 
 /**

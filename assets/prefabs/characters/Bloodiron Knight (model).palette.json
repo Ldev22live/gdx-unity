@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "NPCs",
+  "dimension": "3D",
+  "animations": [
+    "Attack",
+    "Special",
+    "Death",
+    "Hit",
+    "Idle",
+    "Run",
+    "Walk"
+  ],
+  "sizeMetres": [
+    2.61,
+    1.81,
+    2.18
+  ]
+}

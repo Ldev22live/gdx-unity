@@ -7,7 +7,7 @@ import java.util.Objects;
 /**
  * The two dropdowns of the World-first header (roadmap Appendix E1, milestone M1b.2, stage 1 of the plan in
  * {@code docs/reports/world-first-ux-audit.md}): <b>Project</b>, which holds every File action (the File dropdown of M1.5 under the
- * name the layout gives it), and <b>Settings</b>, which holds the editor's graphics, appearance and about entries, the actions that had
+ * name the layout gives it) followed by the recent files (EDT-002), and <b>Settings</b>, which holds the editor's graphics, appearance and about entries, the actions that had
  * no route on screen once the old Window and Help menus were removed. Each menu is a list of sections; a section is a list of action
  * ids, shown with a separator between sections. Ids that are not registered are left out when a menu is listed.
  */
@@ -29,6 +29,8 @@ public final class HeaderMenus {
     public static final List<String> SETTINGS_ABOUT = List.of(DefaultEditorActions.HELP_ABOUT);
     /** Switches the World screen between the TD-107 layout and the classic one (registered by the desktop shell). */
     public static final String LAYOUT_TOGGLE_CLASSIC = "layout.toggle-classic";
+    /** Resets the active layout (Studio or World) to its first-run default after a confirmation (V10-003-R; registered by the desktop shell). */
+    public static final String LAYOUT_RESET = "layout.reset";
     /** Compiles the project's scripts now (Play also compiles them; registered by the desktop shell). */
     public static final String SCRIPTS_COMPILE = "scripts.compile";
     /**
@@ -36,7 +38,7 @@ public final class HeaderMenus {
      * Ids the shell has not registered are left out.
      */
     public static final List<String> SETTINGS_PANELS = List.of("window.toggle-outliner", "window.cycle-details",
-        "window.toggle-bottom-panel", "window.toggle-console", "window.toggle-assistant", LAYOUT_TOGGLE_CLASSIC);
+        "window.toggle-bottom-panel", "window.toggle-console", "window.toggle-assistant", LAYOUT_TOGGLE_CLASSIC, LAYOUT_RESET);
     /** Settings → Tools: what left the tool rail and the header (TD-107 points 2 and 7). */
     public static final List<String> SETTINGS_TOOLS = List.of(SCRIPTS_COMPILE, "window.toggle-grid", "window.toggle-physics-debug",
         "view.reset", DefaultEditorActions.VIEW_TOGGLE_2D_3D);
@@ -57,7 +59,8 @@ public final class HeaderMenus {
         Objects.requireNonNull(registry, "registry cannot be null");
         Objects.requireNonNull(menu, "menu cannot be null");
         List<List<String>> wanted = switch (menu) {
-            case PROJECT -> List.of(registry.getMenuActions(DefaultEditorActions.MENU_FILE).stream().map(EditorAction::getId).toList());
+            case PROJECT -> List.of(registry.getMenuActions(DefaultEditorActions.MENU_FILE).stream().map(EditorAction::getId).toList(),
+                recentFiles(registry));
             case SETTINGS -> List.of(SETTINGS_PANELS, SETTINGS_TOOLS, SETTINGS_GRAPHICS, SETTINGS_APPEARANCE, SETTINGS_ABOUT);
             default -> throw new IllegalArgumentException("not a header menu: " + menu + " (expected one of " + names() + ")");
         };
@@ -69,6 +72,13 @@ public final class HeaderMenus {
             }
         }
         return sections;
+    }
+
+    /** The filled recent-file slots (EDT-002), newest first: an empty slot is left out rather than shown greyed. */
+    private static List<String> recentFiles(EditorActionRegistry registry) {
+        return DefaultEditorActions.FILE_RECENT.stream()
+            .filter(id -> registry.find(id).map(EditorAction::isEnabled).orElse(false))
+            .toList();
     }
 
     /** Every action id the named header menu shows, in order, for checks that only need membership. */

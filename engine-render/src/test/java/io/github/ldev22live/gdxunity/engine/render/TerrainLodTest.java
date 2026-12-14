@@ -85,7 +85,20 @@ class TerrainLodTest {
             assertTrue(vertices[v * FLOATS + 1] < lowestBorder, "skirt vertex " + v + " is below every border point");
         }
         short[] out = new short[TerrainMeshBuilder.maxSkirtIndices()];
-        assertEquals(4 * 16 * 12, TerrainMeshBuilder.skirtIndices(terrain, 0, 0, out, 0, 2), "four edges, a segment per two cells");
+        // A one-chunk terrain: all four edges are the map's border, where a skirt would stand as a wall (V07-002)
+        assertEquals(0, TerrainMeshBuilder.skirtIndices(terrain, 0, 0, out, 0, 2), "no skirt on the terrain's outer border");
+    }
+
+    @Test
+    void shouldSkirtOnlyTheEdgesThatMeetAnotherChunk() {
+        // 3 by 3 chunks: the middle one meets a neighbour on all four sides, a corner one on two, an edge one on three
+        Terrain terrain = TerrainGenerator.hills("Hills", 3 * Terrain.CHUNK_CELLS + 1, 10f, 7L, 200f);
+        short[] out = new short[TerrainMeshBuilder.maxSkirtIndices()];
+        int perEdge = 16 * 12; // a segment per two cells, twelve indices (both windings) per segment
+        assertEquals(4 * perEdge, TerrainMeshBuilder.skirtIndices(terrain, 1, 1, out, 0, 2), "middle chunk: four inner edges");
+        assertEquals(2 * perEdge, TerrainMeshBuilder.skirtIndices(terrain, 0, 0, out, 0, 2), "corner chunk: two inner edges");
+        assertEquals(3 * perEdge, TerrainMeshBuilder.skirtIndices(terrain, 1, 0, out, 0, 2), "edge chunk: three inner edges");
+        assertEquals(2 * perEdge, TerrainMeshBuilder.skirtIndices(terrain, 2, 2, out, 0, 2), "far corner: two inner edges");
     }
 
     @Test

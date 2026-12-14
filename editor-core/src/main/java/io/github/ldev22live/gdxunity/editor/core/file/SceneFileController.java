@@ -8,16 +8,17 @@ import io.github.ldev22live.gdxunity.editor.core.project.contract.CapabilityPoli
 import io.github.ldev22live.gdxunity.editor.core.project.contract.LocalProjectStore;
 import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectManifest;
 import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectStore;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectStoreFactory;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
 import io.github.ldev22live.gdxunity.engine.scene.scenario.OwnerComponent;
 import io.github.ldev22live.gdxunity.engine.scene.GameMode;
+import io.github.ldev22live.gdxunity.engine.scene.play.PlayAs;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetType;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.time.Clock;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
@@ -39,8 +40,8 @@ public class SceneFileController {
 
     /** Scene files are versioned JSON (TD-010). */
     public static final String SCENE_EXTENSION = "json";
-    public static final String SCENE_FILTER_DESCRIPTION = "Forgeroom Scene (*.json)";
-    public static final String OPEN_FILTER_DESCRIPTION = "Forgeroom files (scenes, songs, graphs, clips, sprites)";
+    public static final String SCENE_FILTER_DESCRIPTION = "urGameForge Scene (*.json)";
+    public static final String OPEN_FILTER_DESCRIPTION = "urGameForge files (scenes, songs, graphs, clips, sprites)";
     /**
      * The asset types File > Open sends to their own editor instead of loading as a scene: they are the ones with an editor that opens
      * one file (a prefab has none of its own, it is placed in a scene and edited there).
@@ -70,11 +71,16 @@ public class SceneFileController {
     private final List<Runnable> beforeSaveHooks = new CopyOnWriteArrayList<>();
 
     private File currentFile;
+    private File sourceFile;
     private boolean dirty;
     private File readOnlyFolder;
     private AssetOpener assetOpener;
     /** The shared-contract project the current scene belongs to (TD-106), or null for a legacy project or a loose scene. */
-    private LocalProjectStore projectStore;
+    private ProjectStore projectStore;
+    /** The Project menu's recent files (EDT-002); in memory until the editor gives the user's list. */
+    private RecentFiles recentFiles = RecentFiles.inMemory();
+    /** Makes the store for a project folder the editor opens (TD-116 G3); the desktop folder store by default. */
+    private ProjectStoreFactory projectStores = ProjectStoreFactory.desktop(null);
     /** The revision the current scene was opened from or last saved as. */
     private String baseRevision;
     /** How this editor may use the current project (read-only when it lacks a required capability). */
@@ -82,6 +88,9 @@ public class SceneFileController {
     private String clientVersion = DEFAULT_CLIENT_VERSION;
     /** Whether this session already asked to add a manifest to a legacy project (asked once, TD-107 point 9). */
     private boolean manifestOffered;
+
+    /** The folder name third-party files are kept under in a project (TD-094). */
+    static final String THIRD_PARTY_FOLDER = "thirdparty";
 
     /** The client version recorded in a manifest's revision when none is set ({@link #setClientVersion}). */
     public static final String DEFAULT_CLIENT_VERSION = "1.0.0-dev";
@@ -94,6 +103,13 @@ public class SceneFileController {
         this.dialogs = Objects.requireNonNull(dialogs, "dialogs cannot be null");
         this.defaultDirectory = defaultDirectory;
         editorState.getCommandHistory().addListener(history -> setDirty(true));
+        // Test As is saved with the scene but is not an undo step (TD-118): changing it still leaves something to save
+        editorState.addListener(new EditorState.Listener() {
+            @Override
+            public void onPlayAsChanged(PlayAs oldPlayAs, PlayAs newPlayAs) {
+                setDirty(true);
+            }
+        });
     }
 
     /**
@@ -104,6 +120,62 @@ public class SceneFileController {
      */
     public void setReadOnlyFolder(File folder) {
         this.readOnlyFolder = folder;
+    }
+
+    /**
+     * Sets where the stores of the projects this editor opens come from (TD-116 G3). Applies from the next project opened or given a
+     * manifest; the default is {@link ProjectStoreFactory#desktop} without a licence library.
+     */
+    public void setRecentFiles(RecentFiles recentFiles) {
+        this.recentFiles = Objects.requireNonNull(recentFiles, "recentFiles cannot be null");
+    }
+
+    /** The files opened or saved most recently (EDT-002). */
+    public RecentFiles getRecentFiles() {
+        return recentFiles;
+    }
+
+    /**
+     * Opens recent file {@code index} (0 is the newest) as {@link #openFile} does, after asking about unsaved changes. A file that is
+     * gone is taken off the list and the status line says so.
+     *
+     * @return false when nothing was opened
+     */
+    public boolean openRecent(int index) {
+        File file = recentFiles.get(index);
+        if (file == null || rejectDuringPlayMode() || !confirmDiscardChanges()) {
+            return false;
+        }
+        if (!file.isFile()) {
+            String note = "";
+            try {
+                recentFiles.remove(file);
+            } catch (IOException e) {
+                note = " (the recent files list could not be updated: " + e.getMessage() + ")";
+            }
+            editorState.setStatusMessage(file.getName() + " is no longer at " + file.getParent() + "; it was taken off the recent files"
+                + note, true);
+            return false;
+        }
+        return openFile(file);
+    }
+
+    /** Puts {@code file} at the top of the recent files; a list that cannot be written is added to the status line, not hidden. */
+    private void remember(File file) {
+        if (file == null) {
+            return;
+        }
+        try {
+            recentFiles.add(file);
+        } catch (IOException e) {
+            String status = editorState.getStatusMessage();
+            editorState.setStatusMessage((status == null || status.isBlank() ? "" : status + " ")
+                + "(The recent files list could not be written: " + e.getMessage() + ")", true);
+        }
+    }
+
+    public void setProjectStoreFactory(ProjectStoreFactory factory) {
+        this.projectStores = Objects.requireNonNull(factory, "factory cannot be null");
     }
 
     /** Sets the client version recorded in each saved revision (the editor's own version). */
@@ -149,6 +221,15 @@ public class SceneFileController {
         return dirty;
     }
 
+    /**
+     * The file the open scene was last read from or saved to, a read-only shipped sample included (for which
+     * {@link #getCurrentFile} is null because Save asks for a new place), or null for a scene that has no file (TD-119: what a
+     * genre conversion reads).
+     */
+    public File getSourceFile() {
+        return sourceFile;
+    }
+
     public File getCurrentFile() {
         return currentFile;
     }
@@ -158,7 +239,7 @@ public class SceneFileController {
         return currentFile != null ? currentFile.getName() : UNTITLED_NAME;
     }
 
-    /** E.g. {@code "level1.json* - Forgeroom Editor"}; the asterisk marks unsaved changes. */
+    /** E.g. {@code "level1.json* - urGameForge"}; the asterisk marks unsaved changes. */
     public String getWindowTitle() {
         return getDocumentName() + (dirty ? "*" : "") + " - " + APPLICATION_NAME;
     }
@@ -175,6 +256,7 @@ public class SceneFileController {
         }
         editorState.newScene("Untitled Scene", mode);
         currentFile = null;
+        sourceFile = null;
         markClean();
         return true;
     }
@@ -287,15 +369,18 @@ public class SceneFileController {
         if (isReadOnly(file)) {
             // A shipped sample: keep working on a copy that has no file yet, so Save asks for a name and place
             currentFile = null;
+            sourceFile = file;
             editorState.setStatusMessage("Opened sample " + file.getName() + " as a copy. Save Scene As keeps your own version; "
                 + "the original stays unchanged.", false);
         } else {
             currentFile = file;
+            sourceFile = file;
         }
         if (!openProjectContract(currentFile)) {
             return false;
         }
         markClean();
+        remember(currentFile);
         return true;
     }
 
@@ -314,7 +399,7 @@ public class SceneFileController {
             return true;
         }
         try {
-            LocalProjectStore store = new LocalProjectStore(root, CapabilityPolicy.desktop(), clientVersion, Clock.systemUTC(), Map.of());
+            ProjectStore store = projectStores.create(root, clientVersion);
             ProjectStore.OpenResult opened = store.open();
             projectStore = store;
             baseRevision = opened.revision();
@@ -362,6 +447,7 @@ public class SceneFileController {
             reportFailure("Open failed", problem);
             return false;
         }
+        remember(file);
         return true;
     }
 
@@ -426,7 +512,9 @@ public class SceneFileController {
             return false;
         }
         currentFile = file;
+        sourceFile = file;
         markClean();
+        remember(file);
         return true;
     }
 
@@ -446,8 +534,11 @@ public class SceneFileController {
             if (result instanceof ProjectStore.SaveResult.Saved saved) {
                 baseRevision = saved.manifest().revision().id();
                 currentFile = file;
+                sourceFile = file;
                 markClean();
-                editorState.setStatusMessage("Saved " + file.getName() + " (revision " + baseRevision.substring(0, 8) + ")", false);
+                editorState.setStatusMessage("Saved " + file.getName() + " (revision " + baseRevision.substring(0, 8) + ")"
+                    + unlicensedNote(saved.manifest()), false);
+                remember(file);
                 return true;
             }
             if (result instanceof ProjectStore.SaveResult.Conflict conflict) {
@@ -486,7 +577,7 @@ public class SceneFileController {
             return false;
         }
         try {
-            LocalProjectStore store = new LocalProjectStore(root, CapabilityPolicy.desktop(), clientVersion, Clock.systemUTC(), Map.of());
+            ProjectStore store = projectStores.create(root, clientVersion);
             String path = store.root().relativize(realFile(file)).toString().replace(File.separatorChar, '/');
             ProjectStore.SaveResult result = store.save(null, Map.of(path, editorState.sceneJsonForSave()), capabilitiesOf(), true);
             if (!(result instanceof ProjectStore.SaveResult.Saved)) {
@@ -498,14 +589,32 @@ public class SceneFileController {
             baseRevision = opened.revision();
             projectAccess = opened.evaluation();
             currentFile = file;
+            sourceFile = file;
             markClean();
             editorState.setStatusMessage("Saved " + file.getName() + " and added project-manifest.json (revision "
                 + baseRevision.substring(0, 8) + ")", false);
+            remember(file);
             return true;
         } catch (Exception e) {
             reportFailure("Save failed", "The manifest could not be added: " + e.getMessage());
             return false;
         }
+    }
+
+    /**
+     * TD-116 G6: a sentence naming how many listed files in a {@value #THIRD_PARTY_FOLDER} folder carry no licence record, or "" when
+     * every one has one. Such a file may not be shared until its record is in the project's {@code licenses/manifest.json}.
+     */
+    static String unlicensedNote(ProjectManifest manifest) {
+        long missing = manifest.assets().stream()
+            .filter(asset -> asset.licence() == null && ("/" + asset.path()).contains("/" + THIRD_PARTY_FOLDER + "/"))
+            .count();
+        if (missing == 0) {
+            return "";
+        }
+        return " " + missing + (missing == 1 ? " file" : " files") + " in a " + THIRD_PARTY_FOLDER + " folder "
+            + (missing == 1 ? "has" : "have") + " no licence record in licenses/manifest.json; record "
+            + (missing == 1 ? "it" : "them") + " before sharing the project.";
     }
 
     /** "Save mine as a copy" after a conflict: the open scene saved as a new project beside the current one. */
@@ -519,10 +628,12 @@ public class SceneFileController {
             Path copyRoot = projectStore.root().resolveSibling(copyName);
             File copyScene = copyRoot.resolve(path).toFile();
             currentFile = copyScene;
+            sourceFile = copyScene;
             openProjectContract(copyScene);
             markClean();
             editorState.setStatusMessage("Saved your version as the new project " + copyName + " (" + copy.manifest().projectId()
                 .substring(0, 8) + ")", false);
+            remember(copyScene);
             return true;
         } catch (Exception e) {
             reportFailure("Save failed", "Could not save a copy: " + e.getMessage());

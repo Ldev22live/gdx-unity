@@ -26,7 +26,7 @@
     },
     "assets": {
       "type": "array",
-      "description": "Files a scene reaches, directly or through materials, sprites, prefabs and glTF buffers. Proposed limit: 20000 entries (confirmed at A12 from measured projects).",
+      "description": "Files a scene reaches, directly or through materials, sprites, prefabs and glTF buffers. Since TD-116 G5 (PROD-003, 2026-12-10) the desktop editor's saves list every declared project file: each file under the project folder except the manifest and marker at the root, names starting with a dot (save lock, journal, sync record, version control), unfinished .pending- files, build folders, Thumbs.db and desktop.ini. TD-116 G10: paths are unique ignoring case (Locale.ROOT); scene paths too. Readers refuse a manifest that breaks it. Proposed limit: 20000 entries (confirmed at A12 from measured projects).",
       "maxItems": 20000,
       "items": {
         "type": "object",
@@ -37,7 +37,7 @@
           "kind": { "enum": ["scene", "terrain", "material", "texture", "model", "mesh", "sprite", "vector", "animation", "graph", "song", "sound", "prefab", "script", "other"] },
           "size": { "type": "integer", "minimum": 0, "description": "Bytes. Proposed per-file limit 536870912 (512 MiB), confirmed at A12." },
           "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
-          "licence": { "type": "string", "description": "Id of the record in licenses/manifest.json (TD-094) for third-party files; absent for project-owned files." }
+          "licence": { "type": "string", "description": "Id of the record in licenses/manifest.json (TD-094) for third-party files; absent for project-owned files. TD-116 G6: the desktop editor fills it from the project's licenses/manifest.json, and adds the editor library's record for an unchanged copy (same path and SHA-256) of one of its files in the same save; the web keeps it unchanged." }
         }
       }
     },

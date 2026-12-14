@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.File;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -76,5 +77,41 @@ class HeaderMenusTest {
         IllegalArgumentException failure = assertThrows(IllegalArgumentException.class, () -> HeaderMenus.sections(registry, "Window"));
         assertTrue(failure.getMessage().contains("Window"), failure.getMessage());
         assertEquals(List.of(), HeaderMenus.sections(registry, HeaderMenus.SETTINGS), "nothing registered, nothing shown");
+    }
+
+    /** EDT-002: the files opened or saved most recently follow the File entries, newest first; empty slots are not shown. */
+    @Test
+    void shouldListTheFilledRecentFilesAfterTheFileEntries() throws Exception {
+        EditorState state = new EditorState();
+        SceneFileController files = new SceneFileController(state, new NonInteractiveDialogService(), project.toFile());
+        EditorActionRegistry registry = new EditorActionRegistry();
+        DefaultEditorActions.registerFileActions(registry, state, files, () -> { });
+        File older = project.resolve("older.json").toFile();
+        File newer = project.resolve("newer.json").toFile();
+        files.getRecentFiles().add(older);
+        files.getRecentFiles().add(newer);
+
+        List<List<String>> sections = HeaderMenus.sections(registry, HeaderMenus.PROJECT);
+
+        assertEquals(2, sections.size(), sections.toString());
+        assertEquals(DefaultEditorActions.FILE_RECENT.subList(0, 2), sections.get(1));
+        EditorAction newest = registry.find(DefaultEditorActions.FILE_RECENT.get(0)).orElseThrow();
+        assertTrue(newest.getLabel().contains("newer.json"), newest.getLabel());
+        assertTrue(newest.isEnabled());
+        assertFalse(registry.find(DefaultEditorActions.FILE_RECENT.get(2)).orElseThrow().isEnabled(), "an empty slot");
+    }
+
+    /** EDT-002: an action can read its menu text when shown; with nothing to say it keeps the text it was built with. */
+    @Test
+    void shouldReadAChangingLabelAndFallBackToTheFixedOne() {
+        String[] current = {"First"};
+        EditorAction action = EditorAction.builder("test.changing", "Fixed", () -> { }).labelFrom(() -> current[0]).build();
+        assertEquals("First", action.getLabel());
+        current[0] = "Second";
+        assertEquals("Second", action.getLabel());
+        current[0] = null;
+        assertEquals("Fixed", action.getLabel());
+        current[0] = " ";
+        assertEquals("Fixed", action.getLabel());
     }
 }

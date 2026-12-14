@@ -16,6 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import io.github.ldev22live.gdxunity.editor.core.action.EditorAction;
 import io.github.ldev22live.gdxunity.editor.core.action.EditorActionRegistry;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.EditorSkinFactory;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,9 +28,16 @@ import java.util.Objects;
  */
 public class ContextMenu {
 
-    private static final float ITEM_HEIGHT = 24f;
+    /** Height of a menu row (UI-MD3 phase 5: 24 before). */
+    static final float ITEM_HEIGHT = 28f;
     private static final float MIN_WIDTH = 200f;
     private static final float SHORTCUT_GAP = 32f;
+    /** Room inside the menu surface. */
+    private static final float FRAME_PAD = 4f;
+    /** Room above and below the line between menu groups. */
+    private static final float DIVIDER_GAP = 4f;
+    /** Room each side of a row's label and shortcut, on top of the row style's own. */
+    private static final float ITEM_TEXT_PAD = 4f;
 
     /** A menu row; a {@code null} label is a separator. */
     public record Item(String label, String shortcut, boolean enabled, Runnable action) {
@@ -77,7 +85,8 @@ public class ContextMenu {
         Table content = new Table(skin);
         for (Item item : items) {
             if (item.isSeparator()) {
-                content.add(new Image(skin.getDrawable("subheader-bg"))).growX().height(1f).padTop(3).padBottom(3).row();
+                content.add(new Image(skin.getDrawable(EditorSkinFactory.MENU_DIVIDER))).growX().height(1f).padTop(DIVIDER_GAP)
+                    .padBottom(DIVIDER_GAP).row();
             } else {
                 content.add(createItemButton(item)).growX().height(ITEM_HEIGHT).row();
             }
@@ -102,8 +111,8 @@ public class ContextMenu {
         });
 
         Table frame = new Table(skin);
-        frame.setBackground("elevated-bg");
-        frame.pad(4f);
+        frame.setBackground(EditorSkinFactory.MENU_BACKGROUND);
+        frame.pad(FRAME_PAD);
         frame.add(content).grow();
         frame.addListener(new InputListener() {
             @Override
@@ -144,13 +153,13 @@ public class ContextMenu {
     }
 
     private TextButton createItemButton(Item item) {
-        TextButton button = new TextButton(item.label(), skin, "flat");
+        TextButton button = new TextButton(item.label(), skin, EditorSkinFactory.MENU_ITEM_STYLE);
         Label label = button.getLabel();
         label.setAlignment(Align.left);
         button.clearChildren();
-        button.add(label).left().expandX().padLeft(6);
+        button.add(label).left().expandX().padLeft(ITEM_TEXT_PAD);
         if (item.shortcut() != null && !item.shortcut().isEmpty()) {
-            button.add(new Label(item.shortcut(), skin, "muted")).right().padLeft(SHORTCUT_GAP).padRight(6);
+            button.add(new Label(item.shortcut(), skin, "muted")).right().padLeft(SHORTCUT_GAP).padRight(ITEM_TEXT_PAD);
         }
         button.setDisabled(!item.enabled());
         if (!item.enabled()) {

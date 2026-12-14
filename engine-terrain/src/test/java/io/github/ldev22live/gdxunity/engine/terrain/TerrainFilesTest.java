@@ -86,6 +86,36 @@ class TerrainFilesTest {
     }
 
     @Test
+    void shouldReplaceTheTerrainFileInsteadOfOverwritingItInPlace() throws IOException {
+        library.save("terrains/a.terrain", TerrainGenerator.flat("A", 5, 1f));
+        // A second name for the same file data, like a reader still holding the old file: an in-place write would change it too
+        Path previous = project.resolve("terrains/previous.terrain");
+        Files.createLink(previous, project.resolve("terrains/a.terrain"));
+        String before = Files.readString(previous);
+
+        Terrain edited = library.get("terrains/a.terrain");
+        edited.setHeight(2, 2, 9f);
+        library.save("terrains/a.terrain", edited);
+
+        assertEquals(9f, TerrainIO.fromJson(Files.readString(project.resolve("terrains/a.terrain"))).getHeight(2, 2));
+        assertEquals(before, Files.readString(previous), "the previous file data is never rewritten, so a failed save cannot truncate it");
+        try (java.util.stream.Stream<Path> files = Files.list(project.resolve("terrains"))) {
+            assertEquals(2, files.count(), "no temporary file is left next to the terrain");
+        }
+    }
+
+    @Test
+    void shouldReportAFailedSaveNamingTheTerrain() throws IOException {
+        Files.createDirectories(project.resolve("terrains/blocked.terrain/child"));
+
+        com.badlogic.gdx.utils.GdxRuntimeException failure = assertThrows(com.badlogic.gdx.utils.GdxRuntimeException.class,
+            () -> library.save("terrains/blocked.terrain", TerrainGenerator.flat("B", 3, 1f)));
+
+        assertTrue(failure.getMessage().contains("terrains/blocked.terrain"), failure.getMessage());
+        assertTrue(Files.isDirectory(project.resolve("terrains/blocked.terrain/child")), "what was there is untouched");
+    }
+
+    @Test
     void shouldGiveNoTerrainAndAReasonForAMissingOrBrokenFile() throws IOException {
         Files.writeString(project.resolve("terrains/bad.terrain"), "{\"version\": 9}");
 

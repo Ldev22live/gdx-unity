@@ -47,10 +47,11 @@ class StudioShellLayoutTest {
         assertTrue(app.contains("drawer.statusBarLabel()"), "status bar uses shared drawer statusBarLabel (Assets | Layers | Console)");
         assertTrue(app.contains("Saved ✓") && app.contains("Unsaved ●"), "status bar displays live save state");
 
-        // World Settings sub-tabs keep Players (TD-108) and Rules (TD-109) directly accessible in Studio
-        assertTrue(app.contains("List.of(\"General\", \"Players\", \"Rules\")"), "World Settings exposes General, Players and Rules tabs");
-        assertTrue(app.contains("WORLD_SETTINGS_TAB_PLAYERS") && app.contains("WORLD_SETTINGS_TAB_RULES"),
-            "testing drawer aid opens Players and Rules in Studio");
+        // World Settings sub-tabs keep Lighting (V04), Water (V05), Players (TD-108) and Rules (TD-109) directly accessible in Studio
+        assertTrue(app.contains("List.of(\"General\", \"Lighting\", \"Water\", \"Players\", \"Rules\")"),
+            "World Settings exposes General, Lighting, Water, Players and Rules tabs");
+        assertTrue(app.contains("WORLD_SETTINGS_TAB_WATER") && app.contains("WORLD_SETTINGS_TAB_PLAYERS") && app.contains("WORLD_SETTINGS_TAB_RULES"),
+            "testing drawer aid opens Water, Players and Rules in Studio");
 
         // Viewport hover isolation wired on drawers and chrome
         assertTrue(app.contains("isolateViewportHover(menuRow)") && app.contains("isolateViewportHover(propertiesPanel)")

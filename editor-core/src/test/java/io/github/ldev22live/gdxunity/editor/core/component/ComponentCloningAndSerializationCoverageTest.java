@@ -4,11 +4,14 @@ import com.badlogic.gdx.graphics.Color;
 import io.github.ldev22live.gdxunity.editor.core.EditorState;
 import io.github.ldev22live.gdxunity.editor.core.command.DuplicateEntityCommand;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetReference;
+import io.github.ldev22live.gdxunity.engine.render.character.CharacterAnimationStateMachine.State;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraComponent;
+import io.github.ldev22live.gdxunity.engine.render.components.CharacterAnimationComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.ShapeRendererComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.SpriteRendererComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.TextComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.CameraComponentSerializer;
+import io.github.ldev22live.gdxunity.engine.render.components.serialization.CharacterAnimationComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.render.components.serialization.TextComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
@@ -53,6 +56,7 @@ class ComponentCloningAndSerializationCoverageTest {
         registry.register(new ToneMappingComponentSerializer());
         registry.register(new CameraComponentSerializer());
         registry.register(new TextComponentSerializer());
+        registry.register(new CharacterAnimationComponentSerializer());
         serializer = new SceneSerializer(registry);
         editorState = new EditorState(serializer);
         scene = new Scene("ComponentTestScene");
@@ -132,6 +136,35 @@ class ComponentCloningAndSerializationCoverageTest {
         assertEquals(50f, restored.getImportScale(), 0.001f);
         assertFalse(restored.isLoop());
         assertEquals(-2f, restored.getSpeed(), 0.001f);
+    }
+
+    @Test
+    void shouldCloneAndSerializeCharacterAnimationComponentStateAccurately() {
+        Entity entity = scene.createEntity("Ranger Look");
+        CharacterAnimationComponent animation = new CharacterAnimationComponent();
+        animation.setClip(State.ATTACK, "Shoot");
+        animation.setWalkSpeed(150f);
+        animation.setRunSpeed(420f);
+        animation.setRunFrom(240f);
+        animation.setFadeSeconds(0.25f);
+        entity.addComponent(animation);
+
+        DuplicateEntityCommand duplicate = new DuplicateEntityCommand(editorState, entity.getId());
+        assertTrue(editorState.executeCommand(duplicate));
+        CharacterAnimationComponent cloned = duplicate.getDuplicatedEntity().getComponent(CharacterAnimationComponent.class);
+        assertNotNull(cloned, "duplicating a character keeps its Character Animation (TD-121)");
+        assertNotSame(animation, cloned);
+        assertEquals("Shoot", cloned.getClip(State.ATTACK));
+        assertEquals(240f, cloned.getRunFrom(), 0.001f);
+
+        CharacterAnimationComponent restored = serializer.fromJson(serializer.toJson(scene)).findEntityById(entity.getId())
+            .getComponent(CharacterAnimationComponent.class);
+        assertEquals("Shoot", restored.getClip(State.ATTACK));
+        assertNull(restored.getClip(State.IDLE), "a state left automatic stays automatic");
+        assertEquals(150f, restored.getWalkSpeed(), 0.001f);
+        assertEquals(420f, restored.getRunSpeed(), 0.001f);
+        assertEquals(240f, restored.getRunFrom(), 0.001f);
+        assertEquals(0.25f, restored.getFadeSeconds(), 0.001f);
     }
 
     @Test

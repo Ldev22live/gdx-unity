@@ -9,7 +9,8 @@ import { createWebSceneMusic } from "./audio/webMusic";
 import { createDefaultRegistry } from "./scripts/registry";
 import { parseSceneFile, type SceneFile } from "./scene/types";
 import { WorldLayout } from "./editor/worldLayout";
-import { layoutStyle } from "./editor/worldShell";
+import { StudioLayout } from "./editor/studioLayout";
+import { layoutStyle } from "./editor/studioShell";
 
 const canvas = byId<HTMLCanvasElement>("view");
 const player = new ScenePlayer(createEngine(canvas), canvas, byId("hud"), createDefaultRegistry(), undefined, createWebSceneMusic());
@@ -40,10 +41,11 @@ initialScene()
     const editor = new EditorApp(player, scene);
     (window as unknown as { editor: EditorApp }).editor = editor;
     startTabs(editor);
-    // The World shell (roadmap A13) is the default; ?layout=classic keeps the earlier page
-    if (layoutStyle(window.location.search) === "world") {
-      (window as unknown as { world: WorldLayout }).world = new WorldLayout(editor);
-    }
+    // The Studio shell (V08, TD-112) is the default, as on the desktop; ?layout=world keeps the A13 World shell, ?layout=classic the
+    // earlier IDE-style page
+    const style = layoutStyle(window.location.search);
+    if (style === "studio") (window as unknown as { studio: StudioLayout }).studio = new StudioLayout(editor);
+    else if (style === "world") (window as unknown as { world: WorldLayout }).world = new WorldLayout(editor);
   });
 
 /** The tabs share the grid row of the scene workspace; only one of them shows. */

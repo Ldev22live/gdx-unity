@@ -3,13 +3,17 @@ package io.github.ldev22live.gdxunity.engine.render;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Mesh;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.VertexAttribute;
 import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Material;
+import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute;
+import com.badlogic.gdx.graphics.g3d.attributes.DepthTestAttribute;
+import com.badlogic.gdx.graphics.g3d.attributes.IntAttribute;
 import com.badlogic.gdx.graphics.g3d.model.MeshPart;
 import com.badlogic.gdx.graphics.g3d.model.Node;
 import com.badlogic.gdx.graphics.g3d.model.NodePart;
@@ -47,7 +51,11 @@ final class TerrainGpu implements Disposable {
     private Model waterModel;
     private ModelInstance waterInstance;
     private Mesh waterMesh;
+    private final WaterSurfaceAttribute terrainWaterAttr = new WaterSurfaceAttribute();
+    private float[] terrainWaterVerts;
     private float waterBuiltAt = Float.NaN;
+    private int waterBuiltRevision = -1;
+    private final Matrix4 waterLocalTransform = new Matrix4();
     private float rangeMin;
     private float rangeMax;
     private int rangeRevision = -1;
@@ -82,7 +90,7 @@ final class TerrainGpu implements Disposable {
 
     /** Brings every chunk whose terrain changed up to date at full detail and returns the instances to draw. */
     List<ModelInstance> sync() {
-        return sync(null);
+        return sync(null, null);
     }
 
     /**
@@ -91,6 +99,14 @@ final class TerrainGpu implements Disposable {
      * triangles are made again only when its level or its terrain changes. With null, every chunk is at full detail without skirts.
      */
     List<ModelInstance> sync(Vector3 cameraLocal) {
+        return sync(cameraLocal, null);
+    }
+
+    /**
+     * Brings every chunk up to date and attaches {@code splat} to every chunk material for V03 PBR splatting, or removes
+     * it when {@code splat} is null (vertex-colour compatibility / LOW quality fallback, TD-113).
+     */
+    List<ModelInstance> sync(Vector3 cameraLocal, TerrainSplatAttribute splat) {
         if (rangeRevision != terrain.getRevision()) {
             float[] range = terrain.heightRange();
             // The snow line follows the height range, but a small change keeps the colours already made: raising a hill by a few
@@ -131,6 +147,12 @@ final class TerrainGpu implements Disposable {
                     chunk.part.size = indexCount;
                     chunk.level = level;
                     chunk.indexRevision = revision;
+                }
+                Material chunkMaterial = chunk.instance.materials.first();
+                if (splat != null) {
+                    chunkMaterial.set(splat);
+                } else if (chunkMaterial.has(TerrainSplatAttribute.Type)) {
+                    chunkMaterial.remove(TerrainSplatAttribute.Type);
                 }
                 instances.add(chunk.instance);
             }
@@ -197,20 +219,45 @@ final class TerrainGpu implements Disposable {
         return total;
     }
 
-    /** The water quad, made the first time and moved when the level changes. */
+    /** Updates uniforms on terrain-level water when {@link Terrain#hasWater()} is active (V05-003). */
+    void updateTerrainWaterUniforms(float seconds, Color reflectLinear, Texture normalFoamTexture, RenderQuality3D quality) {
+        terrainWaterAttr.shallowColorLinear.set(0.05f, 0.34f, 0.38f, 1f);
+        terrainWaterAttr.deepColorLinear.set(WATER_COLOR.r, WATER_COLOR.g, WATER_COLOR.b, 1f);
+        terrainWaterAttr.reflectColorLinear.set(reflectLinear);
+        terrainWaterAttr.opacity = WATER_COLOR.a;
+        terrainWaterAttr.depthTransitionDistance = 180f;
+        terrainWaterAttr.normalStrength = 0.72f;
+        terrainWaterAttr.roughness = WATER_ROUGHNESS;
+        terrainWaterAttr.waveHeight = 3.5f;
+        terrainWaterAttr.waveLength = 580f;
+        terrainWaterAttr.waveSpeed = 55f;
+        terrainWaterAttr.flowDirX = 1f;
+        terrainWaterAttr.flowDirZ = 0f;
+        terrainWaterAttr.flowSpeed = 22f;
+        terrainWaterAttr.foamIntensity = 0.62f;
+        terrainWaterAttr.reflectionStrength = 0.72f;
+        terrainWaterAttr.timeSeconds = seconds;
+        terrainWaterAttr.qualityTier = quality == RenderQuality3D.LOW ? 0 : (quality == RenderQuality3D.HIGH ? 2 : 1);
+        terrainWaterAttr.normalFoamTexture = normalFoamTexture;
+    }
+
+    /** The terrain-level water surface, upgraded to V05 terrain-aware shoreline water when textures are ready. */
     private ModelInstance water() {
         if (waterModel == null) {
-            short[] indices = TerrainMeshBuilder.waterIndices();
-            waterMesh = new Mesh(false, 4, indices.length,
+            short[] indices = WaterSurfaceBuilder.indices();
+            waterMesh = new Mesh(false, WaterSurfaceBuilder.vertexCount(), indices.length,
                 new VertexAttribute(VertexAttributes.Usage.Position, 3, ShaderProgram.POSITION_ATTRIBUTE),
                 new VertexAttribute(VertexAttributes.Usage.Normal, 3, ShaderProgram.NORMAL_ATTRIBUTE),
-                new VertexAttribute(VertexAttributes.Usage.ColorUnpacked, 4, ShaderProgram.COLOR_ATTRIBUTE));
+                new VertexAttribute(VertexAttributes.Usage.Generic, 2, "a_waterData", WaterBodyGpu.WATER_DATA_UNIT));
             waterMesh.setIndices(indices);
             Material material = new Material(
                 PBRColorAttribute.createBaseColorFactor(WATER_COLOR),
                 PBRFloatAttribute.createMetallic(0f),
                 PBRFloatAttribute.createRoughness(WATER_ROUGHNESS),
-                new BlendingAttribute(WATER_COLOR.a));
+                new BlendingAttribute(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA, 1.0f),
+                new DepthTestAttribute(GL20.GL_LEQUAL, false),
+                IntAttribute.createCullFace(GL20.GL_NONE),
+                terrainWaterAttr);
             MeshPart part = new MeshPart("water", waterMesh, 0, indices.length, GL20.GL_TRIANGLES);
             Node node = new Node();
             node.id = "water";
@@ -222,10 +269,26 @@ final class TerrainGpu implements Disposable {
             waterModel.materials.add(material);
             waterModel.manageDisposable(waterMesh);
             waterInstance = new ModelInstance(waterModel);
+            waterInstance.materials.get(0).set(terrainWaterAttr);
         }
-        if (Float.compare(waterBuiltAt, terrain.getWaterLevel()) != 0) {
-            waterMesh.setVertices(TerrainMeshBuilder.waterVertices(terrain));
-            waterBuiltAt = terrain.getWaterLevel();
+        if (Float.compare(waterBuiltAt, terrain.getWaterLevel()) != 0 || waterBuiltRevision != terrain.getRevision()) {
+            if (terrainWaterVerts == null) {
+                terrainWaterVerts = new float[WaterSurfaceBuilder.vertexCount() * WaterSurfaceBuilder.V05_VERTEX_SIZE];
+            }
+            float level = terrain.getWaterLevel();
+            waterLocalTransform.idt().translate(0f, level, 0f);
+            List<WaterShorelineMath.TerrainSampleSource> selfList =
+                List.of(new WaterShorelineMath.TerrainSampleSource(terrain, new Matrix4()));
+            WaterSurfaceBuilder.fillWithTerrainDepth(
+                terrain.getSizeX(), terrain.getSizeZ(), terrainWaterAttr.depthTransitionDistance,
+                waterLocalTransform, selfList, terrainWaterVerts);
+            // Offset vertex Y to terrain waterLevel since waterInstance inherits terrain's world transform
+            for (int i = 0; i < terrainWaterVerts.length; i += WaterSurfaceBuilder.V05_VERTEX_SIZE) {
+                terrainWaterVerts[i + 1] = level;
+            }
+            waterMesh.setVertices(terrainWaterVerts);
+            waterBuiltAt = level;
+            waterBuiltRevision = terrain.getRevision();
         }
         return waterInstance;
     }
@@ -235,11 +298,14 @@ final class TerrainGpu implements Disposable {
         int countZ = TerrainMeshBuilder.vertexCountZ(terrain, cz);
         short[] indices = TerrainMeshBuilder.indices(countX, countZ);  // the most a chunk can have; sync() sets the real ones
         Chunk chunk = new Chunk();
-        // Room for the skirts' vertices and indices too (roadmap M3.8)
+        // Room for the skirts' vertices and indices too (roadmap M3.8), plus 6 normalized PBR splat weights (TD-113, V03).
+        // Distinct units (0 and 1) are required so BaseShader's VertexAttribute.getKey() map does not collide.
         chunk.mesh = new Mesh(false, TerrainMeshBuilder.vertexCount(countX, countZ), indices.length + TerrainMeshBuilder.maxSkirtIndices(),
             new VertexAttribute(VertexAttributes.Usage.Position, 3, ShaderProgram.POSITION_ATTRIBUTE),
             new VertexAttribute(VertexAttributes.Usage.Normal, 3, ShaderProgram.NORMAL_ATTRIBUTE),
-            new VertexAttribute(VertexAttributes.Usage.ColorUnpacked, 4, ShaderProgram.COLOR_ATTRIBUTE));
+            new VertexAttribute(VertexAttributes.Usage.ColorUnpacked, 4, ShaderProgram.COLOR_ATTRIBUTE),
+            new VertexAttribute(VertexAttributes.Usage.Generic, 4, GL20.GL_FLOAT, false, TerrainSplatMath.SPLAT0_ATTRIBUTE, 0),
+            new VertexAttribute(VertexAttributes.Usage.Generic, 2, GL20.GL_FLOAT, false, TerrainSplatMath.SPLAT1_ATTRIBUTE, 1));
         chunk.mesh.setIndices(indices);
         Material material = new Material(
             PBRColorAttribute.createBaseColorFactor(Color.WHITE),

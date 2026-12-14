@@ -185,6 +185,56 @@ describe("EditorModel undo and redo", () => {
     expect(model.isDirty).toBe(true);
   });
 
+  it("shouldBeSavedAgainWhenUndoAndRedoReturnToTheSavedState", () => {
+    const model = newModel();
+    model.addEntity("box");
+    model.undo();
+    expect(model.isDirty).toBe(false);
+    model.redo();
+    expect(model.isDirty).toBe(true);
+    model.markSaved();
+    const id = model.addEntity("box");
+    model.rename(id, "Crate");
+    expect(model.isDirty).toBe(true);
+    model.undo();
+    model.undo();
+    expect(model.isDirty).toBe(false);
+    model.redo();
+    expect(model.isDirty).toBe(true);
+    model.undo();
+    expect(model.isDirty).toBe(false);
+    model.undo();
+    expect(model.isDirty).toBe(true);
+    model.redo();
+    expect(model.isDirty).toBe(false);
+  });
+
+  it("shouldStayUnsavedWhenANewEditReplacesTheUndoneSavedBranch", () => {
+    const model = newModel();
+    model.addEntity("box");
+    model.markSaved();
+    model.undo();
+    model.addEntity("sphere");
+    expect(model.isDirty).toBe(true);
+    model.undo();
+    expect(model.isDirty).toBe(true);
+  });
+
+  it("shouldReturnToTheSavedStateAcrossATerrainStroke", () => {
+    const model = newModel();
+    let strokes = 0;
+    model.markSaved();
+    model.recordExternal("Sculpt", () => strokes--, () => strokes++);
+    strokes++;
+    expect(model.isDirty).toBe(true);
+    model.undo();
+    expect(strokes).toBe(0);
+    expect(model.isDirty).toBe(false);
+    model.redo();
+    expect(strokes).toBe(1);
+    expect(model.isDirty).toBe(true);
+  });
+
   it("shouldTellListenersWhetherOnlyTransformsChanged", () => {
     const model = newModel();
     const id = model.addEntity("box");

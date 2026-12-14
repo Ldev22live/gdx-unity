@@ -1,10 +1,13 @@
 package io.github.ldev22live.gdxunity.engine.terrain;
 
+import com.badlogic.gdx.Files.FileType;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.utils.GdxRuntimeException;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetReference;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetSource;
+import io.github.ldev22live.gdxunity.engine.core.io.AtomicFiles;
 
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -67,15 +70,26 @@ public final class TerrainLibrary {
     }
 
     /**
-     * Writes a terrain to its file and makes it the shared one for that path.
+     * Writes a terrain to its file and makes it the shared one for that path. A file on disk is replaced in one move (V10), so a crash
+     * or full disk during a stroke's save leaves the previous terrain readable instead of a truncated file.
      *
-     * @throws GdxRuntimeException if the file cannot be written
+     * @throws GdxRuntimeException if the file cannot be written; the previous file is then unchanged
      */
     public void save(String path, Terrain terrain) {
         Objects.requireNonNull(terrain, "terrain cannot be null");
         String key = key(path);
         FileHandle file = source.resolve(new AssetReference(key));
-        file.writeString(TerrainIO.toJson(terrain), false, "UTF-8");
+        String json = TerrainIO.toJson(terrain);
+        if (file.type() == FileType.Absolute || file.type() == FileType.Local || file.type() == FileType.External) {
+            try {
+                AtomicFiles.writeString(file.file().toPath(), json);
+            } catch (IOException e) {
+                throw new GdxRuntimeException("Cannot write " + key + ": " + e.getMessage(), e);
+            }
+        } else {
+            // Classpath and internal files: LibGDX refuses the write with its own message
+            file.writeString(json, false, "UTF-8");
+        }
         terrains.putIfAbsent(key, terrain);
         errors.remove(key);
     }

@@ -28,7 +28,8 @@ async function clickMap(page: Page, dx = 0, dy = 0) {
 test("a browser-only user makes, plays, saves and reopens a small scenario", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/editor.html");
+  // The World layout (TD-112 fallback); the default Studio shell has its own spec (v08Studio.spec.ts)
+  await page.goto("/editor.html?layout=world");
   await page.waitForFunction(() => "world" in window && "editor" in window);
   await expect(page.locator("#world-categories")).toBeVisible();
 

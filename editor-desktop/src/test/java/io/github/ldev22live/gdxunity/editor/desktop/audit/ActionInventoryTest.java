@@ -85,7 +85,13 @@ class ActionInventoryTest {
         home("file.save-scene-as", "", "Header > Project menu (and Ctrl+Shift+S)");
         home("file.import-asset", "", "Customize > Assets, and Header > Project menu");
         home("file.export-game", "", "Header > Project menu: Export");
+        home("file.convert-platformer-2d", "", "Header > Project menu: Convert to 2D Platformer (TD-119)");
+        home("file.open-original-scene", "", "Header > Project menu: Open Original Scene, on a converted scene (TD-119)");
         home("file.exit", "window close button", "Header > Project menu");
+        // EDT-002: the recent files, listed under the File entries of the Project menu once a file has been opened or saved
+        for (String recent : DefaultEditorActions.FILE_RECENT) {
+            home(recent, "header Project dropdown, Recent files section (once filled)", "Header > Project menu");
+        }
         home("file.export-sculpt-model", "", "Customize > 3D Modeling (sculpt tools)");
         home("file.save-sculpts", "", "Customize > 3D Modeling (and Ctrl+Alt+S)");
         // Edit
@@ -110,6 +116,8 @@ class ActionInventoryTest {
         home("create.point-light", "", "World > lighting presets (Appendix E2)");
         home("create.sky-light", "", "World > lighting presets (Appendix E2)");
         home("create.tone-mapping", "", "World > lighting presets (Appendix E2)");
+        home("create.water-body", "World Settings > Water panel", "World > Water panel and Create menu (V05)");
+        home("create.waterfall", "World Settings > Water panel", "World > Water panel and Create menu (V05)");
         home("create.sculpt", "", "Customize > 3D Modeling");
         home("create.sculpt-from-selected", "", "Customize > 3D Modeling (Edit Selected)");
         // Tools
@@ -153,7 +161,8 @@ class ActionInventoryTest {
         home("window.toggle-outliner", "tab row Layers tab; status bar link", "Layers drawer (the scene hierarchy)");
         home("window.cycle-details", "status bar Properties link", "Properties panel (auto, on or off)");
         home("window.toggle-bottom-panel", "tab row Assets tab; status bar link", "Assets drawer");
-        home("window.toggle-console", "tab row Scripts tab; status bar link", "Scripts drawer (Console and Profiler)");
+        home("window.toggle-console", "status bar Console link", "Console drawer (Output Log and Profiler)");
+        home("window.toggle-scripts", "tab row Scripts tab", "Scripts workspace tab (Visual Scripting graph editor)");
     }
 
     /**
@@ -224,7 +233,7 @@ class ActionInventoryTest {
             assertTrue(id != null, "no id constant for " + builder.group(1));
             actions.put(id, new String[]{builder.group(2), menuName, shortcut.find() ? shortcut.group(1) : ""});
         }
-        assertEquals(12, actions.size(), "EditorApplication registers twelve actions of its own; update this test if that changes");
+        assertEquals(15, actions.size(), "EditorApplication registers fifteen actions of its own; update this test if that changes");
         return actions;
     }
 
@@ -241,10 +250,11 @@ class ActionInventoryTest {
 
         assertEquals(Set.of(), withoutHome, "every action needs a planned home before the layout changes (M1b.1)");
         assertEquals(Set.of(), stale, "the plan names actions that no longer exist");
-        assertEquals(80, registered.size(), "the editor registers 80 actions (69 at M1b.1, the three panel actions of M1b.2 "
-            + "stage 4, New Game of M1.4, the two heightmap actions of M3.5, the Console drawer of UI M3, Copy and Paste of A03, and "
-            + "Snap and Fit World of V02); a change here means the "
-            + "inventory needs a look");
+        assertEquals(93, registered.size(), "the editor registers 93 actions (69 at M1b.1, the three panel actions of M1b.2 "
+            + "stage 4, New Game of M1.4, the two heightmap actions of M3.5, the Console drawer of UI M3, Copy and Paste of A03, "
+            + "Snap and Fit World of V02, Water Body and Waterfall of V05, the Visual Scripting workspace toggle, and the eight recent "
+            + "files of EDT-002, Convert to 2D Platformer and Open Original Scene of TD-119); a change here means the inventory needs a "
+            + "look");
     }
 
     @Test
@@ -262,7 +272,8 @@ class ActionInventoryTest {
     @Test
     void shouldReadTheMenusOnScreenFromTheTopBar() throws IOException {
         String source = Files.readString(APPLICATION.toPath());
-        assertTrue(source.contains("menuRow.add(EditorMenuBar.header(actionRegistry, skin))")
+        assertTrue(source.contains("headerMenuBar = EditorMenuBar.header(actionRegistry, skin)")
+                && source.contains("menuRow.add(headerMenuBar)")
                 && source.contains("new EditorMenuBar(actionRegistry, List.of(DefaultEditorActions.MENU_CREATE), skin)"),
             "the top bar's dropdowns changed; update VISIBLE_MENUS and the inventory");
     }
@@ -279,8 +290,9 @@ class ActionInventoryTest {
                 && source.contains("worldSettings.add(createCustomizeGateway())"),
             "World Settings holds the scene's game genre and mode (M3b.4) and the Customize gateway");
         assertTrue(source.contains("menuRow.add(toolbar.getPlayControls())"), "the play controls are in the header");
-        assertTrue(source.contains("new PropertiesPanel(skin, levelPalette, inspectorPanel, levelSession::isActive, worldSettings)"),
-            "the Properties panel shows the map tool's settings or the selection, and World Settings");
+        assertTrue(source.contains("new PropertiesPanel(skin, levelPalette, inspectorPanel,\n"
+                + "                    () -> showsMapToolSettings(levelSession.isActive(), selectedCenterTab), worldSettings)"),
+            "the Properties panel shows the map tool's settings (only while the map is on screen, X1b) or the selection, and World Settings");
         // TD-107 (approved 2026-11-25): the World layout restores the footer (Game Genre, Game Mode, Customize and Play side by
         // side); the classic layout above keeps World Settings in the Properties panel and Play in the header
         assertTrue(source.contains("new EditorFooter(skin, footerGenre, new GameModeSelector(editorState, genres, skin)")

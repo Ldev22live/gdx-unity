@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Modular",
+  "dimension": "3D",
+  "animations": [],
+  "sizeMetres": [
+    4.64,
+    3.94,
+    4.51
+  ]
+}

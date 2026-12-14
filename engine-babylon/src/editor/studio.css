@@ -1,0 +1,144 @@
+/* The Studio shell (V08, TD-112): the desktop's default STUDIO composition. Only applies with body.layout-studio; ?layout=world and
+   ?layout=classic keep the earlier pages. Sizes match studioShell.ts (header 44, tabs 46, status bar 32, rail 48, Properties 280,
+   drawer 200; Properties floats over the map below 1100 px). */
+
+body.editor.layout-studio { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: #12141a; }
+.layout-studio #bar { display: none; }
+.layout-studio button.flat { background: transparent; border-color: transparent; }
+.layout-studio button.flat:hover:not(:disabled) { background: #262a36; }
+.layout-studio .muted { opacity: 0.7; font-size: 12px; }
+
+/* Header: brand and world name; Create, Undo, Redo, Save, round Play, Project | Settings */
+#studio-header { flex: none; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 10px;
+  background: #1a1d25; border-bottom: 1px solid #262a36; position: relative; z-index: 30; }
+.studio-brand { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.studio-brand strong { font-size: 15px; letter-spacing: 0.01em; }
+.studio-logo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px;
+  background: linear-gradient(135deg, #3d7bff, #2a4fb8); color: #fff; font-weight: 800; font-size: 15px; }
+.studio-world { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; max-width: 36vw; }
+.studio-sep { opacity: 0.4; }
+.studio-header-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.studio-header-actions > button, .studio-header-actions > select { height: 30px; }
+.studio-play { width: 34px; height: 34px !important; border-radius: 50%; padding: 0; font-size: 14px; color: #6ee38a; background: #1f2a22;
+  border: 2px solid #3fae5a; }
+.studio-play.stop { color: #ff7a7a; background: #2e1d1f; border-color: #d24f4f; }
+.studio-menu { position: absolute; top: 42px; right: 10px; z-index: 40; min-width: 220px; max-width: 320px; display: flex; flex-direction: column;
+  gap: 2px; padding: 6px; background: #1d2029; border: 1px solid #343949; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.studio-menu[hidden] { display: none; }
+.studio-menu-item { text-align: left; }
+.studio-menu select { width: 100%; }
+.studio-menu-note { font-size: 11px; opacity: 0.7; padding: 4px; }
+
+/* Workspace tab row: Terrain … Scripts, a disabled AI Assistant; Grid, Snap, Fit and the camera on the right */
+#studio-tabs { flex: none; height: 46px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px;
+  background: #161920; border-bottom: 1px solid #262a36; }
+.studio-tab-list { display: flex; gap: 6px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+.studio-tab { white-space: nowrap; height: 32px; padding: 0 12px; background: #1f232d; border-color: #2a2f3c; border-radius: 6px; }
+.studio-tab.active { background: #2f6fed; border-color: #4b86ff; color: #fff; }
+.studio-view-controls { display: flex; align-items: center; gap: 4px; flex: none; }
+.studio-view-controls button { height: 30px; }
+.studio-view-controls button.active { background: #2b4470; border-color: #4b86ff; }
+#studio-camera { height: 30px; min-width: 116px; }
+
+/* Rail | map | Properties */
+.layout-studio #workspace { flex: 1; min-height: 0; position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) 280px; }
+.layout-studio #left, .layout-studio #right { display: none; }
+.layout-studio.studio-properties-closed #workspace { grid-template-columns: 48px minmax(0, 1fr); }
+.layout-studio.studio-properties-closed #studio-properties { display: none; }
+#studio-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 0; background: #161920;
+  border-right: 1px solid #262a36; }
+.studio-rail-tool { width: 36px; height: 36px; padding: 0; font-size: 17px; line-height: 1; background: transparent; border-color: transparent;
+  border-radius: 8px; }
+.studio-rail-tool.active { background: #2f6fed; border-color: #4b86ff; color: #fff; }
+#studio-properties { display: flex; flex-direction: column; min-height: 0; background: #1a1d25; border-left: 1px solid #262a36; font-size: 13px; }
+.studio-properties-head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; font-weight: 600;
+  border-bottom: 1px solid #262a36; }
+.studio-close { padding: 0 8px; }
+.studio-properties-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 6px 10px 10px; }
+#studio-properties h3 { margin: 6px 0 8px; font-size: 13px; color: #8fb4ff; }
+.studio-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0; min-width: 0; }
+.studio-row > select, .studio-row > input { min-width: 0; max-width: 170px; }
+.studio-field { display: flex; flex-direction: column; gap: 4px; margin: 4px 0 8px; }
+.studio-field select { width: 100%; }
+.studio-slider { display: grid; grid-template-columns: 74px minmax(0, 1fr) 44px; align-items: center; gap: 6px; margin: 4px 0; font-size: 12px; }
+.studio-slider input { width: 100%; min-width: 0; }
+.studio-value { text-align: right; opacity: 0.85; }
+.studio-label { margin-top: 8px; }
+.studio-swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0; }
+.studio-swatch { height: 40px; padding: 0; border-radius: 6px; border: 2px solid transparent; font-weight: 700; color: rgba(0, 0, 0, 0.55); }
+.studio-swatch.active { border-color: #4b86ff; box-shadow: 0 0 0 1px #4b86ff; }
+.studio-hint { margin: 4px 0; line-height: 1.35; }
+.studio-wide { width: 100%; margin-top: 6px; }
+.studio-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.studio-tiles.wide { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); overflow-y: auto; max-height: 150px; }
+.layout-studio .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 78px; padding: 2px;
+  font-size: 11px; overflow: hidden; }
+.layout-studio .tile img { width: 48px; height: 48px; object-fit: contain; }
+.layout-studio .tile .noimage { font-size: 28px; opacity: 0.5; }
+.layout-studio .tile span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.layout-studio .tile.armed { background: #2b4470; border-color: #4b86ff; }
+#studio-details[hidden] { display: none; }
+#studio-details h3 { color: #e6e8ee !important; font-size: 12px !important; opacity: 0.85; }
+.layout-studio #inspector .section { padding: 6px 0; }
+.layout-studio #inspector input[type="text"], .layout-studio #inspector input[type="number"], .layout-studio #inspector select { width: 120px; min-width: 0; }
+.layout-studio #inspector .vec input { width: 54px; }
+.layout-studio #inspector label { min-width: 0; }
+.studio-row.owner[hidden] { display: none; }
+
+/* World Settings: collapsible, with General | Lighting | Water | Players | Rules */
+#studio-world-settings { flex: none; border-top: 1px solid #262a36; max-height: 55%; display: flex; flex-direction: column; min-height: 0; }
+.studio-ws-toggle { flex: none; text-align: left; background: transparent; border: 0; padding: 8px 10px; font-weight: 600; }
+.studio-ws-tabs { flex: none; display: flex; gap: 2px; padding: 0 6px 4px; flex-wrap: wrap; }
+.studio-ws-tabs[hidden], .studio-ws-body[hidden] { display: none; }
+.studio-ws-tabs button { padding: 2px 6px; font-size: 12px; }
+.studio-ws-tabs button.active { background: #2b4470; border-color: #4b86ff; }
+.studio-ws-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 4px 10px 10px; display: flex; flex-direction: column; gap: 6px;
+  font-size: 12px; }
+.studio-list-item { text-align: left; width: 100%; }
+.studio-list-item.active { background: #2b4470; border-color: #4b86ff; }
+.studio-ws-body .scenario-card { display: flex; flex-direction: column; gap: 3px; padding: 4px 6px; background: #20242f; border: 1px solid #2a2e3a;
+  border-radius: 6px; }
+.studio-ws-body .scenario-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.studio-ws-body .scenario-card input, .studio-ws-body .scenario-card select { background: #12141a; color: inherit; border: 1px solid #343949;
+  border-radius: 3px; padding: 1px 3px; font: inherit; min-width: 0; max-width: 100%; }
+.studio-ws-body .scenario-card button { padding: 1px 6px; font-size: 12px; }
+.studio-ws-body .warning { color: #ffb347; }
+
+/* Bottom drawer: Assets | Layers | Console */
+#studio-drawer { flex: none; height: 200px; display: flex; flex-direction: column; background: #161920; border-top: 1px solid #262a36; }
+#studio-drawer[hidden] { display: none; }
+.studio-drawer-body { flex: 1; min-height: 0; overflow: auto; padding: 6px 10px; }
+.studio-drawer-body > [hidden] { display: none; }
+.studio-search { width: 220px; background: #12141a; color: inherit; border: 1px solid #343949; border-radius: 4px; padding: 3px 6px; }
+.studio-console { font-family: ui-monospace, Consolas, monospace; font-size: 12px; white-space: pre-wrap; }
+.studio-console .error { color: #ff8585; }
+
+/* Status bar: drawer toggles, Properties mode, the message, Ready, map size and the saved state */
+#studio-statusbar { flex: none; height: 32px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #1a1d25;
+  border-top: 1px solid #262a36; font-size: 12px; white-space: nowrap; overflow: hidden; }
+#studio-statusbar button { padding: 2px 8px; font-size: 12px; }
+#studio-statusbar button.active { background: #2b4470; border-color: #4b86ff; }
+.layout-studio #status { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; margin: 0 6px; padding: 0; border: 0;
+  background: transparent; min-height: 0; opacity: 0.9; }
+#studio-statusbar .spacer { flex: 1; }
+.studio-state { opacity: 0.7; margin-right: 8px; }
+#studio-saved { color: #6ee38a; }
+#studio-saved.dirty { color: #ffb347; }
+.studio-fixes { display: flex; gap: 4px; }
+
+/* The other workspaces (Animations, Visual Scripting, Music) fill the map's place; the header, tab row and status bar stay */
+.layout-studio #music, .layout-studio #animations, .layout-studio #scripting { flex: 1; min-height: 0; }
+body.layout-studio.fullpanel #studio-drawer { display: none; }
+body.layout-studio.playing #studio-rail, body.layout-studio.playing #studio-properties, body.layout-studio.playing .studio-tab-list,
+body.layout-studio.playing .studio-view-controls { opacity: 0.45; pointer-events: none; }
+
+/* Narrow windows: Properties floats over the right of the map instead of narrowing it; the tab row scrolls */
+@media (max-width: 1099px) {
+  .layout-studio #workspace { grid-template-columns: 48px minmax(0, 1fr); }
+  #studio-properties { position: absolute; top: 0; right: 0; bottom: 0; width: 280px; z-index: 10; box-shadow: -6px 0 18px rgba(0, 0, 0, 0.4); }
+  .studio-world { max-width: 22vw; }
+}
+@media (max-width: 760px) {
+  .studio-view-controls #studio-fit, .studio-state { display: none; }
+  .studio-header-actions #add { display: none; }
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Mine (Green)",
+  "rootId": "d86dfba6-58f9-530d-a3d1-d9737cb1a117",
+  "entities": [
+    {
+      "id": "d86dfba6-58f9-530d-a3d1-d9737cb1a117",
+      "parentId": null,
+      "name": "Medieval Mine (Green)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "08464e07-22db-5ed2-b6e1-1fe1d04f3728",
+      "parentId": "d86dfba6-58f9-530d-a3d1-d9737cb1a117",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_mine_green.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 642.2,
+            "sizeY": 454.7,
+            "sizeZ": 768.0,
+            "offsetX": -5.6,
+            "offsetY": 227.3,
+            "offsetZ": -23.9,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

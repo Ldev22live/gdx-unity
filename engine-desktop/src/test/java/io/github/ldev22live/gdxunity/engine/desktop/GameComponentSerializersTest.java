@@ -20,7 +20,10 @@ class GameComponentSerializersTest {
         GameComponentSerializers.registerAll(registry);
 
         Map<String, ?> all = registry.getAll();
-        assertEquals(44, all.size(), () -> "registered: " + all.keySet());
+        assertEquals(49, all.size(), () -> "registered: " + all.keySet());
+        assertNotNull(registry.getByTypeId("CharacterAnimationComponent"), "a character's clips by how it moves (TD-121)");
+        assertNotNull(registry.getByTypeId("SpotLightComponent"), "V04 spotlight component (TD-113)");
+        assertNotNull(registry.getByTypeId("WaterfallComponent"), "V05 bounded visual waterfall component (TD-113)");
         assertNotNull(registry.getByTypeId("OwnerComponent"), "which scenario player owns an entity (TD-106)");
         assertNotNull(registry.getByTypeId(PrefabInstanceComponentSerializer.TYPE_ID));
         assertNotNull(registry.getByTypeId(DynamicMeshComponentSerializer.TYPE_ID), "sculpts and other editable meshes");
@@ -37,5 +40,6 @@ class GameComponentSerializersTest {
         assertNotNull(registry.getByTypeId("PostProcessVolumeComponent"), "bloom, grading, occlusion, depth of field (roadmap M6.2)");
         assertNotNull(registry.getByTypeId("NavMeshBoundsComponent"), "where agents find their way (roadmap M6.4)");
         assertNotNull(registry.getByTypeId("NavAgent3DComponent"), "agents that walk round obstacles (roadmap M6.4)");
+        assertNotNull(registry.getByTypeId("NpcBehaviourComponent"), "placed characters that wander, patrol, follow or chase (TD-117)");
     }
 }

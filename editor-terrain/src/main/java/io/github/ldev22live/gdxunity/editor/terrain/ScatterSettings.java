@@ -13,6 +13,12 @@ public final class ScatterSettings {
     public static final float MAX_SCALE = 5f;
     /** The widest gap between scattered objects that may be asked for, in world units. */
     public static final float MAX_SPACING = 2000f;
+    /** Hard upper cap on instances created in a single scatter dab or stroke (V06). */
+    public static final int MAX_INSTANCES_CAP = 500;
+    /** Default deterministic seed for repeatable environmental scattering (V06). */
+    public static final long DEFAULT_SEED = 1234L;
+    /** Default per-stroke instance budget. */
+    public static final int DEFAULT_MAX_INSTANCES = 150;
 
     private float density = 3f;
     private float minScale = 0.8f;
@@ -21,6 +27,12 @@ public final class ScatterSettings {
     private float minHeight = Float.NEGATIVE_INFINITY;
     private float maxHeight = Float.POSITIVE_INFINITY;
     private float spacing = 150f;
+    private long seed = DEFAULT_SEED;
+    private int maxInstances = DEFAULT_MAX_INSTANCES;
+    private boolean randomRotation = true;
+    private boolean alignToTerrain = false;
+    private boolean allowUnderwater = false;
+    private boolean eraseMode = false;
 
     /** Objects per 10 m by 10 m of ground that a stroke fills up to. */
     public float getDensity() {
@@ -103,5 +115,64 @@ public final class ScatterSettings {
             throw new IllegalArgumentException("Scatter spacing must be 0 to " + MAX_SPACING + ": " + spacing);
         }
         this.spacing = spacing;
+    }
+
+    /** Deterministic random seed controlling placement order, yaw, and scale (V06). */
+    public long getSeed() {
+        return seed;
+    }
+
+    /** Sets the deterministic random seed. */
+    public void setSeed(long seed) {
+        this.seed = seed;
+    }
+
+    /** Maximum number of instances permitted in one scatter stroke/plan (bounded by {@link #MAX_INSTANCES_CAP}). */
+    public int getMaxInstances() {
+        return maxInstances;
+    }
+
+    /** @throws IllegalArgumentException unless {@code 1 <= maxInstances <= }{@link #MAX_INSTANCES_CAP} */
+    public void setMaxInstances(int maxInstances) {
+        if (maxInstances < 1 || maxInstances > MAX_INSTANCES_CAP) {
+            throw new IllegalArgumentException("Scatter maxInstances must be within 1 and " + MAX_INSTANCES_CAP + ": " + maxInstances);
+        }
+        this.maxInstances = maxInstances;
+    }
+
+    /** Whether each scattered instance receives random yaw rotation in {@code [0, 360)} degrees. */
+    public boolean isRandomRotation() {
+        return randomRotation;
+    }
+
+    public void setRandomRotation(boolean randomRotation) {
+        this.randomRotation = randomRotation;
+    }
+
+    /** Whether scattered instances tilt their local up-axis to align with the terrain surface normal (V06). */
+    public boolean isAlignToTerrain() {
+        return alignToTerrain;
+    }
+
+    public void setAlignToTerrain(boolean alignToTerrain) {
+        this.alignToTerrain = alignToTerrain;
+    }
+
+    /** Whether scattering may place instances below water level (false by default so terrestrial vegetation stays dry). */
+    public boolean isAllowUnderwater() {
+        return allowUnderwater;
+    }
+
+    public void setAllowUnderwater(boolean allowUnderwater) {
+        this.allowUnderwater = allowUnderwater;
+    }
+
+    /** Explicit erase mode toggle (removes matching scattered instances inside the brush without requiring Ctrl). */
+    public boolean isEraseMode() {
+        return eraseMode;
+    }
+
+    public void setEraseMode(boolean eraseMode) {
+        this.eraseMode = eraseMode;
     }
 }

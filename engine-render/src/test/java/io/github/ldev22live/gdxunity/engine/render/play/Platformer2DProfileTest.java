@@ -146,4 +146,54 @@ class Platformer2DProfileTest {
         run(30);
         assertTrue(player.getTransform().getWorldPosition().x < turnedAt - 100f, "runs back left");
     }
+
+    @Test
+    void shouldJumpSnappilyToTheFullHeightWhenHeldAndLowerWhenTapped() {
+        player.addComponent(new RigidBody2DComponent(RigidBody2DComponent.BodyType.DYNAMIC));
+        player.addComponent(new BoxCollider2DComponent(32f, 48f));
+        physics = new PhysicsSystem2D(scene);
+        assertEquals(List.of(), new PlayProfiles(GameGenres.standard()).start(scene, null, input).problems());
+        run(30);
+        float standing = player.getTransform().getWorldPosition().y;
+
+        // Held: the level's full jump height, but in the air for well under a second (it was about 1.3 s, floaty)
+        float[] full = jump(Integer.MAX_VALUE, standing);
+        assertEquals(GameGenres.PLATFORMER_2D_JUMP_HEIGHT, full[0], GameGenres.PLATFORMER_2D_JUMP_HEIGHT * 0.1f, "full height");
+        assertTrue(full[1] < 0.85f, "snappy: " + full[1] + " s in the air");
+        assertEquals(1f, physics.getBody(player).getGravityScale() / GameGenres.PLATFORMER_2D_FALL_GRAVITY_SCALE, 1e-4f,
+            "on the ground the stronger gravity holds the player down");
+
+        // Tapped: let go after a few frames, a shorter hop
+        float[] tapped = jump(4, standing);
+        assertTrue(tapped[0] < full[0] * 0.8f, "a tap jumps lower: " + tapped[0] + " against " + full[0]);
+        assertTrue(tapped[0] > 40f, "but still jumps: " + tapped[0]);
+    }
+
+    /**
+     * Jumps holding Space for {@code holdFrames} and returns the height reached above {@code standing} and the seconds until the
+     * player is back on the floor.
+     */
+    private float[] jump(int holdFrames, float standing) {
+        held.clear();
+        held.add(Keys.SPACE);
+        float top = standing;
+        int frames = 0;
+        boolean left = false;
+        while (frames < 240) {
+            if (frames == holdFrames) {
+                held.clear();
+            }
+            run(1);
+            frames++;
+            float y = player.getTransform().getWorldPosition().y;
+            top = Math.max(top, y);
+            left |= y > standing + 1f;
+            if (left && y <= standing + 1f) {
+                break;
+            }
+        }
+        held.clear();
+        run(10);
+        return new float[] {top - standing, frames * STEP};
+    }
 }

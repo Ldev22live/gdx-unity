@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Wooden Fence Gate",
+  "rootId": "392628ac-5f09-5d5f-af07-e42ef90ff47c",
+  "entities": [
+    {
+      "id": "392628ac-5f09-5d5f-af07-e42ef90ff47c",
+      "parentId": null,
+      "name": "Wooden Fence Gate",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "9c4845b0-563e-50a5-a2f0-1001ce3302fc",
+      "parentId": "392628ac-5f09-5d5f-af07-e42ef90ff47c",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/fence_wood_straight_gate.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 56.0,
+            "sizeY": 260.0,
+            "sizeZ": 461.9,
+            "offsetX": -400.0,
+            "offsetY": 110.0,
+            "offsetZ": -0.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

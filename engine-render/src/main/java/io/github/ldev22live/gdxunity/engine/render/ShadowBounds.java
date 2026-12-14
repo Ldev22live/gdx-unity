@@ -54,14 +54,6 @@ public final class ShadowBounds {
             throw new IllegalArgumentException("light and camera directions must not be zero");
         }
 
-        forward.set(lightDirection).nor();
-        if (Math.abs(forward.y) > VERTICAL_LIGHT_DOT) {
-            right.set(forward).crs(Vector3.Z).nor();
-        } else {
-            right.set(forward).crs(Vector3.Y).nor();
-        }
-        up.set(right).crs(forward).nor();
-
         // Half the shadow distance in front of the camera
         float half = shadowDistance / 2f;
         float cx = cameraPosition.x, cy = cameraPosition.y, cz = cameraPosition.z;
@@ -69,6 +61,37 @@ public final class ShadowBounds {
         cx += cameraDirection.x / len * half;
         cy += cameraDirection.y / len * half;
         cz += cameraDirection.z / len * half;
+
+        return snapCenter(cx, cy, cz, lightDirection, shadowDistance, shadowMapSize);
+    }
+
+    /**
+     * Fits the shadow volume directly around a world focus point (for orthographic/isometric views whose camera
+     * position is already at the viewed ground center). Snapped to whole light-space texels for shimmer-free motion.
+     */
+    public ShadowBounds fitCentered(Vector3 focusPoint, Vector3 lightDirection, float shadowDistance, int shadowMapSize) {
+        Objects.requireNonNull(focusPoint, "focusPoint cannot be null");
+        Objects.requireNonNull(lightDirection, "lightDirection cannot be null");
+        if (!(shadowDistance > 0f) || Float.isInfinite(shadowDistance)) {
+            throw new IllegalArgumentException("shadowDistance must be a finite value > 0: " + shadowDistance);
+        }
+        if (shadowMapSize <= 0) {
+            throw new IllegalArgumentException("shadowMapSize must be > 0: " + shadowMapSize);
+        }
+        if (lightDirection.isZero()) {
+            throw new IllegalArgumentException("lightDirection must not be zero");
+        }
+        return snapCenter(focusPoint.x, focusPoint.y, focusPoint.z, lightDirection, shadowDistance, shadowMapSize);
+    }
+
+    private ShadowBounds snapCenter(float cx, float cy, float cz, Vector3 lightDirection, float shadowDistance, int shadowMapSize) {
+        forward.set(lightDirection).nor();
+        if (Math.abs(forward.y) > VERTICAL_LIGHT_DOT) {
+            right.set(forward).crs(Vector3.Z).nor();
+        } else {
+            right.set(forward).crs(Vector3.Y).nor();
+        }
+        up.set(right).crs(forward).nor();
 
         // Snap the across-light coordinates to whole texels
         float texel = shadowDistance / shadowMapSize;

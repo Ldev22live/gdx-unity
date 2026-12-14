@@ -1,0 +1,4177 @@
+{
+  "schemaVersion": 1,
+  "name": "Action RPG Valley 3D (2D Platformer)",
+  "gameMode": "2d",
+  "gameGenre": "platformer",
+  "active": true,
+  "entities": [
+    {
+      "id": "b6374ae4-17ee-43be-83bb-c1eb7334b57f",
+      "name": "Main Camera",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 130.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "enabled": true,
+          "data": {
+            "projection": "ORTHOGRAPHIC",
+            "orthographicHeight": 540.0,
+            "fieldOfView": 60.0,
+            "nearPlane": 1.0,
+            "farPlane": 50000.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "50a7aa0a-bcbd-4996-9293-dc37d77756a7",
+      "name": "Sky",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 130.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/sky.sprite",
+            "tag": null,
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 2800.0,
+            "height": 810.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 1.0,
+            "factorY": 1.0,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "d200d171-e525-4e7c-9045-f351c6ea84fe",
+      "name": "Hills (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -126.72638,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/hills-far.sprite",
+            "tag": null,
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 3312.0,
+            "height": 396.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "edca9772-9c00-484e-afb5-255fcb59b0e3",
+      "name": "Bush 17 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1292.0348,
+          "y": 71.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-242_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 38.0,
+            "height": 32.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "323d56fe-7675-4198-b6f8-3f4c8ee8d448",
+      "name": "Pine 26 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1034.3293,
+          "y": 168.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-77_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 84.0,
+            "height": 210.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "174fcd7a-9d9b-4601-882b-148dea357409",
+      "name": "Umbrella Tree 21 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -855.94385,
+          "y": 117.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-3-a-color1-55_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 94.0,
+            "height": 104.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "118f3b2a-5b20-4c2e-95f9-bd505334190f",
+      "name": "Bush 1 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -765.327,
+          "y": 85.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-165_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 94.0,
+            "height": 48.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "94f5755c-b465-4e55-bacd-7a6411801dcf",
+      "name": "Oak 23 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -683.1156,
+          "y": 132.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-71_50-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 124.0,
+            "height": 154.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "80428144-f755-45cb-a447-f944fefb40bf",
+      "name": "Pine 16 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -673.61255,
+          "y": 145.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-66_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 76.0,
+            "height": 180.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "099cfa8e-231f-46b0-82af-743e7d4edbd7",
+      "name": "Oak 19 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -405.1624,
+          "y": 98.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-71_50-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 124.0,
+            "height": 154.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "fbfae226-9c81-46e4-a742-f62a541cf4b8",
+      "name": "Pine 22 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -306.0928,
+          "y": 99.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-66_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 76.0,
+            "height": 180.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "de4fc969-00c1-46c1-b9df-5eaf51b9449e",
+      "name": "Pine 20 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -223.52278,
+          "y": 89.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-66_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 76.0,
+            "height": 180.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "06cf25f3-67bc-43d5-a81b-3eb0ed00b0b2",
+      "name": "Bush 5 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 6.065438,
+          "y": 1.2736206,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-220_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 34.0,
+            "height": 32.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "5e93e9a3-8176-4d0b-bedb-3dba26e5f79a",
+      "name": "Umbrella Tree 15 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 168.53502,
+          "y": 45.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-3-a-color1-60_50-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 102.0,
+            "height": 112.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "9cf66629-d262-4aca-9a3d-4baa515dcf3e",
+      "name": "Oak 11 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 296.21512,
+          "y": 78.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-71_50-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 124.0,
+            "height": 154.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "7bbb2138-e1d0-4c5f-90c8-4d68b854f827",
+      "name": "Bush 9 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 401.4803,
+          "y": 27.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-220_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 34.0,
+            "height": 32.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "d036a463-b792-4207-87b2-17c7bc88fbbb",
+      "name": "Bush 4 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 502.396,
+          "y": 42.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-123_75-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 72.0,
+            "height": 38.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "35677fad-d8c1-4f18-b343-6036015f44f2",
+      "name": "Bush 14 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 728.7067,
+          "y": 63.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-220_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 34.0,
+            "height": 32.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "197d5bc4-7a5e-453f-9988-0c4e830dcad2",
+      "name": "Oak 5 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 824.67444,
+          "y": 137.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-77_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 134.0,
+            "height": 168.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "1dd5314b-a7be-4846-9423-7000543d8f08",
+      "name": "Bush 7 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1050.6102,
+          "y": 83.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-165_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 94.0,
+            "height": 48.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "262ac1ec-3384-4966-aa33-fb31c0ad98c3",
+      "name": "Bush 10 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1076.6951,
+          "y": 76.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-110_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 64.0,
+            "height": 34.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "c180137f-a538-4036-b61f-47bbba630f6c",
+      "name": "Bush 11 (far)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1256.3876,
+          "y": 76.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-286_00-far.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 40.0,
+            "height": 38.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.8,
+            "factorY": 0.8,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "87d9367d-ee9a-4d64-bae6-f6db0394fcdc",
+      "name": "Hills (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -112.72638,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/hills-near.sprite",
+            "tag": null,
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 4080.0,
+            "height": 424.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "3d1a5ab7-42ad-4e25-887b-f070412ed8e7",
+      "name": "Bush 13 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1448.6006,
+          "y": 90.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-225_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 124.0,
+            "height": 62.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "f778d21d-be40-4348-b158-1d9f47497fca",
+      "name": "Bare Tree 6 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1355.9753,
+          "y": 114.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-82_50-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 52.0,
+            "height": 122.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "613018f8-b0af-4372-9716-87484d14b0a0",
+      "name": "Bare Tree 18 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1081.6516,
+          "y": 104.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-90_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 54.0,
+            "height": 134.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "488a0b76-947a-478c-b99d-9d50bdbaedc7",
+      "name": "Oak 13 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -908.1424,
+          "y": 127.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-90_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 154.0,
+            "height": 192.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "8839560b-eb95-40e4-a0a6-6621fd9f4dbb",
+      "name": "Bush 12 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -898.9798,
+          "y": 55.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-360_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 50.0,
+            "height": 48.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "2cb90693-ea82-4d04-a2d8-55c877d6afe1",
+      "name": "Pine 4 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -795.0509,
+          "y": 129.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-75_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 84.0,
+            "height": 204.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "14a7ffe8-9bf7-43e1-ba66-74dc2ba40037",
+      "name": "Oak 1 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -630.92566,
+          "y": 108.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-82_50-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 142.0,
+            "height": 178.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "e2e7cdfb-b15e-45d2-98e7-74e9e2bb5b49",
+      "name": "Bush 15 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -610.2786,
+          "y": 36.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-270_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 40.0,
+            "height": 38.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "85621b1a-c93f-4582-b608-2c100d56ccfa",
+      "name": "Valley Doe 2 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -605.625,
+          "y": 42.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/doe-22_50-near.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 60.0,
+            "height": 50.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "76b583c0-8a21-46b2-87a4-77e7264ba551",
+      "name": "Pine 10 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -578.356,
+          "y": 146.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-97_50-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 106.0,
+            "height": 262.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "86b6a661-6095-4c0a-b1f7-30be9c2abefb",
+      "name": "Valley Doe 1 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -494.0625,
+          "y": 34.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/doe-22_50-near.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 60.0,
+            "height": 50.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "dbc160b3-83c4-493c-8d69-551aae01dbf7",
+      "name": "Pine 8 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -317.7563,
+          "y": 126.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-97_50-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 106.0,
+            "height": 262.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "11bce19b-2493-4e5f-995b-9277fdbbea5e",
+      "name": "Valley Rabbit (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -247.03125,
+          "y": 2.2736206,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rabbit-2_25-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 28.0,
+            "height": 22.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b4876cc-29f7-4af7-849d-ca542c905dd3",
+      "name": "Bush 18 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -60.073067,
+          "y": 5.2736206,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-360_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 50.0,
+            "height": 48.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "6effc74c-be81-4fce-a6ef-ce885d0f44e8",
+      "name": "Valley Hare 3 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 446.25,
+          "y": 30.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/hare-11_25-near.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 30.0,
+            "height": 34.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "84ad5d80-8060-4b05-b25b-c79242d46e06",
+      "name": "Bush 2 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 493.4261,
+          "y": 38.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-330_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 48.0,
+            "height": 42.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "6f670750-3416-4a25-93fc-a36b2ae9d8b3",
+      "name": "Valley Squirrel 5 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 557.8125,
+          "y": 35.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/squirrel-9_00-near.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 30.0,
+            "height": 28.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "e061d6b0-395b-43db-b373-9b373a74e76a",
+      "name": "Umbrella Tree 3 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1138.5808,
+          "y": 121.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-3-a-color1-90_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 148.0,
+            "height": 164.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "2c07696d-9e7c-4585-8353-5221d7938a2b",
+      "name": "Bush 16 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1156.6387,
+          "y": 70.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-225_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 124.0,
+            "height": 62.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "e3c87ccb-9ed9-46d8-80f6-6434932daa41",
+      "name": "Bush 3 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1283.5138,
+          "y": 63.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-300_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 42.0,
+            "height": 40.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "1dd5508d-659e-437f-9482-85b4cdfd9849",
+      "name": "Bush 6 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1530.7938,
+          "y": 76.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-330_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 48.0,
+            "height": 42.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "72a54256-7430-4db9-b81e-f17373df4176",
+      "name": "Oak 17 (near)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1658.0309,
+          "y": 176.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-105_00-near.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 180.0,
+            "height": 226.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "ParallaxLayerComponent",
+          "enabled": true,
+          "data": {
+            "factorX": 0.5,
+            "factorY": 0.5,
+            "referenceX": 0.0,
+            "referenceY": 130.27362
+          }
+        }
+      ]
+    },
+    {
+      "id": "772d88ba-db95-42fe-b11c-96b385513d3f",
+      "name": "Ground",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1280.0,
+          "y": -324.72638,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "TilemapComponent",
+          "enabled": true,
+          "data": {
+            "tileSet": "converted/action-rpg-valley-3d-platformer-2d/sprites/ground-tiles.sprite",
+            "tileWidth": 32.0,
+            "tileHeight": 32.0,
+            "collides": true,
+            "cols": 80,
+            "rows": 26,
+            "solid": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+            "layers": [
+              {
+                "name": "Ground",
+                "visible": true,
+                "cells": [
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6,
+                  6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 15, 15, 15, 15, 15,
+                  15, 15, 15, 15, 15, 15, 15, 15, 13, 0, 0, 0, 0, 0, 0, 6,
+                  8, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15,
+                  15, 15, 15, 15, 15, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 7, 15, 15, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 15, 15, 15, 15, 15, 15, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 15, 15, 15, 13, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 0, 0, 7, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 15, 15, 13, 0, 0, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  0, 0, 0, 7, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 15, 13, 0,
+                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                  7, 15, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 15,
+                  15, 15, 13, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 15, 15,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+                  16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 14,
+                  4, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+                  12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+                  12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+                  12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12,
+                  12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 10
+                ]
+              }
+            ],
+            "rules": [
+              {
+                "name": "ground",
+                "tiles": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+              }
+            ],
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "f6babc68-48a0-4508-a110-800504abb1be",
+      "name": "Pine 14",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1145.9808,
+          "y": 340.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-140_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 148.0,
+            "height": 374.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "6809434c-6ed9-4257-a18c-f34b7af11730",
+      "name": "Bare Tree 24",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -881.4349,
+          "y": 240.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-120_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 70.0,
+            "height": 174.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "f3d2346e-b534-4408-94b5-7d508f2949f2",
+      "name": "Oak 7",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -260.62396,
+          "y": 163.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-130_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 218.0,
+            "height": 276.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fcce1704-bab6-4fa6-9a65-cf0f8d5d745d",
+      "name": "Path Boulder",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -215.0,
+          "y": 60.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/boulder-30_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 66.0,
+            "height": 70.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "77a2f523-a23e-4877-8d9a-eb9cd0836a6c",
+      "name": "Valley Hare 4",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -190.0,
+          "y": 48.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/hare-15_00.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 38.0,
+            "height": 46.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "b816c2d0-c662-4de7-81b6-972ea660ac83",
+      "name": "Valley Fox",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 195.0,
+          "y": 34.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/fox-5_00.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 42.0,
+            "height": 18.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fe0dca16-a241-47f9-a5ae-f86192debd21",
+      "name": "Ridge Boulder",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 215.0,
+          "y": 75.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/boulder-44_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 94.0,
+            "height": 100.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ce769126-a7a6-469a-9861-858ec40c6bea",
+      "name": "Oak 25",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 353.17325,
+          "y": 227.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-130_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 218.0,
+            "height": 276.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "27bf2456-d507-47ce-8957-e19b25179300",
+      "name": "Bush 8",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 432.1719,
+          "y": 149.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-440_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 60.0,
+            "height": 56.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "35a70869-0ee7-408b-8f6f-3d2b59a7af78",
+      "name": "Bare Tree 12",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 558.40063,
+          "y": 234.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-110_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 66.0,
+            "height": 162.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "d51ac35f-471f-462c-88e3-5a97684e1443",
+      "name": "Pine 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 828.857,
+          "y": 359.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-130_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 138.0,
+            "height": 348.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "122c06d4-5c3a-4e12-ba6c-aa5c1e04aee2",
+      "name": "Rock 6",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -681.9911,
+          "y": 194.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-180_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 80.0,
+            "height": 82.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 68.4,
+            "height": 80.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "2bbf7fd1-9140-4292-aeeb-d8f1e459368b",
+      "name": "Rock 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -523.6876,
+          "y": 162.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-180_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 80.0,
+            "height": 82.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 68.4,
+            "height": 80.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "f8cd6138-6bde-4186-ab29-a814e75ff30f",
+      "name": "Rock 5",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -257.6947,
+          "y": 60.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-150_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 68.0,
+            "height": 70.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 57.6,
+            "height": 68.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "8fd34104-31ba-4309-be7b-dfa3b06e0d65",
+      "name": "Crate",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -120.0,
+          "y": 27.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/box-large-80_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 70.0,
+            "height": 68.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 59.399998,
+            "height": 66.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "23bd6945-7c17-4b41-b629-4bc7e882b762",
+      "name": "Boulder",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 130.0,
+          "y": 35.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/boulder-36_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 78.0,
+            "height": 84.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 66.6,
+            "height": 82.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee964c42-2585-4d9f-9855-b73537d6baa7",
+      "name": "Rock 3",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 215.9233,
+          "y": 60.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-150_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 68.0,
+            "height": 70.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 57.6,
+            "height": 68.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7d1e507-ec20-4169-abdc-ff2686a72705",
+      "name": "Rock 7",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 223.51617,
+          "y": 129.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-165_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 74.0,
+            "height": 76.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 63.0,
+            "height": 74.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "da91805a-4540-46cc-9ab3-26b791c6b60f",
+      "name": "Rock 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 418.4776,
+          "y": 156.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-150_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 68.0,
+            "height": 70.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 57.6,
+            "height": 68.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "8f6831c6-a220-46e4-9b75-66bbffe59f65",
+      "name": "Rock 4",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 520.86487,
+          "y": 202.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-210_00.sprite",
+            "tag": "still",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 92.0,
+            "height": 98.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "STATIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 79.2,
+            "height": 96.0,
+            "offsetX": 0.0,
+            "offsetY": -1.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        }
+      ]
+    },
+    {
+      "id": "f792da80-b059-4ba8-990e-49cbe4c92009",
+      "name": "Hero",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 54.27362,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpriteAnimatorComponent",
+          "enabled": true,
+          "data": {
+            "assetPath": "converted/action-rpg-valley-3d-platformer-2d/sprites/bloodironknight-60_00.sprite",
+            "tag": "idle",
+            "slice": null,
+            "speed": 1.0,
+            "loop": true,
+            "playOnStart": true,
+            "flipX": false,
+            "flipY": false,
+            "width": 126.0,
+            "height": 114.0,
+            "centered": true,
+            "tint": {
+              "r": 1.0,
+              "g": 1.0,
+              "b": 1.0,
+              "a": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody2DComponent",
+          "enabled": true,
+          "data": {
+            "bodyType": "DYNAMIC",
+            "gravityScale": 1.0,
+            "linearDamping": 0.0,
+            "angularDamping": 0.05,
+            "fixedRotation": false,
+            "bullet": false,
+            "initialLinearVelocityX": 0.0,
+            "initialLinearVelocityY": 0.0,
+            "initialAngularVelocity": 0.0
+          }
+        },
+        {
+          "type": "BoxCollider2DComponent",
+          "enabled": true,
+          "data": {
+            "width": 27.0,
+            "height": 70.0,
+            "offsetX": 0.0,
+            "offsetY": -20.0,
+            "density": 1.0,
+            "friction": 0.2,
+            "restitution": 0.0,
+            "isSensor": false,
+            "categoryBits": 1,
+            "maskBits": -1
+          }
+        },
+        {
+          "type": "PlayerComponent",
+          "enabled": true,
+          "data": {
+            "useProfileMovement": false
+          }
+        }
+      ]
+    }
+  ]
+}

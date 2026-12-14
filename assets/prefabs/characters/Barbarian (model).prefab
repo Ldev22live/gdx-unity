@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Barbarian (model)",
+  "rootId": "341c44a3-7f95-57f5-b76e-20469b73fc34",
+  "entities": [
+    {
+      "id": "341c44a3-7f95-57f5-b76e-20469b73fc34",
+      "parentId": null,
+      "name": "Barbarian (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "125d819f-6c85-5ae3-b414-4503afa9c6ee",
+      "parentId": "341c44a3-7f95-57f5-b76e-20469b73fc34",
+      "name": "Barbarian",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/adventurers-animated/Barbarian.glb",
+            "importScale": 71.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        }
+      ]
+    }
+  ]
+}

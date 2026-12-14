@@ -30,6 +30,12 @@ public class ModelComponentSerializer implements ComponentSerializer<ModelCompon
         json.writeValue("loop", component.isLoop());
         json.writeValue("playOnStart", component.isPlayOnStart());
         json.writeValue("speed", component.getSpeed());
+        if (!component.isCastShadows()) {
+            json.writeValue("castShadows", false);
+        }
+        if (!component.isReceiveShadows()) {
+            json.writeValue("receiveShadows", false);
+        }
     }
 
     @Override
@@ -45,6 +51,8 @@ public class ModelComponentSerializer implements ComponentSerializer<ModelCompon
             component.setLoop(jsonData.getBoolean("loop", true));
             component.setPlayOnStart(jsonData.getBoolean("playOnStart", true));
             component.setSpeed(jsonData.getFloat("speed", 1f));
+            component.setCastShadows(jsonData.getBoolean("castShadows", true));
+            component.setReceiveShadows(jsonData.getBoolean("receiveShadows", true));
             return component;
         } catch (IllegalArgumentException e) {
             throw new SceneSerializationException("Invalid ModelComponent: " + e.getMessage(), e);

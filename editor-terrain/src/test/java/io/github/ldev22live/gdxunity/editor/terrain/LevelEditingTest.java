@@ -527,4 +527,35 @@ class LevelEditingTest {
         assertFalse(level.beginScatter(false));
         assertTrue(editorState.getStatusMessage().contains("Choose an object"), editorState.getStatusMessage());
     }
+
+    /** V02-002: LevelSession object placement snaps X/Z to the configured step and resamples terrain height, even when Grid is OFF. */
+    @Test
+    void shouldSnapPlacedObjectsAndResampleTerrainHeightIndependentlyOfGridVisibility() {
+        assertNotNull(level.createLevel(Surface.GRASS));
+        Terrain terrain = level.findTerrain();
+        // Create an elevation difference so height resampling at the snapped coordinate is observable
+        terrain.setHeight(terrain.getResolutionX() / 2 + 1, terrain.getResolutionZ() / 2 + 1, 75f);
+        level.setObjectPath(OBJECT);
+
+        // Turn Grid OFF while enabling Snap ON (default translation step = 10)
+        editorState.setGridVisible(false);
+        editorState.getSnapSettings().setEnabled(true);
+        assertFalse(editorState.isGridVisible());
+        assertEquals(10f, editorState.getSnapSettings().getTranslationStep(), 1e-6f);
+
+        Entity snapped = level.placeObject(14.3f, 0f, -26.8f);
+        assertNotNull(snapped);
+        Vector3 snappedPos = snapped.getTransform().getWorldPosition();
+        assertEquals(10f, snappedPos.x, 1e-4f, "X snaps to nearest 10 units even with Grid hidden");
+        assertEquals(-30f, snappedPos.z, 1e-4f, "Z snaps to nearest 10 units even with Grid hidden");
+        assertEquals(terrain.heightAt(10f, -30f), snappedPos.y, 1e-3f, "Y resamples terrain height at snapped X/Z");
+
+        // Disable snapping: placement preserves exact coordinates
+        editorState.getSnapSettings().setEnabled(false);
+        Entity free = level.placeObject(14.3f, 0f, -26.8f);
+        assertNotNull(free);
+        Vector3 freePos = free.getTransform().getWorldPosition();
+        assertEquals(14.3f, freePos.x, 1e-4f, "unsnapped X stays exact");
+        assertEquals(-26.8f, freePos.z, 1e-4f, "unsnapped Z stays exact");
+    }
 }

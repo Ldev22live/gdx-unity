@@ -7,7 +7,9 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.stream.Stream;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -106,6 +108,49 @@ class EditorStateTest {
         Entity loadedChild = state.getActiveScene().findEntityByName("ChildNode");
         assertNotNull(loadedChild);
         assertEquals(loadedParent.getTransform(), loadedChild.getTransform().getParent());
+    }
+
+    @Test
+    void shouldReplaceTheSceneFileInsteadOfOverwritingItInPlace(@TempDir Path tempDir) throws IOException {
+        EditorState state = new EditorState();
+        state.createEntity("First");
+        Path sceneFile = tempDir.resolve("scenes/world.json");
+        state.saveSceneToFile(sceneFile.toFile());
+        // A second name for the same file data: an in-place write (which a crash can leave truncated) would change it too
+        Path previous = tempDir.resolve("scenes/previous.json");
+        Files.createLink(previous, sceneFile);
+        String before = Files.readString(previous);
+
+        state.createEntity("Second");
+        state.saveSceneToFile(sceneFile.toFile());
+
+        assertTrue(Files.readString(sceneFile).contains("Second"));
+        assertEquals(before, Files.readString(previous), "the previous scene data is never rewritten");
+        try (Stream<Path> files = Files.list(sceneFile.getParent())) {
+            assertEquals(2, files.count(), "no temporary file is left next to the scene");
+        }
+    }
+
+    @Test
+    void shouldRefuseToLoadAMissingSceneAndKeepTheOpenOne(@TempDir Path tempDir) {
+        EditorState state = new EditorState();
+        state.createEntity("Kept");
+
+        assertThrows(IOException.class, () -> state.loadSceneFromFile(tempDir.resolve("missing.json").toFile()));
+
+        assertNotNull(state.getActiveScene().findEntityByName("Kept"), "a failed open leaves the current scene in place");
+    }
+
+    @Test
+    void shouldRefuseToLoadAnInvalidSceneAndKeepTheOpenOne(@TempDir Path tempDir) throws IOException {
+        EditorState state = new EditorState();
+        state.createEntity("Kept");
+        Path broken = tempDir.resolve("broken.json");
+        Files.writeString(broken, "{ \"entities\": [ { \"name\": ");
+
+        assertThrows(RuntimeException.class, () -> state.loadSceneFromFile(broken.toFile()));
+
+        assertNotNull(state.getActiveScene().findEntityByName("Kept"), "a failed open leaves the current scene in place");
     }
 
     @Test

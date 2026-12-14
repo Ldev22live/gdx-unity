@@ -45,6 +45,21 @@ const GAMMA = 2.2;
 /** Water colour and opacity (`TerrainGpu.WATER_COLOR`, linear on the desktop), as sRGB for the web's materials. */
 export const WATER_COLOR = { r: Math.pow(0.10, 1 / GAMMA), g: Math.pow(0.28, 1 / GAMMA), b: Math.pow(0.40, 1 / GAMMA), a: 0.72 };
 
+/** Optional V03 PBR material configuration preserved across desktop<->web round trips (TD-113, TD-106). */
+export interface TerrainMaterialConfigData {
+  worldTileSize?: number;
+  triplanarSharpness?: number;
+  normalStrength?: number;
+  slopeRockStart?: number;
+  slopeRockFull?: number;
+  layers?: Record<string, string>;
+}
+
+const KNOWN_TERRAIN_KEYS = new Set([
+  "version", "name", "resolutionX", "resolutionZ", "cellSize",
+  "heights", "surfaces", "layerCount", "layers", "holes", "waterLevel", "materials",
+]);
+
 /** One terrain as the file holds it. */
 export interface TerrainData {
   name: string;
@@ -61,6 +76,10 @@ export interface TerrainData {
   holes: Uint8Array | null;
   /** Height of the water, or null for no water. */
   waterLevel: number | null;
+  /** Optional V03 PBR material metadata (preserved losslessly, omitted when absent/default). */
+  materials?: TerrainMaterialConfigData;
+  /** Unknown/future top-level JSON fields preserved losslessly across saves. */
+  preservedFields?: Record<string, unknown>;
 }
 
 /** The triangles of a terrain, ready for a mesh: colours are sRGB with alpha. */
@@ -69,6 +88,53 @@ export interface TerrainGeometry {
   normals: Float32Array;
   colors: Float32Array;
   indices: Uint32Array;
+  /**
+   * The six PBR splat weights per point (V03/V08, the desktop's `TerrainSplatMath.resolveWeights`): Grass, Sand, Snow, Gravel, Rock,
+   * Dirt, non-negative and summing to 1, with Auto's slope rock and elevation snow and the painted layers.
+   */
+  splat: Float32Array;
+}
+
+/** Splat layer of each paintable surface code minus one (the desktop's `Surface.layer()`): Grass, Sand, Snow, Gravel, Rock, Dirt. */
+export const SPLAT_GRASS = 0;
+export const SPLAT_SNOW = 2;
+export const SPLAT_ROCK = 4;
+
+/**
+ * Adds {@code share} of {@code surface} (a surface code) to the six weights at {@code offset} of {@code out}: Auto splits into grass,
+ * slope rock and elevation snow; any other surface keeps its own layer except for the rock that steep ground shows through it
+ * (`TerrainSplatMath.accumulateSurface`).
+ */
+export function accumulateSplat(surface: number, share: number, normalY: number, heightShare: number, out: Float32Array, offset: number): void {
+  const rock = 1 - smoothstep(ROCK_FULL, ROCK_START, normalY);
+  if (surface === AUTO) {
+    const snow = smoothstep(SNOW_START, SNOW_FULL, heightShare) * (1 - rock * 0.6);
+    const nonSnow = 1 - snow;
+    out[offset + SPLAT_GRASS]! += share * nonSnow * (1 - rock);
+    out[offset + SPLAT_ROCK]! += share * nonSnow * rock;
+    out[offset + SPLAT_SNOW]! += share * snow;
+    return;
+  }
+  const rockAmount = rock * rockShare(surface);
+  out[offset + surface - 1]! += share * (1 - rockAmount);
+  out[offset + SPLAT_ROCK]! += share * rockAmount;
+}
+
+/** Makes the six weights at {@code offset} sum to 1 (all grass when they are all zero), as `TerrainSplatMath.normalize`. */
+export function normalizeSplat(out: Float32Array, offset: number): void {
+  let sum = 0;
+  for (let i = 0; i < LAYER_COUNT; i++) {
+    const v = out[offset + i]!;
+    const kept = Number.isFinite(v) && v > 0 ? v : 0;
+    out[offset + i] = kept;
+    sum += kept;
+  }
+  if (sum <= 1e-6) {
+    for (let i = 0; i < LAYER_COUNT; i++) out[offset + i] = 0;
+    out[offset + SPLAT_GRASS] = 1;
+    return;
+  }
+  for (let i = 0; i < LAYER_COUNT; i++) out[offset + i]! /= sum;
 }
 
 function decodeBase64(text: string): Uint8Array {
@@ -156,8 +222,53 @@ export function parseTerrainFile(text: string): TerrainData {
     if (typeof r.waterLevel !== "number" || !Number.isFinite(r.waterLevel)) throw new Error("waterLevel must be a number");
     waterLevel = r.waterLevel;
   }
+  let materials: TerrainMaterialConfigData | undefined;
+  if (r.materials !== undefined) {
+    if (typeof r.materials !== "object" || r.materials === null || Array.isArray(r.materials)) {
+      throw new Error("materials must be a JSON object");
+    }
+    const m = r.materials as Record<string, unknown>;
+    const parsed: TerrainMaterialConfigData = {};
+    for (const numKey of ["worldTileSize", "triplanarSharpness", "normalStrength", "slopeRockStart", "slopeRockFull"] as const) {
+      if (m[numKey] !== undefined) {
+        if (typeof m[numKey] !== "number" || !Number.isFinite(m[numKey])) {
+          throw new Error(`materials.${numKey} must be a number`);
+        }
+        parsed[numKey] = m[numKey] as number;
+      }
+    }
+    if (m.layers !== undefined) {
+      if (typeof m.layers !== "object" || m.layers === null || Array.isArray(m.layers)) {
+        throw new Error("materials.layers must be a JSON object");
+      }
+      const layerMap: Record<string, string> = {};
+      for (const [surfaceName, matPath] of Object.entries(m.layers as Record<string, unknown>)) {
+        if (typeof matPath !== "string") throw new Error(`materials.layers.${surfaceName} must be text`);
+        layerMap[surfaceName] = matPath;
+      }
+      if (Object.keys(layerMap).length > 0) parsed.layers = layerMap;
+    }
+    if (Object.keys(parsed).length > 0) materials = parsed;
+  }
+  const preservedEntries: [string, unknown][] = [];
+  for (const [key, value] of Object.entries(r)) {
+    if (!KNOWN_TERRAIN_KEYS.has(key)) preservedEntries.push([key, value]);
+  }
+  const preservedFields = preservedEntries.length > 0 ? Object.fromEntries(preservedEntries) : undefined;
   const name = typeof r.name === "string" ? r.name : "";
-  return { name, resolutionX, resolutionZ, cellSize, heights, surfaces, layers, holes, waterLevel };
+  return {
+    name,
+    resolutionX,
+    resolutionZ,
+    cellSize,
+    heights,
+    surfaces,
+    layers,
+    holes,
+    waterLevel,
+    ...(materials ? { materials } : {}),
+    ...(preservedFields ? { preservedFields } : {}),
+  };
 }
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
@@ -208,6 +319,7 @@ export function terrainGeometry(data: TerrainData): TerrainGeometry {
   const positions = new Float32Array(points * 3);
   const normals = new Float32Array(points * 3);
   const colors = new Float32Array(points * 4);
+  const splat = new Float32Array(points * LAYER_COUNT);
   let low = Infinity;
   let high = -Infinity;
   for (const h of heights) {
@@ -254,6 +366,16 @@ export function terrainGeometry(data: TerrainData): TerrainGeometry {
       }
       for (let c = 0; c < 3; c++) colors[p * 4 + c] = Math.pow(linear[c]!, 1 / GAMMA);
       colors[p * 4 + 3] = 1;
+      // The same base share and paint weights as the colour, as six layer weights for the splat material
+      const offset = p * LAYER_COUNT;
+      if (baseShare > 0) accumulateSplat(data.surfaces ? data.surfaces[p]! : AUTO, baseShare, 1 / length, share, splat, offset);
+      if (baseShare < 1 && data.layers) {
+        for (let l = 0; l < LAYER_COUNT; l++) {
+          const weight = data.layers[p * LAYER_COUNT + l]!;
+          if (weight > 0) accumulateSplat(l + 1, weight / FULL_WEIGHT, 1 / length, share, splat, offset);
+        }
+      }
+      normalizeSplat(splat, offset);
     }
   }
   const indices: number[] = [];
@@ -267,5 +389,5 @@ export function terrainGeometry(data: TerrainData): TerrainGeometry {
       indices.push(a, c, b, b, c, d);
     }
   }
-  return { positions, normals, colors, indices: Uint32Array.from(indices) };
+  return { positions, normals, colors, indices: Uint32Array.from(indices), splat };
 }

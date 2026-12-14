@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.Objects;
@@ -75,7 +76,13 @@ public final class ProjectPaths {
         Objects.requireNonNull(projectRoot, "projectRoot cannot be null");
         checkText(path);
         Path root = projectRoot.toRealPath();
-        Path resolved = root.resolve(path).normalize();
+        Path resolved;
+        try {
+            resolved = root.resolve(path).normalize();
+        } catch (InvalidPathException e) {
+            // Text this file system cannot name, e.g. "Quest: find the key" on Windows (V10): unsafe here, never a crash
+            throw new UnsafePathException(path, "it is not a valid file name on this system (" + e.getReason() + ")");
+        }
         if (!resolved.startsWith(root)) {
             throw new UnsafePathException(path, "it resolves outside the project folder");
         }

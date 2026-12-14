@@ -2,12 +2,11 @@ package io.github.ldev22live.gdxunity.editor.desktop.ui;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Cell;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Align;
 
@@ -26,6 +25,9 @@ import java.util.function.BooleanSupplier;
  * footer held.
  */
 public class PropertiesPanel extends Table {
+    /** Space between the header bar and the panel's contents. */
+    private static final float HEADER_GAP = 4f;
+
     private final Actor toolSettings;
     private final Actor details;
     private final BooleanSupplier toolOpen;
@@ -33,7 +35,8 @@ public class PropertiesPanel extends Table {
     private final Cell<Actor> worldSettingsCell;
     private final Actor worldSettings;
     private final TextButton worldSettingsHeader;
-    private final TextButton collapseButton;
+    private final PanelHeader header;
+    private final ImageButton collapseButton;
     private Runnable onCollapse;
     private boolean worldSettingsOpen = true;
     private Boolean showingTool;
@@ -60,23 +63,15 @@ public class PropertiesPanel extends Table {
         this.worldSettings = Objects.requireNonNull(worldSettings, "worldSettings cannot be null");
         setBackground("card-bg");
         top();
-        Table header = new Table(skin);
-        Label title = new Label("Properties", skin, "default");
-        title.setStyle(new Label.LabelStyle(skin.getFont("heading"), skin.getColor("text-primary")));
-        header.add(title).left().expandX();
-        collapseButton = new TextButton("×", skin, "flat");
-        collapseButton.setVisible(false);
-        collapseButton.addListener(new TextTooltip("Hide Properties", skin));
-        collapseButton.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                if (onCollapse != null) {
-                    onCollapse.run();
-                }
+        // The shared header bar (UI-MD3 phase 2); the close icon shows only once a collapse action is wired
+        header = new PanelHeader(skin, "Properties");
+        collapseButton = header.addAction("close", "Hide Properties", () -> {
+            if (onCollapse != null) {
+                onCollapse.run();
             }
         });
-        header.add(collapseButton).right().height(22f).width(24f);
-        add(header).growX().pad(4f, 6f, 6f, 6f).row();
+        collapseButton.setVisible(false);
+        add(header).growX().height(PanelHeader.HEIGHT).padBottom(HEADER_GAP).row();
         content = add((Actor) null).grow().minHeight(0f);
         row();
         worldSettingsHeader = new TextButton("", skin, "flat");
@@ -96,6 +91,11 @@ public class PropertiesPanel extends Table {
     public void setOnCollapse(Runnable onCollapse) {
         this.onCollapse = onCollapse;
         collapseButton.setVisible(onCollapse != null);
+    }
+
+    /** The panel's header bar (UI-MD3 phase 2). */
+    public PanelHeader getHeader() {
+        return header;
     }
 
     /** Opens or folds the World Settings section. */

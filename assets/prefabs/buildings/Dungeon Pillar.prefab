@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Dungeon Pillar",
+  "rootId": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+  "entities": [
+    {
+      "id": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+      "parentId": null,
+      "name": "Dungeon Pillar",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "7cafd202-f749-5704-8054-05cdd4a16540",
+      "parentId": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+      "name": "Pillar (KayKit Dungeon)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 112.5,
+            "sizeY": 300.0,
+            "sizeZ": 112.5,
+            "offsetX": -0.0,
+            "offsetY": 150.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

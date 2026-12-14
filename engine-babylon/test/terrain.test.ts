@@ -8,6 +8,7 @@ import { JoltPhysicsBackend3D, loadJolt, type JoltModule } from "../src/runtime/
 import { MeshColliderGeometry } from "../src/runtime/physics3d/ColliderGeometry";
 import { Physics3D } from "../src/runtime/physics3d/Physics3D";
 import { LAYER_COUNT, WATER_COLOR, parseTerrainFile, surfaceColor, terrainGeometry, terrainSize } from "../src/terrain/terrain";
+import { terrainToJson } from "../src/terrain/terrainStroke";
 import { createHeadlessEngine, loadSample, SAMPLES_DIR } from "./support";
 
 /** Roadmap M3.11: the web player reads the desktop's `.terrain` files, draws them as the desktop does, and stands characters on them. */
@@ -202,5 +203,44 @@ describe("a Terrain Collider 3D on the web (real Jolt)", () => {
     made.push(physics);
     physics.update(1 / 60);
     expect(physics.getWarnings(), "pending, not refused").toEqual([]);
+  });
+});
+
+describe("V03 terrain material metadata interoperability (TD-113 / TD-106)", () => {
+  it("shouldPreserveOptionalV03MaterialsAndUnknownFieldsAcrossRoundTripWithoutAlteringDefaultTerrains", () => {
+    const plain = parseTerrainFile(smallTerrain());
+    expect(plain.materials).toBeUndefined();
+    expect(plain.preservedFields).toBeUndefined();
+    expect(terrainToJson(plain)).not.toContain('"materials"');
+
+    const withMaterials = smallTerrain({
+      materials: {
+        worldTileSize: 192,
+        normalStrength: 1.25,
+        layers: {
+          GRASS: "materials/Meadow.material",
+          ROCK: "materials/RockyTerrain02.material",
+        },
+      },
+      futureV04Biome: { id: "alpine", fog: 0.4 },
+    });
+
+    const parsed = parseTerrainFile(withMaterials);
+    expect(parsed.materials).toEqual({
+      worldTileSize: 192,
+      normalStrength: 1.25,
+      layers: {
+        GRASS: "materials/Meadow.material",
+        ROCK: "materials/RockyTerrain02.material",
+      },
+    });
+    expect(parsed.preservedFields).toEqual({ futureV04Biome: { id: "alpine", fog: 0.4 } });
+
+    const serialized = terrainToJson(parsed);
+    expect(serialized).toContain('"worldTileSize": 192.0');
+    expect(serialized).toContain('"GRASS": "materials/Meadow.material"');
+    expect(serialized).toContain('"ROCK": "materials/RockyTerrain02.material"');
+    expect(serialized).toContain('"futureV04Biome"');
+    expect(parseTerrainFile(serialized)).toEqual(parsed);
   });
 });

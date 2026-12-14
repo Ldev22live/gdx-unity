@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Rogue Hooded (model)",
+  "rootId": "515e01c7-bdd9-5ed8-8fb3-0eae077f78f8",
+  "entities": [
+    {
+      "id": "515e01c7-bdd9-5ed8-8fb3-0eae077f78f8",
+      "parentId": null,
+      "name": "Rogue Hooded (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "9e51e25a-f2d8-50f6-81d6-3db81dec38e2",
+      "parentId": "515e01c7-bdd9-5ed8-8fb3-0eae077f78f8",
+      "name": "Rogue Hooded",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/adventurers-animated/Rogue_Hooded.glb",
+            "importScale": 78.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        }
+      ]
+    }
+  ]
+}

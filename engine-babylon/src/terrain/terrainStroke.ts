@@ -18,10 +18,14 @@ export interface Brush {
   inverted: boolean;
   /** Surface code (0 Auto, 1 Grass, 2 Sand, 3 Snow, 4 Gravel, 5 Rock, 6 Dirt); Auto wipes paint. */
   surface: number;
+  /** Edge softness 0 (hard disc) to 1 (smoothstep from the centre, the default and every stroke before V03); the desktop's `TerrainBrush.falloff`. */
+  falloff?: number;
 }
 
 export const DEFAULT_RADIUS = 300;
 export const DEFAULT_STRENGTH = 0.5;
+/** The desktop's `TerrainBrush.DEFAULT_FALLOFF`: full smoothstep, so strokes match those made before V03. */
+export const DEFAULT_FALLOFF = 1;
 export const MAX_RADIUS = 100_000;
 /** The desktop's `TerrainStroke` and `Terrain` constants. */
 const DAB_SPACING = 0.25;
@@ -63,10 +67,21 @@ export function heightAt(t: TerrainData, x: number, z: number): number {
 }
 
 /** 1 at the centre falling smoothly to 0 at the radius. */
-function weight(dx: number, dz: number, radius: number): number {
+/**
+ * 1 inside the core plateau, falling smoothly to 0 at the radius according to the brush falloff (the desktop's V03
+ * `TerrainStroke.weight`): falloff 1 is the full smoothstep from centre to edge (every stroke before V03), 0 a hard disc.
+ */
+export function weight(dx: number, dz: number, radius: number, falloff = DEFAULT_FALLOFF): number {
   const distance = f(Math.sqrt(dx * dx + dz * dz));
   if (distance >= radius) return 0;
-  const s = f(1 - distance / radius);
+  if (falloff >= 1) {
+    const s = f(1 - distance / radius);
+    return f(s * s * (3 - 2 * s));
+  }
+  if (falloff <= 0) return 1;
+  const inner = f(radius * f(1 - falloff));
+  if (distance <= inner) return 1;
+  const s = f(f(radius - distance) / f(radius - inner));
   return f(s * s * (3 - 2 * s));
 }
 
@@ -82,6 +97,11 @@ function lattice(x: number, z: number): number {
 
 export class TerrainStroke {
   private brush: Brush | null = null;
+
+  /** The stroke's brush falloff, checked when it begins. */
+  private get falloff(): number {
+    return this.brush?.falloff ?? DEFAULT_FALLOFF;
+  }
   private lastX = 0;
   private lastZ = 0;
   private flattenHeight = 0;
@@ -104,7 +124,9 @@ export class TerrainStroke {
     if (Number.isNaN(height)) throw new Error(`The stroke must begin on the terrain: ${x}, ${z}`);
     if (!(brush.radius > 0) || brush.radius > MAX_RADIUS) throw new Error(`Brush radius must be above 0 and at most ${MAX_RADIUS}: ${brush.radius}`);
     if (!(brush.strength >= 0 && brush.strength <= 1)) throw new Error(`Brush strength must be 0 to 1: ${brush.strength}`);
-    this.brush = { ...brush, radius: f(brush.radius), strength: f(brush.strength) };
+    const falloff = brush.falloff ?? DEFAULT_FALLOFF;
+    if (!(falloff >= 0 && falloff <= 1)) throw new Error(`Brush falloff must be within 0 to 1: ${falloff}`);
+    this.brush = { ...brush, radius: f(brush.radius), strength: f(brush.strength), falloff: f(falloff) };
     this.flattenHeight = height;
     this.originals.clear();
     this.originalWeights.clear();
@@ -185,7 +207,7 @@ export class TerrainStroke {
     const step = f(f(strength * radius) * HEIGHT_PER_DAB);
     for (let iz = izMin; iz <= izMax; iz++) {
       for (let ix = ixMin; ix <= ixMax; ix++) {
-        const w = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), radius);
+        const w = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), radius, this.falloff);
         if (w <= 0) continue;
         const height = t.heights[iz * t.resolutionX + ix]!;
         let target: number;
@@ -211,7 +233,7 @@ export class TerrainStroke {
     const pointWeights = new Array<number>(LAYER_COUNT).fill(0);
     for (let iz = izMin; iz <= izMax; iz++) {
       for (let ix = ixMin; ix <= ixMax; ix++) {
-        const falloff = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), brush.radius);
+        const falloff = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), brush.radius, this.falloff);
         if (falloff <= 0) continue;
         const amount = Math.min(1, f(f(brush.strength * falloff) * PAINT_RATE));
         const point = iz * t.resolutionX + ix;
@@ -250,7 +272,7 @@ export class TerrainStroke {
     for (let iz = izMin; iz <= izMax; iz++) {
       for (let ix = ixMin; ix <= ixMax; ix++) {
         const index = iz * t.resolutionX + ix;
-        if (weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), this.brush!.radius) >= HOLE_THRESHOLD && (t.holes[index] === 1) !== cut) {
+        if (weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), this.brush!.radius, this.falloff) >= HOLE_THRESHOLD && (t.holes[index] === 1) !== cut) {
           if (!this.originalHoles.has(index)) this.originalHoles.set(index, t.holes[index]!);
           t.holes[index] = cut ? 1 : 0;
         }
@@ -272,7 +294,7 @@ export class TerrainStroke {
     const at = (ix: number, iz: number) => t.heights[iz * t.resolutionX + ix]!;
     for (let iz = izMin; iz <= izMax; iz++) {
       for (let ix = ixMin; ix <= ixMax; ix++) {
-        const w = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), radius);
+        const w = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), radius, this.falloff);
         if (w <= 0) continue;
         const height = at(ix, iz);
         let lowX = -1;
@@ -351,7 +373,7 @@ export class TerrainStroke {
     const at = (ix: number, iz: number) => t.heights[iz * t.resolutionX + ix]!;
     for (let iz = izMin; iz <= izMax; iz++) {
       for (let ix = ixMin; ix <= ixMax; ix++) {
-        const w = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), radius);
+        const w = weight(f(xAt(t, ix) - x), f(zAt(t, iz) - z), radius, this.falloff);
         const height = at(ix, iz);
         let result = height;
         if (w > 0) {
@@ -439,12 +461,38 @@ export function terrainToJson(t: TerrainData): string {
   const layers = any(t.layers) ? `,\n  "layerCount": ${LAYER_COUNT},\n  "layers": "${base64(t.layers!)}"` : "";
   const holes = any(t.holes) ? `,\n  "holes": "${base64(t.holes!)}"` : "";
   const water = t.waterLevel !== null ? `,\n  "waterLevel": ${javaFloat(t.waterLevel)}` : "";
+  let materials = "";
+  if (t.materials && Object.keys(t.materials).length > 0) {
+    const parts: string[] = [];
+    if (t.materials.worldTileSize !== undefined) parts.push(`    "worldTileSize": ${javaFloat(t.materials.worldTileSize)}`);
+    if (t.materials.triplanarSharpness !== undefined) parts.push(`    "triplanarSharpness": ${javaFloat(t.materials.triplanarSharpness)}`);
+    if (t.materials.normalStrength !== undefined) parts.push(`    "normalStrength": ${javaFloat(t.materials.normalStrength)}`);
+    if (t.materials.slopeRockStart !== undefined) parts.push(`    "slopeRockStart": ${javaFloat(t.materials.slopeRockStart)}`);
+    if (t.materials.slopeRockFull !== undefined) parts.push(`    "slopeRockFull": ${javaFloat(t.materials.slopeRockFull)}`);
+    if (t.materials.layers && Object.keys(t.materials.layers).length > 0) {
+      const layerOrder = ["GRASS", "SAND", "SNOW", "GRAVEL", "ROCK", "DIRT"];
+      const layerKeys = Object.keys(t.materials.layers).sort((a, b) => {
+        const ia = layerOrder.indexOf(a);
+        const ib = layerOrder.indexOf(b);
+        return (ia >= 0 && ib >= 0) ? ia - ib : a.localeCompare(b);
+      });
+      const layerLines = layerKeys.map((k) => `      ${JSON.stringify(k)}: ${JSON.stringify(t.materials!.layers![k])}`);
+      parts.push(`    "layers": {\n${layerLines.join(",\n")}\n    }`);
+    }
+    if (parts.length > 0) materials = `,\n  "materials": {\n${parts.join(",\n")}\n  }`;
+  }
+  let preserved = "";
+  if (t.preservedFields && Object.keys(t.preservedFields).length > 0) {
+    for (const key of Object.keys(t.preservedFields).sort()) {
+      preserved += `,\n  ${JSON.stringify(key)}: ${JSON.stringify(t.preservedFields[key])}`;
+    }
+  }
   return "{\n"
     + `  "version": ${TERRAIN_VERSION},\n`
     + `  "name": ${JSON.stringify(t.name)},\n`
     + `  "resolutionX": ${t.resolutionX},\n`
     + `  "resolutionZ": ${t.resolutionZ},\n`
     + `  "cellSize": ${javaFloat(t.cellSize)},\n`
-    + `  "heights": "${base64(heights)}"${surfaces}${layers}${holes}${water}\n`
+    + `  "heights": "${base64(heights)}"${surfaces}${layers}${holes}${water}${materials}${preserved}\n`
     + "}\n";
 }

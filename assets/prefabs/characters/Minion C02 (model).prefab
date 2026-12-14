@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Minion C02 (model)",
+  "rootId": "078ecbee-c022-5d60-84df-ee21a0ec8e9e",
+  "entities": [
+    {
+      "id": "078ecbee-c022-5d60-84df-ee21a0ec8e9e",
+      "parentId": null,
+      "name": "Minion C02 (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "0fad3797-dc3f-507b-9fd8-78d492691000",
+      "parentId": "078ecbee-c022-5d60-84df-ee21a0ec8e9e",
+      "name": "Minion C02",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/free-pack/minion-c02.glb",
+            "importScale": 209.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "movement"
+          }
+        }
+      ]
+    }
+  ]
+}

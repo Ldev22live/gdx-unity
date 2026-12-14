@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Orc War Shaman (model)",
+  "rootId": "b6aa2571-b318-5ea2-b5f7-82de29848a9b",
+  "entities": [
+    {
+      "id": "b6aa2571-b318-5ea2-b5f7-82de29848a9b",
+      "parentId": null,
+      "name": "Orc War Shaman (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "50b31157-ada1-5138-8914-b6a75f2178e1",
+      "parentId": "b6aa2571-b318-5ea2-b5f7-82de29848a9b",
+      "name": "Orc War Shaman",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human006-pack/OrcWarShaman.glb",
+            "importScale": 53.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        }
+      ]
+    }
+  ]
+}

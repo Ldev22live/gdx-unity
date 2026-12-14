@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval House A (Blue)",
+  "rootId": "87f48d9d-a0f4-527d-af9b-00093b75ec24",
+  "entities": [
+    {
+      "id": "87f48d9d-a0f4-527d-af9b-00093b75ec24",
+      "parentId": null,
+      "name": "Medieval House A (Blue)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "6572a37c-3b5d-5a0b-8d94-fa249e13f8fc",
+      "parentId": "87f48d9d-a0f4-527d-af9b-00093b75ec24",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_A_blue.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 316.8,
+            "sizeY": 372.0,
+            "sizeZ": 341.5,
+            "offsetX": -0.0,
+            "offsetY": 186.0,
+            "offsetZ": -16.7,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

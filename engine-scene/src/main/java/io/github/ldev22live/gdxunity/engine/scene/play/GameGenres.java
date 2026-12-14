@@ -45,8 +45,20 @@ public final class GameGenres {
     public static final float PLATFORMER_RUN_SPEED = 450f;
     /** Platformer + 2D running speed, pixels per second (3 m/s at Box2D's 100 pixels per metre). */
     public static final float PLATFORMER_2D_RUN_SPEED = 300f;
-    /** Platformer + 2D jump speed, pixels per second: about 215 pixels high under Box2D's 9.81 m/s² gravity. */
-    public static final float PLATFORMER_2D_JUMP_SPEED = 650f;
+    /** Platformer + 2D: how high a full jump (the key held) rises, pixels; levels are built to it (TD-119 platforms). */
+    public static final float PLATFORMER_2D_JUMP_HEIGHT = 215f;
+    /** Platformer + 2D: gravity multiplier while rising with the jump key held; above 1 makes the rise quick, not floaty. */
+    public static final float PLATFORMER_2D_RISE_GRAVITY_SCALE = 2.5f;
+    /** Platformer + 2D: gravity multiplier while falling, or rising after the jump key is let go (a shorter hop). */
+    public static final float PLATFORMER_2D_FALL_GRAVITY_SCALE = 4f;
+    /** Box2D's standard gravity in pixels per second² (9.81 m/s² at 100 pixels per metre), for the jump speed below. */
+    private static final float BOX2D_GRAVITY_PIXELS = 981f;
+    /**
+     * Platformer + 2D jump speed, pixels per second: reaches {@link #PLATFORMER_2D_JUMP_HEIGHT} under standard gravity times
+     * {@link #PLATFORMER_2D_RISE_GRAVITY_SCALE} (about 1027, at the top after about 0.42 s; in the air about 0.75 s in all).
+     */
+    public static final float PLATFORMER_2D_JUMP_SPEED = (float) Math.sqrt(2.0 * BOX2D_GRAVITY_PIXELS
+        * PLATFORMER_2D_RISE_GRAVITY_SCALE * PLATFORMER_2D_JUMP_HEIGHT);
     /** How far above the player's centre the 2D camera looks, pixels. */
     public static final float FOLLOW_2D_HEIGHT = 40f;
     /** The 2D camera rig's depth offset; an orthographic view does not use depth, the rig needs a direction to look along. */
@@ -101,11 +113,23 @@ public final class GameGenres {
     public static final float BEHIND_PITCH = 12f;
     /** Third-person Shooter + 3D: the height above the player's centre a shot leaves from, about the chest (the top is 70 above). */
     public static final float THIRD_PERSON_AIM_HEIGHT = 30f;
+    /** 2D side view of a 3D world (TD-118): how far in front of the play plane the view is cut, in scene units (3 m). */
+    public static final float SIDE_VIEW_CUT_DISTANCE = 300f;
+    /** 2D side view of a 3D world: how far above the player's centre the view is centred, in scene units. */
+    public static final float SIDE_VIEW_LOOK_HEIGHT = 120f;
+    /** 2D side view of a 3D world: the world height the view shows, in scene units (12 m). */
+    public static final float SIDE_VIEW_HEIGHT = 1200f;
+    /** 2D side view of a 3D world: how far behind the play plane the view still draws, in scene units (300 m). */
+    public static final float SIDE_VIEW_DEPTH = 30000f;
     /** How fast the walking player turns to face where it walks, degrees per second (not used by side running). */
     private static final float TURN_DEGREES_PER_SECOND = 720f;
 
     private final Map<String, GameGenre> genres = new LinkedHashMap<>();
     private final Map<String, Map<GameMode, GenreSupport>> support = new LinkedHashMap<>();
+    /** Per genre, how its 2D play runs over a 3D or 2.5D world (TD-118); a genre without one cannot be tested in 2D there. */
+    private final Map<String, GameTestProfile> sideViews = new LinkedHashMap<>();
+    /** Per genre, the game mode (and so the renderer, TD-067) the genre is made in when it is chosen (TD-120). */
+    private final Map<String, GameMode> defaultModes = new LinkedHashMap<>();
 
     /** An empty registry; most callers want {@link #standard()}. */
     public GameGenres() {
@@ -163,6 +187,13 @@ public final class GameGenres {
             + "jumping, and F or Ctrl shoots straight ahead from the player's chest and knocks back what it hits. Health, enemies and "
             + "ammunition come later.", thirdPersonShooter3D(thirdPerson)));
         registry.planned(RACING, GameMode.MODE_3D, "Planned (roadmap M3b.7).");
+        registry.setSideView(platformerSideView(platformer));
+        // TD-120: what choosing the genre makes the scene; a genre left out keeps whatever mode the scene is in
+        registry.setDefaultMode(PLATFORMER, GameMode.MODE_2D);
+        registry.setDefaultMode(ACTION_RPG, GameMode.MODE_3D);
+        registry.setDefaultMode(FIRST_PERSON_SHOOTER, GameMode.MODE_3D);
+        registry.setDefaultMode(THIRD_PERSON_SHOOTER, GameMode.MODE_3D);
+        registry.setDefaultMode(RACING, GameMode.MODE_3D);
         for (GameMode mode : GameMode.values()) {
             registry.planned(REAL_TIME_STRATEGY, mode, "Planned: the scenario editor (players, rules) exists, but unit selection, "
                 + "orders, economy and RTS play do not yet (roadmap R4).");
@@ -270,6 +301,67 @@ public final class GameGenres {
                 TURN_DEGREES_PER_SECOND),
             GameTestProfile.Physics.PHYSICS_3D, InputMapping.defaults(),
             Set.of(GameTestProfile.Requirement.PLAYER, GameTestProfile.Requirement.CHARACTER_3D, GameTestProfile.Requirement.CAMERA));
+    }
+
+    /**
+     * Platformer as a 2D side-scroller over a 3D or 2.5D world (TD-118): an orthographic side camera that follows the player and cuts
+     * the world {@link #SIDE_VIEW_CUT_DISTANCE} in front of it, running left and right along x at the player's depth, jumping, and
+     * gravity and collisions from the world's own 3D colliders and terrain, which become the platforms. Nothing is converted to 2D
+     * bodies; what is off the play plane is drawn but cannot be reached. The profile's mode is 2.5D, the kind of world it runs in (3D
+     * physics seen from the side); the author chose to test it as 2D.
+     */
+    public static GameTestProfile platformerSideView(GameGenre platformer) {
+        return new GameTestProfile(platformer, GameMode.MODE_2_5D,
+            new GameTestProfile.CameraSetup(GameTestProfile.CameraSetup.Kind.SIDE_ORTHOGRAPHIC, SIDE_VIEW_CUT_DISTANCE,
+                SIDE_VIEW_LOOK_HEIGHT, 0f, SIDE_CAMERA_FOLLOW_RATE),
+            new GameTestProfile.MovementSetup(GameTestProfile.MovementSetup.Kind.PLANE_RUN, PLATFORMER_RUN_SPEED, PLATFORMER_JUMP_SPEED,
+                TURN_DEGREES_PER_SECOND),
+            GameTestProfile.Physics.PHYSICS_3D, InputMapping.defaults(),
+            Set.of(GameTestProfile.Requirement.PLAYER, GameTestProfile.Requirement.CHARACTER_3D, GameTestProfile.Requirement.CAMERA));
+    }
+
+    /**
+     * Sets how {@code profile}'s genre plays in 2D over a 3D or 2.5D world (TD-118).
+     *
+     * @throws IllegalArgumentException when the profile does not run on 3D physics with the orthographic side camera, or its genre
+     *                                  is not registered
+     */
+    public void setSideView(GameTestProfile profile) {
+        Objects.requireNonNull(profile, "profile cannot be null");
+        if (profile.physics() != GameTestProfile.Physics.PHYSICS_3D
+            || profile.camera().kind() != GameTestProfile.CameraSetup.Kind.SIDE_ORTHOGRAPHIC) {
+            throw new IllegalArgumentException("A side view runs on 3D physics with the orthographic side camera, not "
+                + profile.physics() + " with " + profile.camera().kind());
+        }
+        if (!genres.containsKey(profile.genre().id())) {
+            throw new IllegalArgumentException("Unknown genre: " + profile.genre().id());
+        }
+        sideViews.put(profile.genre().id(), profile);
+    }
+
+    /** How {@code genreId} plays in 2D over a 3D or 2.5D world (TD-118), if it can. */
+    public Optional<GameTestProfile> sideView(String genreId) {
+        return Optional.ofNullable(sideViews.get(genreId));
+    }
+
+    /**
+     * Sets the game mode a genre is made in when it is chosen for a scene (TD-120): Platformer is a 2D genre, Action RPG a 3D one.
+     * The scene's Game Mode can still be set apart from it; Test As tests other modes without changing the scene (TD-118).
+     *
+     * @throws IllegalArgumentException when the genre is not registered
+     */
+    public void setDefaultMode(String genreId, GameMode mode) {
+        Objects.requireNonNull(genreId, "genreId cannot be null");
+        Objects.requireNonNull(mode, "mode cannot be null");
+        if (!genres.containsKey(genreId)) {
+            throw new IllegalArgumentException("Unknown genre: " + genreId);
+        }
+        defaultModes.put(genreId, mode);
+    }
+
+    /** The game mode {@code genreId} is made in when chosen (TD-120); empty for a genre without one, null or an unknown id. */
+    public Optional<GameMode> defaultMode(String genreId) {
+        return genreId == null ? Optional.empty() : Optional.ofNullable(defaultModes.get(genreId));
     }
 
     /**

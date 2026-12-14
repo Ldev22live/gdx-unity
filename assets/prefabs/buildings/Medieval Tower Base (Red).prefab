@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Tower Base (Red)",
+  "rootId": "1332c197-9bb0-5e61-b817-21d35a9acc80",
+  "entities": [
+    {
+      "id": "1332c197-9bb0-5e61-b817-21d35a9acc80",
+      "parentId": null,
+      "name": "Medieval Tower Base (Red)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "c5b7aebc-c283-5705-b4ef-a07ed84ac8c1",
+      "parentId": "1332c197-9bb0-5e61-b817-21d35a9acc80",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/red/building_tower_base_red.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 371.9,
+            "sizeY": 600.0,
+            "sizeZ": 444.5,
+            "offsetX": 0.0,
+            "offsetY": 300.0,
+            "offsetZ": 9.8,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

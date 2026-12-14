@@ -110,4 +110,40 @@ class EditorProjectLocatorTest {
         assertEquals(new File(project.getRoot(), "scripts"), project.getScriptsDir());
         assertEquals(new File(new File(project.getRoot(), "build"), "scripts"), project.getScriptsBuildDir());
     }
+
+    private File withPrefab(File root) throws IOException {
+        Path prefab = root.toPath().resolve(StarterPalette.BUILDING_FOLDER + "/Cottage.prefab");
+        Files.createDirectories(prefab.getParent());
+        Files.writeString(prefab, "{}");
+        return root;
+    }
+
+    @Test
+    void shouldUseTheBundledSampleAsTheStarterLibrary() throws IOException {
+        File bundled = withPrefab(project("app/sample-project"));
+
+        assertEquals(bundled, EditorProjectLocator.starterLibrary(folder("anywhere"), bundled).orElseThrow());
+    }
+
+    @Test
+    void shouldUseTheRepositoryAssetsAsTheStarterLibraryInADevelopmentRun() throws IOException {
+        File checkout = folder("checkout");
+        Files.writeString(checkout.toPath().resolve(EditorProjectLocator.REPOSITORY_BUILD_FILE), "");
+        File assets = withPrefab(project("checkout/assets"));
+
+        assertEquals(new File(checkout, EditorProjectLocator.ASSETS_FOLDER),
+            EditorProjectLocator.starterLibrary(checkout, null).orElseThrow());
+        assertTrue(assets.isDirectory());
+    }
+
+    @Test
+    void shouldHaveNoStarterLibraryWhenNothingHoldsAPalettePrefab() throws IOException {
+        File checkout = folder("plain-checkout");
+        Files.writeString(checkout.toPath().resolve(EditorProjectLocator.REPOSITORY_BUILD_FILE), "");
+        project("plain-checkout/assets");
+
+        assertTrue(EditorProjectLocator.starterLibrary(checkout, null).isEmpty(), "an assets folder without prefabs is no library");
+        assertTrue(EditorProjectLocator.starterLibrary(withPrefab(project("not-a-checkout")), null).isEmpty(),
+            "a working directory that is not a repository checkout is never used");
+    }
 }

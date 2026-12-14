@@ -4,6 +4,9 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.math.collision.Ray;
 
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -55,6 +58,10 @@ public final class Terrain {
     private final byte[] holes;
     /** Height of the water surface, or NaN for no water (TD-089). */
     private float waterLevel = Float.NaN;
+    /** Optional V03 PBR material configuration (TD-113); omitted in JSON when default. */
+    private TerrainMaterialConfig materialConfig = TerrainMaterialConfig.DEFAULT;
+    /** Unknown/future top-level JSON fields preserved losslessly across save/load (TD-106, V03). */
+    private final Map<String, String> preservedFields = new LinkedHashMap<>();
     private final int chunksX;
     private final int chunksZ;
     private final int[] chunkRevisions;
@@ -609,10 +616,47 @@ public final class Terrain {
         System.arraycopy(other.weights, 0, weights, 0, weights.length);
         System.arraycopy(other.holes, 0, holes, 0, holes.length);
         waterLevel = other.waterLevel;
+        materialConfig = other.materialConfig;
+        preservedFields.clear();
+        preservedFields.putAll(other.preservedFields);
         Arrays.fill(chunkRevisions, 0);
         for (int i = 0; i < chunkRevisions.length; i++) {
             chunkRevisions[i] = ++revision;
         }
+    }
+
+    /** Optional PBR material settings (TD-113, V03); defaults to {@link TerrainMaterialConfig#DEFAULT}. */
+    public TerrainMaterialConfig getMaterialConfig() {
+        return materialConfig;
+    }
+
+    /** Updates the terrain's PBR material configuration and bumps chunk revisions when slope thresholds change. */
+    public void setMaterialConfig(TerrainMaterialConfig config) {
+        TerrainMaterialConfig next = Objects.requireNonNull(config, "config cannot be null");
+        if (next.equals(materialConfig)) {
+            return;
+        }
+        boolean slopeChanged = Float.compare(next.getSlopeRockStart(), materialConfig.getSlopeRockStart()) != 0
+            || Float.compare(next.getSlopeRockFull(), materialConfig.getSlopeRockFull()) != 0;
+        materialConfig = next;
+        revision++;
+        if (slopeChanged) {
+            for (int i = 0; i < chunkRevisions.length; i++) {
+                chunkRevisions[i] = revision;
+            }
+        }
+    }
+
+    /** Unknown/future top-level JSON fields preserved verbatim by {@link TerrainIO} (key to raw JSON value). */
+    public Map<String, String> getPreservedFields() {
+        return Collections.unmodifiableMap(preservedFields);
+    }
+
+    /** Records an unknown top-level JSON field so {@link TerrainIO#toJson(Terrain)} preserves it losslessly. */
+    public void setPreservedField(String key, String rawJsonValue) {
+        Objects.requireNonNull(key, "key cannot be null");
+        Objects.requireNonNull(rawJsonValue, "rawJsonValue cannot be null");
+        preservedFields.put(key, rawJsonValue);
     }
 
     /** The heights, row by row along x, as a copy. */

@@ -38,7 +38,12 @@ public class PhysicsDebugRenderer implements Disposable {
     private final ColliderGizmoController colliderController;
     private final Camera camera;
 
-    private boolean isDebugVisible = true;
+    /**
+     * Whether every collider is outlined (the Physics Debug toggle). Off when the editor starts (V07-002): with it on, a populated
+     * world such as the reference valley drew a box round every tree and rock with nothing selected. The selection's colliders are
+     * drawn either way (here its 2D resize handles, in 3D by Collider3DRenderer).
+     */
+    private boolean isDebugVisible = false;
     private Box2DDebugRenderer box2dDebugRenderer;
 
     // Palette for authored collider outlines and handles
@@ -77,7 +82,14 @@ public class PhysicsDebugRenderer implements Disposable {
      * @param scaleFactor   camera zoom factor
      */
     public void render(ShapeRenderer shapeRenderer, float scaleFactor) {
-        if (!isDebugVisible || shapeRenderer == null) {
+        if (shapeRenderer == null) {
+            return;
+        }
+        if (!isDebugVisible) {
+            // The overlay is off: only the selected entity's resize handles, so its 2D colliders can still be edited
+            if (!playModeController.isPlaying() && !playModeController.isPaused()) {
+                renderColliderGizmoHandles(shapeRenderer, scaleFactor);
+            }
             return;
         }
 

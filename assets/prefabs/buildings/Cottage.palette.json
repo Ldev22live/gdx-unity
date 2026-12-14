@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Houses",
+  "dimension": "3D",
+  "animations": [],
+  "sizeMetres": [
+    4.24,
+    3.9,
+    3.3
+  ]
+}

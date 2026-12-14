@@ -1,5 +1,7 @@
 package io.github.ldev22live.gdxunity.editor.desktop.ui.inspector;
 
+import io.github.ldev22live.gdxunity.editor.desktop.ui.InspectorControls;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.InspectorLayout;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -7,7 +9,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.FocusListener;
@@ -21,7 +22,8 @@ import java.util.function.Consumer;
  */
 final class InspectorFieldRows {
 
-    private static final float LABEL_WIDTH = 80f;
+    /** Width of the label column; fits "Cast Shadows" and "Receive Shadows" without cutting them (UI-MD3 phase 3). */
+    static final float LABEL_WIDTH = 112f;
     private static final float FIELD_HEIGHT = 22f;
 
     private InspectorFieldRows() {}
@@ -34,8 +36,8 @@ final class InspectorFieldRows {
     static void floatRow(Table container, Skin skin, String label, float value, FloatCommit onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
-        row.add(floatField(skin, value, onCommit)).growX().height(FIELD_HEIGHT);
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value, onCommit))).height(FIELD_HEIGHT);
         container.add(row).growX().padTop(2).padBottom(2).row();
     }
 
@@ -43,11 +45,11 @@ final class InspectorFieldRows {
     static void vector3Row(Table container, Skin skin, String label, Vector3 value, Consumer<Vector3> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
         Vector3 current = new Vector3(value);
-        row.add(floatField(skin, value.x, x -> onCommit.accept(new Vector3(x, current.y, current.z)))).growX().height(FIELD_HEIGHT).pad(1);
-        row.add(floatField(skin, value.y, y -> onCommit.accept(new Vector3(current.x, y, current.z)))).growX().height(FIELD_HEIGHT).pad(1);
-        row.add(floatField(skin, value.z, z -> onCommit.accept(new Vector3(current.x, current.y, z)))).growX().height(FIELD_HEIGHT).pad(1);
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value.x, x -> onCommit.accept(new Vector3(x, current.y, current.z))))).height(FIELD_HEIGHT).pad(1);
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value.y, y -> onCommit.accept(new Vector3(current.x, y, current.z))))).height(FIELD_HEIGHT).pad(1);
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value.z, z -> onCommit.accept(new Vector3(current.x, current.y, z))))).height(FIELD_HEIGHT).pad(1);
         container.add(row).growX().padTop(2).padBottom(2).row();
     }
 
@@ -55,11 +57,11 @@ final class InspectorFieldRows {
     static void colorRow(Table container, Skin skin, String label, Color value, Consumer<Color> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
         Color current = new Color(value);
-        row.add(floatField(skin, value.r, r -> onCommit.accept(new Color(clamp01(r), current.g, current.b, current.a)))).growX().height(FIELD_HEIGHT).pad(1);
-        row.add(floatField(skin, value.g, g -> onCommit.accept(new Color(current.r, clamp01(g), current.b, current.a)))).growX().height(FIELD_HEIGHT).pad(1);
-        row.add(floatField(skin, value.b, b -> onCommit.accept(new Color(current.r, current.g, clamp01(b), current.a)))).growX().height(FIELD_HEIGHT).pad(1);
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value.r, r -> onCommit.accept(new Color(clamp01(r), current.g, current.b, current.a))))).height(FIELD_HEIGHT).pad(1);
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value.g, g -> onCommit.accept(new Color(current.r, clamp01(g), current.b, current.a))))).height(FIELD_HEIGHT).pad(1);
+        InspectorLayout.sharedWidth(row.add(floatField(skin, value.b, b -> onCommit.accept(new Color(current.r, current.g, clamp01(b), current.a))))).height(FIELD_HEIGHT).pad(1);
         container.add(row).growX().padTop(2).padBottom(2).row();
     }
 
@@ -67,7 +69,7 @@ final class InspectorFieldRows {
     static void textRow(Table container, Skin skin, String label, String value, Consumer<String> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
         TextField field = new TextField(value, skin);
         Runnable commit = () -> {
             if (field.getText().equals(value)) {
@@ -93,7 +95,7 @@ final class InspectorFieldRows {
                 }
             }
         });
-        row.add(field).growX().height(FIELD_HEIGHT);
+        InspectorLayout.sharedWidth(row.add(field)).height(FIELD_HEIGHT);
         container.add(row).growX().padTop(2).padBottom(2).row();
     }
 
@@ -101,7 +103,7 @@ final class InspectorFieldRows {
     static void intRow(Table container, Skin skin, String label, int value, Consumer<Integer> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
         String original = Integer.toString(value);
         TextField field = new TextField(original, skin);
         Runnable commit = () -> {
@@ -129,23 +131,16 @@ final class InspectorFieldRows {
                 }
             }
         });
-        row.add(field).growX().height(FIELD_HEIGHT);
+        InspectorLayout.sharedWidth(row.add(field)).height(FIELD_HEIGHT);
         container.add(row).growX().padTop(2).padBottom(2).row();
     }
 
-    /** On/off button showing [x] or [ ]; each click commits the new value. */
+    /** On/off switch (UI-MD3 phase 3, was "[x]" / "[ ]" text); each flip commits the new value. */
     static void toggleRow(Table container, Skin skin, String label, boolean value, Consumer<Boolean> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
-        TextButton toggle = new TextButton(value ? "[x]" : "[ ]", skin, "flat");
-        toggle.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                onCommit.accept(!value);
-            }
-        });
-        row.add(toggle).width(30).height(FIELD_HEIGHT).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
+        row.add(InspectorControls.switchToggle(skin, "", value, null, onCommit)).height(FIELD_HEIGHT).left();
         container.add(row).growX().padTop(2).padBottom(2).row();
     }
 
@@ -153,7 +148,7 @@ final class InspectorFieldRows {
     static <E extends Enum<E>> void enumRow(Table container, Skin skin, String label, E value, E[] options, Consumer<E> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
         SelectBox<E> select = new SelectBox<>(skin);
         select.setItems(options);
         select.setSelected(value);
@@ -173,7 +168,7 @@ final class InspectorFieldRows {
     static void choiceRow(Table container, Skin skin, String label, String value, String[] options, Consumer<String> onCommit) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(LABEL_WIDTH).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(LABEL_WIDTH).left();
         SelectBox<String> select = new SelectBox<>(skin);
         select.setItems(options);
         select.setSelected(value);

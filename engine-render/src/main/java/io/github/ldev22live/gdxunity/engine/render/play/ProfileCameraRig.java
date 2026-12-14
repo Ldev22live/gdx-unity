@@ -1,8 +1,10 @@
 package io.github.ldev22live.gdxunity.engine.render.play;
 
 import com.badlogic.gdx.math.Vector3;
+import io.github.ldev22live.gdxunity.engine.render.components.CameraComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraRigComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
+import io.github.ldev22live.gdxunity.engine.scene.play.GameGenres;
 import io.github.ldev22live.gdxunity.engine.scene.play.GameTestProfile;
 import io.github.ldev22live.gdxunity.engine.scene.play.InputAction;
 import io.github.ldev22live.gdxunity.engine.scene.play.InputMapping;
@@ -26,6 +28,9 @@ import java.util.Objects;
  *       player faces; the rig itself never turns.</li>
  *   <li>{@code BEHIND_FACING} (Third-person Shooter + 3D): an {@code ORBIT} rig behind and above the player, set every frame to look
  *       the way the player faces, so the player's own turning aims the view. Walls and terrain in the way pull it in.</li>
+ *   <li>{@code SIDE_ORTHOGRAPHIC} (a 2D side-scroller over a 3D world, TD-118): like {@code FOLLOW_2D}, and when Play starts it makes
+ *       the game camera of the Play copy an orthographic cross-section ({@link CameraComponent#isOrthographicSection()}) that shows
+ *       {@link GameGenres#SIDE_VIEW_HEIGHT} of the world and cuts it the profile's distance in front of the player.</li>
  * </ul>
  */
 public class ProfileCameraRig extends CameraRigComponent implements RuntimeOnlyComponent {
@@ -55,7 +60,7 @@ public class ProfileCameraRig extends CameraRigComponent implements RuntimeOnlyC
                 setFollowRate(setup.followRate());
                 setPivotHeight(0f);
             }
-            case FOLLOW_2D -> {
+            case FOLLOW_2D, SIDE_ORTHOGRAPHIC -> {
                 // Offset and pivot at the same height: the rig looks straight along -Z (yaw and pitch 0)
                 setMode(Mode.FOLLOW);
                 setFollowOffset(new Vector3(0f, setup.height(), setup.distance()));
@@ -95,9 +100,27 @@ public class ProfileCameraRig extends CameraRigComponent implements RuntimeOnlyC
     public void onStart() {
         super.onStart();
         GameTestProfile.CameraSetup.Kind kind = setup.kind();
+        if (kind == GameTestProfile.CameraSetup.Kind.SIDE_ORTHOGRAPHIC) {
+            makeSideSection();
+        }
         if (kind == GameTestProfile.CameraSetup.Kind.THIRD_PERSON || kind == GameTestProfile.CameraSetup.Kind.BEHIND_FACING) {
             faceTargetsWay();
         }
+    }
+
+    /**
+     * Turns this entity's camera into the side view's orthographic cross-section. Only the Play copy carries this rig, so the
+     * authored camera keeps its own projection and planes.
+     */
+    private void makeSideSection() {
+        CameraComponent camera = getEntity() == null ? null : getEntity().getComponent(CameraComponent.class);
+        if (camera == null) {
+            return;
+        }
+        camera.setProjection(CameraComponent.Projection.ORTHOGRAPHIC);
+        camera.setOrthographicHeight(GameGenres.SIDE_VIEW_HEIGHT);
+        camera.setClipPlanes(CameraComponent.DEFAULT_NEAR_PLANE, setup.distance() + GameGenres.SIDE_VIEW_DEPTH);
+        camera.setOrthographicSection(true);
     }
 
     /** Sets the yaw to look the way the target faces; a target facing straight up or down leaves it as it is. */
@@ -126,7 +149,8 @@ public class ProfileCameraRig extends CameraRigComponent implements RuntimeOnlyC
             faceTargetsWay();
         }
         super.onUpdate(deltaTime);
-        if (setup.kind() == GameTestProfile.CameraSetup.Kind.FOLLOW_2D && getEntity() != null) {
+        if ((setup.kind() == GameTestProfile.CameraSetup.Kind.FOLLOW_2D || setup.kind() == GameTestProfile.CameraSetup.Kind.SIDE_ORTHOGRAPHIC)
+            && getEntity() != null) {
             // A FOLLOW rig aims at the player; in 2D a lagging camera would tilt steeply (the depth offset is tiny). A 2D view looks
             // straight along -Z, whatever the lag
             getEntity().getTransform().setLocalEulerAngles(0f, 0f, 0f);

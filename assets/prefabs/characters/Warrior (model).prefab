@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Warrior (model)",
+  "rootId": "847052d0-c24c-547c-9114-66d43a8e8fd5",
+  "entities": [
+    {
+      "id": "847052d0-c24c-547c-9114-66d43a8e8fd5",
+      "parentId": null,
+      "name": "Warrior (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "9c7fc0a3-9125-546e-be6c-fdc481d778cd",
+      "parentId": "847052d0-c24c-547c-9114-66d43a8e8fd5",
+      "name": "Warrior (OpenGameArt)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/opengameart/warrior-low-poly/warrior.glb",
+            "importScale": 76.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

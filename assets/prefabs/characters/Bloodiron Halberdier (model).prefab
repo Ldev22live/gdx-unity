@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Bloodiron Halberdier (model)",
+  "rootId": "c9d47de9-64a6-5aad-af6e-597e3dcc4e1b",
+  "entities": [
+    {
+      "id": "c9d47de9-64a6-5aad-af6e-597e3dcc4e1b",
+      "parentId": null,
+      "name": "Bloodiron Halberdier (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "47998fe2-0d55-5d29-b456-cb670da80d4c",
+      "parentId": "c9d47de9-64a6-5aad-af6e-597e3dcc4e1b",
+      "name": "Bloodiron Halberdier",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human010-pack/BloodironHalberdier.glb",
+            "importScale": 64.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        }
+      ]
+    }
+  ]
+}

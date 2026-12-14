@@ -30,6 +30,22 @@ public class DirectionalLightComponentSerializer implements ComponentSerializer<
         LightColorJson.write(json, component.getColor());
         json.writeValue("intensity", component.getIntensity());
         json.writeValue("castShadows", component.isCastShadows());
+        // V04 optional shadow settings: omitted when equal to pre-V04 defaults for byte-identical compatibility
+        if (component.getShadowDistance() > 0f) {
+            json.writeValue("shadowDistance", component.getShadowDistance());
+        }
+        if (Math.abs(component.getShadowBias() - DirectionalLightComponent.DEFAULT_SHADOW_BIAS) > 1e-6f) {
+            json.writeValue("shadowBias", component.getShadowBias());
+        }
+        if (component.getShadowNormalBias() > 0f) {
+            json.writeValue("shadowNormalBias", component.getShadowNormalBias());
+        }
+        if (component.getShadowMapResolution() != 0) {
+            json.writeValue("shadowMapResolution", component.getShadowMapResolution());
+        }
+        if (!component.isSoftShadows()) {
+            json.writeValue("softShadows", false);
+        }
     }
 
     @Override
@@ -43,6 +59,11 @@ public class DirectionalLightComponentSerializer implements ComponentSerializer<
         component.setIntensity(jsonData.getFloat("intensity", 1f));
         // Scenes saved before Phase 13-B have no flag; their sun casts shadows like a new one
         component.setCastShadows(jsonData.getBoolean("castShadows", true));
+        component.setShadowDistance(jsonData.getFloat("shadowDistance", 0f));
+        component.setShadowBias(jsonData.getFloat("shadowBias", DirectionalLightComponent.DEFAULT_SHADOW_BIAS));
+        component.setShadowNormalBias(jsonData.getFloat("shadowNormalBias", 0f));
+        component.setShadowMapResolution(jsonData.getInt("shadowMapResolution", 0));
+        component.setSoftShadows(jsonData.getBoolean("softShadows", true));
         return component;
     }
 }

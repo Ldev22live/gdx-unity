@@ -42,10 +42,13 @@ public final class TerrainBrush {
     public static final float MAX_RADIUS = 100_000f;
     public static final float DEFAULT_RADIUS = 300f;
     public static final float DEFAULT_STRENGTH = 0.5f;
+    /** Default brush edge softness: 1.0 gives full smoothstep falloff from centre to edge (preserves pre-V03 strokes). */
+    public static final float DEFAULT_FALLOFF = 1.0f;
 
     private Type type = Type.RAISE;
     private float radius = DEFAULT_RADIUS;
     private float strength = DEFAULT_STRENGTH;
+    private float falloff = DEFAULT_FALLOFF;
     private boolean inverted;
     private Surface surface = Surface.GRASS;
 
@@ -83,6 +86,19 @@ public final class TerrainBrush {
         this.strength = strength;
     }
 
+    /** Edge softness (V03): 0 gives a hard circular stamp, 1 fades smoothly from centre to edge. */
+    public float getFalloff() {
+        return falloff;
+    }
+
+    /** @throws IllegalArgumentException if not within 0 to 1 */
+    public void setFalloff(float falloff) {
+        if (!(falloff >= 0f && falloff <= 1f)) {
+            throw new IllegalArgumentException("Brush falloff must be within 0 to 1: " + falloff);
+        }
+        this.falloff = falloff;
+    }
+
     /** Raise acts as lower and the other way round while this is on (the Ctrl key in the viewport). */
     public boolean isInverted() {
         return inverted;
@@ -107,6 +123,7 @@ public final class TerrainBrush {
         copy.type = type;
         copy.radius = radius;
         copy.strength = strength;
+        copy.falloff = falloff;
         copy.inverted = inverted;
         copy.surface = surface;
         return copy;

@@ -1,6 +1,7 @@
 package io.github.ldev22live.gdxunity.editor.core.gizmo;
 
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
@@ -10,11 +11,18 @@ import io.github.ldev22live.gdxunity.editor.core.EditorState;
 import io.github.ldev22live.gdxunity.editor.core.EditorTestHelper;
 import io.github.ldev22live.gdxunity.editor.core.ToolMode;
 import io.github.ldev22live.gdxunity.editor.core.ViewportMode;
+import io.github.ldev22live.gdxunity.editor.core.inspector.EntityInspectorModel;
 import io.github.ldev22live.gdxunity.editor.core.play.PlayModeController;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.AssetInventory;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.CapabilityPolicy;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.LocalProjectStore;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectManifest;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectStore;
 import io.github.ldev22live.gdxunity.editor.core.viewport.OrthographicViewCamera;
 import io.github.ldev22live.gdxunity.editor.core.viewport.OrthographicViewInteraction;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewKind;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportFocus;
+import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout;
 import io.github.ldev22live.gdxunity.editor.core.viewport.WorldBounds;
 import io.github.ldev22live.gdxunity.engine.render.components.MeshPrimitiveComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
@@ -27,13 +35,24 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.FileVisitResult;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -98,7 +117,7 @@ class TransformSnapAndV02FlowTest {
         Scene scene = new Scene("Iso Nav");
         Entity box = scene.createEntity("Tower");
         box.getTransform().setLocalPosition(200f, 30f, -150f);
-        box.addComponent(new MeshPrimitiveComponent(MeshPrimitiveComponent.Shape.BOX, 40f, 60f, 40f));
+        box.addComponent(new MeshPrimitiveComponent(MeshPrimitiveComponent.Shape.BOX, 40f, 60f, 40f, Color.WHITE));
         state.setActiveScene(scene);
 
         OrthographicViewCamera camera = new OrthographicViewCamera(ViewKind.ISOMETRIC);
@@ -264,7 +283,8 @@ class TransformSnapAndV02FlowTest {
         Entity runtimeCrate = state.getActiveScene().findEntityById(crateId);
         assertNotNull(runtimeCrate);
         runtimeCrate.getTransform().setLocalPosition(999f, 999f, 999f);
-        assertTrue(play.stop());
+        play.stop();
+        assertFalse(state.isPlayModeActive());
 
         Entity restoredCrate = state.getActiveScene().findEntityById(crateId);
         assertNotNull(restoredCrate);
@@ -283,5 +303,191 @@ class TransformSnapAndV02FlowTest {
         assertEquals(40f, reloaded.getTransform().getLocalPosition().x, 0.001f);
         assertEquals(0f, reloaded.getTransform().getLocalPosition().y, 0.001f);
         assertEquals(70f, reloaded.getTransform().getLocalPosition().z, 0.001f);
+    }
+
+    /** V02-001: camera targeting at different object elevations and viewport splitting across modes. */
+    @Test
+    void shouldFrameObjectsAtDifferentElevationsAndPreserveCameraModesAcrossViewportSplits() {
+        Scene scene = new Scene("Elevations");
+        Entity valleyCrate = scene.createEntity("ValleyCrate");
+        valleyCrate.getTransform().setLocalPosition(-120f, 15f, 80f);
+        valleyCrate.addComponent(new MeshPrimitiveComponent(MeshPrimitiveComponent.Shape.BOX, 30f, 30f, 30f, Color.WHITE));
+
+        Entity cliffCabin = scene.createEntity("CliffCabin");
+        cliffCabin.getTransform().setLocalPosition(340f, 260f, -210f);
+        cliffCabin.addComponent(new MeshPrimitiveComponent(MeshPrimitiveComponent.Shape.BOX, 80f, 60f, 80f, Color.WHITE));
+
+        OrthographicViewCamera iso = new OrthographicViewCamera(ViewKind.ISOMETRIC);
+        iso.resize(1280, 720);
+
+        // Framing low vs high elevation targets each object's exact 3D elevation
+        iso.frame(ViewportFocus.focusCenter(valleyCrate), ViewportFocus.boundingRadius(valleyCrate));
+        assertEquals(-120f, iso.getFocus().x, 1f);
+        assertEquals(15f, iso.getFocus().y, 1f);
+        assertEquals(80f, iso.getFocus().z, 1f);
+
+        iso.frame(ViewportFocus.focusCenter(cliffCabin), ViewportFocus.boundingRadius(cliffCabin));
+        assertEquals(340f, iso.getFocus().x, 1f);
+        assertEquals(260f, iso.getFocus().y, 1f);
+        assertEquals(-210f, iso.getFocus().z, 1f);
+
+        // All axis views (X, Y, Z, Isometric) remain navigable and target elevation cleanly
+        for (ViewKind axisKind : new ViewKind[]{ViewKind.X_AXIS, ViewKind.Y_AXIS, ViewKind.Z_AXIS, ViewKind.ISOMETRIC}) {
+            iso.setKind(axisKind);
+            iso.frame(ViewportFocus.focusCenter(cliffCabin), ViewportFocus.boundingRadius(cliffCabin));
+            assertEquals(260f, iso.getFocus().y, 1f, axisKind + " preserves object elevation focus");
+        }
+
+        // Viewport splitting preserves existing pane and adds sibling pane with valid arrangement, then closes cleanly
+        ViewportLayout layout = ViewportLayout.single(ViewKind.ISOMETRIC);
+        int primaryId = layout.getPanes().get(0).id();
+        int splitId = layout.split(primaryId, ViewportLayout.Orientation.SIDE_BY_SIDE, ViewKind.PERSPECTIVE);
+        assertEquals(2, layout.getPanes().size());
+        assertEquals(ViewKind.ISOMETRIC, layout.getKind(primaryId));
+        assertEquals(ViewKind.PERSPECTIVE, layout.getKind(splitId));
+        ViewportLayout.Arrangement arranged = layout.arrange(1280f, 720f, 4f);
+        assertEquals(2, arranged.panes().size());
+        assertTrue(arranged.panes().get(0).width() > 0f && arranged.panes().get(1).width() > 0f);
+        layout.close(splitId);
+        assertEquals(1, layout.getPanes().size());
+        assertEquals(ViewKind.ISOMETRIC, layout.getKind(primaryId));
+    }
+
+    /**
+     * Phase 5: end-to-end V02 persistence & desktop/web contract interoperability on an isolated copy of the
+     * established contract-v1 valley-project fixture (position, rotation, scale -> save -> close/reopen -> Inspector -> contract).
+     */
+    @Test
+    void shouldPersistPositionRotationScaleRestoreInspectorAndPreserveProjectContract() throws IOException {
+        Path fixtureSource = Path.of("..", "fixtures", "contract-v1", "valley-project");
+        Path projectRoot = temp.resolve("v02-valley-copy");
+        Files.walkFileTree(fixtureSource, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) throws IOException {
+                Files.createDirectories(projectRoot.resolve(fixtureSource.relativize(dir).toString()));
+                return FileVisitResult.CONTINUE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
+                Files.copy(file, projectRoot.resolve(fixtureSource.relativize(file).toString()));
+                return FileVisitResult.CONTINUE;
+            }
+        });
+
+        Clock fixedClock = Clock.fixed(Instant.parse("2026-12-01T08:00:00Z"), ZoneOffset.UTC);
+        LocalProjectStore desktopStore = new LocalProjectStore(projectRoot, CapabilityPolicy.desktop(), "0.1.0-v02", fixedClock, Map.of());
+        ProjectStore.OpenResult opened = desktopStore.open();
+        assertEquals(CapabilityPolicy.Access.FULL, opened.evaluation().access());
+        ProjectManifest beforeManifest = opened.manifest();
+        assertNotNull(beforeManifest);
+
+        String scenePath = "scenes/valley.json";
+        File sceneFile = projectRoot.resolve(scenePath).toFile();
+        EditorState state = newState();
+        state.loadSceneFromFile(sceneFile);
+
+        // 1. Select existing object ("House")
+        Entity house = state.getActiveScene().findEntityByName("House");
+        assertNotNull(house);
+        state.setSelectedEntity(house);
+        state.setViewportMode(ViewportMode.VIEW_3D);
+        EntityInspectorModel inspectorBefore = new EntityInspectorModel(house);
+        assertEquals(600f, inspectorBefore.getLocalPosition().x, 0.001f);
+
+        // Enable default V02 snapping (10 units / 15 deg / 0.1 scale) with Grid OFF
+        state.setGridVisible(false);
+        TransformSnapSettings snap = state.getSnapSettings();
+        snap.setEnabled(true);
+        assertEquals(10f, snap.getTranslationStep(), 1e-6f);
+        assertEquals(15f, snap.getRotationStepDegrees(), 1e-6f);
+        assertEquals(0.1f, snap.getScaleStep(), 1e-6f);
+
+        GizmoInteractionController gizmo = new GizmoInteractionController(state);
+
+        // 2. Modify position (3D MOVE_PLANE_XZ: +34 X, +26 Z -> snapped to 630, 120, -570)
+        state.setToolMode(ToolMode.MOVE);
+        assertTrue(gizmo.startDrag3D(GizmoHandle.MOVE_PLANE_XZ, new Ray(new Vector3(600f, 300f, -600f), new Vector3(0f, -1f, 0f))));
+        gizmo.updateDrag3D(new Ray(new Vector3(634f, 300f, -574f), new Vector3(0f, -1f, 0f)), 1f);
+        gizmo.endDrag();
+        assertEquals(630f, inspectorBefore.getLocalPosition().x, 0.001f);
+        assertEquals(120f, inspectorBefore.getLocalPosition().y, 0.001f);
+        assertEquals(-570f, inspectorBefore.getLocalPosition().z, 0.001f);
+
+        // 3. Modify rotation (3D ROTATE_Y: ~28 deg -> snapped to 30 deg)
+        state.setToolMode(ToolMode.ROTATE);
+        assertTrue(gizmo.startDrag3D(GizmoHandle.ROTATE_Y, new Ray(new Vector3(680f, 300f, -570f), new Vector3(0f, -1f, 0f))));
+        double rad28 = Math.toRadians(28.0);
+        gizmo.updateDrag3D(new Ray(new Vector3(630f + (float) Math.cos(rad28) * 50f, 300f, -570f - (float) Math.sin(rad28) * 50f), new Vector3(0f, -1f, 0f)), 1f);
+        gizmo.endDrag();
+        assertEquals(30f, inspectorBefore.getLocalEulerAngles().x, 0.25f, "snapped yaw around Y");
+
+        // 4. Modify scale (3D SCALE_X: +20 on axisLen 60 -> 1.333 -> snapped to 1.3 at 0.1 step)
+        state.setToolMode(ToolMode.SCALE);
+        assertTrue(gizmo.startDrag3D(GizmoHandle.SCALE_X, new Ray(new Vector3(690f, 120f, -470f), new Vector3(0f, 0f, -1f))));
+        gizmo.updateDrag3D(new Ray(new Vector3(710f, 120f, -470f), new Vector3(0f, 0f, -1f)), 1f);
+        gizmo.endDrag();
+        assertEquals(1.3f, inspectorBefore.getLocalScale().x, 0.001f);
+        assertEquals(1.0f, inspectorBefore.getLocalScale().y, 0.001f);
+        assertEquals(1.0f, inspectorBefore.getLocalScale().z, 0.001f);
+
+        // Verify undo/redo synchronizes Inspector cleanly (3 gestures = 3 undo entries)
+        assertEquals(3, state.getCommandHistory().getUndoCount());
+        assertTrue(state.undo());
+        assertEquals(1.0f, inspectorBefore.getLocalScale().x, 0.001f);
+        assertTrue(state.redo());
+        assertEquals(1.3f, inspectorBefore.getLocalScale().x, 0.001f);
+
+        // 5. Save scene and commit through LocalProjectStore contract
+        state.saveSceneToFile(sceneFile);
+        String serializedScene = Files.readString(sceneFile.toPath(), StandardCharsets.UTF_8);
+        ProjectStore.SaveResult saved = desktopStore.save(
+            beforeManifest.revision().id(),
+            Map.of(scenePath, serializedScene),
+            Set.of(),
+            false
+        );
+        ProjectManifest afterManifest = assertInstanceOf(ProjectStore.SaveResult.Saved.class, saved).manifest();
+        String manifestJson = Files.readString(projectRoot.resolve(ProjectManifest.FILE_NAME), StandardCharsets.UTF_8);
+        assertTrue(manifestJson.contains("\"contractVersion\": " + ProjectManifest.CONTRACT_VERSION));
+        assertEquals(beforeManifest.projectId(), afterManifest.projectId());
+        assertEquals(beforeManifest.revision().id(), afterManifest.revision().base());
+        assertEquals(List.of(), AssetInventory.verify(projectRoot, afterManifest), "manifest SHA-256 digests match saved scene");
+
+        // 6. Close and reopen in a completely fresh EditorState
+        EditorState reopenedState = newState();
+        reopenedState.loadSceneFromFile(sceneFile);
+        Entity restoredHouse = reopenedState.getActiveScene().findEntityByName("House");
+        assertNotNull(restoredHouse);
+        reopenedState.setSelectedEntity(restoredHouse);
+
+        // 7 & 8. Verify all transforms and Inspector reflect exact restored values
+        EntityInspectorModel inspectorAfter = new EntityInspectorModel(restoredHouse);
+        assertEquals(630f, inspectorAfter.getLocalPosition().x, 0.001f);
+        assertEquals(120f, inspectorAfter.getLocalPosition().y, 0.001f);
+        assertEquals(-570f, inspectorAfter.getLocalPosition().z, 0.001f);
+        assertEquals(30f, inspectorAfter.getLocalEulerAngles().x, 0.25f);
+        assertEquals(0f, inspectorAfter.getLocalEulerAngles().y, 0.25f);
+        assertEquals(0f, inspectorAfter.getLocalEulerAngles().z, 0.25f);
+        assertEquals(1.3f, inspectorAfter.getLocalScale().x, 0.001f);
+        assertEquals(1.0f, inspectorAfter.getLocalScale().y, 0.001f);
+        assertEquals(1.0f, inspectorAfter.getLocalScale().z, 0.001f);
+
+        // 9. Verify desktop/web interoperability: web capability policy opens FULL & unknown data survives verbatim
+        CapabilityPolicy webPolicy = new CapabilityPolicy("Web editor", Set.of(
+            "scene/1", "preserve-unknown/1", "project/1", "terrain/1", "terrain-edit/1",
+            "material/1", "model/gltf", "physics3d/1", "scenario/1", "ownership/1",
+            "profile:action-rpg/3d", "profile:platformer/2.5d"
+        ));
+        LocalProjectStore webStore = new LocalProjectStore(projectRoot, webPolicy, "0.1.0-web", fixedClock, Map.of());
+        ProjectStore.OpenResult webOpened = webStore.open();
+        assertEquals(CapabilityPolicy.Access.FULL, webOpened.evaluation().access(), webOpened.notes().toString());
+        assertTrue(webOpened.notes().isEmpty(), webOpened.notes().toString());
+
+        String savedJson = Files.readString(projectRoot.resolve(scenePath), StandardCharsets.UTF_8);
+        assertTrue(savedJson.contains("\"exampleFutureSetting\""), "unknown scene fields preserved losslessly");
+        assertTrue(savedJson.contains("\"ExampleFutureComponent\""), "unknown components preserved losslessly");
+        assertTrue(savedJson.contains("\"futureTerrainBlend\""), "unknown component fields preserved losslessly");
+        assertTrue(savedJson.contains("\"scenario\""), "scenario players & rules preserved losslessly");
     }
 }

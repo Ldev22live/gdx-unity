@@ -15,9 +15,13 @@ import io.github.ldev22live.gdxunity.editor.core.viewport.ViewKind;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportFocus;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportInteraction;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.Collider3DRenderer;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.LightGizmoRenderer;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.WaterGizmoRenderer;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.PlacementGhostRenderer;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.PlacementPreviewRenderer;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.SelectionOutlineRenderer;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.SkeletonOverlayRenderer;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.TerrainBrushPreviewRenderer;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.TransformGizmoRenderer;
 import io.github.ldev22live.gdxunity.editor.desktop.workspaces.SceneEditorWorkspace;
 import io.github.ldev22live.gdxunity.editor.sculpt.SculptSession;
@@ -27,6 +31,7 @@ import io.github.ldev22live.gdxunity.editor.terrain.LevelViewportInteraction;
 import io.github.ldev22live.gdxunity.editor.terrain.TerrainSession;
 import io.github.ldev22live.gdxunity.editor.terrain.TerrainViewportInteraction;
 import io.github.ldev22live.gdxunity.engine.render.SceneRenderer3D;
+import io.github.ldev22live.gdxunity.engine.render.camera.Camera;
 import io.github.ldev22live.gdxunity.engine.render.camera.PerspectiveCamera3D;
 
 import java.util.Objects;
@@ -68,6 +73,8 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
     private final MainPerspective main;
     private final Vector3 sceneCenter;
     private boolean mainInUse;
+    /** The see-through preview of the armed prefab (PP-GHOST), shared by every pane; owned by the editor, null until it is set. */
+    private PlacementGhostRenderer placementGhost;
 
     /**
      * @param sceneCenter the point new views look at, and axis views start centred on
@@ -86,6 +93,17 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
         this.showAllColliders = Objects.requireNonNull(showAllColliders, "showAllColliders cannot be null");
         this.main = Objects.requireNonNull(main, "main cannot be null");
         this.sceneCenter = new Vector3(Objects.requireNonNull(sceneCenter, "sceneCenter cannot be null"));
+    }
+
+    /** Sets the shared see-through placement preview the panes draw (PP-GHOST); the caller keeps owning it. */
+    public void setPlacementGhost(PlacementGhostRenderer placementGhost) {
+        this.placementGhost = placementGhost;
+    }
+
+    private void renderPlacementGhost(Camera camera) {
+        if (placementGhost != null) {
+            placementGhost.render(camera);
+        }
     }
 
     @Override
@@ -121,11 +139,20 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
         private final SkeletonOverlayRenderer skeleton;
         private final Supplier<Float> gizmoScale;
         private final PlacementPreviewRenderer placement;
+        private final TerrainBrushPreviewRenderer terrainBrush;
+        private final LightGizmoRenderer lightGizmos;
+        private final WaterGizmoRenderer waterGizmos;
+        private final Runnable placementGhostDraw;
 
         Overlays(Consumer<ShapeRenderer> grid, TransformGizmoRenderer gizmo,
                  SelectionOutlineRenderer outline, Collider3DRenderer colliders, SkeletonOverlayRenderer skeleton,
-                 Supplier<Float> gizmoScale, PlacementPreviewRenderer placement) {
+                 Supplier<Float> gizmoScale, PlacementPreviewRenderer placement, TerrainBrushPreviewRenderer terrainBrush,
+                 LightGizmoRenderer lightGizmos, WaterGizmoRenderer waterGizmos, Runnable placementGhostDraw) {
+            this.placementGhostDraw = placementGhostDraw;
             this.placement = placement;
+            this.terrainBrush = terrainBrush;
+            this.lightGizmos = lightGizmos;
+            this.waterGizmos = waterGizmos;
             this.grid = grid;
             this.gizmo = gizmo;
             this.outline = outline;
@@ -142,7 +169,11 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
         @Override
         public void renderOverlays(ShapeRenderer shapeRenderer) {
             colliders.render(shapeRenderer);
+            lightGizmos.render(shapeRenderer);
+            waterGizmos.render(shapeRenderer);
+            placementGhostDraw.run();
             placement.render(shapeRenderer);
+            terrainBrush.render(shapeRenderer);
             outline.render(shapeRenderer);
             skeleton.render(shapeRenderer);
             gizmo.render(shapeRenderer, gizmoScale.get());
@@ -173,7 +204,10 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
                 new SelectionOutlineRenderer(editorState, camera),
                 new Collider3DRenderer(editorState, camera, showAllColliders),
                 new SkeletonOverlayRenderer(editorState, camera, sceneRenderer3D), () -> 1f,
-                new PlacementPreviewRenderer(levelSession, camera));
+                new PlacementPreviewRenderer(levelSession, camera),
+                new TerrainBrushPreviewRenderer(editorState, terrainSession, camera),
+                new LightGizmoRenderer(editorState, camera),
+                new WaterGizmoRenderer(editorState, camera), () -> renderPlacementGhost(camera));
         }
 
         @Override
@@ -273,7 +307,10 @@ public final class ScenePaneFactory implements MultiViewportArea.PaneFactory {
                 new SelectionOutlineRenderer(editorState, view.getCamera(), true),
                 new Collider3DRenderer(editorState, view.getCamera(), showAllColliders),
                 new SkeletonOverlayRenderer(editorState, view.getCamera(), sceneRenderer3D), axisInteraction::gizmoScale,
-                new PlacementPreviewRenderer(levelSession, view.getCamera()));
+                new PlacementPreviewRenderer(levelSession, view.getCamera()),
+                new TerrainBrushPreviewRenderer(editorState, terrainSession, view.getCamera()),
+                new LightGizmoRenderer(editorState, view.getCamera()),
+                new WaterGizmoRenderer(editorState, view.getCamera()), () -> renderPlacementGhost(view.getCamera()));
             resetView();
         }
 

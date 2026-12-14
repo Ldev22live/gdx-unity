@@ -1,0 +1,7 @@
+# Forgeroom performance baseline (roadmap M9.5); medians of 3 run(s) per scene, 330 frames each, the first 30 not measured
+# Machine: Windows 11 10.0 amd64, 8 processors; Java 21.0.11; the GPU is in each row
+# Frame times wait for the GPU to finish (glFinish), so vsync does not hide them; heap is the Java heap only, not native memory
+scene	frames	parseMs	startMs	firstFrameMs	frameMeanMs	frameP50Ms	frameP95Ms	frameMaxMs	terrainTriangles	heapPeakMb	heapRetainedMb	audioLatencyMs	audioBlockMs	audioBlockMaxMs	gpu
+samples/terrain-3d.json	300	79.65	138.08	589.78	4.86	4.91	5.95	7.54	20480	155.56	6.41	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/action-rpg-valley-3d.json	300	84.69	205.29	1075.47	5.14	5.04	6.94	8.76	20480	188.77	7.93	-	-	-	Intel(R) Iris(R) Xe Graphics
+samples/reference-valley-64-3d.json	300	102.80	233.40	2440.16	11.73	11.15	14.68	15.97	8655	76.46	9.41	-	-	-	Intel(R) Iris(R) Xe Graphics

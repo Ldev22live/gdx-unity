@@ -1,5 +1,8 @@
 package io.github.ldev22live.gdxunity.editor.desktop.ui.inspector;
 
+import io.github.ldev22live.gdxunity.editor.desktop.ui.InspectorControls;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.InspectorLayout;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -120,27 +123,19 @@ public class RigidBody2DComponentEditorProvider implements ComponentEditorProvid
         // 6. Boolean Flags: Fixed Rotation & Continuous/Bullet
         Table flagsRow = new Table(skin);
         flagsRow.left();
-        TextButton fixedRotBtn = new TextButton(rb.isFixedRotation() ? "[X] Fixed Rotation" : "[ ] Fixed Rotation", skin);
-        fixedRotBtn.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                boolean target = !rb.isFixedRotation();
-                editorState.getCommandHistory().execute(new ModifyComponentPropertyCommand<>(
-                    editorState, entity.getId(), rb, rb.isFixedRotation(), target, rb::setFixedRotation, "Toggle Fixed Rotation"
-                ));
-            }
+        // An on/off switch (UI-MD3 phase 3, was "[X]" / "[ ]" text); the command is unchanged
+        CheckBox fixedRotBtn = InspectorControls.switchToggle(skin, "Fixed Rotation", rb.isFixedRotation(), null, target -> {
+            editorState.getCommandHistory().execute(new ModifyComponentPropertyCommand<>(
+                editorState, entity.getId(), rb, rb.isFixedRotation(), target, rb::setFixedRotation, "Toggle Fixed Rotation"
+            ));
         });
         flagsRow.add(fixedRotBtn).height(22).padRight(4);
 
-        TextButton bulletBtn = new TextButton(rb.isBullet() ? "[X] Bullet" : "[ ] Bullet", skin);
-        bulletBtn.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                boolean target = !rb.isBullet();
-                editorState.getCommandHistory().execute(new ModifyComponentPropertyCommand<>(
-                    editorState, entity.getId(), rb, rb.isBullet(), target, rb::setBullet, "Toggle Bullet Mode"
-                ));
-            }
+        // An on/off switch (UI-MD3 phase 3, was "[X]" / "[ ]" text); the command is unchanged
+        CheckBox bulletBtn = InspectorControls.switchToggle(skin, "Bullet", rb.isBullet(), null, target -> {
+            editorState.getCommandHistory().execute(new ModifyComponentPropertyCommand<>(
+                editorState, entity.getId(), rb, rb.isBullet(), target, rb::setBullet, "Toggle Bullet Mode"
+            ));
         });
         flagsRow.add(bulletBtn).height(22);
         container.add(flagsRow).growX().pad(2).row();
@@ -165,7 +160,7 @@ public class RigidBody2DComponentEditorProvider implements ComponentEditorProvid
     private void addFloatField(Table container, Skin skin, EditorState editorState, Entity entity, String label, float currentVal, java.util.function.Consumer<Float> consumer) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(110).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(110).left();
         TextField tf = new TextField(String.format("%.2f", currentVal), skin);
         tf.addListener(new ChangeListener() {
             @Override
@@ -190,7 +185,7 @@ public class RigidBody2DComponentEditorProvider implements ComponentEditorProvid
     private void addVector2Row(Table container, Skin skin, EditorState editorState, Entity entity, String labelText, float initX, float initY, Vector2Consumer consumer) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(labelText, skin, "muted")).width(110).left();
+        row.add(InspectorLayout.rowLabel(labelText, skin)).width(110).left();
 
         TextField fX = new TextField(String.format("%.2f", initX), skin);
         TextField fY = new TextField(String.format("%.2f", initY), skin);

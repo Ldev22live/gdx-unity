@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Market (Yellow)",
+  "rootId": "ae1b9b15-350e-52e1-b75d-62ca2bc7d622",
+  "entities": [
+    {
+      "id": "ae1b9b15-350e-52e1-b75d-62ca2bc7d622",
+      "parentId": null,
+      "name": "Medieval Market (Yellow)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "f2cdeeb6-fce0-5ba7-a364-91360636b918",
+      "parentId": "ae1b9b15-350e-52e1-b75d-62ca2bc7d622",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/yellow/building_market_yellow.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 719.8,
+            "sizeY": 392.7,
+            "sizeZ": 526.2,
+            "offsetX": -0.7,
+            "offsetY": 194.1,
+            "offsetZ": -22.9,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

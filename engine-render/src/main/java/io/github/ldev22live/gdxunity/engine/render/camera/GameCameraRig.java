@@ -23,6 +23,8 @@ public final class GameCameraRig {
     private static final Vector3 LOCAL_UP = new Vector3(0f, 1f, 0f);
 
     private final OrthographicCamera2D orthographic = OrthographicCamera2D.createScreenFilling(0f, 0f);
+    /** The orthographic camera for {@link CameraComponent#isOrthographicSection()}: at the entity's depth, with its clip planes. */
+    private final OrthographicCamera2D section = OrthographicCamera2D.createScreenFilling(0f, 0f);
     private final PerspectiveCamera3D perspective = new PerspectiveCamera3D(CameraComponent.DEFAULT_FIELD_OF_VIEW,
         1f, 1f, CameraComponent.DEFAULT_NEAR_PLANE, CameraComponent.DEFAULT_FAR_PLANE);
     private final Vector3 position = new Vector3();
@@ -61,6 +63,7 @@ public final class GameCameraRig {
         }
         viewHeight = height;
         orthographic.resize(width, height);
+        section.resize(width, height);
         perspective.resize(width, height);
     }
 
@@ -77,6 +80,15 @@ public final class GameCameraRig {
         }
         Transform transform = entity.getTransform();
         position.set(transform.getWorldPosition());
+        if (camera.getProjection() == CameraComponent.Projection.ORTHOGRAPHIC && camera.isOrthographicSection()) {
+            // A cross-section of a 3D world (TD-118): from the entity's depth, only between the clip planes
+            section.setPosition(position.x, position.y, position.z);
+            section.getGdxCamera().near = camera.getNearPlane();
+            section.getGdxCamera().far = camera.getFarPlane();
+            section.setZoom(camera.getOrthographicHeight() / viewHeight);
+            section.update();
+            return section;
+        }
         if (camera.getProjection() == CameraComponent.Projection.ORTHOGRAPHIC) {
             orthographic.setPosition(position.x, position.y, 0f);
             // A screen-filling camera shows viewHeight * zoom world units vertically

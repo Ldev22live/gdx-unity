@@ -9,6 +9,8 @@ public enum InputAction {
     JUMP,
     TURN_LEFT,
     TURN_RIGHT,
-    /** A profile's shot (roadmap M3b.7: First-person Shooter + 3D); once per press. */
-    FIRE
+    /** A profile's shot (roadmap M3b.7: First-person Shooter + 3D); once per press. A character animation's attack (TD-121). */
+    FIRE,
+    /** Held: a 3D profile's movement walks at {@code MovementSetup.walkingSpeed()} instead of running (TD-121). */
+    WALK
 }

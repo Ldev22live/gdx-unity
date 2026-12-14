@@ -5,8 +5,10 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import io.github.ldev22live.gdxunity.engine.core.resource.ResourceDisposalException;
 import io.github.ldev22live.gdxunity.engine.render.camera.OrthographicCamera2D;
 import io.github.ldev22live.gdxunity.engine.render.components.ShapeRendererComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
@@ -211,5 +213,40 @@ class SceneRenderer2DTest {
     void shouldNotTouchDepthStateWhenDepthCompositingIsSwitchedOffOrThereIsNothingToDraw() {
         assertEquals(java.util.List.of(), depthCalls(perspective(), false, true));
         assertEquals(java.util.List.of(), depthCalls(perspective(), true, false));
+    }
+
+    @Test
+    void shouldAttemptAllOwnedDisposablesAndThrowResourceDisposalExceptionWithSuppressedCausesWhenDisposalFails() {
+        java.util.List<String> disposedOrder = new java.util.ArrayList<>();
+        RuntimeException firstRegisteredFailure = new RuntimeException("shape renderer GL cleanup failed");
+        RuntimeException secondRegisteredFailure = new RuntimeException("sprite batch GL cleanup failed");
+
+        Disposable shapeResource = () -> {
+            disposedOrder.add("shapeRenderer");
+            throw firstRegisteredFailure;
+        };
+        Disposable batchResource = () -> {
+            disposedOrder.add("spriteBatch");
+            throw secondRegisteredFailure;
+        };
+
+        HeadlessSceneRenderer2D renderer = new HeadlessSceneRenderer2D(new OrthographicCamera2D(640, 480));
+        renderer.initialize();
+        renderer.registerOwnedResource(shapeResource);
+        renderer.registerOwnedResource(batchResource);
+
+        ResourceDisposalException thrown = assertThrows(ResourceDisposalException.class, renderer::dispose);
+        assertEquals(java.util.List.of("spriteBatch", "shapeRenderer"), disposedOrder,
+            "LIFO disposal must attempt every owned resource even after an earlier failure");
+        assertNull(renderer.getShapeRenderer(), "dispose() must null out shapeRenderer reference");
+        assertTrue(renderer.isDisposed());
+        assertFalse(renderer.isInitialized());
+        assertEquals(2, thrown.getSuppressed().length);
+        assertSame(secondRegisteredFailure, thrown.getSuppressed()[0]);
+        assertSame(firstRegisteredFailure, thrown.getSuppressed()[1]);
+
+        // Repeat dispose() must be idempotent and never re-throw
+        assertDoesNotThrow(renderer::dispose);
+        assertEquals(2, disposedOrder.size());
     }
 }

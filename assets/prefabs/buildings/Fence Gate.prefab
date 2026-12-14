@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Fence Gate",
+  "rootId": "b9225b1d-9e02-5796-902c-2a0111022413",
+  "entities": [
+    {
+      "id": "b9225b1d-9e02-5796-902c-2a0111022413",
+      "parentId": null,
+      "name": "Fence Gate",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "84e69fc1-d363-542a-a1c1-ba0f1e1b654b",
+      "parentId": "b9225b1d-9e02-5796-902c-2a0111022413",
+      "name": "Gate (Kenney Nature Kit)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/fence_gate.glb",
+            "importScale": 130.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 130.0,
+            "sizeY": 44.9,
+            "sizeZ": 10.0,
+            "offsetX": 0.0,
+            "offsetY": 15.9,
+            "offsetZ": -60.5,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

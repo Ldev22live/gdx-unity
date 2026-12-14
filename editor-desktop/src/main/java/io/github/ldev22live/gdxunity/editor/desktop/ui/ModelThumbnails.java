@@ -91,6 +91,11 @@ public final class ModelThumbnails implements Disposable {
         return queue.size();
     }
 
+    /** Cancels queued but not-yet-rendered thumbnail requests when the user switches category, page, or search (V06). */
+    public void cancelPending() {
+        queue.clear();
+    }
+
     /**
      * Draws up to {@code limit} waiting models. Call outside any batch (the stage's {@code act} is a good place); the GL viewport and
      * scissor state are put back as they were.

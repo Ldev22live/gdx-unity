@@ -493,13 +493,29 @@ public final class TerrainStroke {
         terrain.setHeight(ix, iz, height);
     }
 
-    /** 1 at the centre falling smoothly to 0 at the radius. */
-    private static float weight(float dx, float dz, float radius) {
+    /** 1 inside the core plateau, falling smoothly to 0 at the radius according to the brush falloff (V03). */
+    private float weight(float dx, float dz, float radius) {
+        return weight(dx, dz, radius, brush.getFalloff());
+    }
+
+    /** Pure falloff weight: {@code falloff == 1} matches exact pre-V03 smoothstep; {@code falloff == 0} is a hard disc. */
+    static float weight(float dx, float dz, float radius, float falloff) {
         float distance = (float) Math.sqrt(dx * dx + dz * dz);
         if (distance >= radius) {
             return 0f;
         }
-        float s = 1f - distance / radius;
+        if (falloff >= 1f) {
+            float s = 1f - distance / radius;
+            return s * s * (3f - 2f * s);
+        }
+        if (falloff <= 0f) {
+            return 1f;
+        }
+        float inner = radius * (1f - falloff);
+        if (distance <= inner) {
+            return 1f;
+        }
+        float s = (radius - distance) / (radius - inner);
         return s * s * (3f - 2f * s);
     }
 

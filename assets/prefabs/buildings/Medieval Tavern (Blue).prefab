@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Tavern (Blue)",
+  "rootId": "fb732933-a4e9-5a3e-ae3d-77a52b552270",
+  "entities": [
+    {
+      "id": "fb732933-a4e9-5a3e-ae3d-77a52b552270",
+      "parentId": null,
+      "name": "Medieval Tavern (Blue)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "bed942ed-1303-5c87-a329-dfce30413e9c",
+      "parentId": "fb732933-a4e9-5a3e-ae3d-77a52b552270",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tavern_blue.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 468.7,
+            "sizeY": 558.7,
+            "sizeZ": 532.9,
+            "offsetX": -3.6,
+            "offsetY": 279.3,
+            "offsetZ": -14.5,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

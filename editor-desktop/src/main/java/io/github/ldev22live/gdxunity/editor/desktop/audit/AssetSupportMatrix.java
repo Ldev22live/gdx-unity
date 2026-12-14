@@ -1,5 +1,6 @@
 package io.github.ldev22live.gdxunity.editor.desktop.audit;
 
+import io.github.ldev22live.gdxunity.editor.core.project.ObjectPalette;
 import io.github.ldev22live.gdxunity.editor.core.project.StarterPalette;
 import io.github.ldev22live.gdxunity.editor.core.project.TemplateProject;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetProvenance;
@@ -119,7 +120,11 @@ public final class AssetSupportMatrix {
         new WebRule("materials", false, Set.of("material"), ""),
         new WebRule("textures", true, Set.of("png", "jpg", "jpeg"), ""),
         // M2b.7: the downloaded packs' model folders, which the starter pack's prefabs and the refreshed samples name
-        new WebRule("thirdparty", true, Set.of("gltf", "glb", "bin", "png", "jpg"), "/Models/"));
+        new WebRule("thirdparty", true, Set.of("gltf", "glb", "bin", "png", "jpg"), "/Models/"),
+        // CART-006: the cartoon-style library's packs, placed by the Characters and Buildings palettes and the upgraded samples
+        new WebRule("thirdparty/kaykit", true, Set.of("gltf", "glb", "bin", "png", "jpg"), "/Assets/gltf/"),
+        new WebRule("thirdparty/kaykit", true, Set.of("gltf", "glb", "bin", "png", "jpg"), "-animated/"),
+        new WebRule("thirdparty/gobkit", true, Set.of("gltf", "glb", "bin", "png", "jpg"), ""));
 
     /** Files at the asset root the editor package leaves out (editor-desktop/build.gradle, sampleProjectExcludes). */
     public static final Set<String> NOT_PACKAGED = Set.of("assets.txt", "workspace_layout.json", "editor_theme.json", "scene_backup.json");
@@ -242,8 +247,12 @@ public final class AssetSupportMatrix {
     }
 
     private static String jsonRole(String path) {
-        if (path.startsWith(SAMPLES_FOLDER)) {
+        if (path.startsWith(SAMPLES_FOLDER) || path.startsWith("scenes/")) {
             return "scene";
+        }
+        if (path.startsWith("converted/")) {
+            return path.endsWith("/conversion.json") ? "a genre conversion's record (TD-119)"
+                : "a scene made by Convert to 2D Platformer (TD-119)";
         }
         if (path.startsWith("licenses/")) {
             return "licence record";
@@ -259,6 +268,15 @@ public final class AssetSupportMatrix {
         }
         if (path.startsWith("graphs/")) {
             return "the Examples menu's list";
+        }
+        if (path.equals(StarterPalette.LIBRARY_PATH)) {
+            return "the built-in prefab library's list of library-only prefabs (PP-4)";
+        }
+        if (path.startsWith("prefabs/") && path.endsWith(ObjectPalette.PALETTE_ENTRY_EXTENSION)) {
+            return "a palette tile's group, 2D/3D, clips and size (CART-006)";
+        }
+        if (path.startsWith("prefabs/") && path.endsWith("/" + ObjectPalette.UNSUPPORTED_FILE)) {
+            return "the models a palette folder cannot offer, with the reason (CART-006)";
         }
         throw new IllegalStateException("The support matrix has no rule for " + path + ": decide its status in AssetSupportMatrix");
     }

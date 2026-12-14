@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Animals",
+  "dimension": "3D",
+  "animations": [
+    "idle",
+    "attack",
+    "dead",
+    "walk"
+  ],
+  "sizeMetres": [
+    0.88,
+    0.91,
+    1.22
+  ]
+}

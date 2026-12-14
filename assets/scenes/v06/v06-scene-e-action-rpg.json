@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "name": "V06 Scene E \u2014 Action RPG Environment",
+  "gameMode": "3d",
+  "active": true,
+  "entities": [
+    {
+      "id": "149f65d0-0071-5c6c-b4c5-d4e704af7645",
+      "name": "Sun Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 1200.0,
+          "z": 400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "DirectionalLightComponent",
+          "enabled": true,
+          "data": {
+            "directionX": -0.42,
+            "directionY": -0.78,
+            "directionZ": -0.46,
+            "colorR": 1.0,
+            "colorG": 0.94,
+            "colorB": 0.84,
+            "colorA": 1.0,
+            "intensity": 1.4,
+            "castShadows": true,
+            "shadowMapResolution": 1024,
+            "shadowDistance": 4500.0,
+            "softShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "06f5fcf6-7e33-530a-8b93-7e3c73e19f72",
+      "name": "Sky Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SkyLightComponent",
+          "enabled": true,
+          "data": {
+            "skyR": 0.62,
+            "skyG": 0.78,
+            "skyB": 0.94,
+            "groundR": 0.32,
+            "groundG": 0.29,
+            "groundB": 0.24,
+            "intensity": 0.72
+          }
+        },
+        {
+          "type": "ToneMappingComponent",
+          "enabled": true,
+          "data": {
+            "exposure": 1.0,
+            "operator": "ACES_FILMIC"
+          }
+        },
+        {
+          "type": "AtmosphereComponent",
+          "enabled": true,
+          "data": {
+            "zenithR": 0.22,
+            "zenithG": 0.46,
+            "zenithB": 0.84,
+            "horizonR": 0.76,
+            "horizonG": 0.84,
+            "horizonB": 0.94,
+            "fog": true,
+            "fogR": 0.76,
+            "fogG": 0.84,
+            "fogB": 0.94,
+            "fogStart": 5000.0,
+            "fogEnd": 28000.0,
+            "weather": "CLEAR",
+            "weatherIntensity": 0.0,
+            "sunlight": 1.0,
+            "presetId": "CLEAR_DAY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bc99e2b6-8693-5373-bdf5-d416d7ac392d",
+      "name": "Valley Terrain",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "Terrain",
+          "enabled": true,
+          "data": {
+            "terrainPath": "terrains/Valley.terrain"
+          }
+        },
+        {
+          "type": "TerrainCollider3DComponent",
+          "enabled": true,
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "3df800f1-dd3a-5c47-956d-1e67551618d8",
+      "name": "Main Camera",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -380.0,
+          "y": 620.0,
+          "z": 2580.0
+        },
+        "rotation": {
+          "x": -0.149203,
+          "y": -0.136244,
+          "z": -0.020761,
+          "w": 0.979155
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "enabled": true,
+          "data": {
+            "projection": "PERSPECTIVE",
+            "fieldOfView": 55.0,
+            "nearPlane": 10.0,
+            "farPlane": 45000.0,
+            "orthographicHeight": 720.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2254d287-d736-50b6-8972-41db41dc52e6",
+      "name": "Player Spawn",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -620.0,
+          "y": 240.716,
+          "z": 2120.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SpawnPointComponent",
+          "enabled": true,
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "666acb31-1540-5866-8b30-ef23cdffb4bf",
+      "name": "Hero",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -620.0,
+          "y": 240.716,
+          "z": 2120.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.275637,
+          "z": 0.0,
+          "w": 0.961262
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 60.0,
+            "sizeY": 140.0,
+            "sizeZ": 60.0,
+            "colorR": 0.24,
+            "colorG": 0.42,
+            "colorB": 0.68,
+            "colorA": 1.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "CharacterController3DComponent",
+          "enabled": true,
+          "data": {
+            "radius": 32.0,
+            "height": 140.0
+          }
+        },
+        {
+          "type": "PlayerComponent",
+          "enabled": true,
+          "data": {}
+        }
+      ]
+    },
+    {
+      "id": "08c45084-3f22-5aab-8426-fd8e66ed664b",
+      "name": "Outpost Lake",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 85.0,
+          "z": 1180.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "WaterBodyComponent",
+          "enabled": true,
+          "data": {
+            "width": 2900.0,
+            "length": 2100.0,
+            "colorR": 0.12,
+            "colorG": 0.38,
+            "colorB": 0.46,
+            "opacity": 0.72,
+            "shallowR": 0.2,
+            "shallowG": 0.62,
+            "shallowB": 0.64,
+            "depthTransitionDistance": 175.0,
+            "roughness": 0.12,
+            "normalStrength": 0.78,
+            "waveHeight": 4.0,
+            "waveLength": 580.0,
+            "waveSpeed": 64.0,
+            "flowDirectionX": 1.0,
+            "flowDirectionZ": 0.0,
+            "flowSpeed": 28.0,
+            "foamIntensity": 0.68,
+            "reflectionStrength": 0.74,
+            "presetId": "LAKE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "702918c5-1b3c-54f7-910e-673eecb60449",
+      "name": "Valley Falls",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -40.0,
+          "y": 85.0,
+          "z": 660.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "WaterfallComponent",
+          "enabled": true,
+          "data": {
+            "width": 220.0,
+            "height": 410.0,
+            "flowDirectionX": 0.0,
+            "flowDirectionZ": 1.0,
+            "flowSpeed": 295.0,
+            "colorR": 0.62,
+            "colorG": 0.84,
+            "colorB": 0.94,
+            "opacity": 0.85,
+            "foamIntensity": 0.95,
+            "mistIntensity": 0.85,
+            "splashIntensity": 0.95,
+            "maxParticles": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "39d25f8c-e83e-599a-99a3-e57eaff3cf07",
+      "name": "Namaqualand Cliff",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -40.0,
+          "y": -0.397,
+          "z": 520.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.3,
+          "y": 1.3,
+          "z": 1.3
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/namaqualand_cliff_01/namaqualand_cliff_01_1k.gltf",
+            "importScale": 120.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f1b564d-a8a6-5d6e-85b9-e39b67dd60f5",
+      "name": "Namaqualand Boulder W",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -560.0,
+          "y": 82.518,
+          "z": 1240.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.173648,
+          "z": 0.0,
+          "w": 0.984808
+        },
+        "scale": {
+          "x": 1.1,
+          "y": 1.1,
+          "z": 1.1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/namaqualand_boulder_02/namaqualand_boulder_02_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 150.0,
+            "sizeY": 120.0,
+            "sizeZ": 150.0,
+            "offsetX": 0.0,
+            "offsetY": 60.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2f97803-4c12-5562-9553-7166f7f01b7e",
+      "name": "Namaqualand Boulder E",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 540.0,
+          "y": 57.058,
+          "z": 1180.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.953717,
+          "z": 0.0,
+          "w": 0.300706
+        },
+        "scale": {
+          "x": 1.15,
+          "y": 1.15,
+          "z": 1.15
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/namaqualand_boulder_02/namaqualand_boulder_02_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 150.0,
+            "sizeY": 120.0,
+            "sizeZ": 150.0,
+            "offsetX": 0.0,
+            "offsetY": 60.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "5e7c9270-2327-5998-a94c-ca24c9fe90f5",
+      "name": "Quiver Tree E",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 620.0,
+          "y": 120.537,
+          "z": 1540.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.258819,
+          "z": 0.0,
+          "w": 0.965926
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/quiver_tree_01/quiver_tree_01_1k.gltf",
+            "importScale": 95.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100.0,
+            "sizeY": 320.0,
+            "sizeZ": 100.0,
+            "offsetX": 0.0,
+            "offsetY": 160.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "a3e68944-afc9-5d5b-8b71-24aefa4dee98",
+      "name": "Quiver Tree W",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -780.0,
+          "y": 160.376,
+          "z": 1480.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.999048,
+          "z": 0.0,
+          "w": -0.043619
+        },
+        "scale": {
+          "x": 0.95,
+          "y": 0.95,
+          "z": 0.95
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/quiver_tree_01/quiver_tree_01_1k.gltf",
+            "importScale": 95.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100.0,
+            "sizeY": 320.0,
+            "sizeZ": 100.0,
+            "offsetX": 0.0,
+            "offsetY": 160.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "99c6352a-d3c0-5ec4-b37c-f8c5a5b5fa53",
+      "name": "Wild Rooibos 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 520.0,
+          "y": 95.733,
+          "z": 1660.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.34202,
+          "z": 0.0,
+          "w": 0.939693
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/wild_rooibos_bush/wild_rooibos_bush_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "92288ce9-3e62-5e0e-910e-74625da17fb9",
+      "name": "Wild Rooibos 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -520.0,
+          "y": 81.844,
+          "z": 1640.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.965926,
+          "z": 0.0,
+          "w": -0.258819
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/wild_rooibos_bush/wild_rooibos_bush_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "5da86bdc-d3a7-5252-a576-46352e6308e7",
+      "name": "Valley Fern",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -460.0,
+          "y": 56.505,
+          "z": 1560.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.130526,
+          "z": 0.0,
+          "w": 0.991445
+        },
+        "scale": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 2.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/fern_02/fern_02_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "904f16cf-9414-5f6f-bece-23d719652a82",
+      "name": "Valley Grass",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 480.0,
+          "y": 79.922,
+          "z": 1640.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.642788,
+          "z": 0.0,
+          "w": 0.766044
+        },
+        "scale": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 2.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/grass_medium_01/grass_medium_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "1a79d20e-02ed-548e-9f0c-babbc5d0b171",
+      "name": "Outpost Oak",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -780.0,
+          "y": 172.717,
+          "z": 1060.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.5,
+          "z": 0.0,
+          "w": 0.866025
+        },
+        "scale": {
+          "x": 1.4,
+          "y": 1.4,
+          "z": 1.4
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb",
+            "importScale": 150.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "6a1152c1-7d8c-5f20-9a5e-f57692978411",
+      "name": "Ridge Pine",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 740.0,
+          "y": 112.632,
+          "z": 820.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.819152,
+          "z": 0.0,
+          "w": 0.573576
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+            "importScale": 160.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "1c025e31-a160-53b5-a87c-39b899151cbc",
+      "name": "Wooden River Bridge",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 260.0,
+          "y": 36.039,
+          "z": 1500.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.21644,
+          "z": 0.0,
+          "w": 0.976296
+        },
+        "scale": {
+          "x": 1.8,
+          "y": 1.8,
+          "z": 1.8
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/bridge_wood.glb",
+            "importScale": 150.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "db0b6839-3735-586f-8933-db8b0e53c1d6",
+      "name": "Camp Stone Fire Pit",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -420.0,
+          "y": 69.878,
+          "z": 1780.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.1,
+          "y": 1.1,
+          "z": 1.1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/stone_fire_pit/stone_fire_pit_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "1dac6f5a-b99c-599b-b3bc-c449b36b7f54",
+      "name": "Camp Bench",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -520.0,
+          "y": 106.487,
+          "z": 1840.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.382683,
+          "z": 0.0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "3b8a020d-5f6d-5c08-bb15-a00e7fe33773",
+      "name": "Outpost Lamp",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -360.0,
+          "y": 59.82,
+          "z": 1820.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+            "importScale": 100.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b938e8d-f7a8-58e7-ad3f-b2cd95060fb1",
+      "name": "Valley Fox",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 440.0,
+          "y": 60.484,
+          "z": 1580.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.34202,
+          "z": 0.0,
+          "w": 0.939693
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/opengameart/fox/fox.glb",
+            "importScale": 2.2,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "e58fdb79-97c4-508e-93cf-d33abfb2b110",
+      "name": "Valley Rabbit",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -420.0,
+          "y": 57.488,
+          "z": 1680.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.258819,
+          "z": 0.0,
+          "w": 0.965926
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/opengameart/rabbit/rabbit.glb",
+            "importScale": 1.2,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "f2b2b5ac-5143-56cb-af8a-893578af0f07",
+      "name": "Ranger Outpost",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -820.0,
+          "y": 195.753,
+          "z": 1780.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.300706,
+          "z": 0.0,
+          "w": 0.953717
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 252.0,
+            "sizeY": 348.0,
+            "sizeZ": 252.0,
+            "offsetX": 0.0,
+            "offsetY": 174.0,
+            "offsetZ": 0.0,
+            "isTrigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "0f6f49fb-99a1-51f6-8954-cddbd48c260e",
+      "name": "Outpost Door Wall",
+      "active": true,
+      "parentId": "f2b2b5ac-5143-56cb-af8a-893578af0f07",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 120.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb",
+            "importScale": 120.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "9adcfea8-dbc4-50bf-a543-de5880751c77",
+      "name": "Outpost Window Wall",
+      "active": true,
+      "parentId": "f2b2b5ac-5143-56cb-af8a-893578af0f07",
+      "transform": {
+        "position": {
+          "x": 120.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 120.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "89009e47-3205-5a10-bb53-f5ebc8af8fef",
+      "name": "Outpost Side Wall",
+      "active": true,
+      "parentId": "f2b2b5ac-5143-56cb-af8a-893578af0f07",
+      "transform": {
+        "position": {
+          "x": -120.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 120.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc214173-37f4-5809-8c09-d44f615a47e5",
+      "name": "Outpost Back Wall",
+      "active": true,
+      "parentId": "f2b2b5ac-5143-56cb-af8a-893578af0f07",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -120.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.707107,
+          "z": 0.0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 120.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c16fbdc7-dc94-5f97-a807-23e2775f7f3d",
+      "name": "Outpost Roof",
+      "active": true,
+      "parentId": "f2b2b5ac-5143-56cb-af8a-893578af0f07",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 288.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb",
+            "importScale": 120.0,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    }
+  ],
+  "gameGenre": "action-rpg"
+}

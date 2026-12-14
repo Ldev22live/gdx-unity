@@ -106,6 +106,9 @@ import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabService;
 import io.github.ldev22live.gdxunity.editor.core.play.GameViewPlayModeExtension;
 import io.github.ldev22live.gdxunity.editor.core.project.EditorLaunchOptions;
 import io.github.ldev22live.gdxunity.editor.core.project.EditorProject;
+import io.github.ldev22live.gdxunity.editor.core.project.EditorProjectLocator;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectStoreFactory;
+import io.github.ldev22live.gdxunity.editor.core.file.RecentFiles;
 import io.github.ldev22live.gdxunity.editor.core.project.GameExportCommand;
 import io.github.ldev22live.gdxunity.editor.core.project.GameExporter;
 import io.github.ldev22live.gdxunity.editor.core.project.PlatformDirectories;
@@ -145,6 +148,9 @@ import io.github.ldev22live.gdxunity.editor.desktop.ui.profiler.GlCounters;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.profiler.ProfilerPanel;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.TabbedPanel;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetSource;
+import io.github.ldev22live.gdxunity.editor.core.convert.GenreConversionService;
+import io.github.ldev22live.gdxunity.editor.core.convert.GenreSwitch;
+import io.github.ldev22live.gdxunity.editor.desktop.convert.GlModelSpriteBaker;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.menu.ContextMenu;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.menu.CustomizeMenu;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.viewport.ModelingNoticePanel;
@@ -152,6 +158,7 @@ import io.github.ldev22live.gdxunity.editor.desktop.ui.menu.EditorMenuBar;
 import io.github.ldev22live.gdxunity.editor.core.workspace.CustomizeGateway;
 import io.github.ldev22live.gdxunity.editor.core.workspace.EditorDrawers;
 import io.github.ldev22live.gdxunity.editor.core.workspace.PanelLayout;
+import io.github.ldev22live.gdxunity.editor.core.workspace.WorkspaceLayoutPersistence;
 import io.github.ldev22live.gdxunity.editor.core.workspace.WorldStrip;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.viewport.WorldStripBar;
 import io.github.ldev22live.gdxunity.editor.core.workspace.Workspace;
@@ -165,6 +172,9 @@ import io.github.ldev22live.gdxunity.engine.render.SceneRenderer2D;
 import io.github.ldev22live.gdxunity.engine.scene.GameMode;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.GameModeScreen;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.GameGenreSelector;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.PlayAsSelector;
+import io.github.ldev22live.gdxunity.editor.core.play.PlayAsChoices;
+import io.github.ldev22live.gdxunity.engine.scene.play.PlayAs;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.GameModeSelector;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.ProfileFixButtons;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.sprite.SpriteStudioPanel;
@@ -177,12 +187,14 @@ import io.github.ldev22live.gdxunity.engine.scene.Scene;
 import io.github.ldev22live.gdxunity.engine.scene.play.GameGenres;
 
 import io.github.ldev22live.gdxunity.engine.scene.serialization.ComponentSerializerRegistry;
+import io.github.ldev22live.gdxunity.engine.terrain.Terrain;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.Optional;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -210,6 +222,8 @@ public class EditorApplication extends ApplicationAdapter {
     static final String ACTION_TOGGLE_GRID = "window.toggle-grid";
     static final String ACTION_TOGGLE_SNAP = "window.toggle-snap";
     static final String ACTION_TOGGLE_PHYSICS_DEBUG = "window.toggle-physics-debug";
+    /** The Visual Scripting workspace tab's action; the same id as {@link EditorDrawers#TOGGLE_SCRIPTS} (a test checks it). */
+    static final String ACTION_TOGGLE_SCRIPTS = "window.toggle-scripts";
     /** The AI Assistant drawer's action; the same id as {@link EditorDrawers#TOGGLE_ASSISTANT} (a test checks it). */
     static final String ACTION_TOGGLE_ASSISTANT = "window.toggle-assistant";
     static final String ACTION_TOGGLE_THEME = "window.toggle-theme";
@@ -230,15 +244,13 @@ public class EditorApplication extends ApplicationAdapter {
     private static final int CONSOLE_TAB_LOG = 0;
     /** Where the editor's frames go (roadmap M9.6); the editor records frames only while this tab of the Console is shown. */
     private static final int CONSOLE_TAB_PROFILER = 1;
-    /** The Asset Library's share of the bottom when it and the Console are both open (UI M3); dragging the edge changes it. */
-    private static final float BOTTOM_DRAWERS_SPLIT = 0.6f;
-    private static final int CENTER_TAB_WORLD = 0;
+    static final int CENTER_TAB_WORLD = 0;
     /** The game as it plays: Play switches to it and Stop switches back. */
-    private static final int CENTER_TAB_SCENE = 1;
+    static final int CENTER_TAB_SCENE = 1;
     /** Clip library and Timeline (TD-044). */
     private static final int CENTER_TAB_ANIMATIONS = 2;
     /** The node graph editor, with code generation (TD-044). */
-    private static final int CENTER_TAB_GRAPH = 3;
+    static final int CENTER_TAB_GRAPH = 3;
     private static final int CENTER_TAB_MUSIC = 4;
     /** The Sprites tab (TD-066). */
     private static final int CENTER_TAB_SPRITES = 5;
@@ -261,11 +273,13 @@ public class EditorApplication extends ApplicationAdapter {
     private static final float HEADER_ICON_SIZE = 32f;
     /** Size of the circular Play / Stop button in the urGameForge studio header (TD-112, V01). */
     private static final float STUDIO_PLAY_BUTTON_SIZE = 34f;
-    /** Height reserved for the tabbed World Settings drawer (General, Players, Rules) inside Properties (TD-112, V01). */
-    private static final float STUDIO_WORLD_SETTINGS_HEIGHT = 210f;
+    /** Height reserved for the tabbed World Settings drawer (General, Lighting, Water, Players, Rules) inside Properties (TD-112, V01, V04, V05). */
+    private static final float STUDIO_WORLD_SETTINGS_HEIGHT = 240f;
     private static final int WORLD_SETTINGS_TAB_GENERAL = 0;
-    private static final int WORLD_SETTINGS_TAB_PLAYERS = 1;
-    private static final int WORLD_SETTINGS_TAB_RULES = 2;
+    private static final int WORLD_SETTINGS_TAB_LIGHTING = 1;
+    private static final int WORLD_SETTINGS_TAB_WATER = 2;
+    private static final int WORLD_SETTINGS_TAB_PLAYERS = 3;
+    private static final int WORLD_SETTINGS_TAB_RULES = 4;
     /** Width of the tab row's view drop-down. */
     private static final float VIEW_SELECT_WIDTH = 150f;
     /** Size of a tool rail button, and the gap between the tools and the view toggles. */
@@ -293,8 +307,8 @@ public class EditorApplication extends ApplicationAdapter {
     private static final Color EDITOR_AMBIENT_LIGHT = new Color(0.35f, 0.35f, 0.38f, 1f);
     /** Sky light intensity of the startup scene: about half, so sunlit and shaded sides stay distinct. */
     static final float INITIAL_SKY_INTENSITY = 0.5f;
-    /** Editor layout, stored per user in {@link PlatformDirectories#settingsDir()} (TD-033). */
-    static final String LAYOUT_FILE_NAME = "workspace_layout.json";
+    /** Classic editor layout file name, stored per user in {@link PlatformDirectories#settingsDir()} (TD-033). */
+    static final String LAYOUT_FILE_NAME = WorkspaceLayoutPersistence.CLASSIC_LAYOUT_FILE_NAME;
     /** Where the arrangement of the 3D view panes is saved, next to the other editor settings. */
     static final String VIEWPORT_LAYOUT_FILE_NAME = "viewport_layout.json";
     /** Editor theme, stored per user in {@link PlatformDirectories#settingsDir()} (TD-033). */
@@ -324,17 +338,15 @@ public class EditorApplication extends ApplicationAdapter {
 
     private final io.github.ldev22live.gdxunity.editor.core.workspace.WorkspaceManager workspaceManager;
     private final io.github.ldev22live.gdxunity.editor.desktop.workspaces.SceneEditorWorkspace sceneEditorWorkspace;
-    private final io.github.ldev22live.gdxunity.editor.core.workspace.WorkspaceLayoutSerializer layoutSerializer;
-    private io.github.ldev22live.gdxunity.editor.core.workspace.WorkspaceLayoutConfig layoutConfig;
+    private final WorkspaceLayoutPersistence layoutPersistence;
     /** Which World composition is shown (TD-107): chosen per run with GDXUNITY_EDITOR_LAYOUT, switched from Settings → Panels. */
-    private WorldShell.Style layoutStyle = WorldShell.Style.parse(System.getenv(WorldShell.STYLE_VARIABLE));
+    private WorldShell.Style layoutStyle;
     /** The World layout's minimap; disposed when the UI is rebuilt. */
     private MinimapView minimapView;
     /** The map's view in the current layout, measured at the end of a smoke test (A02). */
     private Actor worldViewActor;
     private final Vector3 viewCentreScratch = new Vector3();
     private final io.github.ldev22live.gdxunity.editor.core.input.EditorKeyboardDispatcher keyboardDispatcher;
-    private final File layoutConfigFile;
     /** The open project (TD-033): asset root, scene dialogs and scripts are inside it. */
     private final EditorProject project;
     private final EditorLaunchOptions launchOptions;
@@ -382,6 +394,8 @@ public class EditorApplication extends ApplicationAdapter {
     private TabbedPanel assetLibraryTabs;
     /** The level palette (TD-083); it owns the Objects and Buildings thumbnails (M2b.3), freed with the editor. */
     private io.github.ldev22live.gdxunity.editor.desktop.ui.viewport.LevelPalette levelPaletteView;
+    /** The see-through preview of the armed prefab in every view (PP-GHOST); owned here. */
+    private io.github.ldev22live.gdxunity.editor.desktop.ui.PlacementGhostRenderer placementGhostRenderer;
     /** The Assets drawer's Poly Haven tab (UI M5, TD-095); its worker thread is stopped with the editor. */
     private io.github.ldev22live.gdxunity.editor.desktop.ui.ProviderLibraryPanel polyHavenPanel;
     /** Where online providers' catalogues are kept for offline use (TD-095): {@code <settings>/cache/asset-library}. */
@@ -411,9 +425,26 @@ public class EditorApplication extends ApplicationAdapter {
 
     private final EditorLog editorLog = new EditorLog();
     private SceneFileController sceneFiles;
+    /** Draws models into sprites for Convert to 2D Platformer (TD-119); made with the first conversion, owned here. */
+    private GlModelSpriteBaker spriteBaker;
+    private GenreConversionService genreConversion;
+    /** The Game Genre drop-downs' switch (TD-120), made on first use. */
+    private GenreSwitch genreSwitch;
+    /** Testing aid {@link #CONVERT_VARIABLE}, waiting for its frame. */
+    private String convertAid = System.getenv(CONVERT_VARIABLE);
+    private int convertAidFrames;
     /** Native file dialogs, or a non-interactive stand-in in smoke tests; also used by the Visual Scripting import (TD-045). */
     private EditorDialogService editorDialogs;
     private ContextMenu renamePopup;
+    /** The header's Create menu and its Project / Settings menus, rebuilt with the UI. */
+    private EditorMenuBar createMenuBar;
+    private EditorMenuBar headerMenuBar;
+    /** The menu {@link #OPEN_MENU_VARIABLE} still has to open, or null. */
+    private String pendingMenuAid = System.getenv(OPEN_MENU_VARIABLE);
+    private int menuAidFrames;
+    /** The entries of {@link #PLAY_AS_VARIABLE} still to apply, and the frames counted towards the next one. */
+    private final ArrayDeque<String> playAsAid = playAsAidEntries(System.getenv(PLAY_AS_VARIABLE));
+    private int playAsAidFrames;
     private GameModeScreen gameModeScreen;
     /** Project > New Game... (roadmap M1.4); owns its preview texture. */
     private TemplateGalleryScreen templateGallery;
@@ -441,17 +472,19 @@ public class EditorApplication extends ApplicationAdapter {
     private ProfilerPanel profilerPanel;
     /** Testing aid: {@value #PROFILER_VARIABLE} opens the Profiler tab and prints the newest frame at the end of a smoke test. */
     private boolean profilerAid;
-    /** True when the Profiler aid opened the closed bottom dock; it is closed again before the layout is saved. */
-    private boolean profilerAidOpenedDock;
 
     /** Share of the right column Details keeps while the AI Assistant is open. */
     private static final float DETAILS_SPLIT_WITH_ASSISTANT = 0.55f;
     /** Least of the right column Details keeps when the divider is dragged. */
     private static final float ASSISTANT_SPLIT_MIN = 0.2f;
     private boolean isAssistantVisible = false;
+    private com.badlogic.gdx.scenes.scene2d.ui.SplitPane leftOuterSplit;
+    private com.badlogic.gdx.scenes.scene2d.ui.SplitPane rightOuterSplit;
+    private com.badlogic.gdx.scenes.scene2d.ui.SplitPane mainBottomSplit;
+    private com.badlogic.gdx.scenes.scene2d.ui.SplitPane bottomDrawersSplit;
     private com.badlogic.gdx.scenes.scene2d.ui.SplitPane rightSplit;
-    /** Which panels are open (TD-085), backed by {@link #layoutConfig}. */
-    private PanelLayout panelLayout;
+    /** Which panels are open (TD-085), backed by {@link #layoutPersistence}. */
+    private final PanelLayout panelLayout;
 
     // Visual scripting (TD-029)
     private final NodeRegistry nodeRegistry = NodeRegistry.createDefault();
@@ -499,15 +532,18 @@ public class EditorApplication extends ApplicationAdapter {
      * @param directories per-user folders; layout and theme are stored in {@link PlatformDirectories#settingsDir()}
      */
     public EditorApplication(EditorProject project, PlatformDirectories directories, EditorLaunchOptions launchOptions) {
+        this(project, directories, launchOptions, WorldShell.Style.parse(System.getenv(WorldShell.STYLE_VARIABLE)));
+    }
+
+    EditorApplication(EditorProject project, PlatformDirectories directories, EditorLaunchOptions launchOptions,
+                      WorldShell.Style initialStyle) {
         this.project = Objects.requireNonNull(project, "project cannot be null");
         this.projectNodes = new ProjectNodeCatalog(nodeRegistry, project.getRoot(), project.getScriptsBuildDir());
         projectNodes.refresh();
         Objects.requireNonNull(directories, "directories cannot be null");
         this.projectsDir = directories.projectsDir();
         this.launchOptions = Objects.requireNonNull(launchOptions, "launchOptions cannot be null");
-        this.layoutConfigFile = new File(directories.settingsDir(),
-            layoutStyle == WorldShell.Style.STUDIO ? WorldShell.STUDIO_LAYOUT_FILE_NAME
-                : layoutStyle == WorldShell.Style.WORLD ? WorldShell.LAYOUT_FILE_NAME : LAYOUT_FILE_NAME);
+        this.layoutStyle = Objects.requireNonNull(initialStyle, "initialStyle cannot be null");
         this.assetLibraryCacheDir = new File(new File(directories.settingsDir(), "cache"), "asset-library");
         this.editorState = new EditorState();
         this.sceneCamera = OrthographicCamera2D.createScreenFilling(DEFAULT_VIEW_CENTER_X, DEFAULT_VIEW_CENTER_Y);
@@ -532,6 +568,11 @@ public class EditorApplication extends ApplicationAdapter {
         this.terrainSession = new TerrainSession(new io.github.ldev22live.gdxunity.engine.terrain.TerrainLibrary(
             io.github.ldev22live.gdxunity.engine.core.asset.AssetSource.directory(assetRoot)));
         this.levelSession = new LevelSession(editorState, terrainSession, assetRoot);
+        // Projects without their own palette prefabs offer the built-in library's (PP-1)
+        String bundledSample = System.getProperty(EditorLauncher.SAMPLE_PROJECT_PROPERTY);
+        Optional<File> starterLibrary = EditorProjectLocator.starterLibrary(new File(System.getProperty("user.dir")),
+                bundledSample == null || bundledSample.isBlank() ? null : new File(bundledSample));
+        starterLibrary.ifPresent(levelSession::setStarterLibrary);
         this.scenarioEditor = new ScenarioEditor(editorState);
         this.rulesEditor = new RulesEditor(editorState);
         this.musicSession = new MusicSession(assetRoot.toPath());
@@ -635,16 +676,12 @@ public class EditorApplication extends ApplicationAdapter {
             new LevelViewportInteraction(levelSession, sceneCamera3D,
                 new TerrainViewportInteraction(editorState, terrainSession, sceneCamera3D,
                     new SculptViewportInteraction(editorState, sculptSession, sceneCamera3D, viewportInteraction3D))));
-        // Workspace and Layout initialization
+        // Workspace and Layout initialization (V10-003: per-style targets, SplitPane sync, and smoke-test isolation)
         this.workspaceManager = new io.github.ldev22live.gdxunity.editor.core.workspace.DefaultWorkspaceManager(() -> editorState);
-        this.layoutSerializer = new io.github.ldev22live.gdxunity.editor.core.workspace.WorkspaceLayoutSerializer();
-        this.layoutConfig = !layoutConfigFile.isFile() && layoutStyle == WorldShell.Style.STUDIO
-            ? WorldShell.studioFirstRunLayout()
-            : !layoutConfigFile.isFile() && layoutStyle == WorldShell.Style.WORLD
-                ? WorldShell.firstRunLayout()
-                : layoutSerializer.loadFromFile(layoutConfigFile);
-        // Which panels are open is part of the saved layout (World layout by default, TD-085)
-        this.panelLayout = new PanelLayout(layoutConfig);
+        this.layoutPersistence = new WorkspaceLayoutPersistence(
+            directories.settingsDir(), this.layoutStyle, launchOptions.isSmokeTest());
+        this.layoutPersistence.setBeforeSaveSync(this::syncSplitPanesToLayout);
+        this.panelLayout = this.layoutPersistence.getPanelLayout();
         this.themeManager = new io.github.ldev22live.gdxunity.editor.core.theme.EditorThemeManager(
             new File(directories.settingsDir(), THEME_FILE_NAME));
 
@@ -674,6 +711,12 @@ public class EditorApplication extends ApplicationAdapter {
                         new SculptViewportInteraction(editorState, sculptSession, sceneCamera3D, viewportInteraction3D))),
                 this::reset3DView),
             new Vector3(DEFAULT_VIEW_CENTER_X, DEFAULT_VIEW_CENTER_Y, 0f));
+        if (placementGhostRenderer != null) {
+            placementGhostRenderer.dispose();
+        }
+        this.placementGhostRenderer = new io.github.ldev22live.gdxunity.editor.desktop.ui.PlacementGhostRenderer(levelSession,
+            sceneRenderer3D.getModelAssets());
+        scenePaneFactory.setPlacementGhost(placementGhostRenderer);
         // The editor starts in the 3D view with its four panes: perspective, X axis, Y axis, Z axis
         editorState.setViewportMode(ViewportMode.VIEW_3D);
         this.workspaceManager.registerWorkspace(sceneEditorWorkspace);
@@ -729,6 +772,10 @@ public class EditorApplication extends ApplicationAdapter {
         EditorDialogService dialogs = launchOptions.isSmokeTest() ? new NonInteractiveDialogService() : new TinyFileDialogService();
         this.editorDialogs = dialogs;
         this.sceneFiles = new SceneFileController(editorState, dialogs, project.getRoot());
+        // TD-116 G6: the built-in library's licence records cover unchanged copies of its third-party files in a project
+        sceneFiles.setProjectStoreFactory(ProjectStoreFactory.desktop(starterLibrary.map(File::toPath).orElse(null)));
+        // The Project menu's recent files (EDT-002), kept per user; a smoke test keeps its own list in memory
+        sceneFiles.setRecentFiles(loadRecentFiles(new File(directories.settingsDir(), RecentFiles.FILE_NAME), launchOptions.isSmokeTest()));
         sceneFiles.setAssetOpener(this::openAssetFromFile);
         editorLog.info(LOG_SOURCE, "Project: " + project.getRoot().getPath());
         sceneFiles.addListener(files -> {
@@ -745,6 +792,17 @@ public class EditorApplication extends ApplicationAdapter {
                 ? launchOptions.scene() : new File(project.getRoot(), launchOptions.scene().getPath());
             // A failure is reported in the Output Log (and fails a smoke test)
             sceneFiles.openFile(scene);
+        } else if (launchOptions.project() != null) {
+            try {
+                Optional<File> startScene = project.resolveStartScene();
+                if (startScene.isPresent()) {
+                    sceneFiles.openFile(startScene.get());
+                }
+            } catch (IOException | IllegalArgumentException e) {
+                String message = "Could not open project start scene: " + e.getMessage();
+                editorLog.error(LOG_SOURCE, message);
+                editorState.setStatusMessage(message, true);
+            }
         }
         this.playOnFirstFrame = launchOptions.play();
         String drawers = System.getenv(DRAWER_VARIABLE);
@@ -1011,6 +1069,7 @@ public class EditorApplication extends ApplicationAdapter {
         skinFactory = new EditorSkinFactory();
         skin = skinFactory.createSkin(themeManager.getCurrentPalette());
         if (uiStage != null) {
+            syncSplitPanesToLayout();
             uiStage.clear();
             buildUi();
             editorState.setStatusMessage("Theme switched to: " + newMode.getDisplayName(), false);
@@ -1024,6 +1083,10 @@ public class EditorApplication extends ApplicationAdapter {
         this.worldCategories = null;
         this.studioPropertiesPanel = null;
         this.studioWorldSettingsTabs = null;
+        this.leftOuterSplit = null;
+        this.rightOuterSplit = null;
+        this.mainBottomSplit = null;
+        this.bottomDrawersSplit = null;
         Table root = new Table();
         root.setFillParent(true);
         uiStage.addActor(root);
@@ -1039,7 +1102,7 @@ public class EditorApplication extends ApplicationAdapter {
                 com.badlogic.gdx.graphics.Texture.TextureFilter.Linear);
         }
         menuRow.add(new com.badlogic.gdx.scenes.scene2d.ui.Image(logoTexture)).size(LOGO_SIZE).padLeft(10).padRight(8);
-        Label brand = new Label(WorldShell.BRAND_NAME, new Label.LabelStyle(skin.getFont("heading"), skin.getColor("text-primary")));
+        Label brand = new Label(WorldShell.BRAND_NAME, skin, "app-title");
         menuRow.add(brand).padRight(6);
 
         // 3. Outliner | Scene view | Details (+ optional AI Assistant), Content Browser below
@@ -1069,10 +1132,12 @@ public class EditorApplication extends ApplicationAdapter {
         // The World strip's sections are the first tabs of the tab row now (UI M3b; Appendix E1, M1b.2, TD-085), not over the map
         WorldStripBar worldStrip = new WorldStripBar(skin, editorState, levelSession, () -> actionRegistry.execute(LevelActions.TOGGLE),
             Map.of(WorldStrip.Section.TILES, () -> showCenterTab(CENTER_TAB_TILES),
-                WorldStrip.Section.SPRITES, () -> showCenterTab(CENTER_TAB_SPRITES)), true) {
+                WorldStrip.Section.SPRITES, () -> showCenterTab(CENTER_TAB_SPRITES)), true,
+            () -> selectedCenterTab == CENTER_TAB_WORLD, this::backToWorld) {
             @Override
             public void act(float delta) {
-                setVisible(!editorState.isPlayModeActive() && !sculptSession.isSculptMode() && currentWorkspace().showsWorldTools());
+                setVisible(!editorState.isPlayModeActive() && !sculptSession.isSculptMode()
+                    && (!world || currentWorkspace().showsWorldTools()));
                 super.act(delta);
             }
         };
@@ -1182,7 +1247,8 @@ public class EditorApplication extends ApplicationAdapter {
             menuRow.add(new ActionTextButton(skin, actionRegistry, DefaultEditorActions.FILE_OPEN_SCENE, "Open", null))
                 .height(BAR_BUTTON_HEIGHT).padRight(10);
         }
-        menuRow.add(new EditorMenuBar(actionRegistry, List.of(DefaultEditorActions.MENU_CREATE), skin)).padRight(8);
+        createMenuBar = new EditorMenuBar(actionRegistry, List.of(DefaultEditorActions.MENU_CREATE), skin);
+        menuRow.add(createMenuBar).padRight(8);
         if (studio) {
             menuRow.add(headerIcon(DefaultEditorActions.EDIT_UNDO, "undo")).size(HEADER_ICON_SIZE).padRight(2);
             menuRow.add(headerIcon(DefaultEditorActions.EDIT_REDO, "redo")).size(HEADER_ICON_SIZE).padRight(2);
@@ -1198,7 +1264,8 @@ public class EditorApplication extends ApplicationAdapter {
                 menuRow.add(toolbar.getPlayControls()).padRight(8);
             }
         }
-        menuRow.add(EditorMenuBar.header(actionRegistry, skin)).padRight(8);
+        headerMenuBar = EditorMenuBar.header(actionRegistry, skin);
+        menuRow.add(headerMenuBar).padRight(8);
         root.add(ScrollingBar.around(menuRow, skin)).growX().minWidth(0)
             .height(studio ? WorldShell.STUDIO_HEADER_HEIGHT : world ? WorldShell.HEADER_HEIGHT : HEADER_HEIGHT).row();
 
@@ -1229,7 +1296,8 @@ public class EditorApplication extends ApplicationAdapter {
         // Game Genre and Game Mode are fed by the genre registry Play uses (M3b.4, TD-088), so they cannot disagree about what plays.
         // They, Play's fixes and Customize are in the Properties panel's World Settings (UI M3b, TD-112).
         GameGenres genres = playModeController.getProfileStep().getProfiles().getGenres();
-        GameGenreSelector genreSelector = new GameGenreSelector(editorState, genres, skin);
+        // TD-120: choosing a genre opens the scene in the mode the genre is made in (a converted or the original scene)
+        GameGenreSelector genreSelector = new GameGenreSelector(editorState, genres, skin, id -> genreSwitch().choose(id));
         Table worldSettings = new Table(skin);
         worldSettings.top().left();
         worldSettings.defaults().left().padBottom(4);
@@ -1238,6 +1306,11 @@ public class EditorApplication extends ApplicationAdapter {
         worldSettings.add(genreSelector.getStatusLabel()).colspan(2).row();
         worldSettings.add(new Label("Game Mode", skin, "muted")).padRight(6);
         worldSettings.add(new GameModeSelector(editorState, genres, skin)).row();
+        // TD-118: what Play tests the scene as, apart from its own genre and mode; works during Play by restarting it
+        PlayAsSelector playAsSelector = new PlayAsSelector(editorState, playModeController, skin);
+        worldSettings.add(new Label("Test As", skin, "muted")).padRight(6);
+        worldSettings.add(playAsSelector).growX().row();
+        worldSettings.add(playAsSelector.getSummaryLabel()).colspan(2).width(PlayAsSelector.summaryWidth()).row();
         worldSettings.add(new ProfileFixButtons(editorState, playModeController.getProfileStep(), skin)).colspan(2).row();
         worldSettings.add(createCustomizeGateway()).colspan(2).row();
 
@@ -1246,16 +1319,48 @@ public class EditorApplication extends ApplicationAdapter {
             ScrollPane generalScroll = new ScrollPane(worldSettings, skin);
             generalScroll.setFadeScrollBars(false);
             generalScroll.setScrollingDisabled(true, false);
+            io.github.ldev22live.gdxunity.editor.desktop.ui.EnvironmentLightingPanel studioLighting =
+                new io.github.ldev22live.gdxunity.editor.desktop.ui.EnvironmentLightingPanel(
+                    skin, editorState,
+                    () -> sceneRenderer3D != null ? sceneRenderer3D.getQuality() : io.github.ldev22live.gdxunity.engine.render.RenderQuality3D.MEDIUM,
+                    q -> {
+                        if (sceneRenderer3D != null) {
+                            sceneRenderer3D.setQuality(q);
+                            editorState.setStatusMessage("3D Render Quality: " + q.name(), false);
+                        }
+                    },
+                    () -> new Vector3(viewCentre()));
+            ScrollPane lightingScroll = new ScrollPane(studioLighting, skin);
+            lightingScroll.setFadeScrollBars(false);
+            lightingScroll.setScrollingDisabled(true, false);
+            io.github.ldev22live.gdxunity.editor.desktop.ui.EnvironmentWaterPanel studioWater =
+                new io.github.ldev22live.gdxunity.editor.desktop.ui.EnvironmentWaterPanel(
+                    skin, editorState,
+                    () -> sceneRenderer3D == null || sceneRenderer3D.isWaterAnimationEnabled(),
+                    enabled -> {
+                        if (sceneRenderer3D != null) {
+                            sceneRenderer3D.setWaterAnimationEnabled(enabled);
+                        }
+                    },
+                    () -> new Vector3(viewCentre()));
+            ScrollPane waterScroll = new ScrollPane(studioWater, skin);
+            waterScroll.setFadeScrollBars(false);
+            waterScroll.setScrollingDisabled(true, false);
             PlayersPanel studioPlayers = new PlayersPanel(skin, editorState, scenarioEditor, levelSession, true);
             ScrollPane playersScroll = new ScrollPane(studioPlayers, skin);
             playersScroll.setFadeScrollBars(false);
             playersScroll.setScrollingDisabled(true, false);
-            RulesPanel studioRules = new RulesPanel(skin, editorState, rulesEditor, () -> new Vector3(viewCentre()));
-            TabbedPanel wsTabs = new TabbedPanel(skin, List.of("General", "Players", "Rules"),
-                List.of(generalScroll, playersScroll, ScrollingBar.panel(studioRules, skin)), 0, null);
+            RulesPanel studioRules = new RulesPanel(skin, editorState, rulesEditor, () -> new Vector3(viewCentre()), true);
+            ScrollPane rulesScroll = new ScrollPane(studioRules, skin);
+            rulesScroll.setFadeScrollBars(false);
+            rulesScroll.setScrollingDisabled(true, false);
+            TabbedPanel wsTabs = new TabbedPanel(skin, List.of("General", "Lighting", "Water", "Players", "Rules"),
+                List.of(generalScroll, lightingScroll, waterScroll, playersScroll, rulesScroll),
+                0, null, false);
             this.studioWorldSettingsTabs = wsTabs;
             Table wsBox = new Table(skin);
-            wsBox.add(wsTabs).grow().height(STUDIO_WORLD_SETTINGS_HEIGHT);
+            wsBox.add(ScrollingBar.around(wsTabs.getTabRow(), skin)).growX().minWidth(0f).height(26f).row();
+            wsBox.add(wsTabs).grow().minWidth(0f).height(STUDIO_WORLD_SETTINGS_HEIGHT - 26f);
             studioWorldSettingsContent = wsBox;
         }
 
@@ -1299,9 +1404,6 @@ public class EditorApplication extends ApplicationAdapter {
         isolateViewportHover(hierarchyPanel);
         com.badlogic.gdx.scenes.scene2d.ui.SplitPane leftSplit =
             new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(hierarchyPanel, mapWithRail, false, skin);
-        leftSplit.setSplitAmount(layoutConfig.getSplitRatioLeft());
-        leftSplit.setMinSplitAmount(0.12f);
-        leftSplit.setMaxSplitAmount(0.40f);
 
         detailEditors = createDetailEditors(this::openGraph, modelAssets, this::openClip,
             sculptSession, this::onSculptExported, materialLibrary, terrainSession, projectRoot);
@@ -1315,8 +1417,10 @@ public class EditorApplication extends ApplicationAdapter {
         PropertiesPanel propertiesPanel = world
             ? new PropertiesPanel(skin, new Table(), inspectorPanel, () -> false, new Table())
             : studio
-                ? new PropertiesPanel(skin, levelPalette, inspectorPanel, levelSession::isActive, studioWorldSettingsContent)
-                : new PropertiesPanel(skin, levelPalette, inspectorPanel, levelSession::isActive, worldSettings);
+                ? new PropertiesPanel(skin, levelPalette, inspectorPanel,
+                    () -> showsMapToolSettings(levelSession.isActive(), selectedCenterTab), studioWorldSettingsContent)
+                : new PropertiesPanel(skin, levelPalette, inspectorPanel,
+                    () -> showsMapToolSettings(levelSession.isActive(), selectedCenterTab), worldSettings);
         isolateViewportHover(propertiesPanel);
         if (studio) {
             this.studioPropertiesPanel = propertiesPanel;
@@ -1337,9 +1441,6 @@ public class EditorApplication extends ApplicationAdapter {
         com.badlogic.gdx.scenes.scene2d.ui.SplitPane centerRightSplit =
             new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(leftSplit,
                 "0".equals(System.getenv(ASSISTANT_VARIABLE)) ? propertiesPanel : rightSplit, false, skin);
-        centerRightSplit.setSplitAmount(1.0f - layoutConfig.getSplitRatioRight());
-        centerRightSplit.setMinSplitAmount(0.50f);
-        centerRightSplit.setMaxSplitAmount(0.88f);
 
         // Content Browser rows can be dragged into the scene view; the drop lands under the mouse
         DragAndDrop assetDragAndDrop = new DragAndDrop();
@@ -1393,15 +1494,59 @@ public class EditorApplication extends ApplicationAdapter {
                     ((AssetReference) payload.getObject()).getPath());
             }
         });
+        if (assetBrowserPanel != null) {
+            assetBrowserPanel.dispose();
+        }
         io.github.ldev22live.gdxunity.editor.desktop.ui.AssetBrowserPanel assetBrowser =
             new io.github.ldev22live.gdxunity.editor.desktop.ui.AssetBrowserPanel(editorState, assetCatalog, skin, assetDragAndDrop);
         this.assetBrowserPanel = assetBrowser;
         assetBrowser.setModelThumbnails(modelThumbnails);
         assetBrowser.setSpriteThumbnails(spriteThumbnails);
-        // Testing aid: GDXUNITY_EDITOR_FOLDER=models starts the Content Browser in that folder
+        assetBrowser.setOnPlaceAsset(meta -> {
+            Vector3 centre = spawnPosition();
+            if (meta.type() == AssetType.MODEL) {
+                levelSession.placeModelOnGround(meta.getPath(), centre.x, centre.z, centre.y);
+            } else if (meta.type() == AssetType.PREFAB && editorState.getPrefabService() != null) {
+                if (editorState.getPrefabService().instantiate(meta.reference(), centre) != null) {
+                    editorState.setStatusMessage("Placed prefab " + meta.reference().getFileName(), false);
+                }
+            }
+        });
+        assetBrowser.setOnScatterAsset(meta -> {
+            if (!levelSession.isActive()) {
+                actionRegistry.execute(LevelActions.TOGGLE);
+            }
+            levelSession.setFocus(io.github.ldev22live.gdxunity.editor.terrain.LevelSession.Focus.OBJECTS);
+            levelSession.setTool(io.github.ldev22live.gdxunity.editor.terrain.LevelSession.Tool.SCATTER);
+            levelSession.setObjectPath(meta.getPath());
+            editorState.setStatusMessage("Scatter ready: " + meta.reference().getFileName(), false);
+        });
+        // Testing aids (TD-054, V06): folder, category, search, view mode, and selected asset
         String startFolder = System.getenv(START_FOLDER_VARIABLE);
         if (startFolder != null && !startFolder.isBlank()) {
             assetBrowser.showFolder(startFolder);
+        }
+        String startAssetCat = System.getenv("GDXUNITY_EDITOR_ASSET_CATEGORY");
+        if (startAssetCat != null && !startAssetCat.isBlank()) {
+            io.github.ldev22live.gdxunity.editor.core.asset.V06AssetCategory cat =
+                io.github.ldev22live.gdxunity.editor.core.asset.V06AssetCategory.find(startAssetCat);
+            if (cat != null) {
+                assetBrowser.selectCategory(cat);
+            }
+        }
+        String startAssetSearch = System.getenv("GDXUNITY_EDITOR_ASSET_SEARCH");
+        if (startAssetSearch != null && !startAssetSearch.isBlank()) {
+            assetBrowser.setSearchQuery(startAssetSearch);
+        }
+        String startAssetView = System.getenv("GDXUNITY_EDITOR_ASSET_VIEW");
+        if ("list".equalsIgnoreCase(startAssetView)) {
+            assetBrowser.setGridView(false);
+        } else if ("grid".equalsIgnoreCase(startAssetView)) {
+            assetBrowser.setGridView(true);
+        }
+        String startAssetSelect = System.getenv("GDXUNITY_EDITOR_ASSET_SELECT");
+        if (startAssetSelect != null && !startAssetSelect.isBlank()) {
+            assetBrowser.selectAssetPath(startAssetSelect);
         }
         assetBrowser.setOnOpen(this::openAssetInItsEditor);
 
@@ -1463,14 +1608,9 @@ public class EditorApplication extends ApplicationAdapter {
         isolateViewportHover(console);
         com.badlogic.gdx.scenes.scene2d.ui.SplitPane bottomSplit =
             new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(assetLibrary, console, false, skin);
-        bottomSplit.setSplitAmount(BOTTOM_DRAWERS_SPLIT);
-        bottomSplit.setMinSplitAmount(0.2f);
-        bottomSplit.setMaxSplitAmount(0.8f);
         com.badlogic.gdx.scenes.scene2d.ui.SplitPane mainSplit =
             new com.badlogic.gdx.scenes.scene2d.ui.SplitPane(centerRightSplit, bottomSplit, true, skin);
-        mainSplit.setSplitAmount(layoutConfig.getSplitRatioMain());
-        mainSplit.setMinSplitAmount(0.55f);
-        mainSplit.setMaxSplitAmount(0.92f);
+        configureLayoutSplits(leftSplit, centerRightSplit, mainSplit, bottomSplit);
 
         // 3. The panels around the centre tabs, open or closed as PanelLayout says (World layout, TD-085). A closed panel is taken
         //    out of the split rather than squeezed to nothing, so the centre gets the whole room; the panels keep their state.
@@ -1529,7 +1669,7 @@ public class EditorApplication extends ApplicationAdapter {
             worldCategories = categories;
             root.add(categories.getBar()).growX().minWidth(0).height(WorldShell.CATEGORY_BAR_HEIGHT).row();
             root.add(categories.getPaletteRow()).growX().minWidth(0).row();
-            GameGenreSelector footerGenre = new GameGenreSelector(editorState, genres, skin);
+            GameGenreSelector footerGenre = new GameGenreSelector(editorState, genres, skin, id -> genreSwitch().choose(id));
             EditorFooter footer = new EditorFooter(skin, footerGenre, new GameModeSelector(editorState, genres, skin),
                 footerGenre.getStatusLabel(), new ProfileFixButtons(editorState, playModeController.getProfileStep(), skin),
                 createCustomizeGateway(), toolbar.getPlayControls());
@@ -1548,6 +1688,7 @@ public class EditorApplication extends ApplicationAdapter {
             }
         }
         statusRow.add(new EditorStatusBar(editorState, skin)).growX().minWidth(0).padLeft(8);
+        statusRow.add(playAsSelector.getBadge()).padLeft(8);
         statusRow.add(new Label("", skin, "muted") {
             @Override
             public void act(float delta) {
@@ -1617,9 +1758,48 @@ public class EditorApplication extends ApplicationAdapter {
         }
     }
 
+    /**
+     * Restores persisted divider positions onto the workspace SplitPanes after configuring min/max bounds, and binds
+     * them for lifecycle synchronization before theme rebuilds, layout switches, and disposal (V10-003 W-2).
+     */
+    void configureLayoutSplits(com.badlogic.gdx.scenes.scene2d.ui.SplitPane left,
+                               com.badlogic.gdx.scenes.scene2d.ui.SplitPane rightOuter,
+                               com.badlogic.gdx.scenes.scene2d.ui.SplitPane mainBottom,
+                               com.badlogic.gdx.scenes.scene2d.ui.SplitPane bottomDrawers) {
+        left.setMinSplitAmount(WorkspaceLayoutPersistence.LEFT_SPLIT_MIN);
+        left.setMaxSplitAmount(WorkspaceLayoutPersistence.LEFT_SPLIT_MAX);
+        left.setSplitAmount(layoutPersistence.restoredLeftSplitAmount());
+
+        rightOuter.setMinSplitAmount(WorkspaceLayoutPersistence.RIGHT_OUTER_SPLIT_MIN);
+        rightOuter.setMaxSplitAmount(WorkspaceLayoutPersistence.RIGHT_OUTER_SPLIT_MAX);
+        rightOuter.setSplitAmount(layoutPersistence.restoredRightOuterSplitAmount());
+
+        bottomDrawers.setMinSplitAmount(WorkspaceLayoutPersistence.BOTTOM_DRAWERS_SPLIT_MIN);
+        bottomDrawers.setMaxSplitAmount(WorkspaceLayoutPersistence.BOTTOM_DRAWERS_SPLIT_MAX);
+        bottomDrawers.setSplitAmount(layoutPersistence.restoredBottomDrawersSplitAmount());
+
+        mainBottom.setMinSplitAmount(WorkspaceLayoutPersistence.MAIN_SPLIT_MIN);
+        mainBottom.setMaxSplitAmount(WorkspaceLayoutPersistence.MAIN_SPLIT_MAX);
+        mainBottom.setSplitAmount(layoutPersistence.restoredMainSplitAmount());
+
+        this.leftOuterSplit = left;
+        this.rightOuterSplit = rightOuter;
+        this.mainBottomSplit = mainBottom;
+        this.bottomDrawersSplit = bottomDrawers;
+    }
+
+    /** Captures initialised SplitPane divider amounts back into the active {@link WorkspaceLayoutPersistence} state. */
+    void syncSplitPanesToLayout() {
+        layoutPersistence.captureSplitAmounts(
+            leftOuterSplit != null ? leftOuterSplit.getSplitAmount() : null,
+            rightOuterSplit != null ? rightOuterSplit.getSplitAmount() : null,
+            mainBottomSplit != null ? mainBottomSplit.getSplitAmount() : null,
+            bottomDrawersSplit != null ? bottomDrawersSplit.getSplitAmount() : null);
+    }
+
     /** Settings -> Panels -> Switch Studio / World Layout: switches between the TD-112 studio layout and TD-107 world fallback. */
-    private void toggleLayoutStyle() {
-        layoutStyle = layoutStyle == WorldShell.Style.STUDIO ? WorldShell.Style.WORLD : WorldShell.Style.STUDIO;
+    void toggleLayoutStyle() {
+        layoutStyle = layoutPersistence.toggleStudioAndWorld();
         if (multiViewport != null) {
             multiViewport.setCompactSinglePaneOverlay(layoutStyle == WorldShell.Style.STUDIO);
         }
@@ -1628,6 +1808,59 @@ public class EditorApplication extends ApplicationAdapter {
             buildUi();
         }
         editorState.setStatusMessage("Layout: " + (layoutStyle == WorldShell.Style.STUDIO ? "urGameForge Studio" : "World (scenario fallback)"), false);
+    }
+
+    /**
+     * Settings -> Panels -> Reset Workspace Layout (V10-003-R): after {@code dialogs} confirms, resets the active layout (Studio or
+     * World, never the other one) to its first-run default: panels, Properties mode, divider positions and the Console's tab. Saves it
+     * to the active layout's own file and rebuilds the UI. Cancelling, or a dialog service that cannot ask, changes nothing.
+     *
+     * @return true when the layout was reset
+     */
+    boolean resetWorkspaceLayout(EditorDialogService dialogs) {
+        String name = layoutStyle == WorldShell.Style.STUDIO ? "urGameForge Studio" : layoutStyle == WorldShell.Style.WORLD
+            ? "World" : "Classic";
+        boolean confirmed = dialogs != null && dialogs.confirm("Reset Workspace Layout",
+            "Reset the " + name + " layout to its default panels and divider positions? The other layout is not changed.");
+        if (!confirmed) {
+            editorState.setStatusMessage("Workspace layout not reset", false);
+            return false;
+        }
+        layoutPersistence.resetActiveToDefaults();
+        // The live panes would otherwise copy the old divider positions back on save
+        applyRestoredSplitAmounts();
+        selectedConsoleTab = CONSOLE_TAB_LOG;
+        layoutPersistence.save();
+        if (uiStage != null) {
+            uiStage.clear();
+            buildUi();
+        }
+        editorState.setStatusMessage("Workspace layout reset: " + name, false);
+        return true;
+    }
+
+    /** Sets every built workspace SplitPane to the active layout's validated stored amount. */
+    private void applyRestoredSplitAmounts() {
+        if (leftOuterSplit != null) {
+            leftOuterSplit.setSplitAmount(layoutPersistence.restoredLeftSplitAmount());
+        }
+        if (rightOuterSplit != null) {
+            rightOuterSplit.setSplitAmount(layoutPersistence.restoredRightOuterSplitAmount());
+        }
+        if (mainBottomSplit != null) {
+            mainBottomSplit.setSplitAmount(layoutPersistence.restoredMainSplitAmount());
+        }
+        if (bottomDrawersSplit != null) {
+            bottomDrawersSplit.setSplitAmount(layoutPersistence.restoredBottomDrawersSplitAmount());
+        }
+    }
+
+    WorkspaceLayoutPersistence getLayoutPersistence() {
+        return layoutPersistence;
+    }
+
+    WorldShell.Style getLayoutStyle() {
+        return layoutStyle;
     }
 
     /** Settings → Tools → Compile Scripts: compiles the project's scripts now (Play also compiles them). */
@@ -1656,16 +1889,22 @@ public class EditorApplication extends ApplicationAdapter {
         this.profilerAid = "1".equals(System.getenv(PROFILER_VARIABLE));
         if (profilerAid) {
             selectedConsoleTab = CONSOLE_TAB_PROFILER;
-            if (!panelLayout.isConsoleShown()) {
-                panelLayout.toggleConsole();
-                profilerAidOpenedDock = true;
-            }
+            layoutPersistence.runTestingOverride(() -> {
+                if (!panelLayout.isConsoleShown()) {
+                    panelLayout.toggleConsole();
+                }
+            });
         }
         this.consoleTabs = new TabbedPanel(skin,
             List.of("Console", "Profiler"),
             List.of(new OutputLogPanel(editorLog, skin), profilerPanel),
             Math.min(selectedConsoleTab, CONSOLE_TAB_PROFILER), index -> selectedConsoleTab = index);
         return consoleTabs;
+    }
+
+    /** Applies {@link #DRAWER_VARIABLE} inside the testing-override persistence guard (V10-003 W-1). */
+    void applyDrawerAidForTesting(String names) {
+        layoutPersistence.runTestingOverride(() -> openDrawersForTesting(names));
     }
 
     /** Opens the drawers the testing aid names, as their tabs would; see {@link #DRAWER_VARIABLE}. */
@@ -1675,7 +1914,32 @@ public class EditorApplication extends ApplicationAdapter {
             String[] parts = name.trim().split(":", 2);
             String label = parts[0].trim();
             Optional<EditorDrawers.Drawer> drawer = EditorDrawers.ALL.stream().filter(d -> d.label().equalsIgnoreCase(label)).findFirst();
-            if (label.equalsIgnoreCase(WorldShell.RULES.label())) {
+            if (label.equalsIgnoreCase("General")) {
+                // TD-118: World Settings' General tab, where Game Genre, Game Mode and Test As are
+                if (studioPropertiesPanel != null && studioWorldSettingsTabs != null) {
+                    panelLayout.revealDetails();
+                    studioPropertiesPanel.setWorldSettingsOpen(true);
+                    studioWorldSettingsTabs.select(WORLD_SETTINGS_TAB_GENERAL);
+                } else {
+                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": General World Settings tab requires Studio layout");
+                }
+            } else if (label.equalsIgnoreCase("Lighting") || label.equalsIgnoreCase("Environment")) {
+                if (studioPropertiesPanel != null && studioWorldSettingsTabs != null) {
+                    panelLayout.revealDetails();
+                    studioPropertiesPanel.setWorldSettingsOpen(true);
+                    studioWorldSettingsTabs.select(WORLD_SETTINGS_TAB_LIGHTING);
+                } else {
+                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": Lighting World Settings tab requires Studio layout");
+                }
+            } else if (label.equalsIgnoreCase("Water") || label.equalsIgnoreCase("Waterfall")) {
+                if (studioPropertiesPanel != null && studioWorldSettingsTabs != null) {
+                    panelLayout.revealDetails();
+                    studioPropertiesPanel.setWorldSettingsOpen(true);
+                    studioWorldSettingsTabs.select(WORLD_SETTINGS_TAB_WATER);
+                } else {
+                    editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": Water World Settings tab requires Studio layout");
+                }
+            } else if (label.equalsIgnoreCase(WorldShell.RULES.label())) {
                 if (worldCategories != null) {
                     worldCategories.openRules();
                 } else if (studioPropertiesPanel != null && studioWorldSettingsTabs != null) {
@@ -1704,11 +1968,18 @@ public class EditorApplication extends ApplicationAdapter {
                 }
                 levelSession.setFocus(io.github.ldev22live.gdxunity.editor.terrain.LevelSession.Focus.valueOf(drawer.get().section().name()));
                 if (parts.length == 2) {
-                    try {
-                        levelSession.setTool(io.github.ldev22live.gdxunity.editor.terrain.LevelSession.Tool.valueOf(
-                            parts[1].trim().toUpperCase(java.util.Locale.ROOT)));
-                    } catch (IllegalArgumentException e) {
-                        editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": no level tool named " + parts[1].trim());
+                    String arg = parts[1].trim();
+                    if ("NewLevel".equalsIgnoreCase(arg) || "New".equalsIgnoreCase(arg)) {
+                        if (levelSession.findGround() == null) {
+                            levelSession.createLevel(io.github.ldev22live.gdxunity.engine.terrain.Surface.GRASS);
+                        }
+                    } else {
+                        try {
+                            levelSession.setTool(io.github.ldev22live.gdxunity.editor.terrain.LevelSession.Tool.valueOf(
+                                arg.toUpperCase(java.util.Locale.ROOT)));
+                        } catch (IllegalArgumentException e) {
+                            editorLog.error(LOG_SOURCE, DRAWER_VARIABLE + ": no level tool named " + arg);
+                        }
                     }
                 }
             } else if (drawer.get().actionId().equals(PanelLayout.CYCLE_DETAILS) && parts.length == 2
@@ -1717,6 +1988,10 @@ public class EditorApplication extends ApplicationAdapter {
             } else {
                 if (!drawerOpenState(drawer.get()).getAsBoolean()) {
                     actionRegistry.execute(drawer.get().actionId());
+                }
+                // "Scripts:graphs/Greeter.graph" also opens that graph asset in the Visual Scripting editor
+                if (parts.length == 2 && drawer.get().actionId().equals(EditorDrawers.TOGGLE_SCRIPTS) && graphEditorPanel != null) {
+                    graphEditorPanel.open(new AssetReference(parts[1].trim()));
                 }
                 // "Assets:Import" shows the Import tab (UI M4), "Assets:Poly Haven" the Poly Haven tab (UI M5)
                 if (parts.length == 2 && drawer.get().actionId().equals(PanelLayout.TOGGLE_BOTTOM_PANEL) && assetLibraryTabs != null) {
@@ -1748,7 +2023,7 @@ public class EditorApplication extends ApplicationAdapter {
                 if (terrain != null) {
                     io.github.ldev22live.gdxunity.engine.terrain.Terrain ground = terrainSession.getLibrary().get(terrain.getTerrainPath());
                     if (ground != null) {
-                        size = ground.getResolutionX() + " × " + ground.getResolutionZ() + "  ·  ";
+                        size = mapSizeLabel(ground) + "  ·  ";
                     }
                     break;
                 }
@@ -1757,12 +2032,21 @@ public class EditorApplication extends ApplicationAdapter {
         return size + (sceneFiles.isDirty() ? "Unsaved ●" : "Saved ✓");
     }
 
+    /**
+     * The map size the status bar shows (V07-002): the ground's cells across and deep, so a 64 x 64-cell map with 65 x 65 height
+     * points reads "64 × 64", as its title and the web editor say.
+     */
+    static String mapSizeLabel(Terrain ground) {
+        Objects.requireNonNull(ground, "ground cannot be null");
+        return (ground.getResolutionX() - 1) + " × " + (ground.getResolutionZ() - 1);
+    }
+
     /** A drawer tab of the tab row (TD-112, UI M3b): its icon and name; it runs the drawer's action and is lit while open. */
     private ImageTextButton drawerTab(EditorDrawers.Drawer drawer, boolean studio) {
         String icon = switch (drawer.actionId()) {
             case PanelLayout.TOGGLE_BOTTOM_PANEL -> "assets";
             case PanelLayout.TOGGLE_OUTLINER -> "layers";
-            case PanelLayout.TOGGLE_CONSOLE -> "scripts";
+            case EditorDrawers.TOGGLE_SCRIPTS, PanelLayout.TOGGLE_CONSOLE -> "scripts";
             case EditorDrawers.TOGGLE_ASSISTANT -> "assistant";
             default -> throw new IllegalStateException("No tab icon for the drawer " + drawer.label());
         };
@@ -1914,7 +2198,7 @@ public class EditorApplication extends ApplicationAdapter {
 
     /** Compact view-control button in the STUDIO top tab bar beside the camera selector (V02-001, V02-002). */
     private TextButton studioViewToggle(String label, String actionId, java.util.function.BooleanSupplier lit) {
-        TextButton button = new TextButton(label, skin, lit != null ? "toggle" : "flat") {
+        TextButton button = new TextButton(label, skin, lit != null ? "bar" : "flat") {
             @Override
             public void act(float delta) {
                 if (lit != null) {
@@ -2075,12 +2359,13 @@ public class EditorApplication extends ApplicationAdapter {
         return select;
     }
 
-    /** Whether a docked drawer is open, for its tab or status-bar link. */
+    /** Whether a docked drawer or centre workspace tab is open, for its tab or status-bar link. */
     private java.util.function.BooleanSupplier drawerOpenState(EditorDrawers.Drawer drawer) {
         return switch (drawer.actionId()) {
             case PanelLayout.TOGGLE_OUTLINER -> panelLayout::isOutlinerShown;
             case PanelLayout.TOGGLE_BOTTOM_PANEL -> panelLayout::isAssetLibraryShown;
             case PanelLayout.TOGGLE_CONSOLE -> panelLayout::isConsoleShown;
+            case EditorDrawers.TOGGLE_SCRIPTS -> () -> selectedCenterTab == CENTER_TAB_GRAPH;
             case EditorDrawers.TOGGLE_ASSISTANT -> () -> isAssistantVisible;
             case PanelLayout.CYCLE_DETAILS -> () -> panelLayout.getDetailsMode() != PanelLayout.DetailsMode.HIDDEN;
             default -> throw new IllegalStateException("No open state for the drawer " + drawer.label());
@@ -2314,6 +2599,64 @@ public class EditorApplication extends ApplicationAdapter {
 
     /** Id of the File menu action that exports the project as a standalone game (Phase 18-C, TD-046). */
     private static final String ACTION_EXPORT_GAME = "file.export-game";
+    /** Project > Convert to 2D Platformer... (TD-119). */
+    static final String ACTION_CONVERT_PLATFORMER_2D = "file.convert-platformer-2d";
+    /** Project > Open Original Scene (TD-119), on a scene a conversion made. */
+    static final String ACTION_OPEN_ORIGINAL_SCENE = "file.open-original-scene";
+
+    /** The conversion service, made on first use (its sprite baker needs the GL context). */
+    private GenreConversionService genreConversion() {
+        if (genreConversion == null) {
+            spriteBaker = new GlModelSpriteBaker(AssetSource.directory(project.getRoot()));
+            genreConversion = new GenreConversionService(editorState, sceneFiles, project.getRoot(), terrainSession.getLibrary(),
+                spriteBaker);
+        }
+        return genreConversion;
+    }
+
+    /** What the Game Genre drop-downs do with a choice (TD-120); made on first use, with the conversion service. */
+    private GenreSwitch genreSwitch() {
+        if (genreSwitch == null) {
+            genreSwitch = new GenreSwitch(editorState, playModeController.getProfileStep().getProfiles().getGenres(), genreConversion());
+        }
+        return genreSwitch;
+    }
+
+    /**
+     * Testing aid {@link #CONVERT_VARIABLE}: once the UI is up, runs its comma-separated steps in order: {@code platformer:2d}
+     * converts the open scene (TD-119), {@code original} opens the original of a converted scene, {@code genre:<id>} (or
+     * {@code genre:none}) chooses a genre as the Game Genre drop-down does (TD-120), and {@code play} starts Play. It stops at the
+     * first step that fails, with the reason in the log.
+     */
+    private void applyConvertAid() {
+        if (convertAid == null || convertAid.isBlank() || uiStage == null || ++convertAidFrames < CONVERT_AID_FRAME) {
+            return;
+        }
+        List<String> steps = List.of(convertAid.trim().split("\\s*,\\s*"));
+        convertAid = null;
+        for (String step : steps) {
+            boolean done;
+            if ("platformer:2d".equals(step)) {
+                done = genreConversion().convertToPlatformer2D().isPresent();
+            } else if ("original".equals(step)) {
+                done = genreConversion().openOriginal();
+            } else if (step.startsWith(CONVERT_AID_GENRE)) {
+                String genreId = step.substring(CONVERT_AID_GENRE.length());
+                done = genreSwitch().choose("none".equals(genreId) ? null : genreId);
+            } else if ("play".equals(step)) {
+                done = playModeController.play();
+            } else {
+                editorLog.error(LOG_SOURCE, CONVERT_VARIABLE + ": unknown step " + step
+                    + " (platformer:2d, original, genre:<id>, play)");
+                return;
+            }
+            if (!done) {
+                editorLog.error(LOG_SOURCE, CONVERT_VARIABLE + " " + step + ": " + editorState.getStatusMessage());
+                return;
+            }
+            editorLog.info(LOG_SOURCE, CONVERT_VARIABLE + " " + step + ": " + editorState.getStatusMessage());
+        }
+    }
     /** Menu group of Export Game in the File menu: with Save, before Exit. */
     private static final int EXPORT_GAME_MENU_GROUP = 1;
 
@@ -2347,6 +2690,17 @@ public class EditorApplication extends ApplicationAdapter {
     }
 
     private void registerDesktopActions() {
+        // TD-119: a native 2D Platformer made from the open 3D scene, as a new scene; and back to the scene it came from
+        actionRegistry.register(EditorAction.builder(ACTION_CONVERT_PLATFORMER_2D, "Convert to 2D Platformer...",
+                () -> genreConversion().convertToPlatformer2D())
+            .menu(DefaultEditorActions.MENU_FILE, EXPORT_GAME_MENU_GROUP)
+            .enabledWhen(() -> genreConversion().canConvert())
+            .build());
+        actionRegistry.register(EditorAction.builder(ACTION_OPEN_ORIGINAL_SCENE, "Open Original Scene",
+                () -> genreConversion().openOriginal())
+            .menu(DefaultEditorActions.MENU_FILE, EXPORT_GAME_MENU_GROUP)
+            .enabledWhen(() -> genreConversion().canOpenOriginal())
+            .build());
         actionRegistry.register(EditorAction.builder(ACTION_EXPORT_GAME, "Export Game...", this::exportGame)
             .menu(DefaultEditorActions.MENU_FILE, EXPORT_GAME_MENU_GROUP)
             .enabledWhen(() -> !editorState.isPlayModeActive())
@@ -2387,6 +2741,10 @@ public class EditorApplication extends ApplicationAdapter {
         actionRegistry.register(EditorAction.builder(ACTION_TOGGLE_PHYSICS_DEBUG, "Physics Debug", this::togglePhysicsDebug)
             .menu(DefaultEditorActions.MENU_WINDOW, 0)
             .build());
+        actionRegistry.register(EditorAction.builder(ACTION_TOGGLE_SCRIPTS, "Visual Scripting", this::toggleScriptsWorkspace)
+            .menu(DefaultEditorActions.MENU_WINDOW, 1)
+            .enabledWhen(() -> !editorState.isPlayModeActive())
+            .build());
         actionRegistry.register(EditorAction.builder(ACTION_TOGGLE_ASSISTANT, "AI Assistant", this::toggleAssistantPanel)
             .menu(DefaultEditorActions.MENU_WINDOW, 1)
             .build());
@@ -2398,6 +2756,11 @@ public class EditorApplication extends ApplicationAdapter {
         // TD-112 / TD-107: the TD-107 World layout stays one click away until V09 sign-off; deferred like theme (the UI is rebuilt)
         actionRegistry.register(EditorAction.builder(HeaderMenus.LAYOUT_TOGGLE_CLASSIC, "Switch Studio / World Layout",
                 () -> Gdx.app.postRunnable(this::toggleLayoutStyle))
+            .menu(DefaultEditorActions.MENU_WINDOW, 3)
+            .build());
+        // V10-003-R: asks first, then resets only the active layout; deferred like the switch because the UI is rebuilt
+        actionRegistry.register(EditorAction.builder(HeaderMenus.LAYOUT_RESET, "Reset Workspace Layout...",
+                () -> Gdx.app.postRunnable(() -> resetWorkspaceLayout(editorDialogs)))
             .menu(DefaultEditorActions.MENU_WINDOW, 3)
             .build());
         actionRegistry.register(EditorAction.builder(HeaderMenus.SCRIPTS_COMPILE, "Compile Scripts", this::compileScriptsNow)
@@ -2554,7 +2917,31 @@ public class EditorApplication extends ApplicationAdapter {
      * @return true to let the window close
      */
     public boolean confirmClose() {
-        return saveSculptsBeforeClose() && saveMusicBeforeClose() && (sceneFiles == null || sceneFiles.confirmDiscardChanges());
+        return confirmDiscardMeshEdits(meshDrafts, editorDialogs, editorState)
+            && saveSculptsBeforeClose() && saveMusicBeforeClose() && (sceneFiles == null || sceneFiles.confirmDiscardChanges());
+    }
+
+    /**
+     * Asks before closing loses the Customize mesh edits that are kept but not saved (A09-D2): they live only in this editor
+     * session. With none, or when the user agrees, the close goes on; otherwise (or when no dialog can be shown) the editor stays
+     * open and the status bar says where to save them.
+     *
+     * @return true to let the window close
+     */
+    static boolean confirmDiscardMeshEdits(MeshDraftKeeper drafts, EditorDialogService dialogs, EditorState state) {
+        List<String> unsaved = drafts.unsavedParts();
+        if (unsaved.isEmpty()) {
+            return true;
+        }
+        String parts = String.join(", ", unsaved);
+        boolean discard = dialogs != null && dialogs.confirm("Unsaved Mesh Edits",
+            "The mesh edits of " + parts + " are not saved and will be lost if the editor closes. Close anyway?\n\n"
+                + "Cancel keeps the editor open: Save them in Customize > Edit 3D Model.");
+        if (!discard) {
+            state.setStatusMessage("Not closed: the mesh edits of " + parts
+                + " are not saved. Save or Discard them in Customize > Edit 3D Model.", true);
+        }
+        return discard;
     }
 
     /**
@@ -2646,16 +3033,11 @@ public class EditorApplication extends ApplicationAdapter {
 
     /** Places the 3D camera in front of and above the view center, looking at it. */
     private ViewportLayout loadViewportLayout() {
-        if (viewportLayoutFile.isFile()) {
-            try {
-                return ViewportLayout.fromJson(Files.readString(viewportLayoutFile.toPath()));
-            } catch (IOException | IllegalArgumentException e) {
-                editorState.setStatusMessage("The saved viewport layout could not be read, using the default: "
-                    + e.getMessage(), true);
-            }
+        ViewportLayout.LoadResult result = ViewportLayout.loadOrMigrate(viewportLayoutFile.toPath());
+        if (result.statusMessage() != null) {
+            editorState.setStatusMessage(result.statusMessage(), result.warning());
         }
-        // A fresh editor opens on the full-map view (UI M2); a saved layout is kept as the user left it
-        return ViewportLayout.single(ViewKind.ISOMETRIC);
+        return result.layout();
     }
 
     private void saveViewportLayout() {
@@ -2684,6 +3066,64 @@ public class EditorApplication extends ApplicationAdapter {
      */
     private float detailsSplitAmount() {
         return isAssistantVisible ? DETAILS_SPLIT_WITH_ASSISTANT : 1f;
+    }
+
+    /**
+     * The user's recent files list, or one kept in memory for a smoke test. A list that cannot be read starts empty and the status line
+     * says why; it is written again at the next open or save.
+     */
+    private RecentFiles loadRecentFiles(File store, boolean smokeTest) {
+        if (smokeTest) {
+            return RecentFiles.inMemory();
+        }
+        try {
+            return RecentFiles.load(store);
+        } catch (IOException e) {
+            editorState.setStatusMessage("Could not read the recent files list " + store + ": " + e.getMessage(), true);
+            return RecentFiles.emptyAt(store);
+        }
+    }
+
+    /**
+     * Whether the Properties panel shows the open map tool's settings: only while a map drawer is open and the map itself is on
+     * screen. On another tab (Visual Scripting, say) the terrain brush's settings mean nothing, so the selection's components are
+     * shown instead (E2E finding X1b).
+     */
+    static boolean showsMapToolSettings(boolean mapToolOpen, int centerTab) {
+        return mapToolOpen && (centerTab == CENTER_TAB_WORLD || centerTab == CENTER_TAB_SCENE);
+    }
+
+    /**
+     * Toggles the top Scripts tab between the Visual Scripting graph editor ({@code CENTER_TAB_GRAPH}) and the World map view.
+     * When entering Visual Scripting with no graph open yet, automatically opens the selected {@code .graph} asset or the selected
+     * entity's {@link GraphScriptComponent} if present.
+     */
+    public void toggleScriptsWorkspace() {
+        if (editorState.isPlayModeActive()) {
+            return;
+        }
+        if (selectedCenterTab == CENTER_TAB_GRAPH) {
+            backToWorld();
+            return;
+        }
+        openWorkspace(new Workspace.Destination(Workspace.LOGIC.getLabel(), Workspace.LOGIC, Workspace.TAB_VISUAL_SCRIPTING));
+        if (graphEditorPanel != null && graphEditorPanel.getDocument() == null) {
+            AssetReference selectedAsset = editorState.getSelectedAsset();
+            if (selectedAsset != null && AssetType.fromPath(selectedAsset.getPath()) == AssetType.GRAPH) {
+                graphEditorPanel.open(selectedAsset);
+                return;
+            }
+            Entity selectedEntity = editorState.getSelectedEntity();
+            if (selectedEntity != null) {
+                GraphScriptComponent script = selectedEntity.getComponent(GraphScriptComponent.class);
+                if (script != null && script.getGraphPath() != null && !script.getGraphPath().isBlank()) {
+                    File graphFile = new File(project.getRoot(), script.getGraphPath());
+                    if (graphFile.isFile()) {
+                        graphEditorPanel.open(new AssetReference(script.getGraphPath()));
+                    }
+                }
+            }
+        }
     }
 
     public void toggleAssistantPanel() {
@@ -2771,6 +3211,8 @@ public class EditorApplication extends ApplicationAdapter {
                 editorLog.error(LOG_SOURCE, EDIT_MODEL_VARIABLE + ": " + editorState.getStatusMessage());
             }
         }
+        applyPlayAsAid();
+        applyConvertAid();
         if (playOnFirstFrame) {
             playOnFirstFrame = false;
             if (!playModeController.play()) {
@@ -2778,20 +3220,26 @@ public class EditorApplication extends ApplicationAdapter {
             }
         }
         if (drawerAid != null) {
-            openDrawersForTesting(drawerAid);
+            String names = drawerAid;
             drawerAid = null;
+            applyDrawerAidForTesting(names);
+            applyBrushPreviewAidForTesting(System.getenv("GDXUNITY_EDITOR_BRUSH_PREVIEW"));
+            applyLightingAidForTesting(System.getenv("GDXUNITY_LIGHTING_PRESET"), System.getenv("GDXUNITY_TIME_OF_DAY"));
         }
         if (toolAid != null) {
-            applyToolAidForTesting(toolAid);
+            String spec = toolAid;
             toolAid = null;
+            layoutPersistence.runTestingOverride(() -> applyToolAidForTesting(spec));
         }
         if (librarySearchAid != null && polyHavenPanel != null) {
             String words = librarySearchAid;
             librarySearchAid = null;
             // The Assets drawer itself: the bottom may already be open for the Console or Profiler alone
-            if (!panelLayout.isAssetLibraryShown()) {
-                actionRegistry.execute(PanelLayout.TOGGLE_BOTTOM_PANEL);
-            }
+            layoutPersistence.runTestingOverride(() -> {
+                if (!panelLayout.isAssetLibraryShown()) {
+                    actionRegistry.execute(PanelLayout.TOGGLE_BOTTOM_PANEL);
+                }
+            });
             String lower = words.toLowerCase(java.util.Locale.ROOT);
             boolean ambient = lower.startsWith("ambientcg:");
             boolean textures = ambient || lower.startsWith("textures:");
@@ -2855,6 +3303,7 @@ public class EditorApplication extends ApplicationAdapter {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         if (uiStage != null) {
             uiStage.act(delta);
+            applyOpenMenuAid();
             uiStage.getViewport().apply();
             uiStage.draw();
         }
@@ -2862,6 +3311,53 @@ public class EditorApplication extends ApplicationAdapter {
         frameProfiler.endFrame();
         if (launchOptions.isSmokeTest() && ++smokeTestFramesRendered == launchOptions.smokeTestFrames()) {
             finishSmokeTest();
+        }
+    }
+
+    private static ArrayDeque<String> playAsAidEntries(String value) {
+        ArrayDeque<String> entries = new ArrayDeque<>();
+        if (value != null) {
+            for (String entry : value.split(",")) {
+                if (!entry.isBlank()) {
+                    entries.add(entry.trim());
+                }
+            }
+        }
+        return entries;
+    }
+
+    /** Testing aid {@link #PLAY_AS_VARIABLE}: the first entry at once, each further one {@link #PLAY_AS_AID_INTERVAL} frames on. */
+    private void applyPlayAsAid() {
+        if (playAsAid.isEmpty() || uiStage == null || playAsAidFrames++ % PLAY_AS_AID_INTERVAL != 0) {
+            return;
+        }
+        String entry = playAsAid.poll();
+        PlayAs playAs;
+        try {
+            playAs = PlayAsChoices.parse(entry);
+        } catch (IllegalArgumentException e) {
+            editorLog.error(LOG_SOURCE, PLAY_AS_VARIABLE + ": " + e.getMessage());
+            return;
+        }
+        if (playModeController.isStopped()) {
+            editorState.setPlayAs(playAs);
+        } else {
+            PlayAsChoices.choose(editorState, playModeController, playAs);
+        }
+        editorLog.info(LOG_SOURCE, PLAY_AS_VARIABLE + " " + entry + ": " + editorState.getStatusMessage());
+    }
+
+    /** Testing aid {@link #OPEN_MENU_VARIABLE}: opens the named header menu once, after {@link #OPEN_MENU_AID_FRAME} frames. */
+    private void applyOpenMenuAid() {
+        if (pendingMenuAid == null || pendingMenuAid.isBlank() || ++menuAidFrames < OPEN_MENU_AID_FRAME) {
+            return;
+        }
+        String menu = pendingMenuAid.trim();
+        pendingMenuAid = null;
+        boolean opened = (createMenuBar != null && createMenuBar.openMenu(menu))
+            || (headerMenuBar != null && headerMenuBar.openMenu(menu));
+        if (!opened) {
+            editorLog.error(LOG_SOURCE, OPEN_MENU_VARIABLE + ": no header menu called " + menu);
         }
     }
 
@@ -3105,6 +3601,23 @@ public class EditorApplication extends ApplicationAdapter {
     private static final String SELECT_CHANNEL_VARIABLE = "GDXUNITY_EDITOR_CHANNEL";
     private static final String SHOW_GRAPH_VARIABLE = "GDXUNITY_EDITOR_GRAPH";
     private static final String PALETTE_SEARCH_VARIABLE = "GDXUNITY_EDITOR_PALETTE";
+    /**
+     * Testing aid (TD-118): {@code GDXUNITY_EDITOR_PLAY_AS=<genre>:<2d|2.5d|3d>|scene[,...]}. The first entry is set before
+     * {@code --play} starts Play; each further one is chosen during Play {@link #PLAY_AS_AID_INTERVAL} frames later, restarting it.
+     */
+    private static final String PLAY_AS_VARIABLE = "GDXUNITY_EDITOR_PLAY_AS";
+    /** Testing aid (TD-119): {@code GDXUNITY_EDITOR_CONVERT=<platformer:2d|original>[,original][,play]}; see {@link #applyConvertAid}. */
+    private static final String CONVERT_VARIABLE = "GDXUNITY_EDITOR_CONVERT";
+    /** The {@link #CONVERT_VARIABLE} step that chooses a genre the way the Game Genre drop-down does (TD-120). */
+    private static final String CONVERT_AID_GENRE = "genre:";
+    /** Frame the conversion aid runs on: after the first scene is shown. */
+    private static final int CONVERT_AID_FRAME = 5;
+    /** Frames between the entries of {@link #PLAY_AS_VARIABLE}. */
+    private static final int PLAY_AS_AID_INTERVAL = 90;
+    /** Testing aid (UI-MD3 phase 5): {@code GDXUNITY_EDITOR_MENU=<Create|Project|Settings>} opens that header menu once the UI is laid out. */
+    private static final String OPEN_MENU_VARIABLE = "GDXUNITY_EDITOR_MENU";
+    /** Frames drawn before {@link #OPEN_MENU_VARIABLE} opens its menu, so the header buttons have their places. */
+    private static final int OPEN_MENU_AID_FRAME = 10;
     private static final String SHOW_FUNCTION_VARIABLE = "GDXUNITY_EDITOR_GRAPH_FUNCTION";
     private static final String SCREENSHOT_VARIABLE = "GDXUNITY_SCREENSHOT";
     /** Testing aid (M1.4): any value but 0 opens the template gallery on the first frame; a template's title also selects it. */
@@ -3115,6 +3628,75 @@ public class EditorApplication extends ApplicationAdapter {
     private static final String PROFILER_VARIABLE = "GDXUNITY_EDITOR_PROFILER";
     /** Frames the Edit 3D Model aid waits, so the view is laid out and drawn first, as it is when a person clicks Customize. */
     private static final int EDIT_MODEL_AID_DELAY_FRAMES = 10;
+
+    /** Testing aid (V04): applies GDXUNITY_LIGHTING_PRESET and/or GDXUNITY_TIME_OF_DAY on frame 1 in the editor. */
+    private void applyLightingAidForTesting(String presetName, String timeStr) {
+        if ((presetName == null || presetName.isBlank()) && (timeStr == null || timeStr.isBlank())) {
+            return;
+        }
+        if (editorState == null || editorState.getActiveScene() == null) {
+            return;
+        }
+        if (presetName != null && !presetName.isBlank()) {
+            io.github.ldev22live.gdxunity.engine.scene.environment.LightingPreset.find(presetName).ifPresent(preset ->
+                io.github.ldev22live.gdxunity.editor.core.environment.EnvironmentPresets
+                    .applyLightingPresetToScene(editorState.getActiveScene(), preset));
+        }
+        if (timeStr != null && !timeStr.isBlank()) {
+            try {
+                float hours = Float.parseFloat(timeStr.trim());
+                Entity skyEntity = io.github.ldev22live.gdxunity.editor.core.environment.EnvironmentPresets
+                    .findSkyEntity(editorState.getActiveScene());
+                if (skyEntity == null) {
+                    io.github.ldev22live.gdxunity.editor.core.environment.EnvironmentPresets
+                        .applyLightingPresetToScene(editorState.getActiveScene(),
+                            io.github.ldev22live.gdxunity.engine.scene.environment.LightingPreset.CLEAR_DAY);
+                    skyEntity = io.github.ldev22live.gdxunity.editor.core.environment.EnvironmentPresets
+                        .findSkyEntity(editorState.getActiveScene());
+                }
+                if (skyEntity != null) {
+                    io.github.ldev22live.gdxunity.engine.scene.environment.AtmosphereComponent atmo =
+                        skyEntity.getComponent(io.github.ldev22live.gdxunity.engine.scene.environment.AtmosphereComponent.class);
+                    if (atmo != null) {
+                        atmo.setTimeOfDayEnabled(true);
+                        atmo.setTimeOfDayPlaying(false);
+                        atmo.setTimeOfDayHours(hours);
+                    }
+                }
+            } catch (NumberFormatException ignored) {
+                // Ignore invalid testing env var
+            }
+        }
+        editorState.notifyHierarchyModified();
+    }
+
+    /** Testing aid (V03): GDXUNITY_EDITOR_BRUSH_PREVIEW=<x>,<z>[,<radius>[,<falloff>]] places a live brush preview ring. */
+    private void applyBrushPreviewAidForTesting(String spec) {
+        if (spec == null || spec.isBlank() || levelSession == null) {
+            return;
+        }
+        io.github.ldev22live.gdxunity.engine.scene.Entity ground = levelSession.findGround();
+        io.github.ldev22live.gdxunity.engine.terrain.Terrain terrain = levelSession.findTerrain();
+        if (ground == null || terrain == null) {
+            return;
+        }
+        String[] parts = spec.split(",");
+        float lx = parts.length > 0 ? Float.parseFloat(parts[0].trim()) : 0f;
+        float lz = parts.length > 1 ? Float.parseFloat(parts[1].trim()) : 0f;
+        if (parts.length > 2) {
+            terrainSession.getBrush().setRadius(Float.parseFloat(parts[2].trim()));
+        }
+        if (parts.length > 3) {
+            terrainSession.getBrush().setFalloff(Float.parseFloat(parts[3].trim()));
+        }
+        float ly = terrain.heightAt(lx, lz);
+        if (!Float.isNaN(ly)) {
+            Vector3 world = new Vector3(lx, ly, lz).mul(ground.getTransform().getWorldMatrix());
+            io.github.ldev22live.gdxunity.engine.terrain.TerrainBrush b = terrainSession.getBrush();
+            terrainSession.setBrushPreview(new io.github.ldev22live.gdxunity.editor.terrain.TerrainSession.BrushPreview(
+                world, lx, lz, b.getRadius(), b.getFalloff(), b.getType(), b.getSurface(), ground));
+        }
+    }
 
     /** Applies {@value #TOOL_VARIABLE} on the first rendered frame for live V02 gizmo/inspector captures. */
     private void applyToolAidForTesting(String spec) {
@@ -3211,118 +3793,143 @@ public class EditorApplication extends ApplicationAdapter {
 
     @Override
     public void dispose() {
-        if (logoTexture != null) {
-            logoTexture.dispose();
-            logoTexture = null;
-        }
-        if (minimapView != null) {
-            minimapView.dispose();
-            minimapView = null;
-        }
-        if (packImportPanel != null) {
-            packImportPanel.dispose();
-        }
-        if (polyHavenPanel != null) {
-            polyHavenPanel.dispose();
-        }
-        if (ambientCgPanel != null) {
-            ambientCgPanel.dispose();
-        }
-        if (levelPaletteView != null) {
-            levelPaletteView.dispose();
-            levelPaletteView = null;
-        }
-        if (glCounters != null) {
-            glCounters.setEnabled(false);
-        }
-        if (profilerPanel != null) {
-            profilerPanel.dispose();
-        }
-        if (templateGallery != null) {
-            templateGallery.dispose();
-        }
-        if (tilemapPanel != null) {
-            tilemapPanel.dispose();
-        }
-        if (spritePanel != null) {
-            // The sprite being edited is saved under its name, like the graph and the Timeline
-            if (spritePanel.isDirty()) {
-                spritePanel.save();
-            }
-            spritePanel.dispose();
-        }
-        if (musicPanel != null) {
-            musicPanel.dispose();
-        }
-        musicSession.close();
-        if (graphEditorPanel != null) {
-            graphEditorPanel.saveIfDirty();
-            graphEditorPanel.dispose();
-        }
-        timelineSession.saveIfDirty();
-        timelineSession.close();
-        if (timelinePanel != null) {
-            timelinePanel.dispose();
-        }
-        // A testing aid does not change the person's saved layout
-        if (profilerAidOpenedDock && panelLayout.isConsoleShown()) {
-            panelLayout.toggleConsole();
-        }
-        // Save layout configuration before exiting
-        if (layoutSerializer != null && layoutConfig != null) {
-            layoutSerializer.saveToFile(layoutConfig, layoutConfigFile);
-        }
-
-        // Stop simulation first before disposing shared renderer and resources
-        if (playModeController != null) {
-            playModeController.stop();
-        }
-        if (workspaceManager != null) {
-            workspaceManager.dispose();
-        }
-        if (sceneRenderer != null) {
-            sceneRenderer.dispose();
-        }
-        if (sceneRenderer3D != null) {
-            sceneRenderer3D.dispose();
-        }
         try {
-            modelAssets.dispose();
-        } catch (RuntimeException e) {
-            // Keep shutting down; the failures are listed in the exception (TD-008)
-            Gdx.app.error("ForgeroomEditor", "Model disposal failed", e);
-        }
-        modelThumbnails.dispose();
-        spriteThumbnails.dispose();
-        if (assetService != null) {
-            assetService.dispose();
-        }
-        if (editorState.getScriptManager() != null) {
-            editorState.getScriptManager().dispose();
-        }
-        if (assistantPanel != null) {
-            assistantPanel.dispose();
-        }
-        if (assistantService != null) {
-            assistantService.dispose();
-        }
-        if (physicsDebugRenderer != null) {
-            physicsDebugRenderer.dispose();
-        }
-        if (sceneViewport != null) {
-            sceneViewport.dispose();
-        }
-        if (gameViewport != null) {
-            gameViewport.dispose();
-        }
-        if (multiViewport != null) {
-            multiViewport.dispose();
-        }
-        if (uiStage != null) {
-            uiStage.dispose();
-        }
-        if (skinFactory != null) {
-            skinFactory.dispose();
+            if (spriteBaker != null) {
+                spriteBaker.dispose();
+                spriteBaker = null;
+            }
+            if (logoTexture != null) {
+                logoTexture.dispose();
+                logoTexture = null;
+            }
+            if (minimapView != null) {
+                minimapView.dispose();
+                minimapView = null;
+            }
+            if (packImportPanel != null) {
+                packImportPanel.dispose();
+            }
+            if (polyHavenPanel != null) {
+                polyHavenPanel.dispose();
+            }
+            if (ambientCgPanel != null) {
+                ambientCgPanel.dispose();
+            }
+            if (levelPaletteView != null) {
+                levelPaletteView.dispose();
+                levelPaletteView = null;
+            }
+            if (glCounters != null) {
+                glCounters.setEnabled(false);
+            }
+            if (profilerPanel != null) {
+                profilerPanel.dispose();
+            }
+            if (templateGallery != null) {
+                templateGallery.dispose();
+            }
+            if (tilemapPanel != null) {
+                tilemapPanel.dispose();
+            }
+            if (spritePanel != null) {
+                // The sprite being edited is saved under its name, like the graph and the Timeline
+                if (spritePanel.isDirty()) {
+                    spritePanel.save();
+                }
+                spritePanel.dispose();
+            }
+            if (musicPanel != null) {
+                musicPanel.dispose();
+            }
+            musicSession.close();
+            if (graphEditorPanel != null) {
+                graphEditorPanel.saveIfDirty();
+                graphEditorPanel.dispose();
+            }
+            timelineSession.saveIfDirty();
+            timelineSession.close();
+            if (timelinePanel != null) {
+                timelinePanel.dispose();
+            }
+        } finally {
+            // Save active workspace layout configuration on every exit path while respecting smoke-test & testing-aid guards (V10-003)
+            try {
+                if (layoutPersistence != null) {
+                    layoutPersistence.save();
+                }
+            } catch (RuntimeException e) {
+                if (Gdx.app != null) {
+                    Gdx.app.error("ForgeroomEditor", "Workspace layout save failed", e);
+                }
+            }
+
+            // Stop simulation first before disposing shared renderer and resources
+            if (playModeController != null) {
+                playModeController.stop();
+            }
+            if (workspaceManager != null) {
+                workspaceManager.dispose();
+            }
+            if (sceneRenderer != null) {
+                sceneRenderer.dispose();
+            }
+            if (sceneRenderer3D != null) {
+                sceneRenderer3D.dispose();
+            }
+            try {
+                modelAssets.dispose();
+            } catch (RuntimeException e) {
+                // Keep shutting down; the failures are listed in the exception (TD-008)
+                if (Gdx.app != null) {
+                    Gdx.app.error("ForgeroomEditor", "Model disposal failed", e);
+                }
+            }
+            if (assetBrowserPanel != null) {
+                assetBrowserPanel.dispose();
+            }
+            modelThumbnails.dispose();
+            spriteThumbnails.dispose();
+            if (assetService != null) {
+                assetService.dispose();
+            }
+            if (editorState.getScriptManager() != null) {
+                editorState.getScriptManager().dispose();
+            }
+            if (assistantPanel != null) {
+                assistantPanel.dispose();
+            }
+            if (assistantService != null) {
+                assistantService.dispose();
+            }
+            if (physicsDebugRenderer != null) {
+                physicsDebugRenderer.dispose();
+            }
+            if (placementGhostRenderer != null) {
+                try {
+                    placementGhostRenderer.dispose();
+                } catch (RuntimeException e) {
+                    // Keep shutting down; the failures are listed in the exception (TD-008)
+                    if (Gdx.app != null) {
+                        Gdx.app.error("ForgeroomEditor", "Placement preview disposal failed", e);
+                    }
+                }
+                placementGhostRenderer = null;
+            }
+            if (sceneViewport != null) {
+                sceneViewport.dispose();
+            }
+            if (gameViewport != null) {
+                gameViewport.dispose();
+            }
+            if (multiViewport != null) {
+                multiViewport.dispose();
+            }
+            if (uiStage != null) {
+                uiStage.dispose();
+            }
+            if (skinFactory != null) {
+                skinFactory.dispose();
+            }
         }
     }
 

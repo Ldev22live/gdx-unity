@@ -485,6 +485,15 @@ public class PhysicsSystem3D implements Disposable {
         return Float.isNaN(meters) ? Float.NaN : meters * PhysicsUnits3D.UNITS_PER_METER;
     }
 
+    /**
+     * Whether {@code entity} is a character of this physics now (TD-121): it has an active Character Controller 3D and the physics
+     * has made its character, which happens at the start of the first physics update after it appeared. False once stopped.
+     */
+    public boolean hasCharacter(Entity entity) {
+        Objects.requireNonNull(entity, "entity cannot be null");
+        return !disposed && charactersByEntity.containsKey(entity.getId());
+    }
+
     /** Whether a character stands on ground it can walk on. False in the air and on slopes above its limit. */
     public boolean isCharacterGrounded(Entity entity) {
         return characterOf(entity, "isCharacterGrounded").grounded;

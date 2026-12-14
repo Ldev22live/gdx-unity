@@ -12,10 +12,12 @@ import io.github.ldev22live.gdxunity.engine.render.components.TerrainComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
 import io.github.ldev22live.gdxunity.engine.scene.serialization.SceneSerializer;
+import io.github.ldev22live.gdxunity.engine.terrain.Surface;
 import io.github.ldev22live.gdxunity.engine.terrain.Terrain;
 import io.github.ldev22live.gdxunity.engine.terrain.TerrainBrush;
 import io.github.ldev22live.gdxunity.engine.terrain.TerrainIO;
 import io.github.ldev22live.gdxunity.engine.terrain.TerrainLibrary;
+import io.github.ldev22live.gdxunity.engine.terrain.TerrainMaterialConfig;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -231,5 +233,53 @@ class TerrainEditingTest {
 
         assertTrue(terrain.heightAt(0f, 0f) < -1f, "the lower brush was used: " + terrain.heightAt(0f, 0f));
         assertTrue(editorState.getCommandHistory().getUndoDescription().contains("Lower"));
+    }
+
+    /** V03: live brush hover preview, falloff control, paint undo/redo, and save/reopen with material metadata. */
+    @Test
+    void shouldPreviewBrushOnHoverPaintWithFalloffUndoRedoAndPersistMaterials() throws IOException {
+        session.setPaintMode(true);
+        session.getBrush().setType(TerrainBrush.Type.PAINT);
+        session.getBrush().setSurface(Surface.DIRT);
+        session.getBrush().setRadius(120f);
+        session.getBrush().setStrength(0.6f);
+        session.getBrush().setFalloff(0.4f);
+
+        // Hover updates TerrainSession.BrushPreview and clears cleanly on hoverEnded
+        interaction.hovered(WIDTH / 2f, HEIGHT / 2f, WIDTH, HEIGHT);
+        TerrainSession.BrushPreview preview = session.getBrushPreview();
+        assertTrue(preview != null, "hovering terrain in paint mode produces brush preview");
+        assertEquals(120f, preview.radius(), 1e-4f);
+        assertEquals(72f, preview.innerRadius(), 1e-3f, "inner plateau reflects 0.4 falloff");
+        assertEquals(Surface.DIRT, preview.surface());
+
+        interaction.hoverEnded();
+        assertNull(session.getBrushPreview(), "hoverEnded clears brush preview");
+
+        // Paint stroke applies Dirt weights and commits one undoable command
+        int undoBefore = editorState.getCommandHistory().getUndoCount();
+        stroke(0);
+        assertEquals(undoBefore + 1, editorState.getCommandHistory().getUndoCount());
+        int center = terrain.getResolutionX() / 2;
+        int paintedWeight = terrain.getLayerWeight(center, center, Surface.DIRT);
+        assertTrue(paintedWeight > 0, "center painted with Dirt");
+
+        // Undo restores original weight, redo reapplies exact painted weight
+        assertTrue(editorState.undo());
+        assertEquals(0, terrain.getLayerWeight(center, center, Surface.DIRT));
+        assertTrue(editorState.redo());
+        assertEquals(paintedWeight, terrain.getLayerWeight(center, center, Surface.DIRT));
+
+        // Save and reopen preserves painted layer weights and V03 material config
+        TerrainMaterialConfig customMat = TerrainMaterialConfig.DEFAULT
+            .withWorldTileSize(180f)
+            .withMaterialPath(Surface.ROCK, "materials/RockyTerrain02.material");
+        terrain.setMaterialConfig(customMat);
+        library.save(path, terrain);
+
+        TerrainLibrary freshLibrary = new TerrainLibrary(AssetSource.directory(project.toFile()));
+        Terrain reopened = freshLibrary.get(path);
+        assertEquals(paintedWeight, reopened.getLayerWeight(center, center, Surface.DIRT));
+        assertEquals(customMat, reopened.getMaterialConfig());
     }
 }

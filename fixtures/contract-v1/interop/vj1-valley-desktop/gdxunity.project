@@ -1,0 +1,5 @@
+format=2
+name=Reference Valley Journey
+startScene=scenes/reference-valley.json
+projectId=a631be9a-4f81-3f21-9518-086dc13ee65e
+manifest=project-manifest.json

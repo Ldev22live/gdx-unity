@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Wooden Fence Section",
+  "rootId": "1f95cceb-a8ba-5ae1-9c89-d9448388cda7",
+  "entities": [
+    {
+      "id": "1f95cceb-a8ba-5ae1-9c89-d9448388cda7",
+      "parentId": null,
+      "name": "Wooden Fence Section",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "d524265f-ea18-5ce5-88ce-954002e369fa",
+      "parentId": "1f95cceb-a8ba-5ae1-9c89-d9448388cda7",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/fence_wood_straight.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 40.0,
+            "sizeY": 220.0,
+            "sizeZ": 461.9,
+            "offsetX": -400.0,
+            "offsetY": 90.0,
+            "offsetZ": -0.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

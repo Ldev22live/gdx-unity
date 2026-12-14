@@ -4,6 +4,8 @@ import io.github.ldev22live.gdxunity.editor.core.EditorState;
 import io.github.ldev22live.gdxunity.editor.core.EditorTestHelper;
 import io.github.ldev22live.gdxunity.editor.core.project.contract.CapabilityPolicy;
 import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectManifest;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectStore;
+import io.github.ldev22live.gdxunity.editor.core.project.contract.ProjectStoreFactory;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.scenario.OwnerComponentSerializer;
 import io.github.ldev22live.gdxunity.engine.scene.serialization.PreservedComponent;
@@ -20,7 +22,9 @@ import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -232,5 +236,83 @@ class SceneFileControllerContractTest {
         // This bare editor registers fewer serializers than the desktop editor, so its unknown components include the mesh: all kept
         assertTrue(hero.getComponents(PreservedComponent.class).stream().map(PreservedComponent::getTypeId).toList()
             .contains("ExampleFutureComponent"));
+    }
+
+    /** A store that records what the editor asks of it and passes each call on to the folder store. */
+    private static final class RecordingStore implements ProjectStore {
+        private final ProjectStore folder;
+        private final List<String> calls;
+
+        RecordingStore(ProjectStore folder, List<String> calls) {
+            this.folder = folder;
+            this.calls = calls;
+        }
+
+        @Override
+        public Path root() {
+            return folder.root();
+        }
+
+        @Override
+        public OpenResult open() throws IOException {
+            calls.add("open");
+            return folder.open();
+        }
+
+        @Override
+        public SaveResult save(String baseRevision, Map<String, String> sceneTexts, Set<String> addedRequired, boolean createManifest)
+            throws IOException {
+            calls.add("save " + sceneTexts.keySet());
+            return folder.save(baseRevision, sceneTexts, addedRequired, createManifest);
+        }
+
+        @Override
+        public OpenResult saveAsCopy(String copyName, Map<String, String> sceneTexts) throws IOException {
+            calls.add("copy " + copyName);
+            return folder.saveAsCopy(copyName, sceneTexts);
+        }
+    }
+
+    @Test
+    void shouldOpenAndSaveThroughTheStoreItsFactoryMakes() throws IOException {
+        Path root = project("factory");
+        List<String> calls = new ArrayList<>();
+        List<Path> roots = new ArrayList<>();
+        EditorState editor = new EditorState();
+        editor.getSerializer().getRegistry().register(new OwnerComponentSerializer());
+        SceneFileController controller = new SceneFileController(editor, dialogs, root.toFile());
+        controller.setProjectStoreFactory((projectRoot, clientVersion) -> {
+            roots.add(projectRoot);
+            return new RecordingStore(ProjectStoreFactory.desktop(null).create(projectRoot, clientVersion), calls);
+        });
+
+        assertTrue(controller.openFile(root.resolve("scenes/valley.json").toFile()), errors.toString());
+        editor.getActiveScene().findEntityByName("Rock").setName("Boulder");
+        assertTrue(controller.save(), errors.toString());
+
+        assertEquals(1, roots.size(), "one store for the opened project");
+        assertEquals(root.toRealPath(), roots.get(0).toRealPath());
+        assertEquals(List.of("open", "save [scenes/valley.json]"), calls);
+        assertEquals(manifest(root).revision().id(), controller.getBaseRevision());
+        assertTrue(Files.readString(root.resolve("scenes/valley.json")).contains("Boulder"));
+    }
+
+    @Test
+    void shouldSayWhenASavedThirdPartyFileHasNoLicenceRecord() throws IOException {
+        Path root = project("unlicensed");
+        Files.createDirectories(root.resolve("thirdparty/kit"));
+        Files.writeString(root.resolve("thirdparty/kit/wall.glb"), "wall bytes");
+        SceneFileController controller = opened(root);
+        editorOf(controller).getActiveScene().findEntityByName("Rock").setName("Boulder");
+
+        assertTrue(controller.save(), errors.toString());
+
+        ProjectManifest saved = manifest(root);
+        assertTrue(saved.assets().stream().anyMatch(a -> a.path().equals("thirdparty/kit/wall.glb")),
+            "a file no scene reaches is listed (TD-116 G5): " + saved.assets());
+        assertTrue(editorOf(controller).getStatusMessage().contains(
+            "1 file in a thirdparty folder has no licence record in licenses/manifest.json"), editorOf(controller).getStatusMessage());
+        assertEquals("", SceneFileController.unlicensedNote(ProjectManifest.parse(Files.readString(FIXTURE.resolve(
+            ProjectManifest.FILE_NAME)))), "nothing to say for a project without third-party files");
     }
 }

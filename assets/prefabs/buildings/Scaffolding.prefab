@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Scaffolding",
+  "rootId": "d5f3d518-d205-5d1a-a28a-a502d60f738a",
+  "entities": [
+    {
+      "id": "d5f3d518-d205-5d1a-a28a-a502d60f738a",
+      "parentId": null,
+      "name": "Scaffolding",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "68e0a0f2-59dc-5be7-b1ac-4e288f314690",
+      "parentId": "d5f3d518-d205-5d1a-a28a-a502d60f738a",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/building_scaffolding.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 760.2,
+            "sizeY": 519.5,
+            "sizeZ": 843.7,
+            "offsetX": 8.7,
+            "offsetY": 258.7,
+            "offsetZ": -12.9,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

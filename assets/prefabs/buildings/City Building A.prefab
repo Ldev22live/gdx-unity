@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "City Building A",
+  "rootId": "d68855aa-f5aa-5ea6-9b1f-063689d5629b",
+  "entities": [
+    {
+      "id": "d68855aa-f5aa-5ea6-9b1f-063689d5629b",
+      "parentId": null,
+      "name": "City Building A",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "9a9a501a-e917-5525-8ea5-6d26996a7b74",
+      "parentId": "d68855aa-f5aa-5ea6-9b1f-063689d5629b",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A_withoutBase.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 482.7,
+            "sizeY": 620.0,
+            "sizeZ": 580.0,
+            "offsetX": 0.0,
+            "offsetY": 350.0,
+            "offsetZ": 30.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

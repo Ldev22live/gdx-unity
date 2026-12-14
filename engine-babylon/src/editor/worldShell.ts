@@ -6,14 +6,8 @@ import type { SceneFile } from "../scene/types";
  * and Play. This module is the layout's data and arithmetic, without the DOM, so it is tested headless.
  */
 
-/** Which composition the editor page uses: the World shell (default) or the earlier IDE-style page, kept selectable. */
-export type LayoutStyle = "world" | "classic";
-
-/** The style named by the page's `?layout=` parameter; anything else (or nothing) is the World shell. */
-export function layoutStyle(search: string): LayoutStyle {
-  const value = new URLSearchParams(search).get("layout");
-  return value !== null && value.trim().toLowerCase() === "classic" ? "classic" : "world";
-}
+// Which layout the page uses (Studio by default since V08, World with ?layout=world, Classic with ?layout=classic) is
+// `layoutStyle` in studioShell.ts.
 
 /** What a category does on the web today. */
 export type CategoryState =

@@ -1,0 +1,327 @@
+{
+"schemaVersion": 1,
+"kind": "genre-conversion",
+"source": "samples/action-rpg-valley-3d.json",
+"sourceSha256": "08b67a0ed8b99c90b102a0550746af4cf43fd80d749b71d1a6c73c0014132eed",
+"genre": "platformer",
+"mode": "2d",
+"scene": "converted/action-rpg-valley-3d-platformer-2d-2/action-rpg-valley-3d-platformer-2d.json",
+"items": [
+	{
+		"name": "Valley",
+		"outcome": "CONVERTED",
+		"detail": "Ground tiles along the player's line (z 1500): 80 columns of 32-pixel tiles with Box2D collision; slopes became steps, holes became pits, and walls close both ends."
+	},
+	{
+		"name": "Main Camera",
+		"outcome": "CONVERTED",
+		"detail": "An orthographic 2D camera 540 pixels high; Play's Platformer + 2D profile makes it follow the player."
+	},
+	{
+		"name": "Sun",
+		"outcome": "OMITTED",
+		"detail": "3D lighting and sky: sprites are not lit; the generated sky gradient stands in."
+	},
+	{
+		"name": "Sky Light",
+		"outcome": "OMITTED",
+		"detail": "3D lighting and sky: sprites are not lit; the generated sky gradient stands in."
+	},
+	{
+		"name": "Valley Rabbit",
+		"outcome": "BACKGROUND",
+		"detail": "Behind the line by 580: the near parallax layer."
+	},
+	{
+		"name": "Valley Fox",
+		"outcome": "SCENERY",
+		"detail": "drawn on the player's line, behind the player, without collision."
+	},
+	{
+		"name": "Ridge Boulder",
+		"outcome": "SCENERY",
+		"detail": "drawn on the player's line, behind the player, without collision."
+	},
+	{
+		"name": "Path Boulder",
+		"outcome": "SCENERY",
+		"detail": "drawn on the player's line, behind the player, without collision."
+	},
+	{
+		"name": "Help Text",
+		"outcome": "OMITTED",
+		"detail": "On-screen text written for the source genre's keys; the 2D game's keys are A/D (or the arrows) and Space."
+	},
+	{
+		"name": "Scenery",
+		"outcome": "BACKGROUND",
+		"detail": "Behind the line by 1500: the near parallax layer."
+	},
+	{
+		"name": "Chest Area",
+		"outcome": "OMITTED",
+		"detail": "Nothing to draw in 2D ([BoxCollider3DComponent])."
+	},
+	{
+		"name": "Boulder",
+		"outcome": "PLATFORM",
+		"detail": "A solid on the player's line at x 260, drawn 82 pixels high: low enough to jump onto."
+	},
+	{
+		"name": "Crate",
+		"outcome": "PLATFORM",
+		"detail": "A solid on the player's line at x -240, drawn 66 pixels high: low enough to jump onto."
+	},
+	{
+		"name": "Hero",
+		"outcome": "CONVERTED",
+		"detail": "Sprite drawn from thirdparty/kaykit/adventurers-animated/Knight.glb with tags idle, run and jump; Rigid Body 2D (dynamic) and a 27 by 70 box collider; Play runs it with Platformer + 2D (A/D or the arrows, Space)."
+	}
+],
+"sprites": [
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/sky.sprite",
+		"from": []
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-36_00.sprite",
+		"from": [
+			"models/thirdparty/opengameart/boulder/boulder.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/box-large-80_00.sprite",
+		"from": [
+			"thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/box_large.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/hills-far.sprite",
+		"from": [
+			"terrains/Valley.terrain"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/hills-near.sprite",
+		"from": [
+			"terrains/Valley.terrain"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rabbit-2_25-near.sprite",
+		"from": [
+			"models/thirdparty/opengameart/rabbit/rabbit.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-82_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-97_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-90_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-75_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-105_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-bare-1-a-color1-82_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_Bare_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-97_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-97_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-90_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-105_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-82_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-90_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-bare-1-a-color1-90_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_Bare_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-75_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-225_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-330_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-300_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-168_75-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-150_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-390_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-360_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-270_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-112_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-135_00-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-157_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-123_75-near.sprite",
+		"from": [
+			"thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/doe-22_50-near.sprite",
+		"from": [
+			"thirdparty/gobkit/animal006-pack/Doe.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/hare-11_25-near.sprite",
+		"from": [
+			"thirdparty/gobkit/animal006-pack/Hare.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/squirrel-9_00-near.sprite",
+		"from": [
+			"thirdparty/gobkit/animal006-pack/Squirrel.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/chest-gold-37_50-near.sprite",
+		"from": [
+			"thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/chest_gold.gltf"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/ground-tiles.sprite",
+		"from": [
+			"terrains/Valley.terrain"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-30_00.sprite",
+		"from": [
+			"models/thirdparty/opengameart/boulder/boulder.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/fox-5_00.sprite",
+		"from": [
+			"models/thirdparty/opengameart/fox/fox.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-44_00.sprite",
+		"from": [
+			"models/thirdparty/opengameart/boulder/boulder.glb"
+		]
+	},
+	{
+		"path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/knight-60_00.sprite",
+		"from": [
+			"thirdparty/kaykit/adventurers-animated/Knight.glb"
+		]
+	}
+]
+}

@@ -157,12 +157,16 @@ public class SceneEditorWorkspace implements StudioWorkspace {
         Objects.requireNonNull(overlays, "overlays cannot be null");
         camera.update();
         sceneRenderer.setCamera(camera);
-        if (sceneRenderer.getShapeRenderer() != null && gridRenderer.isEnabled()) {
+        boolean grid = sceneRenderer.getShapeRenderer() != null && gridRenderer.isEnabled();
+        boolean gridOnSky = grid && sceneRenderer3D != null && sceneRenderer3D.getAtmosphere() != null;
+        if (grid && !gridOnSky) {
             overlays.renderGrid(sceneRenderer.getShapeRenderer());
         }
         if (sceneRenderer3D != null) {
+            sceneRenderer3D.setSkyOverlay(grid ? () -> overlays.renderGrid(sceneRenderer.getShapeRenderer()) : null);
             sceneRenderer3D.setCamera(camera);
             renderScene3D(deltaTime);
+            sceneRenderer3D.setSkyOverlay(null);
         }
         renderScene2D(deltaTime);
         if (sceneRenderer.getShapeRenderer() != null) {

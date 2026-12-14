@@ -156,7 +156,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 600.0,
@@ -210,7 +210,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 300.0,
@@ -264,7 +264,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 300.0,
@@ -318,7 +318,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 300.0,
@@ -372,7 +372,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 600.0,
@@ -425,7 +425,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 16.0,
@@ -465,7 +465,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 110.0,
@@ -527,53 +527,6 @@
       ]
     },
     {
-      "id": "c070142c-166b-575a-affd-bbf731731be5",
-      "name": "Detective Bunny",
-      "active": true,
-      "parentId": "8287b584-1de6-5b13-903e-da50495381dd",
-      "transform": {
-        "position": {
-          "x": 0.0,
-          "y": -58.0,
-          "z": 0.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 1.0,
-          "z": 0.0,
-          "w": 6.123233995736766e-17
-        },
-        "scale": {
-          "x": 1.0,
-          "y": 1.0,
-          "z": 1.0
-        }
-      },
-      "components": [
-        {
-          "type": "ModelComponent",
-          "enabled": true,
-          "data": {
-            "model": "models/thirdparty/opengameart/detective-bunny/detective-bunny.glb",
-            "importScale": 45.0,
-            "loop": true,
-            "playOnStart": true,
-            "speed": 1.0,
-            "animation": "Idle"
-          }
-        },
-        {
-          "type": "EntityScriptBindingComponent",
-          "enabled": true,
-          "data": {
-            "scriptPath": "scripts/samples/common/CharacterVisualPlayback.java",
-            "scriptClassName": "samples.common.CharacterVisualPlayback",
-            "language": "JAVA"
-          }
-        }
-      ]
-    },
-    {
       "id": "c3b137d1-92c1-57f5-8892-358ca403c11d",
       "name": "Help Text",
       "active": true,
@@ -601,7 +554,7 @@
           "type": "TextComponent",
           "enabled": true,
           "data": {
-            "text": "WASD or the arrows run, Space jumps, Q and E turn the camera. Falling returns you to the start.",
+            "text": "Goal: jump across the stones to the flag. WASD or the arrows run (hold Shift to walk), Space jumps, F attacks, Q and E turn the camera. Falling off ends your run and returns you to the start.",
             "colorR": 0.9,
             "colorG": 0.95,
             "colorB": 1.0,
@@ -613,6 +566,415 @@
           }
         }
       ]
+    },
+    {
+      "id": "e9a23544-9a76-5ec6-87f1-be6828b96cc1",
+      "name": "Start Platform Look",
+      "active": true,
+      "parentId": "6f7e7b34-0e1e-57f2-8b07-367e63f7a8e6",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 0.8,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/green/platform_6x6x1_green.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "a88fe3c3-2fb9-5996-bccb-90a7c1d5b500",
+      "name": "Stone 1 Look",
+      "active": true,
+      "parentId": "07db2e60-162e-56ca-8c2b-a15775a0c83b",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.75,
+          "y": 0.8,
+          "z": 0.75
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/blue/platform_4x4x1_blue.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "4aa88066-8fce-53e7-86e1-563c9a3fb333",
+      "name": "Stone 2 Look",
+      "active": true,
+      "parentId": "1ac6caed-c669-5ec1-b767-808b240257c0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.75,
+          "y": 0.8,
+          "z": 0.75
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/yellow/platform_4x4x1_yellow.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc955312-4c23-5505-b57c-9035ae7d9b2b",
+      "name": "Stone 3 Look",
+      "active": true,
+      "parentId": "22b27ebb-c8a6-5cdc-807d-e3324ff12c97",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.75,
+          "y": 0.8,
+          "z": 0.75
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/red/platform_4x4x1_red.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed6f26b1-7fec-5595-a83a-24a08d07e6ef",
+      "name": "Goal Platform Look",
+      "active": true,
+      "parentId": "99b3f4d1-697d-5f28-9596-86d6f312ebd8",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 0.8,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/yellow/platform_6x6x1_yellow.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f595a325-64b2-51be-aa2b-2808265c0d1a",
+      "name": "Goal Flag Look",
+      "active": true,
+      "parentId": "77610844-af60-5263-9741-66d57340144a",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -150.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/green/flag_A_green.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f01ffb3-b99f-5a2d-b504-dc2aa15a26bc",
+      "name": "Finish Sign",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 350.0,
+          "y": 240.0,
+          "z": -1910.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/neutral/signage_finish.gltf",
+            "importScale": 90.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "afd7ee34-c84f-5acd-b722-84eecfa3f1e3",
+      "name": "Jumper Look",
+      "active": true,
+      "parentId": "8287b584-1de6-5b13-903e-da50495381dd",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -70.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 6.123233995736766e-17
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/adventurers-animated/Rogue.glb",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "CharacterAnimationComponent",
+          "enabled": true,
+          "data": {
+            "walkSpeed": 160.0,
+            "runSpeed": 400.0,
+            "runFrom": 260.0,
+            "fadeSeconds": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "722b2beb-37b5-59a0-9c37-922089f8eb36",
+      "name": "Flag Area",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 350.0,
+          "y": 240.0,
+          "z": -2150.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 120.0,
+            "offsetZ": 0.0,
+            "trigger": true,
+            "sizeX": 500.0,
+            "sizeY": 240.0,
+            "sizeZ": 500.0
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "scenario": {
+    "version": 1,
+    "players": [
+      {
+        "id": "c6911937-4c3f-5daf-b8bd-8910d9e2036c",
+        "name": "Jumper",
+        "color": "#2e7dff",
+        "neutral": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "1766df5e-cf8a-5688-b3e5-4e100feecec2",
+        "text": "Reach the flag",
+        "initial": "active"
+      }
+    ],
+    "rules": [
+      {
+        "id": "00cfdd9d-efc0-58b1-8512-d634f5e0fb9b",
+        "name": "Welcome",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "timer",
+          "seconds": 0.5
+        },
+        "then": [
+          {
+            "type": "showMessage",
+            "text": "Jump across the stones to the flag on the far platform.",
+            "seconds": 5.0
+          }
+        ]
+      },
+      {
+        "id": "64efb7ee-341f-53cd-9192-566edd2d9481",
+        "name": "Reach the goal",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "enterArea",
+          "area": "722b2beb-37b5-59a0-9c37-922089f8eb36",
+          "who": "player"
+        },
+        "then": [
+          {
+            "type": "completeObjective",
+            "objective": "1766df5e-cf8a-5688-b3e5-4e100feecec2"
+          },
+          {
+            "type": "showMessage",
+            "text": "You reached the flag!",
+            "seconds": 5.0
+          },
+          {
+            "type": "endScenario",
+            "result": "victory"
+          }
+        ]
+      }
+    ]
+  }
 }

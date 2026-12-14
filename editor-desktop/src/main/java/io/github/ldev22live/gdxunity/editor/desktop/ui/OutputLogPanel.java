@@ -2,6 +2,7 @@ package io.github.ldev22live.gdxunity.editor.desktop.ui;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.ui.ButtonGroup;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -22,13 +23,19 @@ public class OutputLogPanel extends Table {
 
     /** Only the newest entries are laid out, to keep rebuilding cheap. */
     private static final int MAX_VISIBLE_ENTRIES = 400;
+    /** The severity filters, as chips in this order. */
+    private static final List<Severity> FILTERS = List.of(Severity.INFO, Severity.WARNING, Severity.ERROR);
+    /** Height of a filter chip. */
+    private static final float CHIP_HEIGHT = 22f;
+    /** Space before each filter chip. */
+    private static final float CHIP_GAP = 4f;
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private final EditorLog log;
     private final Skin skin;
     private final Table listTable;
     private final ScrollPane scrollPane;
-    private final Label countLabel;
+    private final PanelHeader header;
     private Severity minimumSeverity = Severity.INFO;
     private boolean refreshPending;
 
@@ -39,24 +46,21 @@ public class OutputLogPanel extends Table {
         setBackground("panel-bg");
         top().left();
 
-        Table header = new Table(skin);
-        header.setBackground("subheader-bg");
-        header.left();
-        countLabel = new Label("", skin, "muted");
-        header.add(countLabel).padLeft(8);
-        header.add(new Table()).expandX();
-        header.add(filterButton("All", Severity.INFO)).height(22).padRight(2);
-        header.add(filterButton("Warnings", Severity.WARNING)).height(22).padRight(2);
-        header.add(filterButton("Errors", Severity.ERROR)).height(22).padRight(8);
-        TextButton clear = new TextButton("Clear", skin);
-        clear.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                log.clear();
-            }
-        });
-        header.add(clear).height(22).padRight(6);
-        add(header).growX().height(28).row();
+        // The shared header bar (UI-MD3 phase 2): the count, the severity filter as chips (the chosen one is lit) and Clear as an icon;
+        // the Console tab already names the panel
+        header = new PanelHeader(skin, "");
+        ButtonGroup<TextButton> filters = new ButtonGroup<>();
+        filters.setMinCheckCount(1);
+        filters.setMaxCheckCount(1);
+        header.getMiddle().add(new Table()).expandX();
+        for (Severity severity : FILTERS) {
+            TextButton chip = filterChip(severity);
+            filters.add(chip);
+            header.getMiddle().add(chip).height(CHIP_HEIGHT).padLeft(CHIP_GAP);
+        }
+        filters.getButtons().first().setChecked(true);
+        header.addAction("delete", "Clear the console", log::clear);
+        add(header).growX().height(PanelHeader.HEIGHT).row();
 
         listTable = new Table(skin);
         listTable.top().left();
@@ -69,16 +73,39 @@ public class OutputLogPanel extends Table {
         refresh();
     }
 
-    private TextButton filterButton(String text, Severity severity) {
-        TextButton button = new TextButton(text, skin, "flat");
-        button.addListener(new ChangeListener() {
+    /** A filter chip; checking it shows {@code severity} and worse. */
+    private TextButton filterChip(Severity severity) {
+        TextButton chip = new TextButton(filterLabel(severity), skin, "chip");
+        chip.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                minimumSeverity = severity;
-                refresh();
+                // Not on the first check while building, which only shows the default (INFO) the list is about to be made with
+                if (chip.isChecked() && minimumSeverity != severity) {
+                    minimumSeverity = severity;
+                    refresh();
+                }
             }
         });
-        return button;
+        return chip;
+    }
+
+    /** The chip text for a minimum severity: "All", "Warnings" or "Errors". */
+    static String filterLabel(Severity severity) {
+        return switch (Objects.requireNonNull(severity, "severity cannot be null")) {
+            case INFO -> "All";
+            case WARNING -> "Warnings";
+            case ERROR -> "Errors";
+        };
+    }
+
+    /** The panel's header bar (UI-MD3 phase 2). */
+    public PanelHeader getHeader() {
+        return header;
+    }
+
+    /** The lowest severity shown. */
+    public Severity getMinimumSeverity() {
+        return minimumSeverity;
     }
 
     private void scheduleRefresh() {
@@ -97,7 +124,7 @@ public class OutputLogPanel extends Table {
 
     private void refresh() {
         List<EditorLog.Entry> entries = log.getEntries(minimumSeverity);
-        countLabel.setText(entries.size() + " message" + (entries.size() == 1 ? "" : "s"));
+        header.setCountText(entries.size() + " message" + (entries.size() == 1 ? "" : "s"));
         listTable.clear();
         int start = Math.max(0, entries.size() - MAX_VISIBLE_ENTRIES);
         for (int i = start; i < entries.size(); i++) {

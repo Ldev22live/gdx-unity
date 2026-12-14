@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Wooden Bench",
+  "rootId": "e0f396ed-c9e4-50f0-8d41-a908c433d573",
+  "entities": [
+    {
+      "id": "e0f396ed-c9e4-50f0-8d41-a908c433d573",
+      "parentId": null,
+      "name": "Wooden Bench",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "f65631d4-c887-5694-aec3-fc67495ab9bf",
+      "parentId": "e0f396ed-c9e4-50f0-8d41-a908c433d573",
+      "name": "Bench (Poly Haven)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 116.5,
+            "sizeY": 88.9,
+            "sizeZ": 49.7,
+            "offsetX": 0.6,
+            "offsetY": 44.4,
+            "offsetZ": -0.5,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -378,7 +378,7 @@ export class MusicStudio {
     if (!this.confirmDiscard()) return;
     const picker = (window as unknown as { showOpenFilePicker?: (o: object) => Promise<FileSystemFileHandle[]> }).showOpenFilePicker;
     if (picker) {
-      const [handle] = await picker({ types: [{ description: "Forgeroom song", accept: { "application/json": [".song", ".json"] } }] });
+      const [handle] = await picker({ types: [{ description: "urGameForge song", accept: { "application/json": [".song", ".json"] } }] });
       if (handle) this.openText(await (await handle.getFile()).text(), handle);
       return;
     }
@@ -397,7 +397,7 @@ export class MusicStudio {
       if (picker) {
         this.fileHandle ??= await picker({
           suggestedName: `${fileSafe(this.model.song.name)}.song`,
-          types: [{ description: "Forgeroom song", accept: { "application/json": [".song"] } }],
+          types: [{ description: "urGameForge song", accept: { "application/json": [".song"] } }],
         });
         const writable = await this.fileHandle.createWritable();
         await writable.write(text);

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Enemies",
+  "dimension": "3D",
+  "animations": [
+    "movement"
+  ],
+  "sizeMetres": [
+    1.97,
+    1.2,
+    1.02
+  ]
+}

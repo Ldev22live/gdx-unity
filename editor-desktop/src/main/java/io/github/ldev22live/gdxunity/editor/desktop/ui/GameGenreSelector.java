@@ -15,12 +15,14 @@ import io.github.ldev22live.gdxunity.engine.scene.play.GameGenres;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 /**
  * The footer's Game Genre drop-down (roadmap M3b.4, TD-088): "None" and every genre of the registry, each marked with whether it plays
  * in the scene's game mode ({@link GenreChoices}), and a short line saying what Play will do with the pair ({@link #getStatusLabel()},
- * which the footer places after Game Mode). Choosing sets the scene's genre, which is saved with it; it is not an undo step and is
- * locked during Play, like the game mode.
+ * which the footer places after Game Mode). Choosing is carried out by the chooser it is given: in the editor that is the genre
+ * switch (TD-120), which also opens the scene in the mode the genre is made in; otherwise it only sets the scene's genre. Either way
+ * it is not an undo step and is locked during Play, like the game mode.
  */
 public class GameGenreSelector extends Table {
     /** The closed drop-down's width: the longest entry is shortened, so Game Mode stays in view at the smallest window. */
@@ -29,12 +31,24 @@ public class GameGenreSelector extends Table {
     private final EditorState editorState;
     private final GameGenres genres;
     private final Skin skin;
+    private final Predicate<String> chooser;
     private final SelectBox<GenreChoices.Choice> box;
     private final Label status;
     private boolean refreshing;
 
+    /** A selector that only sets the scene's genre ({@link GenreChoices#choose}). */
     public GameGenreSelector(EditorState editorState, GameGenres genres, Skin skin) {
+        this(editorState, genres, skin, id -> GenreChoices.choose(editorState, genres, id));
+    }
+
+    /**
+     * A selector whose choices are carried out by {@code chooser} (TD-120: the editor's genre switch).
+     *
+     * @param chooser given the chosen genre id (null for none); returns whether anything changed
+     */
+    public GameGenreSelector(EditorState editorState, GameGenres genres, Skin skin, Predicate<String> chooser) {
         super(skin);
+        this.chooser = Objects.requireNonNull(chooser, "chooser cannot be null");
         this.editorState = Objects.requireNonNull(editorState, "editorState cannot be null");
         this.genres = Objects.requireNonNull(genres, "genres cannot be null");
         this.skin = Objects.requireNonNull(skin, "skin cannot be null");
@@ -48,7 +62,7 @@ public class GameGenreSelector extends Table {
                 }
                 GenreChoices.Choice chosen = box.getSelected();
                 if (chosen != null) {
-                    GenreChoices.choose(editorState, genres, chosen.genreId());
+                    chooser.test(chosen.genreId());
                 }
                 // A refused change (during Play) puts the scene's genre back in the box
                 refresh();

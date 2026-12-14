@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Wooden Stage B",
+  "rootId": "55454710-db5f-54d9-9be0-da7ae413a776",
+  "entities": [
+    {
+      "id": "55454710-db5f-54d9-9be0-da7ae413a776",
+      "parentId": null,
+      "name": "Wooden Stage B",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "877dbcbe-1765-5cb8-94f3-d29d84f4cd35",
+      "parentId": "55454710-db5f-54d9-9be0-da7ae413a776",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/building_stage_B.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 408.2,
+            "sizeY": 254.4,
+            "sizeZ": 452.2,
+            "offsetX": 5.6,
+            "offsetY": 124.8,
+            "offsetZ": -3.9,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

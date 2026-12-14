@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Stone Fire Pit",
+  "rootId": "4ea8f3db-6956-5307-ae0a-f3044ef68465",
+  "entities": [
+    {
+      "id": "4ea8f3db-6956-5307-ae0a-f3044ef68465",
+      "parentId": null,
+      "name": "Stone Fire Pit",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "8ba47b32-aa31-5fa8-a32b-bc4e1d1b73f7",
+      "parentId": "4ea8f3db-6956-5307-ae0a-f3044ef68465",
+      "name": "Fire pit (Poly Haven)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/stone_fire_pit/stone_fire_pit_1k.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 144.8,
+            "sizeY": 38.8,
+            "sizeZ": 143.3,
+            "offsetX": -1.2,
+            "offsetY": 0.1,
+            "offsetZ": 0.2,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

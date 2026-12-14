@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Dungeon Wall",
+  "rootId": "eee37cb9-5dd7-57da-96f4-7b7405334206",
+  "entities": [
+    {
+      "id": "eee37cb9-5dd7-57da-96f4-7b7405334206",
+      "parentId": null,
+      "name": "Dungeon Wall",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "0d0c2a63-4b3e-57b3-9199-b7e5894437b5",
+      "parentId": "eee37cb9-5dd7-57da-96f4-7b7405334206",
+      "name": "Wall (KayKit Dungeon)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 200.0,
+            "sizeY": 200.0,
+            "sizeZ": 50.0,
+            "offsetX": 0.0,
+            "offsetY": 100.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Barracks (Blue)",
+  "rootId": "d042f090-20e5-54f8-90c5-a7e554fd0a04",
+  "entities": [
+    {
+      "id": "d042f090-20e5-54f8-90c5-a7e554fd0a04",
+      "parentId": null,
+      "name": "Medieval Barracks (Blue)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "d4dce392-1e29-5794-b40d-90ead872afc2",
+      "parentId": "d042f090-20e5-54f8-90c5-a7e554fd0a04",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_barracks_blue.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 576.0,
+            "sizeY": 656.0,
+            "sizeZ": 626.4,
+            "offsetX": 0.0,
+            "offsetY": 328.0,
+            "offsetZ": 25.2,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

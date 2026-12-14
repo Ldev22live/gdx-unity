@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Archery Range (Green)",
+  "rootId": "a5bcda77-3c5b-5966-81a0-839b118cfdfe",
+  "entities": [
+    {
+      "id": "a5bcda77-3c5b-5966-81a0-839b118cfdfe",
+      "parentId": null,
+      "name": "Medieval Archery Range (Green)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "edda1170-9987-5735-bc3c-a3634d39a5d8",
+      "parentId": "a5bcda77-3c5b-5966-81a0-839b118cfdfe",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_archeryrange_green.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 668.3,
+            "sizeY": 716.7,
+            "sizeZ": 620.3,
+            "offsetX": 14.1,
+            "offsetY": 358.3,
+            "offsetZ": -39.2,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

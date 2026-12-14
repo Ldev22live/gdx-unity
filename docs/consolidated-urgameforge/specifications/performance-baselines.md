@@ -23,12 +23,12 @@ milestone report is [`reports/m9-5-performance-baselines.md`](../reports/m9-5-pe
 ./gradlew :engine-desktop:perfBaseline
 # Options: -PperfOut=<file>, -PperfRuns=<n>, -PperfScenes=samples/a.json,samples/b.json (a subset, no large map)
 
-# Compare with this OS's baseline in docs/performance; exit 1 and a list when something regressed
+# Compare with this OS's baseline in docs/consolidated-urgameforge/evidence/performance; exit 1 and a list when something regressed
 ./gradlew :engine-desktop:perfCompare
 # Options: -PperfBaselineFile=<file>, -PperfCurrent=<file>
 
 # Replace the baseline (only when a change is meant to cost more, or on new hardware; say why in the report)
-./gradlew :engine-desktop:perfBaseline -PperfOut=$PWD/docs/performance/baseline-windows.tsv
+./gradlew :engine-desktop:perfBaseline -PperfOut=$PWD/docs/consolidated-urgameforge/evidence/performance/baseline-windows.tsv
 ```
 
 One scene by hand: `GDXUNITY_PERF_REPORT=<file.tsv>` on any `--smoke-test` run of the game runtime appends that run's row
@@ -49,6 +49,12 @@ One scene by hand: `GDXUNITY_PERF_REPORT=<file.tsv>` on any `--smoke-test` run o
 | `audioBlockMs`, `audioBlockMaxMs` | Mean and longest time to render one block of sound; one block lasts 11.6 ms, so a block that takes longer makes the sound drop out |
 | `gpu` | The OpenGL renderer string |
 
+## Current baseline and budget (TD-115, 2026-12-07)
+
+- **Windows baseline:** `evidence/performance/baseline-windows.tsv`, recorded 2026-12-07 18:00 UTC on the owner laptop (Intel Iris Xe, AC power, Chrome closed, 5+ GB free). The previous one (2026-11-18) is in `evidence/a10/baseline-windows-2026-11-18.tsv`. Why it was replaced: [`../reports/a10-desktop-performance-investigation.md`](../reports/a10-desktop-performance-investigation.md).
+- **Reference Valley frame budget** (game runtime, 1280 × 720, default `MEDIUM` quality, that laptop): **mean ≤ 16.7 ms, p95 ≤ 20 ms**. Check it with `./gradlew :engine-desktop:perfBaseline -PperfScenes=samples/reference-valley-64-3d.json -PperfOut=<absolute path>`. Measured at recording: 11.73 / 14.68 ms.
+- **Conditions for any recording:** AC power, Chrome closed, at least 4 GB free, before other heavy runs. Repeat a result that disagrees with the last run before acting on it; a hot or memory-starved laptop inflated frame times 1.5–1.8× on 2026-12-07.
+
 ## What counts as a regression
 
 `perfCompare` reports a value that grew by more than **25 %** and by more than a floor below which run-to-run noise is
@@ -63,5 +69,5 @@ A scene that is in the baseline but missing now, and a sound device that no long
 - **Sound at the speakers.** The latency is what the buffers imply. Underruns are not detected; the block render times show
   whether rendering keeps up.
 - **The editor and the web players.** Only the desktop game runtime is measured. Editor scene loading, the Babylon player and
-  the TeaVM build (which does not compile, see [`BACKEND_SUPPORT_MATRIX.md`](../../BACKEND_SUPPORT_MATRIX.md)) have no baseline.
+  the TeaVM build (which does not compile, see [`backend-support-matrix.md`](backend-support-matrix.md)) have no baseline.
 - **Linux and macOS.** No machine here; the commands are the same.

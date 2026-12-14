@@ -11,12 +11,14 @@ export interface Difference { kind: Kind; path: string; before?: string; after?:
 export type Normalization =
   | { kind: "absentMeans"; componentType: string; field: string; value: string; reason: string }
   | { kind: "sixteenBits"; componentType: string; field: string; reason: string }
-  | { kind: "direction"; componentType: string; x: string; y: string; z: string; reason: string };
+  | { kind: "direction"; componentType: string; x: string; y?: string; z: string; reason: string };
 
 /** The desktop serializers' verified equivalences (same list as `SceneSemanticDiff.DESKTOP`). */
 export const DESKTOP_NORMALIZATIONS: readonly Normalization[] = [
   { kind: "direction", componentType: "DirectionalLightComponent", x: "directionX", y: "directionY", z: "directionZ",
     reason: "DirectionalLightComponent.setDirection normalises the vector" },
+  { kind: "direction", componentType: "WaterBodyComponent", x: "flowDirectionX", z: "flowDirectionZ",
+    reason: "WaterBodyComponent.setFlowDirection normalises the 2D XZ flow vector" },
   { kind: "sixteenBits", componentType: "BoxCollider2DComponent", field: "maskBits", reason: "cast to short: 65535 is written as -1" },
   { kind: "sixteenBits", componentType: "BoxCollider2DComponent", field: "categoryBits", reason: "cast to short" },
   { kind: "sixteenBits", componentType: "CircleCollider2DComponent", field: "maskBits", reason: "cast to short" },
@@ -97,14 +99,20 @@ function sameDirections(type: string, before: Json, after: Json, normalizations:
   for (const n of normalizations) {
     if (n.kind !== "direction" || n.componentType !== type || !isObject(before) || !isObject(after)) continue;
     const unit = (d: Record<string, Json>) => {
-      const [x, y, z] = [d[n.x], d[n.y], d[n.z]];
+      const x = d[n.x];
+      const y = n.y === undefined ? 0 : d[n.y];
+      const z = d[n.z];
       if (typeof x !== "number" || typeof y !== "number" || typeof z !== "number") return null;
       const length = Math.hypot(x, y, z);
       return length === 0 ? null : [x / length, y / length, z / length];
     };
     const a = unit(before);
     const b = unit(after);
-    if (a && b && a.every((v, i) => Math.abs(v - b[i]!) <= DIRECTION_TOLERANCE)) [n.x, n.y, n.z].forEach((f) => fields.add(f));
+    if (a && b && a.every((v, i) => Math.abs(v - b[i]!) <= DIRECTION_TOLERANCE)) {
+      fields.add(n.x);
+      if (n.y !== undefined) fields.add(n.y);
+      fields.add(n.z);
+    }
   }
   return fields;
 }

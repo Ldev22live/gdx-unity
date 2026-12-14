@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -22,15 +24,17 @@ class EditorDrawersTest {
     }
 
     @Test
-    void shouldNameTheNineDrawersOfTheBriefEachWithItsPlace() {
-        // The tab row of the design reference (UI M3b), then Properties, the panel at the right of the map
+    void shouldNameTheDrawersAndSeparateScriptsWorkspaceFromConsoleDock() {
         assertEquals(List.of("Terrain", "Objects", "Buildings", "Characters", "Assets", "Layers", "Scripts", "AI Assistant",
-            "Properties"), EditorDrawers.ALL.stream().map(EditorDrawers.Drawer::label).toList());
+            "Console", "Properties"), EditorDrawers.ALL.stream().map(EditorDrawers.Drawer::label).toList());
         assertEquals(List.of("Assets", "Layers", "Scripts", "AI Assistant"),
-            EditorDrawers.tabs().stream().map(EditorDrawers.Drawer::label).toList(), "Properties is not a tab");
+            EditorDrawers.tabs().stream().map(EditorDrawers.Drawer::label).toList(), "top bar keeps Assets, Layers, Scripts, AI Assistant");
+        assertEquals(List.of("Assets", "Layers", "AI Assistant", "Console", "Properties"),
+            EditorDrawers.docked().stream().map(EditorDrawers.Drawer::label).toList(), "docked drawers keep Console and Properties on the status bar");
         assertEquals(EditorDrawers.Place.LEFT, EditorDrawers.tabs().get(1).place(), "Layers, the scene hierarchy");
+        assertEquals(EditorDrawers.Place.CENTER, EditorDrawers.tabs().get(2).place(), "Scripts opens the centre visual scripting workspace");
         assertEquals(2, EditorDrawers.ALL.stream().filter(d -> d.place() == EditorDrawers.Place.RIGHT).count(), "Properties, Assistant");
-        assertEquals(2, EditorDrawers.ALL.stream().filter(d -> d.place() == EditorDrawers.Place.BOTTOM).count(), "Assets and Scripts");
+        assertEquals(2, EditorDrawers.ALL.stream().filter(d -> d.place() == EditorDrawers.Place.BOTTOM).count(), "Assets and Console");
     }
 
     @Test
@@ -58,14 +62,21 @@ class EditorDrawersTest {
     }
 
     @Test
-    void shouldShareConsoleDrawerStateBetweenScriptsTabAndConsoleStatusLink() {
-        EditorDrawers.Drawer consoleDrawer = EditorDrawers.tabs().stream()
+    void shouldSeparateScriptsVisualScriptingTabFromConsoleStatusDrawer() {
+        EditorDrawers.Drawer scriptsTab = EditorDrawers.tabs().stream()
+            .filter(d -> "Scripts".equals(d.label()))
+            .findFirst()
+            .orElseThrow();
+        EditorDrawers.Drawer consoleDrawer = EditorDrawers.docked().stream()
             .filter(d -> PanelLayout.TOGGLE_CONSOLE.equals(d.actionId()))
             .findFirst()
             .orElseThrow();
-        assertEquals("Scripts", consoleDrawer.label(), "top workspace bar shows Scripts");
-        assertEquals("Console", consoleDrawer.statusBarLabel(), "bottom status bar shows Console");
-        assertTrue(EditorDrawers.docked().contains(consoleDrawer), "both controls reference the exact same Drawer and PanelLayout action");
+        assertEquals(EditorDrawers.TOGGLE_SCRIPTS, scriptsTab.actionId(), "Scripts tab opens visual scripting");
+        assertNotEquals(consoleDrawer.actionId(), scriptsTab.actionId(), "Scripts no longer hijacks Console");
+        assertFalse(EditorDrawers.docked().contains(scriptsTab), "Scripts is a centre workspace tab, not a bottom dock");
+        assertEquals("Console", consoleDrawer.label(), "Console remains independently accessible on the status bar");
+        assertEquals("Console", consoleDrawer.statusBarLabel());
+        assertFalse(EditorDrawers.tabs().contains(consoleDrawer), "Console stays on the status bar without adding a duplicate top tab");
     }
 
     @Test

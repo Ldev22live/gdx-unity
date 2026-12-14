@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Windmill (Blue)",
+  "rootId": "efca8e2a-1ff3-5d9c-85da-cd5ae6f83715",
+  "entities": [
+    {
+      "id": "efca8e2a-1ff3-5d9c-85da-cd5ae6f83715",
+      "parentId": null,
+      "name": "Medieval Windmill (Blue)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "af2667bd-d083-550c-acd9-9cd16e3c7cd7",
+      "parentId": "efca8e2a-1ff3-5d9c-85da-cd5ae6f83715",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_windmill_blue.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 450.3,
+            "sizeY": 583.2,
+            "sizeZ": 326.6,
+            "offsetX": 2.0,
+            "offsetY": 291.6,
+            "offsetZ": 11.7,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

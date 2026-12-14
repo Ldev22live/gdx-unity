@@ -1,0 +1,2627 @@
+{
+  "schemaVersion": 1,
+  "name": "Reference Valley (64x64)",
+  "gameMode": "3d",
+  "gameGenre": "action-rpg",
+  "active": true,
+  "scenario": {
+    "version": 1,
+    "players": [
+      {
+        "id": "9ec1c7a3-b638-5e30-af8b-0a4fc0dbdafb",
+        "name": "Valley Keepers",
+        "color": "#2e7dff",
+        "neutral": false,
+        "spawn": "04c8b8a7-5a96-53d4-a385-7f0b7b1f67e2"
+      },
+      {
+        "id": "5b6d5265-5827-5a0c-b062-ba280a5c281f",
+        "name": "Mountain Scouts",
+        "color": "#e67e22",
+        "neutral": false
+      }
+    ],
+    "bounds": {
+      "minX": -2560,
+      "minZ": -2560,
+      "maxX": 2560,
+      "maxZ": 2560
+    },
+    "objectives": [
+      {
+        "id": "d8df4232-b5cd-51d0-be32-7c5e447ab90b",
+        "text": "Reach the Waterfall Overlook",
+        "initial": "active"
+      }
+    ],
+    "rules": [
+      {
+        "id": "66f1ae05-00ad-52c9-9ce8-e04db07e76f5",
+        "name": "Valley Welcome",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "timer",
+          "seconds": 0.5
+        },
+        "then": [
+          {
+            "type": "showMessage",
+            "text": "Welcome back, Scouts: the lookout is up. Reach the Waterfall Overlook.",
+            "seconds": 5
+          }
+        ]
+      },
+      {
+        "id": "33d435f9-71a0-55d4-a6df-00db85c96841",
+        "name": "Discover Waterfall Overlook",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "enterArea",
+          "area": "e420be03-762c-565b-abe0-8f81a84ff0a5",
+          "who": "player"
+        },
+        "then": [
+          {
+            "type": "completeObjective",
+            "objective": "d8df4232-b5cd-51d0-be32-7c5e447ab90b"
+          },
+          {
+            "type": "showMessage",
+            "text": "Objective Complete: Waterfall Overlook discovered!",
+            "seconds": 5
+          },
+          {
+            "type": "endScenario",
+            "result": "victory"
+          }
+        ]
+      }
+    ]
+  },
+  "entities": [
+    {
+      "id": "4e838951-bddd-5e9d-ac7c-715712f66690",
+      "name": "Sun Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 1400,
+          "z": 600
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "DirectionalLightComponent",
+          "enabled": true,
+          "data": {
+            "directionX": -0.4409712,
+            "directionY": -0.78172165,
+            "directionZ": -0.4409712,
+            "colorR": 1,
+            "colorG": 0.96,
+            "colorB": 0.87,
+            "colorA": 1,
+            "intensity": 1.42,
+            "castShadows": true,
+            "shadowDistance": 5600,
+            "shadowMapResolution": 1024,
+            "softShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "f5e9ccdf-288a-5b31-9220-c439c04b76c3",
+      "name": "Sky & Atmosphere",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "SkyLightComponent",
+          "enabled": true,
+          "data": {
+            "skyR": 0.56,
+            "skyG": 0.77,
+            "skyB": 0.96,
+            "groundR": 0.28,
+            "groundG": 0.36,
+            "groundB": 0.22,
+            "intensity": 0.78
+          }
+        },
+        {
+          "type": "ToneMappingComponent",
+          "enabled": true,
+          "data": {
+            "exposure": 1.02,
+            "operator": "ACES_FILMIC"
+          }
+        },
+        {
+          "type": "AtmosphereComponent",
+          "enabled": true,
+          "data": {
+            "zenithR": 0.2,
+            "zenithG": 0.48,
+            "zenithB": 0.86,
+            "horizonR": 0.72,
+            "horizonG": 0.85,
+            "horizonB": 0.96,
+            "fog": true,
+            "fogR": 0.72,
+            "fogG": 0.85,
+            "fogB": 0.96,
+            "fogStart": 4800,
+            "fogEnd": 28000,
+            "weather": "CLEAR",
+            "weatherIntensity": 0,
+            "sunlight": 1,
+            "presetId": "CLEAR_DAY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c34750b9-dd26-5f56-b64b-6921cfe64371",
+      "name": "Reference Valley Terrain (64x64)",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "Terrain",
+          "enabled": true,
+          "data": {
+            "terrainPath": "terrains/ReferenceValley64.terrain"
+          }
+        },
+        {
+          "type": "TerrainCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "5889129d-94b2-5d0a-8466-cc46cec4f9c6",
+      "name": "Main Camera",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1020,
+          "y": 1280,
+          "z": 2120
+        },
+        "rotation": {
+          "x": -0.220016,
+          "y": -0.236453,
+          "z": -0.055063,
+          "w": 0.944802
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "enabled": true,
+          "data": {
+            "projection": "PERSPECTIVE",
+            "orthographicHeight": 720,
+            "fieldOfView": 46,
+            "nearPlane": 10,
+            "farPlane": 45000
+          }
+        }
+      ]
+    },
+    {
+      "id": "04c8b8a7-5a96-53d4-a385-7f0b7b1f67e2",
+      "name": "Player Spawn",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -450,
+          "y": 191.52,
+          "z": 560
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "SpawnPointComponent",
+          "enabled": true,
+          "data": {}
+        },
+        {
+          "type": "OwnerComponent",
+          "enabled": true,
+          "data": {
+            "player": "9ec1c7a3-b638-5e30-af8b-0a4fc0dbdafb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1e7985a7-841f-5bbc-80e4-2ca0e4706487",
+      "name": "Hero",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -450,
+          "y": 191.52,
+          "z": 560
+        },
+        "rotation": {
+          "x": 0,
+          "y": -0.92388,
+          "z": 0,
+          "w": 0.382683
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 56,
+            "sizeY": 140,
+            "sizeZ": 56,
+            "colorR": 0.22,
+            "colorG": 0.45,
+            "colorB": 0.78,
+            "colorA": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "CharacterController3DComponent",
+          "enabled": true,
+          "data": {
+            "radius": 30,
+            "height": 140,
+            "slopeLimitDegrees": 45,
+            "stepHeight": 30,
+            "mass": 70,
+            "gravityScale": 1,
+            "layer": 0,
+            "collisionMask": 65535
+          }
+        },
+        {
+          "type": "PlayerComponent",
+          "enabled": true,
+          "data": {
+            "useProfileMovement": false
+          }
+        },
+        {
+          "type": "OwnerComponent",
+          "enabled": true,
+          "data": {
+            "player": "9ec1c7a3-b638-5e30-af8b-0a4fc0dbdafb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e420be03-762c-565b-abe0-8f81a84ff0a5",
+      "name": "Waterfall Overlook Trigger",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -140,
+          "y": 126.637,
+          "z": -340
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 360,
+            "sizeY": 240,
+            "sizeZ": 360,
+            "offsetX": 0,
+            "offsetY": 120,
+            "offsetZ": 0,
+            "trigger": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "f0ab8567-ed1c-5c88-aa96-d5a8fa8e6035",
+      "name": "Valley Lake",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 620,
+          "y": 60,
+          "z": 460
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "WaterBodyComponent",
+          "enabled": true,
+          "data": {
+            "width": 2300,
+            "length": 2200,
+            "colorR": 0.08,
+            "colorG": 0.36,
+            "colorB": 0.56,
+            "opacity": 0.76,
+            "roughness": 0.1,
+            "waveHeight": 4.5,
+            "waveLength": 560,
+            "waveSpeed": 62,
+            "shallowR": 0.16,
+            "shallowG": 0.64,
+            "shallowB": 0.72,
+            "depthTransitionDistance": 170,
+            "normalStrength": 0.8,
+            "flowDirectionX": 0.19996001,
+            "flowDirectionZ": 0.97980404,
+            "flowSpeed": 28,
+            "foamIntensity": 0.78,
+            "reflectionStrength": 0.78,
+            "presetId": "LAKE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "768b92b5-be79-5b65-a2c9-24c80b84279f",
+      "name": "Upper Cliff Stream",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 840,
+          "y": 345,
+          "z": -1240
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "WaterBodyComponent",
+          "enabled": true,
+          "data": {
+            "width": 250,
+            "length": 1160,
+            "colorR": 0.12,
+            "colorG": 0.44,
+            "colorB": 0.62,
+            "opacity": 0.78,
+            "roughness": 0.12,
+            "waveHeight": 3,
+            "waveLength": 360,
+            "waveSpeed": 95,
+            "shallowR": 0.26,
+            "shallowG": 0.7,
+            "shallowB": 0.76,
+            "depthTransitionDistance": 110,
+            "normalStrength": 0.85,
+            "flowDirectionX": 0,
+            "flowDirectionZ": 1,
+            "flowSpeed": 130,
+            "foamIntensity": 0.82,
+            "reflectionStrength": 0.7,
+            "presetId": "RIVER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "5de80832-5873-5b84-a713-a47bb7724b4e",
+      "name": "Valley Cliff Waterfall",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 840,
+          "y": 58,
+          "z": -610
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "WaterfallComponent",
+          "enabled": true,
+          "data": {
+            "width": 250,
+            "height": 305,
+            "flowDirectionX": 0,
+            "flowDirectionZ": 1,
+            "flowSpeed": 315,
+            "colorR": 0.66,
+            "colorG": 0.88,
+            "colorB": 0.96,
+            "opacity": 0.88,
+            "foamIntensity": 1.05,
+            "mistIntensity": 0.92,
+            "splashIntensity": 1.1,
+            "maxParticles": 96
+          }
+        }
+      ]
+    },
+    {
+      "id": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "name": "Main Valley Cottage",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -740,
+          "y": 130.385,
+          "z": 140
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.190809,
+          "z": 0,
+          "w": 0.981627
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 247.25,
+            "sizeY": 346,
+            "sizeZ": 247.25,
+            "offsetX": 0,
+            "offsetY": 173,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "OwnerComponent",
+          "enabled": true,
+          "data": {
+            "player": "9ec1c7a3-b638-5e30-af8b-0a4fc0dbdafb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "1c84964e-0f69-51ff-825a-09f862f5600e",
+      "name": "Main Valley Cottage Front Door",
+      "active": true,
+      "parentId": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 115
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb",
+            "importScale": 115,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "8f454dec-9b1f-5302-9f33-ca882ac94636",
+      "name": "Main Valley Cottage Back Wall",
+      "active": true,
+      "parentId": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -115
+        },
+        "rotation": {
+          "x": 0,
+          "y": -0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 115,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c90d24f6-0bdd-5d26-bce6-f8a6b616ceb8",
+      "name": "Main Valley Cottage Left Window",
+      "active": true,
+      "parentId": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "transform": {
+        "position": {
+          "x": -115,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 115,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "0510b87b-ee5f-5207-ba87-b82be06d6380",
+      "name": "Main Valley Cottage Right Window",
+      "active": true,
+      "parentId": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "transform": {
+        "position": {
+          "x": 115,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 115,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "e85b3837-f60a-5a48-8fde-0516465fdc21",
+      "name": "Main Valley Cottage Roof",
+      "active": true,
+      "parentId": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 276,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb",
+            "importScale": 115,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "e0bf3d91-82ab-5de3-aa1e-26bb45a15fa2",
+      "name": "Main Valley Cottage Steps",
+      "active": true,
+      "parentId": "85f2cf6c-9e6d-5208-b000-b36c2e9b9052",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 209.3
+        },
+        "rotation": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/stairs-closed-short.glb",
+            "importScale": 115,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "name": "Village Outbuilding",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1040,
+          "y": 135.725,
+          "z": 290
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.190809,
+          "z": 0,
+          "w": 0.981627
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 167.7,
+            "sizeY": 257.2,
+            "sizeZ": 167.7,
+            "offsetX": 0,
+            "offsetY": 128.6,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "OwnerComponent",
+          "enabled": true,
+          "data": {
+            "player": "9ec1c7a3-b638-5e30-af8b-0a4fc0dbdafb"
+          }
+        }
+      ]
+    },
+    {
+      "id": "99fe4f42-f3c7-5f09-bd27-4403d7fc129f",
+      "name": "Village Outbuilding Front Door",
+      "active": true,
+      "parentId": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 78
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb",
+            "importScale": 78,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "c33ce4e2-7605-55ac-a830-d65911bcebb9",
+      "name": "Village Outbuilding Back Wall",
+      "active": true,
+      "parentId": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": -78
+        },
+        "rotation": {
+          "x": 0,
+          "y": -0.707107,
+          "z": 0,
+          "w": 0.707107
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb",
+            "importScale": 78,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "edcb7d10-0c5a-5e37-9afb-b2ab4b2abb81",
+      "name": "Village Outbuilding Left Window",
+      "active": true,
+      "parentId": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "transform": {
+        "position": {
+          "x": -78,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 78,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "9e9f78f2-eeb4-58ee-8cd9-1e1dcfeeef21",
+      "name": "Village Outbuilding Right Window",
+      "active": true,
+      "parentId": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "transform": {
+        "position": {
+          "x": 78,
+          "y": 0,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb",
+            "importScale": 78,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ae23f8eb-d783-59fb-bdca-bbb68e64224b",
+      "name": "Village Outbuilding Roof",
+      "active": true,
+      "parentId": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 187.2,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb",
+            "importScale": 78,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "a4658a7b-6af2-5005-852f-8d3fa50ad40f",
+      "name": "Village Outbuilding Steps",
+      "active": true,
+      "parentId": "2b0dc951-fa1b-5f86-b28a-1d37685b9822",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 141.96
+        },
+        "rotation": {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 0
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/building-kit/Models/GLB format/stairs-closed-short.glb",
+            "importScale": 78,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "09bc838c-7e14-541e-907b-8f9fbe47a34b",
+      "name": "Valley Keepers Banner",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -510,
+          "y": 129.856,
+          "z": 90
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "OwnerComponent",
+          "enabled": true,
+          "data": {
+            "player": "9ec1c7a3-b638-5e30-af8b-0a4fc0dbdafb"
+          }
+        },
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 14,
+            "sizeY": 270,
+            "sizeZ": 14,
+            "colorR": 0.42,
+            "colorG": 0.28,
+            "colorB": 0.16,
+            "colorA": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "023db97f-14a4-5d61-9f93-25b139d02083",
+      "name": "Banner Cloth",
+      "active": true,
+      "parentId": "09bc838c-7e14-541e-907b-8f9fbe47a34b",
+      "transform": {
+        "position": {
+          "x": 0,
+          "y": 95,
+          "z": 42
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 10,
+            "sizeY": 88,
+            "sizeZ": 76,
+            "colorR": 0.16,
+            "colorG": 0.44,
+            "colorB": 0.86,
+            "colorA": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "da7d09eb-90a2-57bd-a58e-927a79bb0c96",
+      "name": "Village Fence W",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -960,
+          "y": 141.09,
+          "z": 440
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.190809,
+          "z": 0,
+          "w": 0.981627
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/fence_simple.glb",
+            "importScale": 130,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "00e52f8a-8253-58e4-998c-dff9467b00f7",
+      "name": "Village Fence Gate",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -810,
+          "y": 141.531,
+          "z": 495
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.190809,
+          "z": 0,
+          "w": 0.981627
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/fence_gate.glb",
+            "importScale": 130,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "701d1f61-9707-53ff-ad2a-74f6ff47c39d",
+      "name": "Village Fence E",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -450,
+          "y": 122.792,
+          "z": 190
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.819152,
+          "z": 0,
+          "w": 0.573576
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/fence_simple.glb",
+            "importScale": 130,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7548315-782b-53e4-a43a-c9cdb4f56ce8",
+      "name": "Lakeside Wooden Bridge",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -140,
+          "y": 110.237,
+          "z": -195
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.156434,
+          "z": 0,
+          "w": 0.987688
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/bridge_wood.glb",
+            "importScale": 145,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "59517d03-43df-54aa-8bb3-bf49c517bef3",
+      "name": "Island Pine",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 580,
+          "y": 137.403,
+          "z": 585
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.21644,
+          "z": 0,
+          "w": 0.976296
+        },
+        "scale": {
+          "x": 1.15,
+          "y": 1.15,
+          "z": 1.15
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb",
+            "importScale": 145,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "c528764a-1cc5-5f69-8a91-3e324fdc3677",
+      "name": "Foothill Pine 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1240,
+          "y": 351.163,
+          "z": -680
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.130526,
+          "z": 0,
+          "w": 0.991445
+        },
+        "scale": {
+          "x": 1.55,
+          "y": 1.55,
+          "z": 1.55
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "b95c43a0-66da-5ddd-880f-132493d5bf67",
+      "name": "Foothill Pine 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -960,
+          "y": 268.464,
+          "z": -820
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.819152,
+          "z": 0,
+          "w": 0.573576
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallB.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "683afc9b-522d-5e5c-8138-bd1b05afb455",
+      "name": "Foothill Pine 3",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1480,
+          "y": 261.786,
+          "z": -420
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.461749,
+          "z": 0,
+          "w": 0.887011
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb",
+            "importScale": 155,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "bc749b45-819b-5ad4-8c50-1fbaddad4a6d",
+      "name": "Foothill Oak 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1160,
+          "y": 167.169,
+          "z": -260
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.642788,
+          "z": 0,
+          "w": 0.766044
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb",
+            "importScale": 150,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "a17560f8-f358-559b-b6cc-91e63ac24c2c",
+      "name": "Foothill Pine 4",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -680,
+          "y": 218.865,
+          "z": -760
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.965926,
+          "z": 0,
+          "w": -0.258819
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5c68057-8958-5c8d-9019-a9639f5fd13e",
+      "name": "Foothill Oak 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -420,
+          "y": 158.239,
+          "z": -640
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.953717,
+          "z": 0,
+          "w": 0.300706
+        },
+        "scale": {
+          "x": 1.4,
+          "y": 1.4,
+          "z": 1.4
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_detailed.glb",
+            "importScale": 150,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "7d8a965c-ccce-582e-9f92-72c6d1f8d4d6",
+      "name": "Cliff Ridge Pine 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 560,
+          "y": 402.39,
+          "z": -920
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.34202,
+          "z": 0,
+          "w": 0.939693
+        },
+        "scale": {
+          "x": 1.55,
+          "y": 1.55,
+          "z": 1.55
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4eecc47-fd65-54bf-97b0-231b5f49edbf",
+      "name": "Cliff Ridge Pine 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1180,
+          "y": 450.367,
+          "z": -860
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.999048,
+          "z": 0,
+          "w": 0.043619
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallB.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "3a35666c-62c5-5053-a8e0-e152a558481c",
+      "name": "Cliff Ridge Pine 3",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1420,
+          "y": 446.915,
+          "z": -680
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.737277,
+          "z": 0,
+          "w": 0.67559
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb",
+            "importScale": 155,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "66646cf8-699c-5b07-aa4f-924eff58783d",
+      "name": "Cliff Ridge Oak",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 320,
+          "y": 242.766,
+          "z": -720
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.21644,
+          "z": 0,
+          "w": 0.976296
+        },
+        "scale": {
+          "x": 1.4,
+          "y": 1.4,
+          "z": 1.4
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb",
+            "importScale": 150,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "68c9947e-5d95-5c3e-a821-e26c2d074aa9",
+      "name": "Village Oak",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1320,
+          "y": 144.751,
+          "z": 140
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.300706,
+          "z": 0,
+          "w": 0.953717
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_detailed.glb",
+            "importScale": 150,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "961d2732-e09b-589f-a993-09b06c983c3e",
+      "name": "Lakeside Oak",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -60,
+          "y": 114.801,
+          "z": -340
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.991445,
+          "z": 0,
+          "w": 0.130526
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb",
+            "importScale": 150,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "f98f4a75-a86f-509a-b213-fce2a6dcd496",
+      "name": "Foreground Pine 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1520,
+          "y": 232.832,
+          "z": 1180
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.173648,
+          "z": 0,
+          "w": 0.984808
+        },
+        "scale": {
+          "x": 1.6,
+          "y": 1.6,
+          "z": 1.6
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "553f42c3-a423-5633-91e0-19415e7493b9",
+      "name": "Foreground Pine 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1260,
+          "y": 257.662,
+          "z": 1480
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.906308,
+          "z": 0,
+          "w": 0.422618
+        },
+        "scale": {
+          "x": 1.55,
+          "y": 1.55,
+          "z": 1.55
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallB.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "54124307-c7c5-555c-a370-ea38e5b43a5b",
+      "name": "Foreground Pine 3",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -840,
+          "y": 243.03,
+          "z": 1540
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.573576,
+          "z": 0,
+          "w": 0.819152
+        },
+        "scale": {
+          "x": 1.5,
+          "y": 1.5,
+          "z": 1.5
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb",
+            "importScale": 155,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "a2331a6a-29de-5586-8b8d-340e735be18b",
+      "name": "Foreground Oak 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -480,
+          "y": 192.533,
+          "z": 1380
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.996195,
+          "z": 0,
+          "w": -0.087156
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb",
+            "importScale": 150,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "30dd7d04-cddd-5977-b794-f56fe83a7eac",
+      "name": "Foreground Pine 4",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -140,
+          "y": 179.141,
+          "z": 1460
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.382683,
+          "z": 0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.55,
+          "y": 1.55,
+          "z": 1.55
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "18b60c56-226d-5615-a7dd-8254566d5950",
+      "name": "East Shore Pine 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1560,
+          "y": 101.829,
+          "z": 740
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.793353,
+          "z": 0,
+          "w": 0.608761
+        },
+        "scale": {
+          "x": 1.55,
+          "y": 1.55,
+          "z": 1.55
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallB.glb",
+            "importScale": 160,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "95580f65-40db-5da4-a073-7ad93b27ec34",
+      "name": "East Shore Pine 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 1360,
+          "y": 91.658,
+          "z": 1180
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.939693,
+          "z": 0,
+          "w": -0.34202
+        },
+        "scale": {
+          "x": 1.45,
+          "y": 1.45,
+          "z": 1.45
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb",
+            "importScale": 155,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 100,
+            "sizeY": 320,
+            "sizeZ": 100,
+            "offsetX": 0,
+            "offsetY": 160,
+            "offsetZ": 0,
+            "trigger": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d23d595-6471-5cd5-9c79-30647fe83e0e",
+      "name": "Meadow Flowers Y",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -420,
+          "y": 112.045,
+          "z": 380
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1.8,
+          "y": 1.8,
+          "z": 1.8
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/flower_yellowA.glb",
+            "importScale": 120,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "9e6f26a2-40d1-5e5f-9a6e-76f5cbe2a6f2",
+      "name": "Meadow Flowers P",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -860,
+          "y": 144.054,
+          "z": 540
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.382683,
+          "z": 0,
+          "w": 0.92388
+        },
+        "scale": {
+          "x": 1.8,
+          "y": 1.8,
+          "z": 1.8
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/flower_purpleA.glb",
+            "importScale": 120,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "be6ef183-3f76-517d-88d3-63f0b1dd39f3",
+      "name": "Lake Water Lily 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 320,
+          "y": 62,
+          "z": 740
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.21644,
+          "z": 0,
+          "w": 0.976296
+        },
+        "scale": {
+          "x": 2.2,
+          "y": 2.2,
+          "z": 2.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/lily_large.glb",
+            "importScale": 130,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "d08b10a7-5b2d-54db-838e-3e860a1ce5bf",
+      "name": "Lake Water Lily 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 880,
+          "y": 62,
+          "z": 780
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0.906308,
+          "z": 0,
+          "w": 0.422618
+        },
+        "scale": {
+          "x": 2.2,
+          "y": 2.2,
+          "z": 2.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kenney/nature-kit/Models/GLTF format/lily_small.glb",
+            "importScale": 130,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1,
+            "castShadows": true,
+            "receiveShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "0aa1f63c-7b37-315b-bcca-10648c9c7102",
+      "name": "Scouts Lookout",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": -1760,
+          "y": 352.1830139160156,
+          "z": 1760
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": true,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 80,
+            "sizeY": 120,
+            "sizeZ": 80,
+            "colorR": 0.9,
+            "colorG": 0.5,
+            "colorB": 0.13,
+            "colorA": 1,
+            "materialPath": ""
+          }
+        },
+        {
+          "type": "OwnerComponent",
+          "enabled": true,
+          "data": {
+            "player": "5b6d5265-5827-5a0c-b062-ba280a5c281f"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Forgeroom performance baseline (roadmap M9.5); medians of 3 run(s) per scene, 330 frames each, the first 30 not measured
+# Machine: Windows 11 10.0 amd64, 8 processors; Java 21.0.11; the GPU is in each row
+# Frame times wait for the GPU to finish (glFinish), so vsync does not hide them; heap is the Java heap only, not native memory
+scene	frames	parseMs	startMs	firstFrameMs	frameMeanMs	frameP50Ms	frameP95Ms	frameMaxMs	terrainTriangles	heapPeakMb	heapRetainedMb	audioLatencyMs	audioBlockMs	audioBlockMaxMs	gpu
+build/perf-ablation/action-rpg-valley-3d--base.json	300	84.37	180.31	968.51	5.52	5.36	6.50	9.34	20480	188.76	7.98	-	-	-	Intel(R) Iris(R) Xe Graphics
+build/perf-ablation/action-rpg-valley-3d--noatmosphere.json	300	79.19	197.65	926.04	5.16	5.07	5.97	8.85	20480	188.83	7.81	-	-	-	Intel(R) Iris(R) Xe Graphics
+build/perf-ablation/action-rpg-valley-3d--nofog.json	300	84.66	191.20	916.33	5.32	5.24	6.17	9.02	20480	188.80	8.02	-	-	-	Intel(R) Iris(R) Xe Graphics
+build/perf-ablation/action-rpg-valley-3d--noshadow.json	300	83.32	206.06	887.71	4.46	4.39	5.16	7.34	20480	188.78	7.77	-	-	-	Intel(R) Iris(R) Xe Graphics
+build/perf-ablation/terrain-3d--base.json	300	75.84	136.10	560.87	5.08	4.99	5.82	7.09	20480	155.46	6.32	-	-	-	Intel(R) Iris(R) Xe Graphics
+build/perf-ablation/terrain-3d--noshadow.json	300	80.01	148.85	554.65	4.27	4.17	4.94	6.37	22008	155.48	6.39	-	-	-	Intel(R) Iris(R) Xe Graphics

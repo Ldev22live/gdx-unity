@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Blacksmith (Red)",
+  "rootId": "03e6a52e-0467-54f8-86c2-5fb40bed4643",
+  "entities": [
+    {
+      "id": "03e6a52e-0467-54f8-86c2-5fb40bed4643",
+      "parentId": null,
+      "name": "Medieval Blacksmith (Red)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "6a2636bd-2e2d-56cc-b201-6f16e6858c48",
+      "parentId": "03e6a52e-0467-54f8-86c2-5fb40bed4643",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/red/building_blacksmith_red.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 515.0,
+            "sizeY": 394.0,
+            "sizeZ": 498.1,
+            "offsetX": 5.5,
+            "offsetY": 195.0,
+            "offsetZ": 25.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

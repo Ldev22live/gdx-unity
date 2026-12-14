@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Creatures",
+  "dimension": "3D",
+  "animations": [
+    "idle",
+    "attack",
+    "dead",
+    "walk",
+    "groom",
+    "alert",
+    "run",
+    "crawl",
+    "jump",
+    "fly",
+    "sting",
+    "eat",
+    "threat",
+    "hit",
+    "perch",
+    "buzz",
+    "sing",
+    "carry",
+    "dart",
+    "sway",
+    "curl",
+    "pounce",
+    "flip"
+  ],
+  "sizeMetres": [
+    1.57,
+    0.49,
+    1.09
+  ]
+}

@@ -2,13 +2,18 @@ package io.github.ldev22live.gdxunity.engine.terrain;
 
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
+import com.badlogic.gdx.utils.JsonWriter;
 import com.badlogic.gdx.utils.SerializationException;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.Base64;
+import java.util.EnumMap;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.TreeMap;
 
 /**
  * Reads and writes the {@code .terrain} file: one {@link Terrain} as JSON, version {@value #VERSION} (TD-082). A file may also carry "surfaces" (TD-083): one byte per grid point, the code of its
@@ -23,6 +28,10 @@ import java.util.Objects;
 public final class TerrainIO {
     /** Current file format version. */
     public static final int VERSION = 1;
+    private static final Set<String> KNOWN_KEYS = Set.of(
+        "version", "name", "resolutionX", "resolutionZ", "cellSize",
+        "heights", "surfaces", "layerCount", "layers", "holes", "waterLevel", "materials"
+    );
 
     private TerrainIO() { }
 
@@ -41,13 +50,15 @@ public final class TerrainIO {
             ? ",\n  \"holes\": \"" + Base64.getEncoder().encodeToString(terrain.copyHoles()) + "\"" : "";
         String water = terrain.hasWater()
             ? ",\n  \"waterLevel\": " + String.format(Locale.ROOT, "%s", terrain.getWaterLevel()) : "";
+        String materials = materialsJson(terrain.getMaterialConfig());
+        String preserved = preservedJson(terrain.getPreservedFields());
         return "{\n"
             + "  \"version\": " + VERSION + ",\n"
             + "  \"name\": \"" + escape(terrain.getName()) + "\",\n"
             + "  \"resolutionX\": " + terrain.getResolutionX() + ",\n"
             + "  \"resolutionZ\": " + terrain.getResolutionZ() + ",\n"
             + "  \"cellSize\": " + String.format(Locale.ROOT, "%s", terrain.getCellSize()) + ",\n"
-            + "  \"heights\": \"" + Base64.getEncoder().encodeToString(bytes.array()) + "\"" + surfaces + layers + holes + water + "\n"
+            + "  \"heights\": \"" + Base64.getEncoder().encodeToString(bytes.array()) + "\"" + surfaces + layers + holes + water + materials + preserved + "\n"
             + "}\n";
     }
 
@@ -118,6 +129,14 @@ public final class TerrainIO {
             readHoles(root, terrain);
             if (root.has("waterLevel")) {
                 terrain.setWaterLevel(number(root, "waterLevel"));
+            }
+            if (root.has("materials")) {
+                terrain.setMaterialConfig(readMaterials(root.get("materials")));
+            }
+            for (JsonValue child = root.child; child != null; child = child.next) {
+                if (child.name != null && !KNOWN_KEYS.contains(child.name)) {
+                    terrain.setPreservedField(child.name, child.toJson(JsonWriter.OutputType.json));
+                }
             }
             return terrain;
         } catch (IllegalArgumentException | UnsupportedOperationException | IllegalStateException e) {
@@ -200,6 +219,100 @@ public final class TerrainIO {
             throw new IllegalArgumentException(field + " must be a number");
         }
         return value.asFloat();
+    }
+
+    private static String materialsJson(TerrainMaterialConfig config) {
+        if (config == null || config.isDefault()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(",\n  \"materials\": {");
+        boolean first = true;
+        if (Float.compare(config.getWorldTileSize(), TerrainMaterialConfig.DEFAULT_WORLD_TILE_SIZE) != 0) {
+            sb.append("\n    \"worldTileSize\": ").append(String.format(Locale.ROOT, "%s", config.getWorldTileSize()));
+            first = false;
+        }
+        if (Float.compare(config.getTriplanarSharpness(), TerrainMaterialConfig.DEFAULT_TRIPLANAR_SHARPNESS) != 0) {
+            sb.append(first ? "\n" : ",\n").append("    \"triplanarSharpness\": ")
+                .append(String.format(Locale.ROOT, "%s", config.getTriplanarSharpness()));
+            first = false;
+        }
+        if (Float.compare(config.getNormalStrength(), TerrainMaterialConfig.DEFAULT_NORMAL_STRENGTH) != 0) {
+            sb.append(first ? "\n" : ",\n").append("    \"normalStrength\": ")
+                .append(String.format(Locale.ROOT, "%s", config.getNormalStrength()));
+            first = false;
+        }
+        if (Float.compare(config.getSlopeRockStart(), TerrainMaterialConfig.DEFAULT_SLOPE_ROCK_START) != 0) {
+            sb.append(first ? "\n" : ",\n").append("    \"slopeRockStart\": ")
+                .append(String.format(Locale.ROOT, "%s", config.getSlopeRockStart()));
+            first = false;
+        }
+        if (Float.compare(config.getSlopeRockFull(), TerrainMaterialConfig.DEFAULT_SLOPE_ROCK_FULL) != 0) {
+            sb.append(first ? "\n" : ",\n").append("    \"slopeRockFull\": ")
+                .append(String.format(Locale.ROOT, "%s", config.getSlopeRockFull()));
+            first = false;
+        }
+        if (!config.getMaterialPaths().isEmpty()) {
+            sb.append(first ? "\n" : ",\n").append("    \"layers\": {");
+            boolean firstLayer = true;
+            for (int i = 0; i < Surface.LAYER_COUNT; i++) {
+                Surface surface = Surface.ofLayer(i);
+                String path = config.getMaterialPath(surface);
+                if (!path.isEmpty()) {
+                    sb.append(firstLayer ? "\n" : ",\n")
+                        .append("      \"").append(surface.name()).append("\": \"").append(escape(path)).append("\"");
+                    firstLayer = false;
+                }
+            }
+            sb.append("\n    }");
+        }
+        sb.append("\n  }");
+        return sb.toString();
+    }
+
+    private static TerrainMaterialConfig readMaterials(JsonValue node) {
+        if (node == null || !node.isObject()) {
+            throw new IllegalArgumentException("materials must be a JSON object");
+        }
+        float tileSize = node.has("worldTileSize") ? number(node, "worldTileSize") : TerrainMaterialConfig.DEFAULT_WORLD_TILE_SIZE;
+        float sharpness = node.has("triplanarSharpness") ? number(node, "triplanarSharpness") : TerrainMaterialConfig.DEFAULT_TRIPLANAR_SHARPNESS;
+        float normalStrength = node.has("normalStrength") ? number(node, "normalStrength") : TerrainMaterialConfig.DEFAULT_NORMAL_STRENGTH;
+        float slopeStart = node.has("slopeRockStart") ? number(node, "slopeRockStart") : TerrainMaterialConfig.DEFAULT_SLOPE_ROCK_START;
+        float slopeFull = node.has("slopeRockFull") ? number(node, "slopeRockFull") : TerrainMaterialConfig.DEFAULT_SLOPE_ROCK_FULL;
+        EnumMap<Surface, String> paths = new EnumMap<>(Surface.class);
+        JsonValue layers = node.get("layers");
+        if (layers != null) {
+            if (!layers.isObject()) {
+                throw new IllegalArgumentException("materials.layers must be a JSON object");
+            }
+            for (JsonValue entry = layers.child; entry != null; entry = entry.next) {
+                if (!entry.isString()) {
+                    throw new IllegalArgumentException("materials.layers." + entry.name + " must be text");
+                }
+                Surface surface;
+                try {
+                    surface = Surface.valueOf(entry.name.toUpperCase(Locale.ROOT));
+                } catch (IllegalArgumentException e) {
+                    throw new IllegalArgumentException("Unknown surface in materials.layers: " + entry.name);
+                }
+                if (surface == Surface.AUTO) {
+                    throw new IllegalArgumentException("AUTO cannot be mapped in materials.layers");
+                }
+                paths.put(surface, entry.asString());
+            }
+        }
+        return new TerrainMaterialConfig(tileSize, sharpness, normalStrength, slopeStart, slopeFull, paths);
+    }
+
+    private static String preservedJson(Map<String, String> preserved) {
+        if (preserved == null || preserved.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, String> entry : new TreeMap<>(preserved).entrySet()) {
+            sb.append(",\n  \"").append(escape(entry.getKey())).append("\": ").append(entry.getValue());
+        }
+        return sb.toString();
     }
 
     private static String escape(String text) {

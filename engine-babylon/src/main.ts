@@ -34,6 +34,9 @@ function describe(report: SceneReport): string {
   if (report.unsupportedComponents.size > 0) {
     parts.push(`unsupported: ${[...report.unsupportedComponents].map(([type, n]) => `${type} x${n}`).join(", ")}`);
   }
+  if (report.notDrawnFeatures.size > 0) {
+    parts.push(`not drawn on the web: ${[...report.notDrawnFeatures].map(([feature, n]) => `${feature} x${n}`).join(", ")}`);
+  }
   return parts.join(" | ");
 }
 

@@ -35,6 +35,29 @@ public class AtmosphereComponentSerializer implements ComponentSerializer<Atmosp
         json.writeValue("weather", component.getWeather().name());
         json.writeValue("weatherIntensity", component.getWeatherIntensity());
         json.writeValue("sunlight", component.getSunlight());
+        // V04 optional fields: omitted when equal to pre-V04 defaults for byte-identical compatibility
+        if (!component.getPresetId().isEmpty()) {
+            json.writeValue("presetId", component.getPresetId());
+        }
+        if (Math.abs(component.getAmbientIntensity() - 1f) > 1e-5f) {
+            json.writeValue("ambientIntensity", component.getAmbientIntensity());
+        }
+        if (component.isHeightFogEnabled()) {
+            json.writeValue("heightFog", true);
+            json.writeValue("heightFogBase", component.getHeightFogBase());
+            json.writeValue("heightFogFalloff", component.getHeightFogFalloff());
+        }
+        if (component.isTimeOfDayEnabled()
+            || component.isTimeOfDayPlaying()
+            || Math.abs(component.getTimeOfDayHours() - AtmosphereComponent.DEFAULT_TIME_HOURS) > 1e-4f
+            || Math.abs(component.getTimeOfDaySpeed() - AtmosphereComponent.DEFAULT_TIME_SPEED) > 1e-5f
+            || Math.abs(component.getSunAzimuthDegrees() - AtmosphereComponent.DEFAULT_SUN_AZIMUTH) > 1e-4f) {
+            json.writeValue("timeOfDayEnabled", component.isTimeOfDayEnabled());
+            json.writeValue("timeOfDayHours", component.getTimeOfDayHours());
+            json.writeValue("timeOfDayPlaying", component.isTimeOfDayPlaying());
+            json.writeValue("timeOfDaySpeed", component.getTimeOfDaySpeed());
+            json.writeValue("sunAzimuth", component.getSunAzimuthDegrees());
+        }
     }
 
     @Override
@@ -51,6 +74,16 @@ public class AtmosphereComponentSerializer implements ComponentSerializer<Atmosp
             component.setWeather(AtmosphereComponent.Weather.valueOf(weather));
             component.setWeatherIntensity(jsonData.getFloat("weatherIntensity", component.getWeatherIntensity()));
             component.setSunlight(jsonData.getFloat("sunlight", component.getSunlight()));
+            component.setPresetId(jsonData.getString("presetId", ""));
+            component.setAmbientIntensity(jsonData.getFloat("ambientIntensity", 1f));
+            component.setHeightFogEnabled(jsonData.getBoolean("heightFog", false));
+            component.setHeightFogBase(jsonData.getFloat("heightFogBase", 0f));
+            component.setHeightFogFalloff(jsonData.getFloat("heightFogFalloff", AtmosphereComponent.DEFAULT_HEIGHT_FOG_FALLOFF));
+            component.setTimeOfDayEnabled(jsonData.getBoolean("timeOfDayEnabled", false));
+            component.setTimeOfDayHours(jsonData.getFloat("timeOfDayHours", AtmosphereComponent.DEFAULT_TIME_HOURS));
+            component.setTimeOfDayPlaying(jsonData.getBoolean("timeOfDayPlaying", false));
+            component.setTimeOfDaySpeed(jsonData.getFloat("timeOfDaySpeed", AtmosphereComponent.DEFAULT_TIME_SPEED));
+            component.setSunAzimuthDegrees(jsonData.getFloat("sunAzimuth", AtmosphereComponent.DEFAULT_SUN_AZIMUTH));
         } catch (IllegalArgumentException e) {
             throw new SceneSerializationException("Invalid AtmosphereComponent (weather '" + weather + "'): " + e.getMessage(), e);
         }

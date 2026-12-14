@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Deer Horned Flower Beetle (model)",
+  "rootId": "8d5ad6fd-84f9-5e0d-95fb-6b87892d4dd4",
+  "entities": [
+    {
+      "id": "8d5ad6fd-84f9-5e0d-95fb-6b87892d4dd4",
+      "parentId": null,
+      "name": "Deer Horned Flower Beetle (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "6025cc6e-1294-5b27-84cd-8bd728b662a2",
+      "parentId": "8d5ad6fd-84f9-5e0d-95fb-6b87892d4dd4",
+      "name": "Deer Horned Flower Beetle",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/insect002-pack/DeerHornedFlowerBeetle.glb",
+            "importScale": 9.5,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

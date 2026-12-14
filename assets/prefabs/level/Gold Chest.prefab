@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Gold Chest",
+  "rootId": "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+  "entities": [
+    {
+      "id": "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+      "parentId": null,
+      "name": "Gold Chest",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "59c91cb0-97f6-547f-9f33-28b7db4a7466",
+      "parentId": "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+      "name": "Gold chest (KayKit Dungeon)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/chest_gold.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 85.0,
+            "sizeY": 65.0,
+            "sizeZ": 72.3,
+            "offsetX": 0.0,
+            "offsetY": 32.5,
+            "offsetZ": 1.1,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

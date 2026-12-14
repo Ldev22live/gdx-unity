@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Vector3;
 import io.github.ldev22live.gdxunity.engine.render.camera.GameCameraRig;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraRigComponent;
+import io.github.ldev22live.gdxunity.engine.render.components.CharacterAnimationComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.GameMode;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
@@ -22,6 +23,7 @@ import io.github.ldev22live.gdxunity.engine.scene.play.GameGenre;
 import io.github.ldev22live.gdxunity.engine.scene.play.GameGenres;
 import io.github.ldev22live.gdxunity.engine.scene.play.GameTestProfile;
 import io.github.ldev22live.gdxunity.engine.scene.play.GenreSupport;
+import io.github.ldev22live.gdxunity.engine.scene.play.PlayAs;
 import io.github.ldev22live.gdxunity.engine.scene.play.InputSource;
 import io.github.ldev22live.gdxunity.engine.scene.play.PlayerComponent;
 import io.github.ldev22live.gdxunity.engine.scene.play.SpawnPointComponent;
@@ -73,6 +75,9 @@ public final class PlayProfiles {
     /** {@link #resolve(Scene, GameMode)} with the scene's saved game mode; a scene with a genre but no saved mode is refused. */
     public ProfileResolution resolve(Scene scene) {
         Objects.requireNonNull(scene, "scene cannot be null");
+        if (scene.getPlayAs() != null) {
+            return resolvePlayAs(scene.getPlayAs(), scene.getGameMode());
+        }
         if (scene.getGameGenre() != null && scene.getGameMode() == null) {
             return new ProfileResolution(ProfileResolution.Outcome.REFUSED, "This scene has a genre but no saved Game Mode: choose 2D, "
                 + "2.5D or 3D and save it.", null);
@@ -86,6 +91,10 @@ public final class PlayProfiles {
      */
     public ProfileResolution resolve(Scene scene, GameMode mode) {
         Objects.requireNonNull(scene, "scene cannot be null");
+        if (scene.getPlayAs() != null) {
+            // Tested as another genre and mode (TD-118): the mode given is the world's, the pair played is the scene's play-as
+            return resolvePlayAs(scene.getPlayAs(), mode != null ? mode : scene.getGameMode());
+        }
         String genreId = scene.getGameGenre();
         if (genreId == null) {
             return new ProfileResolution(ProfileResolution.Outcome.NO_GENRE, "", null);
@@ -103,6 +112,47 @@ public final class PlayProfiles {
         }
         return new ProfileResolution(ProfileResolution.Outcome.PROFILE, "Playing as " + genre.get().label() + " + " + mode.getLabel()
             + ".", pair.profile());
+    }
+
+    /**
+     * What Play does with a scene tested as {@code playAs} (TD-118) in a world built as {@code world} (null: taken to be the mode
+     * played as). 2D over a 3D or 2.5D world uses the genre's side view ({@link GameGenres#sideView}); otherwise the pair's own
+     * profile, refused when the pair is not playable or its physics does not match the world's (a 2D world has no 3D physics, and
+     * the other way round).
+     */
+    public ProfileResolution resolvePlayAs(PlayAs playAs, GameMode world) {
+        Objects.requireNonNull(playAs, "playAs cannot be null");
+        Optional<GameGenre> genre = genres.find(playAs.genreId());
+        if (genre.isEmpty()) {
+            return new ProfileResolution(ProfileResolution.Outcome.REFUSED, "This scene is tested as '" + playAs.genreId() + "', a "
+                + "genre this version of ForgeRoom does not know. Choose another Test As.", null);
+        }
+        String label = genre.get().label();
+        GameMode played = playAs.mode();
+        GameMode built = world != null ? world : played;
+        if (played == GameMode.MODE_2D && built != GameMode.MODE_2D) {
+            Optional<GameTestProfile> side = genres.sideView(playAs.genreId());
+            if (side.isEmpty()) {
+                return new ProfileResolution(ProfileResolution.Outcome.REFUSED, label + " + 2D needs a 2D world (Rigid Body 2D and 2D "
+                    + "colliders), and this world is " + built.getLabel() + ". " + label + " has no side view of a "
+                    + built.getLabel() + " world.", null);
+            }
+            return new ProfileResolution(ProfileResolution.Outcome.PROFILE, "Testing as " + label + " + 2D: a side view of this "
+                + built.getLabel() + " world. The camera is orthographic and cuts the world in front of the player; the world's own "
+                + "colliders and terrain are the platforms, and what is off the play plane is drawn but cannot be reached.",
+                side.get());
+        }
+        GenreSupport pair = genres.support(playAs.genreId(), played);
+        if (!pair.isPlayable()) {
+            return new ProfileResolution(ProfileResolution.Outcome.REFUSED, label + " + " + played.getLabel() + " cannot be played yet. "
+                + pair.reason(), null);
+        }
+        if (built == GameMode.MODE_2D && pair.profile().physics() == GameTestProfile.Physics.PHYSICS_3D) {
+            return new ProfileResolution(ProfileResolution.Outcome.REFUSED, label + " + " + played.getLabel() + " needs a 3D world "
+                + "(a Character Controller 3D and 3D colliders), and this world is 2D.", null);
+        }
+        return new ProfileResolution(ProfileResolution.Outcome.PROFILE, "Testing as " + label + " + " + played.getLabel() + ".",
+            pair.profile());
     }
 
     /** What the scene lacks for {@code profile}; empty when Play may start. */
@@ -240,6 +290,13 @@ public final class PlayProfiles {
         if (plan.addMovement() && profile.hasShot()) {
             player.addComponent(new ProfileShooter(profile.shot(), profile.input(), input));
         }
+        // TD-121: the player's character animation attacks with the profile's fire key
+        if (plan.addMovement()) {
+            CharacterAnimationComponent animation = characterAnimationOf(player);
+            if (animation != null) {
+                animation.setAttackInput(profile.input(), input);
+            }
+        }
         // A genre rule, not movement: it also catches a player the author's own script moves
         if (profile.respawnsAfterFalls()) {
             player.addComponent(new FallRespawner(profile.fallRespawnDepth(), player.getTransform().getWorldPosition(),
@@ -249,6 +306,21 @@ public final class PlayProfiles {
         if (plan.addCameraRig() && camera != null) {
             camera.getEntity().addComponent(new ProfileCameraRig(profile.camera(), player.getName(), profile.input(), input));
         }
+    }
+
+    /** The player's character animation (TD-121): on the player or the first entity below it that has one; null without. */
+    static CharacterAnimationComponent characterAnimationOf(Entity entity) {
+        CharacterAnimationComponent own = entity.getComponent(CharacterAnimationComponent.class);
+        if (own != null) {
+            return own;
+        }
+        for (Transform child : entity.getTransform().getChildren()) {
+            CharacterAnimationComponent found = characterAnimationOf(child.getEntity());
+            if (found != null) {
+                return found;
+            }
+        }
+        return null;
     }
 
     /**

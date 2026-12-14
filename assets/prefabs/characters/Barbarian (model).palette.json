@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Players",
+  "dimension": "3D",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Jump",
+    "Fall",
+    "Land",
+    "Attack",
+    "Block",
+    "Shoot",
+    "Interact",
+    "Hit",
+    "Death"
+  ],
+  "sizeMetres": [
+    1.38,
+    1.7,
+    0.9
+  ]
+}

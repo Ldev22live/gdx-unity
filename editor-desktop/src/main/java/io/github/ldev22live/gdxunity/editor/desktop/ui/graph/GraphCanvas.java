@@ -5,6 +5,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
@@ -68,6 +69,11 @@ public class GraphCanvas extends WidgetGroup implements Disposable {
     private static final Color SELECTED_COLOR = new Color(1f, 0.62f, 0.12f, 1f);
     private static final Color EXECUTED_COLOR = new Color(0.35f, 0.9f, 0.4f, 1f);
     private static final Color PENDING_WIRE_COLOR = new Color(1f, 1f, 1f, 0.6f);
+    /** Spacing of the background grid's lines, in canvas units, so the surface reads as a place to put nodes (E2E finding X1b). */
+    static final float GRID_SPACING = 32f;
+    /** Below this on-screen spacing (pixels) the grid is not drawn: zoomed far out it would be a grey wash. */
+    private static final float GRID_MIN_SCREEN_SPACING = 8f;
+    private static final Color GRID_COLOR = new Color(1f, 1f, 1f, 0.06f);
 
     private final Skin skin;
     private final EditorState editorState;
@@ -120,12 +126,23 @@ public class GraphCanvas extends WidgetGroup implements Disposable {
             return null;
         }
         Vector2 at = content.stageToLocalCoordinates(new Vector2(stageX, stageY));
-        GraphNode node = document.addNode(type, at.x, at.y);
+        // Never on top of a node already there (X1b): moved down until it is clear
+        float[] spot = NodePlacement.clearSpot(at.x, at.y, nodeBoxes());
+        GraphNode node = document.addNode(type, spot[0], spot[1]);
         if (node != null) {
             selection.clear();
             selection.add(node.getId());
         }
         return node;
+    }
+
+    /** The boxes of the nodes on the canvas, in canvas units (bottom-left corner, size). */
+    List<Rectangle> nodeBoxes() {
+        List<Rectangle> boxes = new ArrayList<>(views.size());
+        for (GraphNodeView view : views.values()) {
+            boxes.add(new Rectangle(view.getX(), view.getY(), view.getWidth(), view.getHeight()));
+        }
+        return boxes;
     }
 
     /** Adds a node of {@code type} at the middle of the visible canvas (a click in the palette). */
@@ -245,6 +262,7 @@ public class GraphCanvas extends WidgetGroup implements Disposable {
         batch.end();
         shapes.setProjectionMatrix(getStage().getCamera().combined);
         shapes.begin(ShapeRenderer.ShapeType.Line);
+        drawGrid();
         if (document != null) {
             drawOutlines();
             for (GraphLink link : document.getViewGraph().getLinks()) {
@@ -272,6 +290,30 @@ public class GraphCanvas extends WidgetGroup implements Disposable {
         super.draw(batch, parentAlpha);
         batch.flush();
         clipEnd();
+    }
+
+    /** The background grid, moving and scaling with the content so it pans and zooms with the nodes. */
+    private void drawGrid() {
+        float spacing = GRID_SPACING * zoom;
+        if (spacing < GRID_MIN_SCREEN_SPACING) {
+            return;
+        }
+        Vector2 origin = localToStageCoordinates(new Vector2(0f, 0f));
+        float width = getWidth();
+        float height = getHeight();
+        shapes.setColor(GRID_COLOR);
+        for (float x = firstGridLine(content.getX(), spacing); x <= width; x += spacing) {
+            shapes.line(origin.x + x, origin.y, origin.x + x, origin.y + height);
+        }
+        for (float y = firstGridLine(content.getY(), spacing); y <= height; y += spacing) {
+            shapes.line(origin.x, origin.y + y, origin.x + width, origin.y + y);
+        }
+    }
+
+    /** The first grid line at or right of (above) the canvas edge, given where the content's origin is. */
+    static float firstGridLine(float contentOffset, float spacing) {
+        float first = contentOffset % spacing;
+        return first < 0f ? first + spacing : first;
     }
 
     private void drawOutlines() {

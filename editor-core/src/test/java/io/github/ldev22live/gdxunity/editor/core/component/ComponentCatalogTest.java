@@ -52,7 +52,7 @@ class ComponentCatalogTest {
 
     @Test
     void shouldOfferSkyLightAndToneMappingOncePerEntityUnderLighting() {
-        assertEquals(List.of("Directional Light", "Point Light", "Sky Light", "Tone Mapping", "Sky and Weather"),
+        assertEquals(List.of("Directional Light", "Point Light", "Spot Light", "Sky Light", "Tone Mapping", "Sky and Weather"),
             catalog.search("lighting").stream().map(ComponentCatalog.Entry::displayName).toList());
 
         assertTrue(catalog.addTo(editorState, entity, entry("Sky Light")));

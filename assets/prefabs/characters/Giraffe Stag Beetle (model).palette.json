@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Creatures",
+  "dimension": "3D",
+  "animations": [
+    "idle",
+    "walk",
+    "run",
+    "attack",
+    "hit",
+    "dead",
+    "alert",
+    "eat",
+    "groom",
+    "turnL",
+    "turnR",
+    "back",
+    "sense",
+    "sleep",
+    "tripod",
+    "push",
+    "dig",
+    "flip",
+    "threat"
+  ],
+  "sizeMetres": [
+    0.75,
+    0.49,
+    1.38
+  ]
+}

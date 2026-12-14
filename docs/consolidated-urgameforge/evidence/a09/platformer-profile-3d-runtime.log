@@ -1,0 +1,29 @@
+[EngineApplication] Uncaught exception in render loop, transitioned to FAILED
+java.lang.NullPointerException: Cannot invoke "com.badlogic.gdx.graphics.g3d.Shader.render(com.badlogic.gdx.graphics.g3d.Renderable)" because "currentShader" is null
+	at com.badlogic.gdx.graphics.g3d.ModelBatch.flush(ModelBatch.java:210)
+	at com.badlogic.gdx.graphics.g3d.ModelBatch.end(ModelBatch.java:221)
+	at io.github.ldev22live.gdxunity.engine.render.SceneRenderer3D.renderSkySceneAndWeather(SceneRenderer3D.java:1204)
+	at io.github.ldev22live.gdxunity.engine.render.SceneRenderer3D.render(SceneRenderer3D.java:1133)
+	at io.github.ldev22live.gdxunity.engine.desktop.GameRenderer.renderFrame(GameRenderer.java:297)
+	at io.github.ldev22live.gdxunity.engine.desktop.GameRenderer.render(GameRenderer.java:243)
+	at io.github.ldev22live.gdxunity.engine.core.EngineApplication.render(EngineApplication.java:75)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher.run(DesktopLauncher.java:138)
+	at io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher.main(DesktopLauncher.java:61)
+The game stopped with an error: Cannot invoke "com.badlogic.gdx.graphics.g3d.Shader.render(com.badlogic.gdx.graphics.g3d.Renderable)" because "currentShader" is null
+Details were written to C:\Users\lorean.devries\AppData\Local\GdxUnity Sample\logs\crash-20261207-180457.log
+java.lang.NullPointerException: Cannot invoke "com.badlogic.gdx.graphics.g3d.Shader.render(com.badlogic.gdx.graphics.g3d.Renderable)" because "currentShader" is null
+	at com.badlogic.gdx.graphics.g3d.ModelBatch.flush(ModelBatch.java:210)
+	at com.badlogic.gdx.graphics.g3d.ModelBatch.end(ModelBatch.java:221)
+	at io.github.ldev22live.gdxunity.engine.render.SceneRenderer3D.renderSkySceneAndWeather(SceneRenderer3D.java:1204)
+	at io.github.ldev22live.gdxunity.engine.render.SceneRenderer3D.render(SceneRenderer3D.java:1133)
+	at io.github.ldev22live.gdxunity.engine.desktop.GameRenderer.renderFrame(GameRenderer.java:297)
+	at io.github.ldev22live.gdxunity.engine.desktop.GameRenderer.render(GameRenderer.java:243)
+	at io.github.ldev22live.gdxunity.engine.core.EngineApplication.render(EngineApplication.java:75)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Window.update(Lwjgl3Window.java:435)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.loop(Lwjgl3Application.java:181)
+	at com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application.<init>(Lwjgl3Application.java:153)
+	at io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher.run(DesktopLauncher.java:138)
+	at io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher.main(DesktopLauncher.java:61)

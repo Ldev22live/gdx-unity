@@ -3,6 +3,10 @@ package io.github.ldev22live.gdxunity.editor.core.viewport;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -30,8 +34,44 @@ public final class ViewportLayout {
     public static final float MAX_RATIO = 0.9f;
     /** The size, in the layout's units, no pane is squeezed below by {@link #arrange} while there is room. */
     public static final float MIN_PANE_SIZE = 80f;
-    /** Version written to and required in the JSON form. */
-    static final int JSON_VERSION = 1;
+    /** Legacy JSON schema version written before Isometric became the default studio view. */
+    public static final int LEGACY_JSON_VERSION = 1;
+    /** Current JSON schema version written by {@link #toJson()}. */
+    public static final int JSON_VERSION = 2;
+    /** Suffix appended when backing up a legacy version-1 layout file during one-time migration. */
+    public static final String LEGACY_BACKUP_SUFFIX = ".v1.bak";
+    /** Suffix appended when backing up an unreadable or malformed layout file before falling back to Isometric. */
+    public static final String CORRUPT_BACKUP_SUFFIX = ".corrupt.bak";
+
+    /** Outcome of loading a saved {@code viewport_layout.json} via {@link #loadOrMigrate(Path)}. */
+    public enum LoadOutcome {
+        /** No layout file existed on disk; defaulted to single-pane {@link ViewKind#ISOMETRIC}. */
+        NO_FILE_DEFAULT,
+        /** Modern version-2 layout loaded directly without modifying the file. */
+        LOADED_CURRENT,
+        /** Legacy version-1 layout without Isometric (e.g. X_AXIS) backed up and migrated once to Isometric (version 2). */
+        MIGRATED_LEGACY_TO_ISOMETRIC,
+        /** Legacy version-1 layout that already contained an Isometric pane upgraded in place to version 2. */
+        UPGRADED_LEGACY_ISOMETRIC,
+        /** Corrupt or unsupported layout file backed up and defaulted to Isometric. */
+        RECOVERED_MALFORMED
+    }
+
+    /**
+     * Result of loading or migrating a saved viewport configuration file.
+     *
+     * @param layout        the resolved layout (never null)
+     * @param outcome       how the file was handled
+     * @param backupFile    backup written during migration or recovery, or {@code null} when untouched
+     * @param statusMessage optional user-facing status bar notice, or {@code null} when silent
+     * @param warning       whether {@code statusMessage} represents a warning
+     */
+    public record LoadResult(ViewportLayout layout, LoadOutcome outcome, Path backupFile, String statusMessage, boolean warning) {
+        public LoadResult {
+            Objects.requireNonNull(layout, "layout cannot be null");
+            Objects.requireNonNull(outcome, "outcome cannot be null");
+        }
+    }
 
     /** How a split divides its area. */
     public enum Orientation {
@@ -360,22 +400,127 @@ public final class ViewportLayout {
     }
 
     /**
-     * Reads a layout written by {@link #toJson()}.
+     * Reads a layout written by {@link #toJson()} (schema version {@link #JSON_VERSION} or {@link #LEGACY_JSON_VERSION}).
      *
      * @throws IllegalArgumentException if the text is not a valid layout, with the reason in the message
      */
     public static ViewportLayout fromJson(String json) {
         Objects.requireNonNull(json, "json cannot be null");
+        JsonValue document = parseDocument(json);
+        return fromParsedDocument(document);
+    }
+
+    /**
+     * Loads a saved viewport layout file, performing a safe one-time migration for legacy version-1 configurations that
+     * predate the Isometric default view while leaving modern version-2 configurations untouched.
+     *
+     * @param file path to {@code viewport_layout.json}
+     * @return the resolved layout, migration outcome, optional backup path, and optional status message
+     */
+    public static LoadResult loadOrMigrate(Path file) {
+        Objects.requireNonNull(file, "file cannot be null");
+        if (!Files.isRegularFile(file)) {
+            return new LoadResult(single(ViewKind.ISOMETRIC), LoadOutcome.NO_FILE_DEFAULT, null, null, false);
+        }
+        String json;
+        try {
+            json = Files.readString(file);
+        } catch (IOException e) {
+            return new LoadResult(single(ViewKind.ISOMETRIC), LoadOutcome.RECOVERED_MALFORMED, null,
+                "The saved viewport layout could not be read, using the default: " + e.getMessage(), true);
+        }
+        JsonValue document;
+        ViewportLayout parsed;
+        try {
+            document = parseDocument(json);
+            parsed = fromParsedDocument(document);
+        } catch (IllegalArgumentException e) {
+            Path backup = writeBackup(file, CORRUPT_BACKUP_SUFFIX, true);
+            return new LoadResult(single(ViewKind.ISOMETRIC), LoadOutcome.RECOVERED_MALFORMED, backup,
+                "The saved viewport layout could not be read, using the default: " + e.getMessage(), true);
+        }
+        int version = document.getInt("version", -1);
+        if (version == JSON_VERSION) {
+            return new LoadResult(parsed, LoadOutcome.LOADED_CURRENT, null, null, false);
+        }
+        Path backup = writeBackup(file, LEGACY_BACKUP_SUFFIX, false);
+        boolean hasIsometric = parsed.getPanes().stream().anyMatch(pane -> pane.kind() == ViewKind.ISOMETRIC);
+        if (hasIsometric) {
+            writeMigratedSilently(file, parsed);
+            return new LoadResult(parsed, LoadOutcome.UPGRADED_LEGACY_ISOMETRIC, backup, null, false);
+        }
+        ViewportLayout migrated = single(ViewKind.ISOMETRIC);
+        writeMigratedSilently(file, migrated);
+        String backupNote = backup != null ? " (backup: " + backup.getFileName() + ")" : "";
+        return new LoadResult(migrated, LoadOutcome.MIGRATED_LEGACY_TO_ISOMETRIC, backup,
+            "Updated legacy viewport layout to Isometric view" + backupNote, false);
+    }
+
+    /**
+     * Restores the legacy version-1 backup ({@code <file>.v1.bak}) as a modern version-2 layout if present, so a user can
+     * recover a pre-migration layout without triggering migration again.
+     *
+     * @param file path to {@code viewport_layout.json}
+     * @return {@code true} if a backup existed and was restored
+     * @throws IOException              if reading the backup or writing {@code file} fails
+     * @throws IllegalArgumentException if the backup itself is not valid layout JSON
+     */
+    public static boolean restoreLegacyBackup(Path file) throws IOException {
+        Objects.requireNonNull(file, "file cannot be null");
+        Path backup = backupPath(file, LEGACY_BACKUP_SUFFIX);
+        if (!Files.isRegularFile(backup)) {
+            return false;
+        }
+        ViewportLayout restored = fromJson(Files.readString(backup));
+        Files.writeString(file, restored.toJson());
+        return true;
+    }
+
+    private static Path backupPath(Path file, String suffix) {
+        return file.resolveSibling(file.getFileName().toString() + suffix);
+    }
+
+    private static Path writeBackup(Path file, String suffix, boolean replaceExisting) {
+        Path backup = backupPath(file, suffix);
+        try {
+            if (!replaceExisting && Files.exists(backup)) {
+                return backup;
+            }
+            if (replaceExisting) {
+                Files.copy(file, backup, StandardCopyOption.REPLACE_EXISTING);
+            } else {
+                Files.copy(file, backup);
+            }
+            return backup;
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private static void writeMigratedSilently(Path file, ViewportLayout layout) {
+        try {
+            Files.writeString(file, layout.toJson());
+        } catch (IOException ignored) {
+            // If the settings directory is read-only, the in-memory layout still uses the migrated view for this session.
+        }
+    }
+
+    private static JsonValue parseDocument(String json) {
         JsonValue document;
         try {
             document = new JsonReader().parse(json);
         } catch (RuntimeException e) {
             throw new IllegalArgumentException("The viewport layout is not valid JSON: " + e.getMessage(), e);
         }
-        if (document == null || document.getInt("version", -1) != JSON_VERSION) {
+        int version = document == null ? -1 : document.getInt("version", -1);
+        if (version != JSON_VERSION && version != LEGACY_JSON_VERSION) {
             throw new IllegalArgumentException("The viewport layout has an unsupported or missing version (expected "
-                + JSON_VERSION + ")");
+                + LEGACY_JSON_VERSION + " or " + JSON_VERSION + ")");
         }
+        return document;
+    }
+
+    private static ViewportLayout fromParsedDocument(JsonValue document) {
         ViewportLayout layout = new ViewportLayout(ViewKind.PERSPECTIVE);
         layout.nextPaneId = 0;
         layout.nextSplitId = 0;

@@ -4,6 +4,494 @@
  "note": "Written by tools/record_original_assets.py (TD-099); licence of the repository: LICENSE",
  "files": [
   {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bloodironknight-60_00.sprite",
+   "bytes": 13981,
+   "sha256": "81a60eef879c7d100d16bd48a5386328cedf50251d8658dece54de9c4d4adad9",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/boulder-30_00.sprite",
+   "bytes": 726,
+   "sha256": "5aa688d2f25317c425b909d9b80a851145d76d7421450985196bd83c071ed601",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-boulder"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/boulder-36_00.sprite",
+   "bytes": 818,
+   "sha256": "57eca4958c38f7a1982ea2df7ae8200a4df3af8dce42b802a72f02970183151e",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-boulder"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/boulder-44_00.sprite",
+   "bytes": 990,
+   "sha256": "04a178b3d941a1a2fe7961c936d3d42bc7df330be56b6ad765ea22bb3b6f0f6f",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-boulder"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/box-large-80_00.sprite",
+   "bytes": 746,
+   "sha256": "4618048e027a80130634cc7a55c2a3d07c206e148472ec2f545a180071f3fa7c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-220_00-far.sprite",
+   "bytes": 566,
+   "sha256": "58974fdc6f8af7fb5424d0f989386014344bf9c8ae6a85a59737d31e39bf69e8",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-242_00-far.sprite",
+   "bytes": 562,
+   "sha256": "508b86d2f73af50897c1102aa35fadf65212c2330c33d57a1ace44f232ba284c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-270_00-near.sprite",
+   "bytes": 602,
+   "sha256": "80850da06b064d22d329e9a5c9288a074a7ea32e8c2b5ce182d12922dd16e721",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-286_00-far.sprite",
+   "bytes": 598,
+   "sha256": "1adc61776f4128583d03df67d86844ea90c08361612fe9129dbceb65c3fb3e84",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-300_00-near.sprite",
+   "bytes": 606,
+   "sha256": "bddc4937ad1a1e3a989bdf2e88c4306fe27a488689aef1792ebdc1d91700f3fa",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-330_00-near.sprite",
+   "bytes": 642,
+   "sha256": "9a2ca03c8b18a48fa47dc740d0dbff60b586a927e88b19e9035198feef36df15",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-360_00-near.sprite",
+   "bytes": 674,
+   "sha256": "cc9f9a174b76a7b8ddd8b5fceab5d8536e8b67ee4b45feb07ba4f9fe11e7ce3f",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-1-a-color1-440_00.sprite",
+   "bytes": 706,
+   "sha256": "51ea9f92fd85ac05ef05b7def00046fa9260692c290f51d84b7b68bb40bac22c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-110_00-far.sprite",
+   "bytes": 634,
+   "sha256": "2026d56c4523df1227f9b7a438f0438925bf846d60dd61612afa5886e756f122",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-123_75-far.sprite",
+   "bytes": 650,
+   "sha256": "df241d0fc0f7429a085f533120702e4e3a60f4d3c6ab7028080c8925dbb9c47a",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-165_00-far.sprite",
+   "bytes": 754,
+   "sha256": "82376780933acdfa032c533844b4fe10b53c93cb6bf9c97b791129025c3c5b7c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bush-3-a-color1-225_00-near.sprite",
+   "bytes": 874,
+   "sha256": "731fa79260ecafa523a0665816cad84a611a1c647febf0ba774a75614bf72074",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/doe-22_50-near.sprite",
+   "bytes": 801,
+   "sha256": "d48f2299ddc4df8786568822e3ace4dd916ce64187028635f9fb723b2a52fd8c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/fox-5_00.sprite",
+   "bytes": 1276,
+   "sha256": "ee55a0c12679b0900c944acc79bd97bf11d555d2a7a1ed8ce826512978461ae2",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-fox"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/ground-tiles.sprite",
+   "bytes": 5658,
+   "sha256": "794eca5f8fa0d05c33cb75c02cf5eb5fe0085141ddff9496d4603d0a40ae7f74",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/hare-11_25-near.sprite",
+   "bytes": 561,
+   "sha256": "3ac869012967679829cccd26fcd2e1695624f43a80a6dd0bd8a7547f0c8d97cf",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/hare-15_00.sprite",
+   "bytes": 1865,
+   "sha256": "54d399afec880e573f2ecc77e5eb14fd287217a1526f06fd13d660d3491015a2",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/hills-far.sprite",
+   "bytes": 4075,
+   "sha256": "616299d2f2324b343ce442b1e79a77910ba2113fda20526fce27474a0d87f231",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/hills-near.sprite",
+   "bytes": 5143,
+   "sha256": "a129843fd598dcda3492993f982b7ef4fbc3a5bb9bd79e561b8fa2c0732fa95a",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/rabbit-2_25-near.sprite",
+   "bytes": 482,
+   "sha256": "c3ffcf78bf5c77369539ec9d17862b0d50f5974f687062572edee9314aea4adc",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-rabbit"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-150_00.sprite",
+   "bytes": 858,
+   "sha256": "fc70e034d6a9ff9538c1b0ff6f42e78b2db98909b140ea05c7a6af43db00f4b4",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-165_00.sprite",
+   "bytes": 934,
+   "sha256": "9be7b4f1430026e10ecf45930cfd9548a7f77925f4b205a53b574cc285e0dbf9",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-180_00.sprite",
+   "bytes": 982,
+   "sha256": "59642e33cb567a813638b2f1aee137c49ae4150563c04fb6fd8bbc5fd1633149",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/rock-3-a-color1-210_00.sprite",
+   "bytes": 1102,
+   "sha256": "6b777300e86f49af9b72999213d6e8c19addefc8d0a6fb7ffbfb8467fc3ff844",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/sky.sprite",
+   "bytes": 727,
+   "sha256": "31becd0b3f223c1306c4d67c926c884992bb92f9e7b5cb8ef2ec4ba478d11e8a",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/squirrel-9_00-near.sprite",
+   "bytes": 533,
+   "sha256": "7181d2bdda5e534be60661dd2ab569bdf0a89a42bdb7e14004ac25a90238b7f9",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-105_00-near.sprite",
+   "bytes": 2299,
+   "sha256": "19300fb1dfb9b8a6ee37fdc482cab978c046bfd5bc6ea79a376091b5f5faaecf",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-130_00.sprite",
+   "bytes": 2884,
+   "sha256": "7c4f712c570f18f254c4c9f5b5f69b45a6d9bcc5a3890a194057c378169c9400",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-71_50-far.sprite",
+   "bytes": 1598,
+   "sha256": "9a7582af615d13a101e0c5aabe4f76a32889f2e24372bc8a8fbb9ec25e21d02d",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-77_00-far.sprite",
+   "bytes": 1746,
+   "sha256": "16ffe8b5a56e9337247430c81f161f6af99b1b7c9d556be29dec09030a506730",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-82_50-near.sprite",
+   "bytes": 1850,
+   "sha256": "322ce464e419478e16a5728df159d2741c02a9ec28d34b431db8f5bc52e74d51",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-1-a-color1-90_00-near.sprite",
+   "bytes": 2006,
+   "sha256": "83973ead89cfaea0d7258dd617e45169deb57c04c8d156a79f34250d779065e7",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-3-a-color1-55_00-far.sprite",
+   "bytes": 1094,
+   "sha256": "f9e2122dcaa6b728c7428e068e7a571e4cbd3fde3eb7c80395938bb43f9bb940",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-3-a-color1-60_50-far.sprite",
+   "bytes": 1146,
+   "sha256": "96e2758bafad10bffbf25293cc975448146e9ad229358b66d8f28b9f59161c9c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-3-a-color1-90_00-near.sprite",
+   "bytes": 1638,
+   "sha256": "7639dec35476a5cdaf34def3f3373d6cd4a03e78ed3c121e808752c5603f7389",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-130_00.sprite",
+   "bytes": 2471,
+   "sha256": "522e0fd45614b35763d297ef0970aa3c42d392621933b164ed8cee2f5480614c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-140_00.sprite",
+   "bytes": 2655,
+   "sha256": "7b7b8c37c6ae969980ce9812e16d18b8b311ede4318c4453969db39b37f3aad8",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-66_00-far.sprite",
+   "bytes": 1310,
+   "sha256": "3a0b94d77a842738bf1f77b4871773e0589e7f5b21d8cfdb6aea0f1b2c1ac989",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-75_00-near.sprite",
+   "bytes": 1435,
+   "sha256": "19c8fd4a86a26601a36a27d57ed3c013fd1d9b66261364d90fab5b2f22377d26",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-77_00-far.sprite",
+   "bytes": 1419,
+   "sha256": "a8a5f94887d142d8f11e721111a4e7bfb1f1e2bf52e1c0a6e26a64df6b0266fb",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-4-a-color1-97_50-near.sprite",
+   "bytes": 1831,
+   "sha256": "d9da76c800962c704a8e764b01b02faad5001036ac1dc018163b7c14e7954317",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-110_00.sprite",
+   "bytes": 994,
+   "sha256": "310f740837339af051bca3da2d807a5b11265ee3c31be1424058c1819ee06d6e",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-120_00.sprite",
+   "bytes": 1074,
+   "sha256": "c38d133771235ebd0a5d8e28da844354ed15c005e47472cc51b29aeaf17128e9",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-82_50-near.sprite",
+   "bytes": 826,
+   "sha256": "d5e31714d76b056c82333f837f88a311e1a246217496b324688b0936b78580ef",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/tree-bare-1-a-color1-90_00-near.sprite",
+   "bytes": 854,
+   "sha256": "c11a2acf89860fa3a82dd013e244d7983e3207e12e43a174858f216f9158607c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
    "path": "libgdx.png",
    "bytes": 2456,
    "sha256": "e71a5f3bda8e7daf2df6d32f6189d2d118100f3b62f4dfc13ec8691859923fd1",
@@ -21,6 +509,166 @@
    ]
   },
   {
+   "path": "prefabs/buildings/Castle Wall Corner A (inside).png",
+   "bytes": 7162,
+   "sha256": "95e2b2ae36a7e5948438ad1fe8763c9f7836fe18623a638e760cb928efb9b80e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Castle Wall Corner A (outside).png",
+   "bytes": 9225,
+   "sha256": "4ecca6628c6865143ff416d59be50bf321d829f39704b044ee0b3bb2729c9f4c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Castle Wall Corner B (inside).png",
+   "bytes": 8619,
+   "sha256": "632b18f4339ce76edd259d89f6cd6b9dc4fff168055bc7920ee6db8cea4c7a07",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Castle Wall Corner B (outside).png",
+   "bytes": 11837,
+   "sha256": "fc92654c542f56e66e99b4935ed0c38a7823eeabdde427ac98053995daeb69fc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Castle Wall Corner Gate.png",
+   "bytes": 11547,
+   "sha256": "beb21131b6cdd20e507fa65da0a512c55c065ad602559e956cf75faeda06308c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Castle Wall Gate.png",
+   "bytes": 13700,
+   "sha256": "2237a09f7a5b195cc525d8dc79fae5a666c642d15d501261fbda12dc160512d4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Castle Wall.png",
+   "bytes": 11495,
+   "sha256": "547babdd31ebdf03e1ef5591f58f8a739a1f859ae5a09ef8a9d2325893891c80",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Chain-link Fence.png",
+   "bytes": 2366,
+   "sha256": "dc45a7f5039365a88b256a8fd9b265cc14379ac3add7db9ec63466060850ce6b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-modular-chainlink-fence"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building A.png",
+   "bytes": 14173,
+   "sha256": "3c67cc2a0b075b1f3e208d7e581cb264edb6b20a74d42963ee5666ed9a054421",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building B.png",
+   "bytes": 15972,
+   "sha256": "e489a353166f3a66c5ec5f8c470b73f37dfd70b8f3a281ab4563cc64dc597275",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building C.png",
+   "bytes": 13262,
+   "sha256": "3e9143efbac118183192fc810088dc0ca4ae79d1ed807f375e74d4d86bb78892",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building D.png",
+   "bytes": 15713,
+   "sha256": "b821d8bda530f293d2a022e97d43a68b26b2187596bc754c5709481719c00031",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building E.png",
+   "bytes": 17559,
+   "sha256": "7f238eff6593d1dd221cfb46c848c6d7537df6bdd6bcc9d54c78a2cf3089d5e8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building F.png",
+   "bytes": 17040,
+   "sha256": "59ed9961d441bb1f0fee98680d23142aa59ec503465973f3920ffea89fd5834a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building G.png",
+   "bytes": 18759,
+   "sha256": "1b7bb2dd6a7be52eb83e8e88df9a9dae54ed57942f5660269fe0a55109fe5e9e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/City Building H.png",
+   "bytes": 16047,
+   "sha256": "bfecea9a2488743361197429e2528814861163ecb56cf6195a46907966708dd2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
    "path": "prefabs/buildings/Cottage.png",
    "bytes": 7080,
    "sha256": "48b00329e8c0ec744e5a0dea8ae2ae67e7a089d5d917736d390b3faf76e3d4f4",
@@ -28,11 +676,891 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)"
   },
   {
+   "path": "prefabs/buildings/Dungeon Pillar.png",
+   "bytes": 5165,
+   "sha256": "a28ea9ce151241b4a12998d9bb8a7d56682ebb99f50bf97c28d0b2221cf440eb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Dungeon Wall.png",
+   "bytes": 8418,
+   "sha256": "abfb6f422123df73d2d4f8f7145fa2d8708f413323d35f2c0b356233e561ee7b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Fence Corner.png",
+   "bytes": 6084,
+   "sha256": "4af09e7ec519a53759b39580c4efb926c703d3f7d599fd6cf40b86f2bac16695",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kenney-nature-kit"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Fence Gate.png",
+   "bytes": 4219,
+   "sha256": "69f60d77965a49ea3e08e418e765bf88b94b337a509df01ca9fb7affce49e4a0",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kenney-nature-kit"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Archery Range (Blue).png",
+   "bytes": 16477,
+   "sha256": "cdecc5d077d13e562e58f967eb995302cbd6fdd183ddcad0b5cef67f073d845d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Archery Range (Green).png",
+   "bytes": 16029,
+   "sha256": "516b2d064ab77eca981df44186faa54566f3b4bf803a35989d5380b220d67c8e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Archery Range (Red).png",
+   "bytes": 16086,
+   "sha256": "83f6a315e0e1c94df30ea37c414be7f5e2627f1a4f54ea5058b37b84e17d862c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Archery Range (Yellow).png",
+   "bytes": 16216,
+   "sha256": "870f1d43931c6f0ff456273bb4d378def68382b4de8c567a0aa496330a94a260",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Barracks (Blue).png",
+   "bytes": 19810,
+   "sha256": "5842a6679b1131a24973f483a9a32e8876371912aa1cc44152e57d005474efc9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Barracks (Green).png",
+   "bytes": 19507,
+   "sha256": "31f503ae8ea49ac0166a075ac44215ac3d96499fe9e1e34f1979005f7ed0fb6e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Barracks (Red).png",
+   "bytes": 19907,
+   "sha256": "c90d52ad2d409c708f1b058b7d76f153b3019945769b6be22dddceceffd081af",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Barracks (Yellow).png",
+   "bytes": 19874,
+   "sha256": "4acb965d3f7c2ce4a2f90853679425a2259a5340de32dda6b33c09dbb30b0705",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Blacksmith (Blue).png",
+   "bytes": 16634,
+   "sha256": "5acc6a863d2cd38aa121b8de903b543a0a49ec2cbe21653b7a1d01d00a977191",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Blacksmith (Green).png",
+   "bytes": 16428,
+   "sha256": "90e1658c9a6ba89ed031340abda7bf31c9fee90251de33cbe8d5a7078e67ae32",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Blacksmith (Red).png",
+   "bytes": 16368,
+   "sha256": "722217bb7e690fe91543cf0155ada3285e0e45ac1bda87e379d9ab0816a64ba5",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Blacksmith (Yellow).png",
+   "bytes": 16454,
+   "sha256": "24b3cc167f1c05d47d1a147f157c8002046a5f6cf85b921df3cf8c9d1b044db9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Castle (Blue).png",
+   "bytes": 9985,
+   "sha256": "92e93c70a970ccb0ee38590e0abd4ea75cf5dc3093cc9232239c4246fe98a39c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Castle (Green).png",
+   "bytes": 9837,
+   "sha256": "69accbcf4726cdef78a0fd304ed511266384b344cd76b4d309f04b79f279750d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Castle (Red).png",
+   "bytes": 9972,
+   "sha256": "436b783503f880aea80bdee9b7a9ea16983d226aecb883aedaa80b2f13455bac",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Castle (Yellow).png",
+   "bytes": 10073,
+   "sha256": "0918bbb6efbf31bb9a80e73e56fe0dac81cfa155d81b0a9ece9637592ba30dae",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Catapult Tower (Blue).png",
+   "bytes": 9514,
+   "sha256": "3e3f5de8cc1d09693481762f0f9710a61c0713a534056d3a7059e02521e26140",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Catapult Tower (Green).png",
+   "bytes": 9472,
+   "sha256": "ecfaddb2a0abbe5aefac17bf5c364af55cce6b2df64051f8d24fce5359957ba3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Catapult Tower (Red).png",
+   "bytes": 9499,
+   "sha256": "df0f5a92c1bb758af94d6b336ad0916076cebd3e957bc569acf0586d2ba653db",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Catapult Tower (Yellow).png",
+   "bytes": 9522,
+   "sha256": "35c2848a34e1af72c898c278e4eacce09c8c8f7dcc389952dd1162c7ad7b71ae",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Church (Blue).png",
+   "bytes": 11873,
+   "sha256": "689a088a6e20ebfacf98164c98ab8e100c0489dc306940d39f0db4d288f0a2cf",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Church (Green).png",
+   "bytes": 11423,
+   "sha256": "00da8f578464eac9021bf3a6c0438451e515b45c2891c4501ed8b8759aa9b2bf",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Church (Red).png",
+   "bytes": 11389,
+   "sha256": "42efbcabe4c968485111c120d363dd14c82b2112f7365f13666a33847a7f177e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Church (Yellow).png",
+   "bytes": 11559,
+   "sha256": "ee4915bc0a32b7d1ef73bc90b70f72ebbe23b464969ae60f87a29f80dd79da5a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House A (Blue).png",
+   "bytes": 12345,
+   "sha256": "8a3da49249d3b236aaffdcf8eb66c73d4c97235fdc8c882e4a9c7cfe3b8bc6ce",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House A (Green).png",
+   "bytes": 11759,
+   "sha256": "0b204439b5225877411233e44797a7e433f3566590205b51bfbf380dc4b1bb4f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House A (Red).png",
+   "bytes": 11828,
+   "sha256": "8bfba63fc53672c793648c0321c1d11281e71d1cf9fda2dbfb937941d79fdda4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House A (Yellow).png",
+   "bytes": 11946,
+   "sha256": "ccc6df3a566a1eadc8c2ff2e208477cc8df1eaae415b5a23700979a327c28c40",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House B (Blue).png",
+   "bytes": 14538,
+   "sha256": "b9f2ddab3f0cc960ffd409719224ae1b4ef53196fb5d5bf02947d0458ce35a25",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House B (Green).png",
+   "bytes": 14254,
+   "sha256": "0c8d64b6b6c1bac17a4f1c656a2af5965b53ea854879f48592b851ff9b589bad",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House B (Red).png",
+   "bytes": 14204,
+   "sha256": "5b8734c3a54ebf03e2acfa48594c2437425d25d5a9ce0972bc03b7c5b20e2c36",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval House B (Yellow).png",
+   "bytes": 14288,
+   "sha256": "802c974232adb6b248be798f8642a390e702747d17535493db2e125440cb6b29",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Lumber Mill (Blue).png",
+   "bytes": 15465,
+   "sha256": "7cdd7d32f273f41f278b022272d2c3a1e8f511a06b29e20136159e987c09ee43",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Lumber Mill (Green).png",
+   "bytes": 15290,
+   "sha256": "0fa1879026800d719de6df6782e37b17851976b1d03ac546698a130a85574e21",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Lumber Mill (Red).png",
+   "bytes": 15196,
+   "sha256": "7d91289a93ff8c9961cc448cb3472b6a04ee886d82a309cf5bdc9adfe62d30de",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Lumber Mill (Yellow).png",
+   "bytes": 15316,
+   "sha256": "e49478f1070cab5dbce3d6a27572f2e463fc1538ac29f20c34a40e15388d015c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Market (Blue).png",
+   "bytes": 13140,
+   "sha256": "9d49a767909e1577afa906fb210cc3e35b134fca13253d3c98814f789838ddc9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Market (Green).png",
+   "bytes": 13106,
+   "sha256": "3fa28100884aa3b66190d3407365d03f24676fb69837ca80a5e302bf1c1f99b1",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Market (Red).png",
+   "bytes": 13098,
+   "sha256": "92e86690a491f0b0ec713d0e6e6f5cd7a1591d6c285d4afdd00c7094d4de6ac4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Market (Yellow).png",
+   "bytes": 13011,
+   "sha256": "debc6376978d5066e6247227b29eafe2799a8d10a0832ffc0175e31591a78918",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Mine (Blue).png",
+   "bytes": 14827,
+   "sha256": "e105a9ecef1e996ac543926724146c73a53bcf7883a5d45e0b46b109b254bdbd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Mine (Green).png",
+   "bytes": 14723,
+   "sha256": "71967b1fb4bdaeaf8664fb06310c829dfbe79e0d9147ac9b652cd3e07d65e23e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Mine (Red).png",
+   "bytes": 14722,
+   "sha256": "1d19fc746fc583edce960625894c24e9c951d62d55d75857eecaa22f39100c4f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Mine (Yellow).png",
+   "bytes": 14746,
+   "sha256": "f0d719af7e89f0e5239acac9b676cc9112c22cc81f15d2b04617a047b59aa024",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tavern (Blue).png",
+   "bytes": 16852,
+   "sha256": "51e49a1551772ea03ad0c215380b7d51b6e7d5fac0f30a8d4153c151f8a6b622",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tavern (Green).png",
+   "bytes": 16768,
+   "sha256": "50700d025055f1b196fb16f3cc4a78d4930442ee94c8d2012ef7102e4aae07b6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tavern (Red).png",
+   "bytes": 16698,
+   "sha256": "858514303544815ceaae809992c527a40b2e0827b545fff25076ed0ecd23aa96",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tavern (Yellow).png",
+   "bytes": 16796,
+   "sha256": "0a93fa4123ba2438a34162189f8cf5d3315dcbd619074f02e10517577384fc68",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower A (Blue).png",
+   "bytes": 9170,
+   "sha256": "13c86c280e0dd4008a84c807cea008505b9012e3d3b0a26b9f8e0c4348c2f68e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower A (Green).png",
+   "bytes": 8972,
+   "sha256": "cfe8e860f0ae1f20d0508ca95e03d0097012a2d235c1a8c28fae1ce1b3b234f8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower A (Red).png",
+   "bytes": 8970,
+   "sha256": "57d23de3049bd513e5aff178e13aec776d469a71d9af2b197dfd26d1bdc9e77d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower A (Yellow).png",
+   "bytes": 9064,
+   "sha256": "78fc6dcb619d26f43dafbef0af5c68b482927415920e787f8087249d484dc0fd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower B (Blue).png",
+   "bytes": 9443,
+   "sha256": "2dd580d62e091087cfd02aab7ec20c3d5292bb46116a456fdb0015d014bc5a4a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower B (Green).png",
+   "bytes": 9178,
+   "sha256": "b1ceb9439a977d51d52342d8720f911b2beea7524c5ce37e0aa26e60011fb7bb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower B (Red).png",
+   "bytes": 9221,
+   "sha256": "3334de88891b5363587be006f55be6b5c86d45d58dfae99407903021a326d8f8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower B (Yellow).png",
+   "bytes": 9317,
+   "sha256": "cc21986dee9174b67e56b8c4adca8f253d068c9ff8a4ee13e9e7c30d345f2d2f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower Base (Blue).png",
+   "bytes": 9873,
+   "sha256": "964df66e07812214c2fb1a30a206510e9accbeebb9ccaf20f2b07c454519ae6f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower Base (Green).png",
+   "bytes": 9847,
+   "sha256": "305bf2d6924c95aa49e5c10d157d7bf17795cfe2fe848f4b6abced2203ebf9f0",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower Base (Red).png",
+   "bytes": 9872,
+   "sha256": "9752b626c9655570f59c1d3907588926402fa242c1da2f7dfd262dbecb2b64fc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Tower Base (Yellow).png",
+   "bytes": 9858,
+   "sha256": "940530910d489cf087a5abe66ef054331b085e3ffa053d7ca8e2cf605bdb0ffa",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Watermill (Blue).png",
+   "bytes": 15798,
+   "sha256": "3704b96a2b7485b9fbc076998b271114945850a16790c4ff109f0ee6ec3599e0",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Watermill (Green).png",
+   "bytes": 15425,
+   "sha256": "6765a4d98e977be931607af77e6aa44a8109d53417bca4e1fc796893783a975e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Watermill (Red).png",
+   "bytes": 15418,
+   "sha256": "7590348ed0b18586e512259941bc79d85fddbe0d5eb7b25afecd643a4cb38f72",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Watermill (Yellow).png",
+   "bytes": 15497,
+   "sha256": "6c26e40df7708dc4480bb03cdba208652ab856ce4a163eba3625680d72ce5d37",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Well (Blue).png",
+   "bytes": 14005,
+   "sha256": "1b9af355445674b5494a5fe20d1029371cd6a9f986a08e83e906b3fce154b578",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Well (Green).png",
+   "bytes": 13513,
+   "sha256": "c749c4801f86edc1ea521aa668f59d5f10d305859d14734c86fd723982f32573",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Well (Red).png",
+   "bytes": 13502,
+   "sha256": "18ece2a0db2908158456b81abd31f420834a634371df91fd762abac7aed78e42",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Well (Yellow).png",
+   "bytes": 13570,
+   "sha256": "d7d60d414f93425fb655bffece0fac2661d287b97886c0988bc556dedafac666",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Windmill (Blue).png",
+   "bytes": 13714,
+   "sha256": "cd76fa6a5ae82a55e4e55ce91d8d95acba7f69f93e20e95dac650570c2a8713e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Windmill (Green).png",
+   "bytes": 13640,
+   "sha256": "56002fe1a97b97f3b04adc5ac5d1b3a2dbec044b7fa8e53fb5e8a7442117942a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Medieval Windmill (Red).png",
+   "bytes": 13619,
+   "sha256": "8ba67544c375e47f6ed29184c5cc7883f7a78e3eb78c8b3cf172f70593e79ac3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Prototype Wall.png",
+   "bytes": 6712,
+   "sha256": "adec9212d4032666d6cfb6e104fb91d36a4109eb2fad82224ab411de8bb471bd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-prototype-bits"
+   ]
+  },
+  {
    "path": "prefabs/buildings/Watchtower.png",
    "bytes": 5140,
    "sha256": "3b61763df36695947c06db7c2b4d02494cd659e3989bb0e2140de0fff616b7fe",
    "licence": "Apache-2.0",
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)"
+  },
+  {
+   "path": "prefabs/buildings/Wooden Fence.png",
+   "bytes": 3709,
+   "sha256": "2ca4c2c9ae0e2701f6a83a246f1286c6bf39bee530f0ace08fdf49d3e0404026",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kenney-nature-kit"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bloodiron Knight (model).png",
+   "bytes": 10284,
+   "sha256": "ab2bf0e158f357d2aab8827a7858b1fb3a9aca3b73df30d66b5fd0d7c2dad085",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Doe (model).png",
+   "bytes": 12677,
+   "sha256": "b20bae58536501e8e16b959d72ef9f83b7541bbfb0a5d69aba43a237431d3d44",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Fox (model).png",
+   "bytes": 3369,
+   "sha256": "ea595b55fccc652ccbddbd382c221884e418502dd3824e221326a988801b5db6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "opengameart-fox"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hare (model).png",
+   "bytes": 10185,
+   "sha256": "b0c4d94b435ed1318acdf3c41c8082a92aab4f0744f9a84918dc5a9f0d8ddc85",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Archer (model).png",
+   "bytes": 14934,
+   "sha256": "ad8d7ed05723aac8e2bc020ee455a97a8d753ba7a98885ce621852be78851c90",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Iron Guard (model).png",
+   "bytes": 12155,
+   "sha256": "6d5c80cfdf45a1dccb63f6ac24d335e7d44b802239e210e7fe5865db614441b8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rabbit (model).png",
+   "bytes": 3154,
+   "sha256": "ce77befc47bddf15b5fe98cae991cd91aa1d0bbd5b366cbcb3f37322318f17b9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "opengameart-rabbit"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Squirrel (model).png",
+   "bytes": 11008,
+   "sha256": "4964048c34a37f0154c7c707630e938bdb294dff6ec870c29f66e00abae1ea43",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Thin Zombie (model).png",
+   "bytes": 6610,
+   "sha256": "5f0fcd17c951d08845dcc21c96cba06b302595966f68aedbb8c65a5efce33b89",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "opengameart-thin-zombie"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Warrior (model).png",
+   "bytes": 4170,
+   "sha256": "2999cc08d44c243d14ef336756f71e8316d6430a3dcd7492f7e1d8fda30b6edf",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "opengameart-warrior-low-poly"
+   ]
+  },
+  {
+   "path": "prefabs/level/Barrel.png",
+   "bytes": 9879,
+   "sha256": "2cd472f4236961b5b3fbc144e5d156f2479c302408d3be5050bb5dc88d10dac1",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
   },
   {
    "path": "prefabs/level/Boulder.png",
@@ -89,6 +1617,136 @@
    ]
   },
   {
+   "path": "prefabs/level/Cartoon Bare Tree.png",
+   "bytes": 5101,
+   "sha256": "c2dda395547d04322903ff7e2d41bbdecb88896a17a59babd30748ccd21cc688",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Bush.png",
+   "bytes": 5825,
+   "sha256": "67f8d9972b954ae71cb55907da7b1d80081e1a46bbe4aa11a53498a00b513f2c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Oak.png",
+   "bytes": 5488,
+   "sha256": "83a271172b3b0d8edd142e3b30e13ba828dbfecbf4466b6e7a365ede9af5022b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Pine.png",
+   "bytes": 5975,
+   "sha256": "a458eb13cd75382b22827385c965a6a0a1a30125e797df1945ff4a79689c138f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Rock.png",
+   "bytes": 4769,
+   "sha256": "ab43e9a2cca209f1ce3299b95ac6696753a21dbdbb06d1bb6cca9aae97b702fd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Stacked Rocks.png",
+   "bytes": 5918,
+   "sha256": "6e26cbacb813de6ba54801edf1088d0c0f28794a4d9c749efca0417256e6efcb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Umbrella Tree.png",
+   "bytes": 6341,
+   "sha256": "3b4b8639a77842cb19c67305a5422fecd30198b00401effcc559f865eaeb8bf5",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Cartoon Wide Bush.png",
+   "bytes": 5414,
+   "sha256": "68e0ce40972f39aaa9a755d472abda39fc26975403bb88a36f54cec9ee23eb7d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Fern.png",
+   "bytes": 3075,
+   "sha256": "331063a09be31e014cfdb32482cccd47bbfabd791f9b4e3003a8604a834e227b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-fern-02"
+   ]
+  },
+  {
+   "path": "prefabs/level/Goal Flag.png",
+   "bytes": 2593,
+   "sha256": "13d483e9c72736fc39553453e8e83de80160e0ce377f8114d6b28b8677c06993",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-platformer-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Gold Chest.png",
+   "bytes": 12081,
+   "sha256": "9baa1659eefe2679cc0c0fc7a327049a5c5edf7540bfe5722e9b7f8f89a76af4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Namaqualand Boulder.png",
+   "bytes": 6657,
+   "sha256": "681e193583de60ae005cdab5be942bac878cc52836eb40cedc0224f93746696c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-namaqualand-boulder-02"
+   ]
+  },
+  {
+   "path": "prefabs/level/Namaqualand Cliff.png",
+   "bytes": 8460,
+   "sha256": "185b49955efd2493ee8d1e52d7ecbe426034719a7593a89d9d1db1bf8b818beb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-namaqualand-cliff-01"
+   ]
+  },
+  {
    "path": "prefabs/level/Oak Tree.png",
    "bytes": 5285,
    "sha256": "697b9db0b44638f20ff0028f62f0e6b9dc9b99f9a4fc95124cde6062f052de37",
@@ -103,11 +1761,111 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)"
   },
   {
+   "path": "prefabs/level/Quiver Tree.png",
+   "bytes": 4782,
+   "sha256": "ef5dde5cb7dcfe47ba0feaa315fcd60e1cf8bbe0cb2ba5b568500f737e7e7981",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-quiver-tree-01"
+   ]
+  },
+  {
+   "path": "prefabs/level/Rock Cliff Block.png",
+   "bytes": 6274,
+   "sha256": "a927217f4dc44d8af5295d2f60b9daa8715119907fdd21bd9a5dba85723672db",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kenney-nature-kit"
+   ]
+  },
+  {
+   "path": "prefabs/level/Rock Cliff Corner.png",
+   "bytes": 5484,
+   "sha256": "bb0468bf5bf9e732618a15e59bdfd87756708e855edf0d505dce3cdf17121fab",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kenney-nature-kit"
+   ]
+  },
+  {
+   "path": "prefabs/level/Rock Cliff Steps.png",
+   "bytes": 5721,
+   "sha256": "2ec80b9dd2aa5aa5e5960864bc6a032c5a84ed9bebe48c896ac14443c38298c3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kenney-nature-kit"
+   ]
+  },
+  {
    "path": "prefabs/level/Rock.png",
    "bytes": 5518,
    "sha256": "0a4ad1a915ccdbef5007c08075e183ee6f0f8bbf2cf570d1a9ea89040d4ab743",
    "licence": "Apache-2.0",
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)"
+  },
+  {
+   "path": "prefabs/level/Stacked Crates.png",
+   "bytes": 10395,
+   "sha256": "6d79fcfed1c4a997cb473e31e3eb23c67f39f140743a60106a2ba301f891c870",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Standing Torch.png",
+   "bytes": 5685,
+   "sha256": "68e979707a07393f90b1e1cf8ac86a5d337841cc0e266f183b9497685ff8eb18",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/level/Stone Fire Pit.png",
+   "bytes": 8888,
+   "sha256": "3e843da1173dfbe26e00e10a91ce873c5525c9fa7e22759c532b8bf1edfac314",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-stone-fire-pit"
+   ]
+  },
+  {
+   "path": "prefabs/level/Street Lamp.png",
+   "bytes": 2165,
+   "sha256": "58ab359f08f349dd10932e06238d532a8fa54a78838b0968c8bc42015bd6ad14",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-street-lamp-01"
+   ]
+  },
+  {
+   "path": "prefabs/level/Training Target.png",
+   "bytes": 5434,
+   "sha256": "6e21a92cd9d701a01e828f4854ff3b70cb0b0bfd6a4728e1931d635af9370092",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-prototype-bits"
+   ]
+  },
+  {
+   "path": "prefabs/level/Wooden Bench.png",
+   "bytes": 9604,
+   "sha256": "a9a245bba0cc7f4e700a46f627678235d23680c3f4c238717d627ca2e2e71576",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "polyhaven-painted-wooden-bench"
+   ]
   },
   {
    "path": "sprites/coin.sprite",
@@ -132,17 +1890,39 @@
   },
   {
    "path": "templates/previews/action-rpg-iso-25d.png",
-   "bytes": 20163,
-   "sha256": "a683b00ff7d92f0e8318de11f294450fce8f63ebc3b9d23eb482b5ebcbf98421",
+   "bytes": 153014,
+   "sha256": "d8791841814b9f4e73a81fbbe068f4f95500f3188a40ef533e2263b1d91a6a3e",
    "licence": "Apache-2.0",
-   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)"
+   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
+   "derivedFrom": [
+    "gobkit-human006-pack",
+    "kaykit-adventurers-animated",
+    "kaykit-dungeon-pack",
+    "kaykit-forest-nature-pack",
+    "kaykit-prototype-bits",
+    "opengameart-hex-paver-b",
+    "opengameart-warrior-low-poly",
+    "polyhaven-red-brick-03",
+    "polyhaven-rocky-terrain-02",
+    "polyhaven-wood-floor-deck"
+   ]
   },
   {
    "path": "templates/previews/action-rpg-valley-3d.png",
-   "bytes": 20255,
-   "sha256": "14ac4f7a996e110273d0226d570bbd43a598060ec7cef46cfc80cdafbfc9c1e3",
+   "bytes": 115455,
+   "sha256": "c87bf9225d9d51e8d12116ccd1b760c721077de54c76a73ea7b230064fd4d8ac",
    "licence": "Apache-2.0",
-   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)"
+   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
+   "derivedFrom": [
+    "gobkit-animal006-pack",
+    "kaykit-adventurers-animated",
+    "kaykit-dungeon-pack",
+    "kaykit-forest-nature-pack",
+    "opengameart-boulder",
+    "opengameart-fox",
+    "opengameart-rabbit",
+    "polyhaven-wood-floor-deck"
+   ]
   },
   {
    "path": "templates/previews/animation-samples-3d.png",
@@ -212,7 +1992,14 @@
    "bytes": 11368,
    "sha256": "42dc79c792b99d02d7414985b63b9cd6d8aba13be6cfd0b0661c670d3a33d3be",
    "licence": "Apache-2.0",
-   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)"
+   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
+   "derivedFrom": [
+    "opengameart-hex-paver-b",
+    "opengameart-horror-sci-fi-map-kit",
+    "opengameart-thin-zombie",
+    "polyhaven-rocky-terrain-02",
+    "polyhaven-wood-floor-deck"
+   ]
   },
   {
    "path": "templates/previews/grapple-gorge-25d.png",
@@ -380,17 +2167,29 @@
   },
   {
    "path": "templates/previews/platformer-profile-3d.png",
-   "bytes": 12193,
-   "sha256": "75cc3e3c8cc8ad6b705fa98ddd7deb286960d13e23cd5906ec89be231317307b",
+   "bytes": 22926,
+   "sha256": "224b901d46902b410f976ffaff7a140cf673b935ff0c90dc0788769896719e7a",
    "licence": "Apache-2.0",
-   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)"
+   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated",
+    "kaykit-platformer-pack",
+    "opengameart-hex-paver-b",
+    "polyhaven-rocky-terrain-02"
+   ]
   },
   {
    "path": "templates/previews/platformer-profile-terrain-25d.png",
    "bytes": 11889,
    "sha256": "377e53cd3e2d6e2ac0318eb55bb313c72ecedd6edcf1f96f955ae6e6328cb266",
    "licence": "Apache-2.0",
-   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)"
+   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
+   "derivedFrom": [
+    "opengameart-hex-paver-b",
+    "polyhaven-red-brick-03",
+    "polyhaven-rocky-terrain-02",
+    "polyhaven-wood-floor-deck"
+   ]
   },
   {
    "path": "templates/previews/platformer-tiles-2d.png",
@@ -426,6 +2225,27 @@
    "sha256": "e0d21b939440338af7c90a72a9e338f0fa043cd9bbc49ef336ef31923867306b",
    "licence": "Apache-2.0",
    "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)"
+  },
+  {
+   "path": "templates/previews/reference-valley-64-3d.png",
+   "bytes": 146909,
+   "sha256": "b1f12e53f63bca77ea0b356ca840c440ebe721a01d0ff35e6c4043b8b5930f2f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
+   "derivedFrom": [
+    "kenney-building-kit",
+    "kenney-nature-kit",
+    "polyhaven-fern-02",
+    "polyhaven-grass-medium-01",
+    "polyhaven-namaqualand-boulder-02",
+    "polyhaven-namaqualand-cliff-01",
+    "polyhaven-painted-wooden-bench",
+    "polyhaven-quiver-tree-01",
+    "polyhaven-rock-07",
+    "polyhaven-stone-fire-pit",
+    "polyhaven-street-lamp-01",
+    "polyhaven-wild-rooibos-bush"
+   ]
   },
   {
    "path": "templates/previews/ruins-runner-25d.png",

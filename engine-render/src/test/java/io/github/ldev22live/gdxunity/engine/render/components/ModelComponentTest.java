@@ -27,6 +27,42 @@ class ModelComponentTest {
     }
 
     @Test
+    void shouldCrossFadeFromTheShownClipToTheNextOverTheGivenTime() {
+        ModelComponent component = walking(true);
+        component.setModelInfo(new ModelComponent.ModelInfo(Map.of("Walk", 2f, "Run", 1f), null, 12, null));
+        component.onStart();
+        component.onUpdate(0.5f);
+
+        component.crossFadeTo("Run", 0.2f);
+
+        assertEquals("Run", component.getAnimation());
+        assertEquals(0f, component.getTime(), 1e-5f, "the new clip starts from its beginning");
+        assertEquals("Walk", component.getFadeFromAnimation());
+        assertEquals(0.5f, component.getFadeFromTime(), 1e-5f, "the old clip blends out from where it was");
+        assertEquals(0f, component.getFadeWeight(), 1e-5f);
+        component.onUpdate(0.1f);
+        assertEquals(0.5f, component.getFadeWeight(), 1e-5f, "half-way through the fade");
+        assertEquals(0.6f, component.getFadeFromTime(), 1e-5f, "the old clip keeps playing while it fades");
+        component.onUpdate(0.15f);
+        assertNull(component.getFadeFromAnimation(), "the fade is over");
+        assertEquals(1f, component.getFadeWeight(), 1e-5f);
+    }
+
+    @Test
+    void shouldChangeAtOnceWhenNothingIsShownOrTheFadeIsZeroAndIgnoreTheSameClip() {
+        ModelComponent component = walking(true);
+        component.crossFadeTo("Walk", 0.2f);
+        assertNull(component.getFadeFromAnimation(), "the clip already shown: nothing happens");
+        component.crossFadeTo("Run", 0f);
+        assertEquals("Run", component.getAnimation());
+        assertNull(component.getFadeFromAnimation(), "no fade time: an immediate change");
+        component.crossFadeTo("Walk", 0.2f);
+        component.setAnimation("Idle");
+        assertNull(component.getFadeFromAnimation(), "setAnimation ends a fade");
+        assertThrows(IllegalArgumentException.class, () -> component.crossFadeTo("Run", Float.NaN));
+    }
+
+    @Test
     void shouldWrapTimeWhenLooping() {
         ModelComponent component = walking(true);
         component.onStart();

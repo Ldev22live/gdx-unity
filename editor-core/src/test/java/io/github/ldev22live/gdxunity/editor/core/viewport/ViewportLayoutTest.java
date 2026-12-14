@@ -2,15 +2,23 @@ package io.github.ldev22live.gdxunity.editor.core.viewport;
 
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.Arrangement;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.Divider;
+import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.LoadOutcome;
+import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.LoadResult;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.Orientation;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.PaneInfo;
 import io.github.ldev22live.gdxunity.editor.core.viewport.ViewportLayout.PaneRect;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -256,6 +264,7 @@ class ViewportLayoutTest {
     void shouldRejectBrokenLayoutFilesWithAReason() {
         for (String bad : new String[] {
             "not json at all", "{}", "{\"version\":2,\"root\":{}}", "{\"version\":1}",
+            "{\"version\":99,\"root\":{\"type\":\"pane\",\"view\":\"ISOMETRIC\"}}",
             "{\"version\":1,\"root\":{\"type\":\"pane\",\"view\":\"SIDEWAYS\"}}",
             "{\"version\":1,\"root\":{\"type\":\"blob\"}}",
             "{\"version\":1,\"root\":{\"type\":\"split\",\"orientation\":\"STACKED\",\"first\":{\"type\":\"pane\",\"view\":\"PERSPECTIVE\"}}}",
@@ -320,5 +329,95 @@ class ViewportLayoutTest {
         ViewportLayout reloaded = ViewportLayout.fromJson(layout.toJson());
 
         assertEquals(ViewKind.ISOMETRIC, reloaded.getPanes().get(0).kind());
+    }
+
+    @Test
+    void shouldMigrateLegacyXAxisConfigOnceWithBackupWhilePreservingSiblingPreferences(@TempDir Path settingsDir) throws IOException {
+        Path viewportFile = settingsDir.resolve("viewport_layout.json");
+        Path studioPrefs = settingsDir.resolve("workspace_layout_studio.json");
+        String legacyXAxis = "{\"version\":1,\"root\":{\"type\":\"pane\",\"view\":\"X_AXIS\"}}";
+        String studioPrefsJson = "{\"version\":2,\"splitRatioRight\":0.22,\"consoleShown\":true,\"outlinerShown\":true}";
+        Files.writeString(viewportFile, legacyXAxis);
+        Files.writeString(studioPrefs, studioPrefsJson);
+
+        LoadResult firstLaunch = ViewportLayout.loadOrMigrate(viewportFile);
+
+        assertEquals(LoadOutcome.MIGRATED_LEGACY_TO_ISOMETRIC, firstLaunch.outcome());
+        assertEquals(List.of(ViewKind.ISOMETRIC), firstLaunch.layout().getPanes().stream().map(PaneInfo::kind).toList());
+        assertFalse(firstLaunch.warning());
+        assertNotNull(firstLaunch.statusMessage());
+        assertNotNull(firstLaunch.backupFile());
+        assertEquals(legacyXAxis, Files.readString(firstLaunch.backupFile()), "backup preserves original legacy JSON");
+        assertEquals("{\"version\":2,\"root\":{\"type\":\"pane\",\"view\":\"ISOMETRIC\"}}", Files.readString(viewportFile),
+            "migrated layout is written at schema version 2 so migration runs only once");
+        assertEquals(studioPrefsJson, Files.readString(studioPrefs), "unrelated user preference files remain untouched");
+
+        // Second launch reads the migrated version-2 file directly without migrating again
+        LoadResult secondLaunch = ViewportLayout.loadOrMigrate(viewportFile);
+        assertEquals(LoadOutcome.LOADED_CURRENT, secondLaunch.outcome());
+        assertNull(secondLaunch.statusMessage());
+        assertEquals(List.of(ViewKind.ISOMETRIC), secondLaunch.layout().getPanes().stream().map(PaneInfo::kind).toList());
+
+        // Recovery helper can restore the pre-migration layout as version 2 if requested
+        assertTrue(ViewportLayout.restoreLegacyBackup(viewportFile));
+        LoadResult afterRestore = ViewportLayout.loadOrMigrate(viewportFile);
+        assertEquals(LoadOutcome.LOADED_CURRENT, afterRestore.outcome());
+        assertEquals(List.of(ViewKind.X_AXIS), afterRestore.layout().getPanes().stream().map(PaneInfo::kind).toList());
+    }
+
+    @Test
+    void shouldKeepModernPreferredViewsIncludingXAxisAndSplitsWithoutOverwriting(@TempDir Path settingsDir) throws IOException {
+        Path viewportFile = settingsDir.resolve("viewport_layout.json");
+        ViewportLayout userChosenXAxis = ViewportLayout.single(ViewKind.X_AXIS);
+        Files.writeString(viewportFile, userChosenXAxis.toJson());
+
+        LoadResult loadedX = ViewportLayout.loadOrMigrate(viewportFile);
+        assertEquals(LoadOutcome.LOADED_CURRENT, loadedX.outcome());
+        assertEquals(List.of(ViewKind.X_AXIS), loadedX.layout().getPanes().stream().map(PaneInfo::kind).toList());
+        assertNull(loadedX.backupFile());
+        assertFalse(Files.exists(settingsDir.resolve("viewport_layout.json.v1.bak")));
+
+        // Modern multi-pane split is also preserved intact
+        ViewportLayout split = ViewportLayout.sideBySide(ViewKind.ISOMETRIC, ViewKind.PERSPECTIVE);
+        split.setRatio(split.arrange(1000f, 600f, GAP).dividers().get(0).splitId(), 0.35f);
+        String splitJson = split.toJson();
+        Files.writeString(viewportFile, splitJson);
+
+        LoadResult loadedSplit = ViewportLayout.loadOrMigrate(viewportFile);
+        assertEquals(LoadOutcome.LOADED_CURRENT, loadedSplit.outcome());
+        assertEquals(List.of(ViewKind.ISOMETRIC, ViewKind.PERSPECTIVE),
+            loadedSplit.layout().getPanes().stream().map(PaneInfo::kind).toList());
+        assertEquals(splitJson, Files.readString(viewportFile));
+
+        // Legacy v1 layout that already chose Isometric upgrades cleanly to v2 without losing panes
+        String legacyIsoSplit = "{\"version\":1,\"root\":{\"type\":\"split\",\"orientation\":\"SIDE_BY_SIDE\",\"ratio\":0.4000,"
+            + "\"first\":{\"type\":\"pane\",\"view\":\"ISOMETRIC\"},\"second\":{\"type\":\"pane\",\"view\":\"Y_AXIS\"}}}";
+        Files.writeString(viewportFile, legacyIsoSplit);
+        LoadResult upgraded = ViewportLayout.loadOrMigrate(viewportFile);
+        assertEquals(LoadOutcome.UPGRADED_LEGACY_ISOMETRIC, upgraded.outcome());
+        assertEquals(List.of(ViewKind.ISOMETRIC, ViewKind.Y_AXIS),
+            upgraded.layout().getPanes().stream().map(PaneInfo::kind).toList());
+        assertTrue(Files.readString(viewportFile).startsWith("{\"version\":2,"));
+    }
+
+    @Test
+    void shouldRecoverFromMalformedAndMissingConfigurationsWithBackup(@TempDir Path settingsDir) throws IOException {
+        Path missing = settingsDir.resolve("viewport_layout.json");
+        LoadResult noFile = ViewportLayout.loadOrMigrate(missing);
+        assertEquals(LoadOutcome.NO_FILE_DEFAULT, noFile.outcome());
+        assertEquals(List.of(ViewKind.ISOMETRIC), noFile.layout().getPanes().stream().map(PaneInfo::kind).toList());
+        assertFalse(Files.exists(missing), "defaulting when no file exists does not write an unsolicited file");
+
+        for (String corrupt : List.of("{broken json", "{\"version\":2,\"root\":{\"type\":\"pane\",\"view\":\"UNKNOWN\"}}",
+            "{\"version\":99,\"root\":{\"type\":\"pane\",\"view\":\"ISOMETRIC\"}}")) {
+            Files.writeString(missing, corrupt);
+            LoadResult recovered = ViewportLayout.loadOrMigrate(missing);
+            assertEquals(LoadOutcome.RECOVERED_MALFORMED, recovered.outcome(), corrupt);
+            assertEquals(List.of(ViewKind.ISOMETRIC), recovered.layout().getPanes().stream().map(PaneInfo::kind).toList());
+            assertTrue(recovered.warning());
+            assertNotNull(recovered.statusMessage());
+            assertNotNull(recovered.backupFile());
+            assertEquals(corrupt, Files.readString(recovered.backupFile()), "corrupt payload preserved in backup");
+        }
     }
 }

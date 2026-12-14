@@ -145,5 +145,11 @@ public class ModelComponentEditorProvider implements ComponentEditorProvider<Mod
             editorState.executeCommand(new ModifyComponentPropertyCommand<>(editorState, entity.getId(), model,
                 model.getImportScale(), value, model::setImportScale, "Change Import Scale"));
         });
+        InspectorFieldRows.toggleRow(container, skin, "Cast Shadows", model.isCastShadows(), cast ->
+            editorState.executeCommand(new ModifyComponentPropertyCommand<>(editorState, entity.getId(), model,
+                model.isCastShadows(), cast, model::setCastShadows, "Change Cast Shadows")));
+        InspectorFieldRows.toggleRow(container, skin, "Recv Shadows", model.isReceiveShadows(), recv ->
+            editorState.executeCommand(new ModifyComponentPropertyCommand<>(editorState, entity.getId(), model,
+                model.isReceiveShadows(), recv, model::setReceiveShadows, "Change Receive Shadows")));
     }
 }

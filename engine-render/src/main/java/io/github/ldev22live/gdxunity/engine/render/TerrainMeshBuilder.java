@@ -5,16 +5,21 @@ import io.github.ldev22live.gdxunity.engine.terrain.Surface;
 import io.github.ldev22live.gdxunity.engine.terrain.Terrain;
 
 /**
- * Builds the vertices and triangles of one chunk of a {@link Terrain} (TD-082). Pure arrays, no GL, so it is unit-tested headless.
+ * Builds the vertices and triangles of one chunk of a {@link Terrain} (TD-082, TD-113). Pure arrays, no GL, so it is unit-tested headless.
  *
- * <p>A vertex is position (3), normal (3) and colour (4, linear light) = {@value #FLOATS_PER_VERTEX} floats. The colour comes from the
- * ground itself: grass on gentle ground, rock on steep ground, snow near the top of the height range. A point with a chosen
- * {@link Surface} (TD-083) takes that surface's colour instead, with rock showing through where it is steep. Paint layers (TD-089) are
- * blended over that base by their weights, so a painted patch has a soft edge. Cells touching a hole are left out of the triangles,
- * and a terrain with water gets one flat water quad ({@link #waterVertices}).
+ * <p>A vertex is position (3), normal (3), colour (4, linear light), splat0 (4: Grass/Sand/Snow/Gravel) and splat1 (2: Rock/Dirt)
+ * = {@value #FLOATS_PER_VERTEX} floats. Linear vertex colour is retained for the low-quality/compatibility fallback path while the
+ * six normalized splat weights drive the V03 world-space PBR terrain shader. Cells touching a hole are left out of the triangles,
+ * and a terrain with water gets one flat water quad ({@link #waterVertices}, {@value #WATER_FLOATS_PER_VERTEX} floats per vertex).
  */
 final class TerrainMeshBuilder {
-    static final int FLOATS_PER_VERTEX = 10;
+    static final int FLOATS_PER_VERTEX = 16;
+    /** Water quad vertices remain position (3) + normal (3) + colour (4) = 10 floats. */
+    static final int WATER_FLOATS_PER_VERTEX = 10;
+    /** Offset of the first splat attribute (a_splat0: Grass, Sand, Snow, Gravel) inside a vertex stride. */
+    static final int SPLAT0_OFFSET = 10;
+    /** Offset of the second splat attribute (a_splat1: Rock, Dirt) inside a vertex stride. */
+    static final int SPLAT1_OFFSET = 14;
     /** Gamma of the sRGB-to-linear conversion, as in the rest of the renderer. */
     private static final float GAMMA = 2.2f;
     /** Normal y at which grass starts giving way to rock, and at which it is all rock. */
@@ -31,9 +36,10 @@ final class TerrainMeshBuilder {
     private static final float[] WATER_VERTEX_COLOR = {1f, 1f, 1f, 1f};
 
     private final Vector3 normal = new Vector3();
-    /** Scratch for blending: the base colour, then each layer's colour. */
+    /** Scratch for blending: the base colour, then each layer's colour, and the 6 PBR splat weights. */
     private final float[] baseColor = new float[4];
     private final float[] layerColor = new float[4];
+    private final float[] splatWeights = new float[TerrainSplatMath.LAYER_COUNT];
 
     /** Vertices along x in chunk {@code cx}: its cells plus one. */
     static int vertexCountX(Terrain terrain, int cx) {
@@ -66,13 +72,17 @@ final class TerrainMeshBuilder {
                 low = Math.min(low, height);
                 high = Math.max(high, height);
                 terrain.normalAt(ix, iz, normal);
+                float heightShare = (height - rangeMin) / span;
                 out[written++] = terrain.xAt(ix);
                 out[written++] = height;
                 out[written++] = terrain.zAt(iz);
                 out[written++] = normal.x;
                 out[written++] = normal.y;
                 out[written++] = normal.z;
-                written = blendedColor(terrain, ix, iz, normal.y, (height - rangeMin) / span, out, written);
+                written = blendedColor(terrain, ix, iz, normal.y, heightShare, out, written);
+                TerrainSplatMath.resolveWeights(terrain, ix, iz, normal.y, heightShare, splatWeights);
+                System.arraycopy(splatWeights, 0, out, written, TerrainSplatMath.LAYER_COUNT);
+                written += TerrainSplatMath.LAYER_COUNT;
             }
         }
         // Skirts (roadmap M3.8): each border vertex again, hanging below it by the chunk's own height range plus a cell, which is
@@ -155,15 +165,24 @@ final class TerrainMeshBuilder {
 
     /**
      * The skirt triangles along the chunk's four edges at {@code step} (roadmap M3.8), written into {@code out} from {@code at}, both
-     * windings so they show from either side. A segment touching a hole is left out, so a hole is not walled. Returns the new end.
+     * windings so they show from either side. A segment touching a hole is left out, so a hole is not walled. An edge on the
+     * terrain's outer border gets no skirt (V07-002): there is no neighbour whose coarser level could leave a gap there, and the
+     * skirt would stand as a wall around the map. Returns the new end.
      */
     static int skirtIndices(Terrain terrain, int cx, int cz, short[] out, int at, int step) {
         int countX = vertexCountX(terrain, cx);
         int countZ = vertexCountZ(terrain, cz);
         int[][] edges = edgeVertices(countX, countZ);
+        // In edgeVertices' order: z = 0, z = last, x = 0, x = last
+        boolean[] outer = {cz == 0, cz == terrain.getChunksZ() - 1, cx == 0, cx == terrain.getChunksX() - 1};
         int skirtBase = countX * countZ;
         int i = at;
-        for (int[] edge : edges) {
+        for (int e = 0; e < edges.length; e++) {
+            int[] edge = edges[e];
+            if (outer[e]) {
+                skirtBase += edge.length;
+                continue;
+            }
             for (int k = 0; k < edge.length - 1; k += step) {
                 int k1 = Math.min(k + step, edge.length - 1);
                 int g0 = edge[k];
@@ -254,12 +273,12 @@ final class TerrainMeshBuilder {
         return i;
     }
 
-    /** Vertices of the water quad (TD-089): the terrain's footprint at its water level, facing up; four vertices, as {@link #vertices}. */
+    /** Vertices of the water quad (TD-089): the terrain's footprint at its water level, facing up; four vertices (10 floats each). */
     static float[] waterVertices(Terrain terrain) {
         float level = terrain.getWaterLevel();
         float halfX = terrain.getSizeX() / 2f;
         float halfZ = terrain.getSizeZ() / 2f;
-        float[] out = new float[4 * FLOATS_PER_VERTEX];
+        float[] out = new float[4 * WATER_FLOATS_PER_VERTEX];
         float[][] corners = {{-halfX, -halfZ}, {halfX, -halfZ}, {-halfX, halfZ}, {halfX, halfZ}};
         int at = 0;
         for (float[] corner : corners) {

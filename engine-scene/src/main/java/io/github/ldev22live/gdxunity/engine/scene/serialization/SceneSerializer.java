@@ -13,6 +13,7 @@ import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.PreservedFields;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
 import io.github.ldev22live.gdxunity.engine.scene.Transform;
+import io.github.ldev22live.gdxunity.engine.scene.play.PlayAs;
 import io.github.ldev22live.gdxunity.engine.scene.play.RuntimeOnlyComponent;
 
 import java.io.IOException;
@@ -47,7 +48,10 @@ public class SceneSerializer {
     /** Current supported scene JSON schema version. */
     public static final int CURRENT_SCHEMA_VERSION = 1;
     /** Top-level scene members this serializer reads; the rest are preserved. */
-    static final Set<String> SCENE_MEMBERS = Set.of("schemaVersion", "name", "gameMode", "gameGenre", "active", "entities");
+    /** The scene member holding what Play tests the scene as (TD-118): {@code {"genre": <id>, "mode": <2d|2.5d|3d>}}. */
+    static final String PLAY_AS_MEMBER = "playAs";
+    static final Set<String> SCENE_MEMBERS = Set.of("schemaVersion", "name", "gameMode", "gameGenre", PLAY_AS_MEMBER, "active",
+        "entities");
     /** Entity members this serializer reads; the rest are preserved. */
     static final Set<String> ENTITY_MEMBERS = Set.of("id", "name", "active", "parentId", "transform", "components");
     /** Transform members this serializer reads; the rest are preserved. */
@@ -90,6 +94,13 @@ public class SceneSerializer {
         }
         if (scene.getGameGenre() != null) {
             json.writeValue("gameGenre", scene.getGameGenre());
+        }
+        // Only when set, so scenes tested as themselves are written as before (TD-118)
+        if (scene.getPlayAs() != null) {
+            json.writeObjectStart(PLAY_AS_MEMBER);
+            json.writeValue("genre", scene.getPlayAs().genreId());
+            json.writeValue("mode", scene.getPlayAs().mode().getFileValue());
+            json.writeObjectEnd();
         }
         json.writeValue("active", scene.isActive());
         writePreserved(json, scene.getPreservedFields());
@@ -349,6 +360,7 @@ public class SceneSerializer {
                 throw new SceneSerializationException("Invalid gameGenre in scene JSON: " + e.getMessage(), e);
             }
         }
+        scene.setPlayAs(readPlayAs(root.get(PLAY_AS_MEMBER)));
 
         JsonValue entitiesArray = root.get("entities");
         if (entitiesArray == null || !entitiesArray.isArray()) {
@@ -461,6 +473,25 @@ public class SceneSerializer {
     private void readComponents(JsonValue componentsVal, Entity entity, Json json) {
         for (JsonValue compVal = componentsVal.child; compVal != null; compVal = compVal.next) {
             entity.addComponent(readComponent(compVal));
+        }
+    }
+
+    /** The {@code playAs} member (TD-118), or null when the scene has none. */
+    private static PlayAs readPlayAs(JsonValue member) {
+        if (member == null) {
+            return null;
+        }
+        String genre = member.getString("genre", null);
+        String modeValue = member.getString("mode", null);
+        GameMode mode = modeValue == null ? null : GameMode.fromFileValue(modeValue);
+        if (genre == null || mode == null) {
+            throw new SceneSerializationException("Invalid playAs in scene JSON: it needs a genre and a mode of 2d, 2.5d or 3d, not "
+                + member.toJson(JsonWriter.OutputType.json));
+        }
+        try {
+            return new PlayAs(genre, mode);
+        } catch (IllegalArgumentException e) {
+            throw new SceneSerializationException("Invalid playAs in scene JSON: " + e.getMessage(), e);
         }
     }
 }

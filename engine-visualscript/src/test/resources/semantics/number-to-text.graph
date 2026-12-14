@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "kind": "graph",
+  "name": "Number To Text Semantics",
+  "variables": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "event.beginPlay",
+      "x": 0,
+      "y": 0,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t0",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 120,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 0
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p0",
+      "type": "action.print",
+      "x": 300,
+      "y": 120,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t1",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 240,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": -0.0
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p1",
+      "type": "action.print",
+      "x": 300,
+      "y": 240,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t2",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 360,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 3
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p2",
+      "type": "action.print",
+      "x": 300,
+      "y": 360,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t3",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 480,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": -3
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p3",
+      "type": "action.print",
+      "x": 300,
+      "y": 480,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t4",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 600,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 2.5
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p4",
+      "type": "action.print",
+      "x": 300,
+      "y": 600,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t5",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 720,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": -2.5
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p5",
+      "type": "action.print",
+      "x": 300,
+      "y": 720,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t6",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 840,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 0.1
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p6",
+      "type": "action.print",
+      "x": 300,
+      "y": 840,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t7",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 960,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 0.333333
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p7",
+      "type": "action.print",
+      "x": 300,
+      "y": 960,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t8",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1080,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 1.0005
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p8",
+      "type": "action.print",
+      "x": 300,
+      "y": 1080,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t9",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1200,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 2.0005
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p9",
+      "type": "action.print",
+      "x": 300,
+      "y": 1200,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t10",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1320,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 0.0005
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p10",
+      "type": "action.print",
+      "x": 300,
+      "y": 1320,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t11",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1440,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 0.0625
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p11",
+      "type": "action.print",
+      "x": 300,
+      "y": 1440,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t12",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1560,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": -0.0625
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p12",
+      "type": "action.print",
+      "x": 300,
+      "y": 1560,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t13",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1680,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 1.2345
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p13",
+      "type": "action.print",
+      "x": 300,
+      "y": 1680,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t14",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1800,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 123456.7
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p14",
+      "type": "action.print",
+      "x": 300,
+      "y": 1800,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t15",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 1920,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 16777217
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p15",
+      "type": "action.print",
+      "x": 300,
+      "y": 1920,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t16",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2040,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 10000000000
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p16",
+      "type": "action.print",
+      "x": 300,
+      "y": 2040,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t17",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2160,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 1e+20
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p17",
+      "type": "action.print",
+      "x": 300,
+      "y": 2160,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t18",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2280,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": -1e+20
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p18",
+      "type": "action.print",
+      "x": 300,
+      "y": 2280,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t19",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2400,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 1e-07
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p19",
+      "type": "action.print",
+      "x": 300,
+      "y": 2400,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t20",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2520,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": -0.0004
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p20",
+      "type": "action.print",
+      "x": 300,
+      "y": 2520,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t21",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2640,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 0.9999
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p21",
+      "type": "action.print",
+      "x": 300,
+      "y": 2640,
+      "literals": [],
+      "properties": []
+    },
+    {
+      "id": "t22",
+      "type": "text.fromFloat",
+      "x": 0,
+      "y": 2760,
+      "literals": [
+        {
+          "pin": "value",
+          "type": "FLOAT",
+          "value": 1234.5678
+        }
+      ],
+      "properties": []
+    },
+    {
+      "id": "p22",
+      "type": "action.print",
+      "x": 300,
+      "y": 2760,
+      "literals": [],
+      "properties": []
+    }
+  ],
+  "links": [
+    {
+      "from": "start",
+      "fromPin": "then",
+      "to": "p0",
+      "toPin": "exec"
+    },
+    {
+      "from": "t0",
+      "fromPin": "text",
+      "to": "p0",
+      "toPin": "message"
+    },
+    {
+      "from": "p0",
+      "fromPin": "then",
+      "to": "p1",
+      "toPin": "exec"
+    },
+    {
+      "from": "t1",
+      "fromPin": "text",
+      "to": "p1",
+      "toPin": "message"
+    },
+    {
+      "from": "p1",
+      "fromPin": "then",
+      "to": "p2",
+      "toPin": "exec"
+    },
+    {
+      "from": "t2",
+      "fromPin": "text",
+      "to": "p2",
+      "toPin": "message"
+    },
+    {
+      "from": "p2",
+      "fromPin": "then",
+      "to": "p3",
+      "toPin": "exec"
+    },
+    {
+      "from": "t3",
+      "fromPin": "text",
+      "to": "p3",
+      "toPin": "message"
+    },
+    {
+      "from": "p3",
+      "fromPin": "then",
+      "to": "p4",
+      "toPin": "exec"
+    },
+    {
+      "from": "t4",
+      "fromPin": "text",
+      "to": "p4",
+      "toPin": "message"
+    },
+    {
+      "from": "p4",
+      "fromPin": "then",
+      "to": "p5",
+      "toPin": "exec"
+    },
+    {
+      "from": "t5",
+      "fromPin": "text",
+      "to": "p5",
+      "toPin": "message"
+    },
+    {
+      "from": "p5",
+      "fromPin": "then",
+      "to": "p6",
+      "toPin": "exec"
+    },
+    {
+      "from": "t6",
+      "fromPin": "text",
+      "to": "p6",
+      "toPin": "message"
+    },
+    {
+      "from": "p6",
+      "fromPin": "then",
+      "to": "p7",
+      "toPin": "exec"
+    },
+    {
+      "from": "t7",
+      "fromPin": "text",
+      "to": "p7",
+      "toPin": "message"
+    },
+    {
+      "from": "p7",
+      "fromPin": "then",
+      "to": "p8",
+      "toPin": "exec"
+    },
+    {
+      "from": "t8",
+      "fromPin": "text",
+      "to": "p8",
+      "toPin": "message"
+    },
+    {
+      "from": "p8",
+      "fromPin": "then",
+      "to": "p9",
+      "toPin": "exec"
+    },
+    {
+      "from": "t9",
+      "fromPin": "text",
+      "to": "p9",
+      "toPin": "message"
+    },
+    {
+      "from": "p9",
+      "fromPin": "then",
+      "to": "p10",
+      "toPin": "exec"
+    },
+    {
+      "from": "t10",
+      "fromPin": "text",
+      "to": "p10",
+      "toPin": "message"
+    },
+    {
+      "from": "p10",
+      "fromPin": "then",
+      "to": "p11",
+      "toPin": "exec"
+    },
+    {
+      "from": "t11",
+      "fromPin": "text",
+      "to": "p11",
+      "toPin": "message"
+    },
+    {
+      "from": "p11",
+      "fromPin": "then",
+      "to": "p12",
+      "toPin": "exec"
+    },
+    {
+      "from": "t12",
+      "fromPin": "text",
+      "to": "p12",
+      "toPin": "message"
+    },
+    {
+      "from": "p12",
+      "fromPin": "then",
+      "to": "p13",
+      "toPin": "exec"
+    },
+    {
+      "from": "t13",
+      "fromPin": "text",
+      "to": "p13",
+      "toPin": "message"
+    },
+    {
+      "from": "p13",
+      "fromPin": "then",
+      "to": "p14",
+      "toPin": "exec"
+    },
+    {
+      "from": "t14",
+      "fromPin": "text",
+      "to": "p14",
+      "toPin": "message"
+    },
+    {
+      "from": "p14",
+      "fromPin": "then",
+      "to": "p15",
+      "toPin": "exec"
+    },
+    {
+      "from": "t15",
+      "fromPin": "text",
+      "to": "p15",
+      "toPin": "message"
+    },
+    {
+      "from": "p15",
+      "fromPin": "then",
+      "to": "p16",
+      "toPin": "exec"
+    },
+    {
+      "from": "t16",
+      "fromPin": "text",
+      "to": "p16",
+      "toPin": "message"
+    },
+    {
+      "from": "p16",
+      "fromPin": "then",
+      "to": "p17",
+      "toPin": "exec"
+    },
+    {
+      "from": "t17",
+      "fromPin": "text",
+      "to": "p17",
+      "toPin": "message"
+    },
+    {
+      "from": "p17",
+      "fromPin": "then",
+      "to": "p18",
+      "toPin": "exec"
+    },
+    {
+      "from": "t18",
+      "fromPin": "text",
+      "to": "p18",
+      "toPin": "message"
+    },
+    {
+      "from": "p18",
+      "fromPin": "then",
+      "to": "p19",
+      "toPin": "exec"
+    },
+    {
+      "from": "t19",
+      "fromPin": "text",
+      "to": "p19",
+      "toPin": "message"
+    },
+    {
+      "from": "p19",
+      "fromPin": "then",
+      "to": "p20",
+      "toPin": "exec"
+    },
+    {
+      "from": "t20",
+      "fromPin": "text",
+      "to": "p20",
+      "toPin": "message"
+    },
+    {
+      "from": "p20",
+      "fromPin": "then",
+      "to": "p21",
+      "toPin": "exec"
+    },
+    {
+      "from": "t21",
+      "fromPin": "text",
+      "to": "p21",
+      "toPin": "message"
+    },
+    {
+      "from": "p21",
+      "fromPin": "then",
+      "to": "p22",
+      "toPin": "exec"
+    },
+    {
+      "from": "t22",
+      "fromPin": "text",
+      "to": "p22",
+      "toPin": "message"
+    }
+  ]
+}

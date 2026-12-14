@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Training Target",
+  "rootId": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+  "entities": [
+    {
+      "id": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+      "parentId": null,
+      "name": "Training Target",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "ef33c2d6-981c-522c-b162-d26342c01570",
+      "parentId": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+      "name": "Target stand (KayKit Prototype)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/target_stand_A.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 75.0,
+            "sizeY": 150.0,
+            "sizeZ": 112.5,
+            "offsetX": 0.0,
+            "offsetY": 75.0,
+            "offsetZ": -26.3,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

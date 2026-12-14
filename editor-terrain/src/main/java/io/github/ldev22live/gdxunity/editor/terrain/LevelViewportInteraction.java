@@ -135,8 +135,32 @@ public final class LevelViewportInteraction implements ViewportInteraction {
         return delegate.scrolled(amountY);
     }
 
+    /**
+     * While placing (PP-3): [ and ] turn the next placement by {@link LevelSession#PLACEMENT_TURN_STEP}, and Esc stops placing.
+     * Every other key, and these when not placing, go on as before.
+     */
     @Override
     public boolean keyDown(int keycode) {
+        if (level.isActive() && level.getTool() == LevelSession.Tool.PLACE) {
+            switch (keycode) {
+                case Input.Keys.LEFT_BRACKET -> {
+                    level.turnPlacement(-1);
+                    return true;
+                }
+                case Input.Keys.RIGHT_BRACKET -> {
+                    level.turnPlacement(1);
+                    return true;
+                }
+                case Input.Keys.ESCAPE -> {
+                    if (level.stopPlacing()) {
+                        return true;
+                    }
+                }
+                default -> {
+                    // not a placing key
+                }
+            }
+        }
         return delegate.keyDown(keycode);
     }
 

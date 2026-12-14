@@ -31,6 +31,12 @@ public class PointLightComponentSerializer implements ComponentSerializer<PointL
         LightColorJson.write(json, component.getColor());
         json.writeValue("intensity", component.getIntensity());
         json.writeValue("range", component.getRange());
+        if (Math.abs(component.getAttenuation() - PointLightComponent.DEFAULT_ATTENUATION) > 1e-5f) {
+            json.writeValue("attenuation", component.getAttenuation());
+        }
+        if (component.isCastShadows()) {
+            json.writeValue("castShadows", true);
+        }
     }
 
     @Override
@@ -43,6 +49,8 @@ public class PointLightComponentSerializer implements ComponentSerializer<PointL
         component.setColor(LightColorJson.read(jsonData, Color.WHITE));
         component.setIntensity(jsonData.getFloat("intensity", 1f));
         component.setRange(jsonData.getFloat("range", 10f));
+        component.setAttenuation(jsonData.getFloat("attenuation", PointLightComponent.DEFAULT_ATTENUATION));
+        component.setCastShadows(jsonData.getBoolean("castShadows", false));
         return component;
     }
 }

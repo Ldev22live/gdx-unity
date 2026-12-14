@@ -3,6 +3,8 @@ package io.github.ldev22live.gdxunity.editor.core.project.contract;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 import io.github.ldev22live.gdxunity.editor.core.project.EditorProject;
+import io.github.ldev22live.gdxunity.editor.core.project.ProjectLicences;
+import io.github.ldev22live.gdxunity.engine.core.asset.ThirdPartyManifest;
 import io.github.ldev22live.gdxunity.engine.scene.PreservedFields;
 
 import java.io.IOException;
@@ -25,7 +27,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.UUID;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -59,9 +63,14 @@ public final class LocalProjectStore implements ProjectStore {
     private final Clock clock;
     private final Map<String, String> licences;
     private final Supplier<String> ids;
+    /** Whether saves follow the TD-116 manifest rules G5 and G6 ({@link #forEditor}). */
+    private final boolean editorRules;
+    /** The editor's library folder for licence records of unchanged copies of its files; null for none. */
+    private final Path licenceLibrary;
 
     /**
-     * A store for the project folder {@code root}.
+     * A store for the project folder {@code root}. Its manifests list the files scenes reach, as contract v1 was first written; the
+     * editor uses {@link #forEditor}.
      *
      * @param licences licence record ids by project path (TD-094), copied into asset entries
      */
@@ -75,12 +84,42 @@ public final class LocalProjectStore implements ProjectStore {
      */
     public LocalProjectStore(Path root, CapabilityPolicy policy, String clientVersion, Clock clock, Map<String, String> licences,
                              Supplier<String> ids) {
+        this(root, policy, clientVersion, clock, licences, ids, false, null);
+    }
+
+    private LocalProjectStore(Path root, CapabilityPolicy policy, String clientVersion, Clock clock, Map<String, String> licences,
+                              Supplier<String> ids, boolean editorRules, Path licenceLibrary) {
         this.ids = Objects.requireNonNull(ids, "ids cannot be null");
         this.root = realPath(Objects.requireNonNull(root, "root cannot be null"));
         this.policy = Objects.requireNonNull(policy, "policy cannot be null");
         this.clientVersion = Objects.requireNonNull(clientVersion, "clientVersion cannot be null");
         this.clock = Objects.requireNonNull(clock, "clock cannot be null");
         this.licences = Map.copyOf(Objects.requireNonNull(licences, "licences cannot be null"));
+        this.editorRules = editorRules;
+        this.licenceLibrary = licenceLibrary;
+    }
+
+    /**
+     * The editor's store for the project folder {@code root}, whose saves follow the TD-116 manifest rules:
+     * <ul>
+     *   <li><b>G5:</b> the manifest lists every declared project file ({@link AssetInventory#declaredFiles}), not only those a scene
+     *   reaches.</li>
+     *   <li><b>G6:</b> each file the project's {@code licenses/manifest.json} (TD-094) records carries that record's id as its
+     *   {@code licence}. A listed file the project has no record for, whose path and SHA-256 match a record in
+     *   {@code licenceLibrary}'s licence manifest, is an unchanged copy of the editor's own third-party file: its record is added to the
+     *   project's licence manifest, in the same save, and its id to the entry. Nothing else is guessed.</li>
+     * </ul>
+     *
+     * @param licenceLibrary the editor's library folder (the one holding its {@code licenses/manifest.json}), or null for none
+     */
+    public static LocalProjectStore forEditor(Path root, CapabilityPolicy policy, String clientVersion, Clock clock, Path licenceLibrary) {
+        return forEditor(root, policy, clientVersion, clock, licenceLibrary, () -> UUID.randomUUID().toString());
+    }
+
+    /** {@link #forEditor(Path, CapabilityPolicy, String, Clock, Path)} with new ids from {@code ids} (fixed in tests). */
+    public static LocalProjectStore forEditor(Path root, CapabilityPolicy policy, String clientVersion, Clock clock, Path licenceLibrary,
+                                              Supplier<String> ids) {
+        return new LocalProjectStore(root, policy, clientVersion, clock, Map.of(), ids, true, licenceLibrary);
     }
 
     /**
@@ -150,9 +189,11 @@ public final class LocalProjectStore implements ProjectStore {
             if (manifest != null && !Objects.equals(baseRevision, manifest.revision().id())) {
                 return new SaveResult.Conflict(baseRevision, manifest.revision().id());
             }
-            ProjectManifest next = nextManifest(manifest, sceneTexts, addedRequired);
-            commit(sceneTexts, next);
-            return new SaveResult.Saved(next);
+            NextSave next = nextManifest(manifest, sceneTexts, addedRequired);
+            Map<String, String> files = new LinkedHashMap<>(sceneTexts);
+            files.putAll(next.otherFiles());
+            commit(files, next.manifest());
+            return new SaveResult.Saved(next.manifest());
         }
     }
 
@@ -165,7 +206,7 @@ public final class LocalProjectStore implements ProjectStore {
         }
         copyProject(root, target);
         Files.deleteIfExists(target.resolve(ProjectManifest.FILE_NAME));
-        LocalProjectStore copy = new LocalProjectStore(target, policy, clientVersion, clock, licences, ids);
+        LocalProjectStore copy = new LocalProjectStore(target, policy, clientVersion, clock, licences, ids, editorRules, licenceLibrary);
         ProjectMarker old = ProjectMarker.read(target);
         // A new project: a new id and a first revision based on none; the name is the copy's
         Files.writeString(target.resolve(EditorProject.MARKER_FILE),
@@ -177,7 +218,11 @@ public final class LocalProjectStore implements ProjectStore {
         return copy.open();
     }
 
-    private ProjectManifest nextManifest(ProjectManifest manifest, Map<String, String> sceneTexts, Set<String> addedRequired)
+    /** A save's next manifest, and the files other than scenes that the same commit writes (project path to text). */
+    private record NextSave(ProjectManifest manifest, Map<String, String> otherFiles) {
+    }
+
+    private NextSave nextManifest(ProjectManifest manifest, Map<String, String> sceneTexts, Set<String> addedRequired)
         throws IOException {
         Path staging = Files.createTempDirectory("forgeroom-save");
         try {
@@ -204,18 +249,21 @@ public final class LocalProjectStore implements ProjectStore {
                 Files.writeString(staged, scene.getValue(), StandardCharsets.UTF_8);
                 stagedScenes.put(scene.getKey(), staged);
             }
-            List<ProjectManifest.AssetEntry> assets = AssetInventory.inventory(root, scenePaths, licences, stagedScenes);
+            Map<String, String> otherFiles = new LinkedHashMap<>();
+            List<ProjectManifest.AssetEntry> assets = editorRules
+                ? withLicenceRecords(AssetInventory.declaredInventory(root, scenePaths, licences, stagedScenes), otherFiles)
+                : AssetInventory.inventory(root, scenePaths, licences, stagedScenes);
             ProjectManifest.Revision revision = new ProjectManifest.Revision(ids.get(),
                 manifest == null ? null : manifest.revision().id(), "desktop", clientVersion,
                 Instant.now(clock).truncatedTo(ChronoUnit.MILLIS).toString());
             if (manifest == null) {
-                return new ProjectManifest(ids.get(), marker.name() == null ? root.getFileName().toString()
+                return new NextSave(new ProjectManifest(ids.get(), marker.name() == null ? root.getFileName().toString()
                     : marker.name(), marker.startScene(), scenes, assets, CapabilityPolicy.requiredAfterSave(List.of("scene/1",
-                    "preserve-unknown/1"), addedRequired), List.of(), revision, Map.of());
+                    "preserve-unknown/1"), addedRequired), List.of(), revision, Map.of()), otherFiles);
             }
-            return new ProjectManifest(manifest.projectId(), manifest.name(), manifest.startScene(), scenes, assets,
+            return new NextSave(new ProjectManifest(manifest.projectId(), manifest.name(), manifest.startScene(), scenes, assets,
                 CapabilityPolicy.requiredAfterSave(manifest.required(), addedRequired), manifest.optional(), revision,
-                manifest.extensions());
+                manifest.extensions()), otherFiles);
         } finally {
             try (Stream<Path> files = Files.list(staging)) {
                 for (Path file : files.toList()) {
@@ -226,10 +274,45 @@ public final class LocalProjectStore implements ProjectStore {
         }
     }
 
+    /**
+     * {@code assets} with their licence record ids (TD-116 G6, see {@link #forEditor}). When records are added from the library, the
+     * project's updated licence manifest is put in {@code otherFiles} and its entry hashes the new text.
+     */
+    private List<ProjectManifest.AssetEntry> withLicenceRecords(List<ProjectManifest.AssetEntry> assets, Map<String, String> otherFiles)
+        throws IOException {
+        ThirdPartyManifest records = ThirdPartyManifest.read(root.toFile());
+        ThirdPartyManifest library = licenceLibrary == null ? ThirdPartyManifest.empty() : ThirdPartyManifest.read(licenceLibrary.toFile());
+        List<String> copies = new ArrayList<>();
+        for (ProjectManifest.AssetEntry asset : assets) {
+            if (records.find(asset.path()).isEmpty() && library.find(asset.path())
+                .flatMap(entry -> entry.files().stream().filter(file -> file.path().equals(asset.path())).findFirst())
+                .filter(file -> file.sha256().equals(asset.sha256()) && file.bytes() == asset.size()).isPresent()) {
+                copies.add(asset.path());
+            }
+        }
+        Map<String, ProjectManifest.AssetEntry> byPath = new TreeMap<>();
+        assets.forEach(asset -> byPath.put(asset.path(), asset));
+        Optional<ThirdPartyManifest> added = ProjectLicences.merge(library, records, copies);
+        if (added.isPresent()) {
+            records = added.get();
+            String text = records.toJson();
+            byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+            otherFiles.put(ThirdPartyManifest.PATH, text);
+            byPath.put(ThirdPartyManifest.PATH, new ProjectManifest.AssetEntry(ThirdPartyManifest.PATH,
+                AssetInventory.kindOf(ThirdPartyManifest.PATH), bytes.length, AssetInventory.sha256(bytes), null));
+        }
+        List<ProjectManifest.AssetEntry> out = new ArrayList<>();
+        for (ProjectManifest.AssetEntry asset : byPath.values()) {
+            String licence = records.find(asset.path()).map(ThirdPartyManifest.Entry::id).orElse(licences.get(asset.path()));
+            out.add(new ProjectManifest.AssetEntry(asset.path(), asset.kind(), asset.size(), asset.sha256(), licence));
+        }
+        return out;
+    }
+
     /** Writes every file pending, writes the journal (the commit point), moves them in place, deletes the journal. */
-    private void commit(Map<String, String> sceneTexts, ProjectManifest next) throws IOException {
+    private void commit(Map<String, String> savedFiles, ProjectManifest next) throws IOException {
         String revision = next.revision().id();
-        Map<String, String> files = new LinkedHashMap<>(sceneTexts);
+        Map<String, String> files = new LinkedHashMap<>(savedFiles);
         files.put(ProjectManifest.FILE_NAME, next.toJson());
         files.put(EditorProject.MARKER_FILE, ProjectMarker.of(next).toText());
         Map<Path, Path> moves = new LinkedHashMap<>();

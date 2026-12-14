@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Medieval",
+  "dimension": "3D",
+  "animations": [],
+  "sizeMetres": [
+    4.2,
+    6.27,
+    4.94
+  ]
+}

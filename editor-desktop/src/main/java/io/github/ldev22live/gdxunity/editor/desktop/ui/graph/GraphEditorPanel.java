@@ -5,6 +5,7 @@ import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
+import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
@@ -12,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextField;
 import com.badlogic.gdx.scenes.scene2d.ui.Value;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Disposable;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.MomentaryButtons;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.ScrollingBar;
 import io.github.ldev22live.gdxunity.editor.core.EditorState;
 import io.github.ldev22live.gdxunity.editor.core.file.EditorDialogService;
@@ -33,6 +35,7 @@ import io.github.ldev22live.gdxunity.engine.visualscript.ValueType;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -50,6 +53,10 @@ public class GraphEditorPanel extends Table implements Disposable {
     /** Height of a toolbar button and of a toolbar row. */
     private static final float BAR_BUTTON_HEIGHT = 24f;
     private static final float BAR_HEIGHT = 30f;
+    /** Height of the row with the open graph's name, in the heading font. */
+    private static final float TITLE_BAR_HEIGHT = 32f;
+    /** Height of the buttons on the empty canvas. */
+    private static final float EMPTY_BUTTON_HEIGHT = 28f;
     private static final float PALETTE_WIDTH = 280f;
     /** In a narrow centre column the palette takes this share of the width, but never less than {@link #PALETTE_MIN_WIDTH} (TD-077). */
     private static final float PALETTE_SHARE = 0.4f;
@@ -68,6 +75,10 @@ public class GraphEditorPanel extends Table implements Disposable {
     private final Label problemsLabel;
     /** Leaves a function body for the graph itself (TD-070); only shown while a function is open. */
     private final TextButton mainGraphButton;
+    /** The buttons that work on the open graph: disabled while none is open (E2E finding X1b). */
+    private final List<TextButton> graphButtons = new ArrayList<>();
+    /** Shown over the empty canvas: what to do when no graph is open (X1b). */
+    private final Table emptyState;
     private final ContextMenu variableMenu;
     private final GraphDocument.Listener documentListener = d -> refresh();
 
@@ -103,14 +114,22 @@ public class GraphEditorPanel extends Table implements Disposable {
         Table assetBar = new Table(skin);
         assetBar.setBackground("subheader-bg");
         assetBar.left();
-        titleLabel = new Label("No graph open. Create one, or double-click a .graph in the Content Browser.", skin, "muted");
+        titleLabel = new Label(GraphEditorHints.EMPTY_TITLE, skin, "title");
         // The title may be longer than the room it has: it is cut with an ellipsis instead of widening the toolbar
         titleLabel.setEllipsis(true);
         bar.add(button("New Graph", this::newGraph)).height(BAR_BUTTON_HEIGHT).padLeft(4).padRight(BUTTON_GAP);
-        bar.add(button("Save", this::save)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        bar.add(button("Undo", () -> withDocument(GraphDocument::undo))).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        bar.add(button("Redo", () -> withDocument(GraphDocument::redo))).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        TextButton addVariable = new TextButton("Add Variable", skin, "flat");
+        TextButton openGraph = MomentaryButtons.momentary(new TextButton("Open Graph...", skin, "flat"));
+        openGraph.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                showOpenGraphMenu(openGraph);
+            }
+        });
+        bar.add(openGraph).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        bar.add(graphButton("Save", this::save)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        bar.add(graphButton("Undo", () -> withDocument(GraphDocument::undo))).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        bar.add(graphButton("Redo", () -> withDocument(GraphDocument::redo))).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        TextButton addVariable = needsGraph(MomentaryButtons.momentary(new TextButton("Add Variable", skin, "flat")));
         addVariable.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -118,8 +137,8 @@ public class GraphEditorPanel extends Table implements Disposable {
             }
         });
         bar.add(addVariable).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        bar.add(button("Pure/Action", this::switchSelectedKind)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        TextButton functions = new TextButton("Functions", skin, "flat");
+        bar.add(graphButton("Pure/Action", this::switchSelectedKind)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        TextButton functions = needsGraph(MomentaryButtons.momentary(new TextButton("Functions", skin, "flat")));
         functions.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -127,7 +146,7 @@ public class GraphEditorPanel extends Table implements Disposable {
             }
         });
         bar.add(functions).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        TextButton events = new TextButton("Events", skin, "flat");
+        TextButton events = needsGraph(MomentaryButtons.momentary(new TextButton("Events", skin, "flat")));
         events.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -138,15 +157,20 @@ public class GraphEditorPanel extends Table implements Disposable {
         mainGraphButton = button("Main Graph", () -> withDocument(GraphDocument::showMainGraph));
         mainGraphButton.setVisible(false);
         bar.add(mainGraphButton).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        bar.add(titleLabel).padLeft(12).left().growX().minWidth(0);
+        bar.add().growX();
+        // The graph's name on a row of its own, in the heading font, so it is neither small nor cut off by the buttons (X1b)
+        Table titleBar = new Table(skin);
+        titleBar.left();
+        titleBar.add(titleLabel).padLeft(8).left().growX().minWidth(0);
         problemsLabel = new Label("", skin, "muted");
-        bar.add(problemsLabel).padRight(8);
+        problemsLabel.setEllipsis(true);
+        titleBar.add(problemsLabel).padRight(8).right().minWidth(0);
 
-        assetBar.add(button("Generate Java", () -> generate(GraphCodeGenerator.Language.JAVA))).height(BAR_BUTTON_HEIGHT).padLeft(4).padRight(BUTTON_GAP);
-        assetBar.add(button("Generate Kotlin", () -> generate(GraphCodeGenerator.Language.KOTLIN))).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        assetBar.add(button("Generate TypeScript", this::generateTypeScript)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        assetBar.add(graphButton("Generate Java", () -> generate(GraphCodeGenerator.Language.JAVA))).height(BAR_BUTTON_HEIGHT).padLeft(4).padRight(BUTTON_GAP);
+        assetBar.add(graphButton("Generate Kotlin", () -> generate(GraphCodeGenerator.Language.KOTLIN))).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        assetBar.add(graphButton("Generate TypeScript", this::generateTypeScript)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
         assetBar.add(button("Import Script", this::importScript)).height(BAR_BUTTON_HEIGHT).padRight(BUTTON_GAP);
-        TextButton examples = new TextButton("Examples", skin, "flat");
+        TextButton examples = MomentaryButtons.momentary(new TextButton("Examples", skin, "flat"));
         examples.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -158,10 +182,52 @@ public class GraphEditorPanel extends Table implements Disposable {
         assetBar.add().growX();
         add(ScrollingBar.around(bar, skin)).growX().minWidth(0).height(BAR_HEIGHT).row();
         add(ScrollingBar.around(assetBar, skin)).growX().minWidth(0).height(BAR_HEIGHT).row();
+        add(titleBar).growX().minWidth(0).height(TITLE_BAR_HEIGHT).row();
+        emptyState = emptyState(examples);
         Table body = new Table(skin);
         body.add(palette).width(Value.percentWidth(PALETTE_SHARE, body)).minWidth(PALETTE_MIN_WIDTH).maxWidth(PALETTE_WIDTH).growY();
-        body.add(canvas).grow();
+        body.add(new Stack(canvas, emptyState)).grow();
         add(body).grow();
+        refresh();
+    }
+
+    /**
+     * The panel over the empty canvas (X1b): a heading, one line on what to do, and the three ways to get a graph. Only its buttons
+     * take clicks.
+     */
+    private Table emptyState(TextButton examplesButton) {
+        Table panel = new Table(skin);
+        panel.center();
+        panel.add(new Label(GraphEditorHints.EMPTY_TITLE, skin, "title")).padBottom(6).row();
+        Label detail = new Label(GraphEditorHints.EMPTY_DETAIL, skin, "muted");
+        panel.add(detail).padBottom(12).row();
+        Table actions = new Table(skin);
+        TextButton create = MomentaryButtons.momentary(new TextButton("New Graph", skin, "primary"));
+        create.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                newGraph();
+            }
+        });
+        TextButton open = MomentaryButtons.momentary(new TextButton("Open Graph...", skin, "flat"));
+        open.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                showOpenGraphMenu(open);
+            }
+        });
+        TextButton examples = MomentaryButtons.momentary(new TextButton("Examples", skin, "flat"));
+        examples.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                showExamples(examples);
+            }
+        });
+        actions.add(create).height(EMPTY_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        actions.add(open).height(EMPTY_BUTTON_HEIGHT).padRight(BUTTON_GAP);
+        actions.add(examples).height(EMPTY_BUTTON_HEIGHT);
+        panel.add(actions);
+        return panel;
     }
 
     /** Types {@code text} into the node palette's search (a testing aid, TD-069). */
@@ -194,6 +260,75 @@ public class GraphEditorPanel extends Table implements Disposable {
             editorState.setStatusMessage("Cannot open graph " + asset.getPath() + ": " + e.getMessage(), true);
             return false;
         }
+    }
+
+    /** Lists all {@code .graph} assets currently stored under this panel's project asset root. */
+    public List<AssetReference> listProjectGraphs() {
+        try {
+            return assets.listGraphs();
+        } catch (IOException e) {
+            editorState.setStatusMessage("Cannot list project graphs: " + e.getMessage(), true);
+            return List.of();
+        }
+    }
+
+    /** Opens a file chooser or project graph list popup to load an existing {@code .graph} file. */
+    private void showOpenGraphMenu(Actor anchor) {
+        List<AssetReference> projectGraphs = listProjectGraphs();
+        if (getStage() == null || projectGraphs.isEmpty()) {
+            chooseGraphFromDialog();
+            return;
+        }
+        Table list = new Table(skin);
+        list.top().left();
+        TextButton browseBtn = new TextButton("Browse .graph File...", skin, "primary");
+        browseBtn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                variableMenu.close();
+                chooseGraphFromDialog();
+            }
+        });
+        list.add(browseBtn).left().growX().height(24).padBottom(6).row();
+        for (AssetReference graphRef : projectGraphs) {
+            TextButton item = new TextButton(graphRef.getPath(), skin, "flat");
+            item.getLabel().setAlignment(com.badlogic.gdx.utils.Align.left);
+            item.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    variableMenu.close();
+                    open(graphRef);
+                }
+            });
+            list.add(item).left().growX().height(22).padBottom(2).row();
+        }
+        ScrollPane scroll = new ScrollPane(list, skin);
+        scroll.setFadeScrollBars(false);
+        scroll.setScrollingDisabled(true, false);
+        Table popup = new Table(skin);
+        popup.add(scroll).width(340).maxHeight(360);
+        Vector2 at = anchor.localToStageCoordinates(new Vector2(0f, 0f));
+        variableMenu.showContent(getStage(), at.x, at.y, popup);
+    }
+
+    private void chooseGraphFromDialog() {
+        File graphsDir = new File(importDirectory, GraphAssets.GRAPH_FOLDER);
+        File startDir = graphsDir.isDirectory() ? graphsDir : importDirectory;
+        dialogs.chooseOpenFile("Open visual script graph", startDir, "Visual Script Graphs (.graph)", "*.graph")
+            .ifPresent(this::openGraphFile);
+    }
+
+    /** Opens an existing {@code .graph} file located inside the project root. */
+    public boolean openGraphFile(File file) {
+        Objects.requireNonNull(file, "file cannot be null");
+        java.nio.file.Path rootPath = importDirectory.toPath().toAbsolutePath().normalize();
+        java.nio.file.Path targetPath = file.toPath().toAbsolutePath().normalize();
+        if (!targetPath.startsWith(rootPath)) {
+            editorState.setStatusMessage("Graph file must be inside the current project folder: " + file, true);
+            return false;
+        }
+        String relative = rootPath.relativize(targetPath).toString().replace('\\', '/');
+        return open(new AssetReference(relative));
     }
 
     /** Creates a new graph asset named after the selected entity (or "Graph") and opens it. */
@@ -264,12 +399,12 @@ public class GraphEditorPanel extends Table implements Disposable {
     }
 
     /**
-     * Asks for a Java, Kotlin or TypeScript script that Forgeroom generated (here or in the web editor) and opens the
+     * Asks for a Java, Kotlin or TypeScript script that urGameForge generated (here or in the web editor) and opens the
      * graph embedded in it as a new graph asset (TD-045). Code edits made after generating are not read back.
      */
     public void importScript() {
         Optional<File> chosen = dialogs.chooseOpenFile("Import script", importDirectory,
-            "Scripts generated by Forgeroom (.java, .kt, .ts)", "*");
+            GraphEditorHints.IMPORT_FILTER, "*");
         chosen.ifPresent(this::importScript);
     }
 
@@ -316,7 +451,15 @@ public class GraphEditorPanel extends Table implements Disposable {
     private void refresh() {
         GraphDocument document = canvas.getDocument();
         canvas.rebuild();
-        if (document == null) {
+        boolean hasGraph = document != null;
+        for (TextButton button : graphButtons) {
+            button.setDisabled(!hasGraph);
+        }
+        emptyState.setVisible(!hasGraph);
+        if (!hasGraph) {
+            mainGraphButton.setVisible(false);
+            titleLabel.setText(GraphEditorHints.EMPTY_TITLE);
+            problemsLabel.setText("");
             return;
         }
         GraphFunction open = document.getOpenFunction();
@@ -331,7 +474,7 @@ public class GraphEditorPanel extends Table implements Disposable {
     private void showAddVariable(Actor anchor) {
         GraphDocument document = canvas.getDocument();
         if (document == null || getStage() == null) {
-            editorState.setStatusMessage("Open a graph first", true);
+            editorState.setStatusMessage(GraphEditorHints.NEEDS_GRAPH, false);
             return;
         }
         Table popup = new Table(skin);
@@ -368,7 +511,7 @@ public class GraphEditorPanel extends Table implements Disposable {
             return;
         }
         if (canvas.getDocument() == null) {
-            editorState.setStatusMessage("Open a graph first", true);
+            editorState.setStatusMessage(GraphEditorHints.NEEDS_GRAPH, false);
             return;
         }
         Runnable closeAndRefresh = () -> {
@@ -397,7 +540,7 @@ public class GraphEditorPanel extends Table implements Disposable {
             return;
         }
         if (examples.isEmpty()) {
-            editorState.setStatusMessage("This project has no example graphs (" + GraphExamples.FILE + ")", false);
+            editorState.setStatusMessage(GraphEditorHints.noExamples(GraphExamples.FILE), false);
             return;
         }
         Table list = new Table(skin);
@@ -429,7 +572,7 @@ public class GraphEditorPanel extends Table implements Disposable {
     private void switchSelectedKind() {
         GraphDocument document = canvas.getDocument();
         if (document == null) {
-            editorState.setStatusMessage("No graph open", true);
+            editorState.setStatusMessage(GraphEditorHints.NEEDS_GRAPH, false);
             return;
         }
         int switched = 0;
@@ -446,14 +589,24 @@ public class GraphEditorPanel extends Table implements Disposable {
     private void withDocument(Consumer<GraphDocument> action) {
         GraphDocument document = canvas.getDocument();
         if (document == null) {
-            editorState.setStatusMessage("No graph open", true);
+            editorState.setStatusMessage(GraphEditorHints.NEEDS_GRAPH, false);
             return;
         }
         action.accept(document);
     }
 
+    /** A toolbar button that works on the open graph: disabled while none is open. */
+    private TextButton graphButton(String text, Runnable action) {
+        return needsGraph(button(text, action));
+    }
+
+    private TextButton needsGraph(TextButton button) {
+        graphButtons.add(button);
+        return button;
+    }
+
     private TextButton button(String text, Runnable action) {
-        TextButton button = new TextButton(text, skin, "flat");
+        TextButton button = MomentaryButtons.momentary(new TextButton(text, skin, "flat"));
         button.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {

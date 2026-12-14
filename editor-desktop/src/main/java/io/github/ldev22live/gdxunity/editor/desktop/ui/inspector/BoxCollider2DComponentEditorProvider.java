@@ -1,5 +1,8 @@
 package io.github.ldev22live.gdxunity.editor.desktop.ui.inspector;
 
+import io.github.ldev22live.gdxunity.editor.desktop.ui.InspectorControls;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.InspectorLayout;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Actor;
@@ -108,15 +111,11 @@ public class BoxCollider2DComponentEditorProvider implements ComponentEditorProv
         // 5. Sensor Toggle
         Table sensorRow = new Table(skin);
         sensorRow.left();
-        TextButton sensorBtn = new TextButton(collider.isSensor() ? "[X] Is Trigger / Sensor" : "[ ] Is Trigger / Sensor", skin);
-        sensorBtn.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                boolean target = !collider.isSensor();
-                editorState.getCommandHistory().execute(new ModifyComponentPropertyCommand<>(
-                    editorState, entity.getId(), collider, collider.isSensor(), target, collider::setSensor, "Toggle Collider Sensor"
-                ));
-            }
+        // An on/off switch (UI-MD3 phase 3, was "[X]" / "[ ]" text); the command is unchanged
+        CheckBox sensorBtn = InspectorControls.switchToggle(skin, "Is Trigger / Sensor", collider.isSensor(), null, target -> {
+            editorState.getCommandHistory().execute(new ModifyComponentPropertyCommand<>(
+                editorState, entity.getId(), collider, collider.isSensor(), target, collider::setSensor, "Toggle Collider Sensor"
+            ));
         });
         sensorRow.add(sensorBtn).height(22);
         container.add(sensorRow).growX().pad(2).row();
@@ -172,9 +171,9 @@ public class BoxCollider2DComponentEditorProvider implements ComponentEditorProv
         });
 
         row.add(new Label("W", skin, "muted")).padLeft(2).padRight(2);
-        row.add(fW).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fW)).height(22).pad(1);
         row.add(new Label("H", skin, "muted")).padLeft(4).padRight(2);
-        row.add(fH).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fH)).height(22).pad(1);
 
         container.add(row).growX().pad(2).row();
     }
@@ -182,7 +181,7 @@ public class BoxCollider2DComponentEditorProvider implements ComponentEditorProv
     private void addFloatField(Table container, Skin skin, String label, float currentVal, java.util.function.Consumer<Float> consumer) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(110).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(110).left();
         TextField tf = new TextField(String.format("%.2f", currentVal), skin);
         tf.addListener(new ChangeListener() {
             @Override
@@ -202,7 +201,7 @@ public class BoxCollider2DComponentEditorProvider implements ComponentEditorProv
     private void addShortField(Table container, Skin skin, String label, short currentVal, java.util.function.Consumer<Short> consumer) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(label, skin, "muted")).width(110).left();
+        row.add(InspectorLayout.rowLabel(label, skin)).width(110).left();
         TextField tf = new TextField(String.valueOf(currentVal), skin);
         tf.addListener(new ChangeListener() {
             @Override
@@ -225,7 +224,7 @@ public class BoxCollider2DComponentEditorProvider implements ComponentEditorProv
     private void addVector2Row(Table container, Skin skin, String labelText, float initX, float initY, Vector2Consumer consumer) {
         Table row = new Table(skin);
         row.left();
-        row.add(new Label(labelText, skin, "muted")).width(110).left();
+        row.add(InspectorLayout.rowLabel(labelText, skin)).width(110).left();
 
         TextField fX = new TextField(String.format("%.2f", initX), skin);
         TextField fY = new TextField(String.format("%.2f", initY), skin);
@@ -247,9 +246,9 @@ public class BoxCollider2DComponentEditorProvider implements ComponentEditorProv
         fY.addListener(changeListener);
 
         row.add(new Label("X", skin, "muted")).padLeft(2).padRight(2);
-        row.add(fX).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fX)).height(22).pad(1);
         row.add(new Label("Y", skin, "muted")).padLeft(4).padRight(2);
-        row.add(fY).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fY)).height(22).pad(1);
 
         container.add(row).growX().pad(2).row();
     }

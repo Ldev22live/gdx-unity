@@ -5,7 +5,13 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import com.badlogic.gdx.Files.FileType;
 import io.github.ldev22live.gdxunity.engine.core.EngineApplication;
 import io.github.ldev22live.gdxunity.engine.core.EngineState;
+import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
+import io.github.ldev22live.gdxunity.engine.scene.environment.AtmosphereComponent;
+import io.github.ldev22live.gdxunity.engine.scene.environment.LightingPreset;
+import io.github.ldev22live.gdxunity.engine.scene.lighting.DirectionalLightComponent;
+import io.github.ldev22live.gdxunity.engine.scene.lighting.SkyLightComponent;
+import io.github.ldev22live.gdxunity.engine.scene.lighting.ToneMappingComponent;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,6 +21,8 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Game runtime (TD-035): plays one scene file in a window, with the same systems as the editor's Play button.
@@ -24,6 +32,12 @@ public final class DesktopLauncher {
     /** Initial window size in pixels; the window can be resized. */
     static final int WINDOW_WIDTH = 1280;
     static final int WINDOW_HEIGHT = 720;
+    /** Testing aid (V10): GDXUNITY_GAME_WINDOW=1920x1080 opens the game window at that size, e.g. to measure a frame at that size. */
+    static final String WINDOW_SIZE_VARIABLE = "GDXUNITY_GAME_WINDOW";
+    /** Smallest size {@link #WINDOW_SIZE_VARIABLE} accepts. */
+    static final int MIN_WINDOW_WIDTH = 320;
+    static final int MIN_WINDOW_HEIGHT = 240;
+    private static final Pattern WINDOW_SIZE = Pattern.compile("(\\d+)[xX](\\d+)");
     /** Forgeroom's icon in the sizes the window system picks from, bundled in this module's resources. */
     private static final String[] DEFAULT_ICONS = {
         "forgeroom-icon-256.png", "forgeroom-icon-128.png", "forgeroom-icon-64.png", "forgeroom-icon-32.png"};
@@ -86,6 +100,7 @@ public final class DesktopLauncher {
             long parseStart = System.nanoTime();
             Scene scene = GameSession.loadScene(options.scene());
             parseNanos = System.nanoTime() - parseStart;
+            applyTestingLightingOverrides(scene);
             session = new GameSession(options.project(), scene,
                 new GameScripts(options.scripts(), DesktopLauncher.class.getClassLoader()), GameSession.CONSOLE);
         } catch (IllegalArgumentException | IOException e) {
@@ -144,6 +159,47 @@ public final class DesktopLauncher {
             return result;
         }
         return EXIT_OK;
+    }
+
+    /** Testing aid (V04): applies GDXUNITY_LIGHTING_PRESET / GDXUNITY_TIME_OF_DAY non-destructively when set. */
+    private static void applyTestingLightingOverrides(Scene scene) {
+        String presetName = System.getenv("GDXUNITY_LIGHTING_PRESET");
+        String timeStr = System.getenv("GDXUNITY_TIME_OF_DAY");
+        if ((presetName == null || presetName.isBlank()) && (timeStr == null || timeStr.isBlank())) {
+            return;
+        }
+        DirectionalLightComponent sun = null;
+        SkyLightComponent sky = null;
+        AtmosphereComponent atmo = null;
+        ToneMappingComponent tone = null;
+        for (Entity entity : scene.getAllEntities()) {
+            if (!entity.isActiveInHierarchy()) continue;
+            if (sun == null) sun = entity.getComponent(DirectionalLightComponent.class);
+            if (sky == null) sky = entity.getComponent(SkyLightComponent.class);
+            if (atmo == null) atmo = entity.getComponent(AtmosphereComponent.class);
+            if (tone == null) tone = entity.getComponent(ToneMappingComponent.class);
+        }
+        if (sun == null) sun = scene.createEntity("Sun Light").addComponent(new DirectionalLightComponent());
+        if (sky == null) sky = scene.createEntity("Environment Lighting").addComponent(new SkyLightComponent());
+        if (atmo == null) atmo = scene.createEntity("Sky and Weather").addComponent(new AtmosphereComponent());
+        if (tone == null) tone = scene.createEntity("Tone Mapping").addComponent(new ToneMappingComponent());
+        if (presetName != null && !presetName.isBlank()) {
+            final DirectionalLightComponent fSun = sun;
+            final SkyLightComponent fSky = sky;
+            final AtmosphereComponent fAtmo = atmo;
+            final ToneMappingComponent fTone = tone;
+            LightingPreset.find(presetName).ifPresent(p -> p.applyTo(fSun, fSky, fAtmo, fTone));
+        }
+        if (timeStr != null && !timeStr.isBlank()) {
+            try {
+                float hours = Float.parseFloat(timeStr.trim());
+                atmo.setTimeOfDayEnabled(true);
+                atmo.setTimeOfDayPlaying(false);
+                atmo.setTimeOfDayHours(hours);
+            } catch (NumberFormatException ignored) {
+                // Ignore invalid testing env var
+            }
+        }
     }
 
     private static int smokeTestResult(GameLaunchOptions options, GameRenderer renderer, GameSession session) {
@@ -225,7 +281,31 @@ public final class DesktopLauncher {
         configuration.setBackBufferConfig(COLOR_BITS, COLOR_BITS, COLOR_BITS, COLOR_BITS, DEPTH_BITS, 0, 0);
         configuration.useVsync(true);
         configuration.setForegroundFPS(Lwjgl3ApplicationConfiguration.getDisplayMode().refreshRate + 1);
-        configuration.setWindowedMode(WINDOW_WIDTH, WINDOW_HEIGHT);
+        int[] size = windowSize(System.getenv(WINDOW_SIZE_VARIABLE));
+        configuration.setWindowedMode(size[0], size[1]);
         return configuration;
+    }
+
+    /**
+     * The window size for {@link #WINDOW_SIZE_VARIABLE}: {@link #WINDOW_WIDTH} x {@link #WINDOW_HEIGHT} when it is unset or blank.
+     *
+     * @throws IllegalArgumentException if the text is not {@code <width>x<height>} or is smaller than {@link #MIN_WINDOW_WIDTH} x
+     *                                  {@link #MIN_WINDOW_HEIGHT}; a wrong size is refused rather than silently replaced
+     */
+    static int[] windowSize(String text) {
+        if (text == null || text.isBlank()) {
+            return new int[] {WINDOW_WIDTH, WINDOW_HEIGHT};
+        }
+        Matcher size = WINDOW_SIZE.matcher(text.trim());
+        if (!size.matches()) {
+            throw new IllegalArgumentException(WINDOW_SIZE_VARIABLE + " must look like 1920x1080, not '" + text + "'");
+        }
+        int width = Integer.parseInt(size.group(1));
+        int height = Integer.parseInt(size.group(2));
+        if (width < MIN_WINDOW_WIDTH || height < MIN_WINDOW_HEIGHT) {
+            throw new IllegalArgumentException(WINDOW_SIZE_VARIABLE + " " + width + "x" + height + " is smaller than "
+                + MIN_WINDOW_WIDTH + "x" + MIN_WINDOW_HEIGHT);
+        }
+        return new int[] {width, height};
     }
 }

@@ -52,7 +52,7 @@ public class PlaneRunMover extends BaseComponent implements RuntimeOnlyComponent
             onPlane = true;
         }
         float direction = (keys.isActive(InputAction.MOVE_RIGHT, input) ? 1f : 0f) - (keys.isActive(InputAction.MOVE_LEFT, input) ? 1f : 0f);
-        physics.moveCharacter(getEntity(), velocity.set(direction * movement.speed(), 0f, 0f));
+        physics.moveCharacter(getEntity(), velocity.set(direction * movement.speedNow(keys, input), 0f, 0f));
         boolean jumpPressed = keys.isActive(InputAction.JUMP, input);
         // One jump per press: holding the key does not jump again on landing
         if (jumpPressed && !jumpHeld && physics.jumpCharacter(getEntity(), movement.jumpSpeed())) {

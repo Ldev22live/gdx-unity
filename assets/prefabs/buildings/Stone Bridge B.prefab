@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Stone Bridge B",
+  "rootId": "726f2226-4746-502a-97d2-bcce7d0586aa",
+  "entities": [
+    {
+      "id": "726f2226-4746-502a-97d2-bcce7d0586aa",
+      "parentId": null,
+      "name": "Stone Bridge B",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "8cf291bf-4d17-5d29-9fd9-a042f0eb0d57",
+      "parentId": "726f2226-4746-502a-97d2-bcce7d0586aa",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/building_bridge_B.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 533.3,
+            "sizeY": 500.0,
+            "sizeZ": 769.8,
+            "offsetX": -0.0,
+            "offsetY": -150.0,
+            "offsetZ": -0.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Lumber Mill (Blue)",
+  "rootId": "1ccbeac1-bb6a-572d-9e01-77a928d98031",
+  "entities": [
+    {
+      "id": "1ccbeac1-bb6a-572d-9e01-77a928d98031",
+      "parentId": null,
+      "name": "Medieval Lumber Mill (Blue)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "669223e8-f460-5fcd-bba9-ca07cbbd046e",
+      "parentId": "1ccbeac1-bb6a-572d-9e01-77a928d98031",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_lumbermill_blue.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 546.8,
+            "sizeY": 683.1,
+            "sizeZ": 475.7,
+            "offsetX": -1.1,
+            "offsetY": 340.2,
+            "offsetZ": 54.1,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

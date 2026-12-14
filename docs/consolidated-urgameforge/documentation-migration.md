@@ -1,45 +1,47 @@
 # urGameForge — Documentation Migration & Consolidation Audit
 
-- **Date:** 2026-11-30
-- **Branch / HEAD:** `phase-12-3d-foundation` at `dd39218` (no commit/push performed)
+- **Date:** 2026-11-30 *(Re-verified: 2026-12-01 — 0 legacy urGameForge compatibility files outside `docs/consolidated-urgameforge/`, 0 broken links)*
+- **Branch / HEAD:** `phase-12-3d-foundation` at `460ada3` (`Interrupted`, child of `739c8db` and `dd39218`; no commit/push performed)
 - **Authoritative Destination:** `docs/consolidated-urgameforge/`
 - **Recoverable Pre-Deletion Backup (outside active docs):** `C:\Users\lorean.devries\.gemini\antigravity-cli\brain\59fb122b-b563-489d-9295-9295ec6edb7e\scratch\docs-backup-2026-11-30\` (**599 files** backed up prior to any deletion, including all untracked `docs/agent-handover/`, `docs/ui/`, `docs/reports/v00/`, and `docs/reports/v01/`).
 
 ---
 
-## 1. Consolidation Totals (Verified)
+## 1. Consolidation Totals (Verified Post-`DEBT-002` & V02, 2026-11-30)
 
 | Metric | Count |
 |---|---:|
 | Pre-consolidation files in `docs/` (`592`) + `project-roadmap/` (`1`) + root/module/workflow docs (`17`, excl. vendor/build/assets) | **610** |
-| Authoritative files created/preserved in `docs/consolidated-urgameforge/` | **88** |
-| Legacy files removed from `docs/` (`568`) and `project-roadmap/` (`1`) after backup & reconciliation | **569** |
-| Test / build / E2E compatibility files retained in `docs/` (documented exceptions, §2) | **21** |
+| Authoritative files in `docs/consolidated-urgameforge/` after initial consolidation (Phase 17) | **88** |
+| Compatibility fixtures migrated into `docs/consolidated-urgameforge/` under `DEBT-002` (18 newly added + 3 already mirrored) | **21** |
+| New V02 evidence & reports added (`7` screenshots in `evidence/v02/` + `2` reports in `reports/`) | **9** |
+| Legacy urGameForge files removed from `docs/` (`568` + `21`) and `project-roadmap/` (`1`) after backup & verification | **590** |
+| Remaining legacy urGameForge compatibility files outside `docs/consolidated-urgameforge/` | **0** |
 | Out-of-scope UrConnex files left untouched (strict project separation, §3) | **5** (`2` root + `3` in `docs/`) |
 | Module READMEs & legal/license files outside `docs/` preserved untouched (`AGENTS.md`, `README.md`, `.windsurf/workflows/*` updated) | **15** |
 
 ---
 
-## 2. Retained Compatibility & Test-Fixture Exceptions (Phase 13)
+## 2. Compatibility & Test-Fixture Migration (`DEBT-002` — COMPLETE 2026-11-30)
 
-Under documentation-only authorization (no Java/TypeScript/Gradle source edits permitted), the following **21 files** remain at their legacy `docs/` paths strictly because automated tests, Gradle build tasks, or Playwright E2E read/write those exact paths. Relocating them requires a small authorized code PR (`DEBT-002` in [`todo-list.md`](todo-list.md)):
+All **21** legacy compatibility fixtures previously retained in `docs/` have been migrated into `docs/consolidated-urgameforge/`, all **11** dependent test/build/E2E files updated and verified green in normal mode, and all **21** obsolete legacy copies removed:
 
-| Retained Path | Classification | Hard Dependency | Consolidated Companion |
+| Former Legacy Path | Consolidated Destination | Updated References | Removed? |
 |---|---|---|---|
-| `docs/FEATURE_TEST_MATRIX.md` | REQUIRED REFERENCE (Test Fixture) | `EditabilityAuditTest.java:42`, `TemplateMatrixTest.java:39` | [`feature-matrix.md`](feature-matrix.md) |
-| `docs/BACKEND_SUPPORT_MATRIX.md` | REQUIRED REFERENCE (Build/Test Fixture) | `engine-desktop/build.gradle:51`, `BackendSupportMatrixTest.java:36` | [`feature-matrix.md`](feature-matrix.md), [`reports/m9-4-backend-support-matrix.md`](reports/m9-4-backend-support-matrix.md) |
-| `docs/ASSET_SUPPORT_MATRIX.md` | REQUIRED REFERENCE (Test Fixture) | `AssetSupportMatrixTest.java:39` *(pre-existing `dd39218` drift)* | [`known-issues.md`](known-issues.md) §1 |
-| `docs/migration/asset-support.tsv` | REQUIRED REFERENCE (Test Fixture) | `AssetSupportMatrixTest.java:38` *(pre-existing `dd39218` drift)* | [`known-issues.md`](known-issues.md) §1 |
-| `docs/migration/sample-migrations.json` | REQUIRED REFERENCE (Test Fixture) | `SampleInventoryTest.java:43`, `SampleMigrationsTest.java:59` | [`milestone-roadmap.md`](milestone-roadmap.md) §7 |
-| `docs/migration/m2b-6-performance.tsv`, `m3-10-performance.tsv`, `mp-3-performance.tsv` *(3 files)* | REQUIRED REFERENCE (Test Fixture) | `SampleMigrationsTest.shouldFindEveryEvidenceASliceNames` (`sample-migrations.json`) | Referenced by `SampleMigrationsTest` |
-| `docs/reports/m2b-6/after-runtime.png`, `before-runtime.png` *(2 files)* | REQUIRED REFERENCE (Test Fixture) | `SampleMigrationsTest.shouldFindEveryEvidenceASliceNames` (`sample-migrations.json`) | Referenced by `SampleMigrationsTest` |
-| `docs/reports/mp-3/platformer-2d.png`, `platformer-profile-25d.png`, `platformer-profile-terrain-25d.png`, `platformer-tiles-2d.png` *(4 files)* | REQUIRED REFERENCE (Test Fixture) | `SampleMigrationsTest.shouldFindEveryEvidenceASliceNames` (`sample-migrations.json`) | Referenced by `SampleMigrationsTest` |
-| `docs/performance/baseline-windows.tsv` | REQUIRED REFERENCE (Gradle/Test Fixture) | `engine-desktop/build.gradle:106`, `AssetSupportMatrixTest.java:64`, `SampleInventoryTest.java:278`, `TemplateAuditTest.java:188` | Copy in [`evidence/performance/baseline-windows.tsv`](evidence/performance/baseline-windows.tsv) |
-| `docs/reports/world-first-ux-audit.md` | REQUIRED REFERENCE (Test Fixture) | `ActionInventoryTest.java:38` | [`feature-matrix.md`](feature-matrix.md) |
-| `docs/reports/sample-asset-migration-inventory.md` | REQUIRED REFERENCE (Test Fixture) | `SampleInventoryTest.java:36` *(pre-existing `dd39218` drift)* | [`known-issues.md`](known-issues.md) §1 |
-| `docs/reports/fully-editable-template-audit.md` | REQUIRED REFERENCE (Test Fixture) | `TemplateAuditTest.java:34` | [`milestone-roadmap.md`](milestone-roadmap.md) §6 |
-| `docs/web-ui-ux-spec.md` | REQUIRED REFERENCE (Test Fixture) | `WebUxContractTest.java:46` | [`architecture.md`](architecture.md) |
-| `docs/reports/alpha-a14/world-shell-1280x720-placed.png`, `play-1280x720-rule-message.png` *(2 files)* | REQUIRED REFERENCE (Playwright E2E Output) | `engine-babylon/e2e/worldJourney.spec.ts:84,100` *(preserves existing working-tree modification)* | Copies in [`evidence/alpha-a14/`](evidence/alpha-a14/) |
+| `docs/FEATURE_TEST_MATRIX.md` | [`specifications/feature-test-matrix.md`](specifications/feature-test-matrix.md) | `EditabilityAuditTest.java`, `TemplateMatrixTest.java` | Yes |
+| `docs/BACKEND_SUPPORT_MATRIX.md` | [`specifications/backend-support-matrix.md`](specifications/backend-support-matrix.md) | `engine-desktop/build.gradle`, `BackendSupportMatrixTest.java` | Yes |
+| `docs/ASSET_SUPPORT_MATRIX.md` | [`specifications/asset-support-matrix.md`](specifications/asset-support-matrix.md) | `AssetSupportMatrixTest.java` | Yes |
+| `docs/migration/asset-support.tsv` | [`evidence/migration/asset-support.tsv`](evidence/migration/asset-support.tsv) | `AssetSupportMatrixTest.java` | Yes |
+| `docs/migration/sample-migrations.json` | [`evidence/migration/sample-migrations.json`](evidence/migration/sample-migrations.json) | `SampleInventoryTest.java`, `SampleMigrationsTest.java` | Yes |
+| `docs/migration/{m2b-6,m3-10,mp-3}-performance.tsv` *(3 files)* | [`evidence/performance/`](evidence/performance/) | `evidence/migration/sample-migrations.json` → `SampleMigrationsTest` | Yes |
+| `docs/reports/m2b-6/{after-runtime,before-runtime}.png` *(2 files)* | [`evidence/m2b-6/`](evidence/m2b-6/) | `evidence/migration/sample-migrations.json` → `SampleMigrationsTest` | Yes |
+| `docs/reports/mp-3/*.png` *(4 files)* | [`evidence/mp-3/`](evidence/mp-3/) | `evidence/migration/sample-migrations.json` → `SampleMigrationsTest` | Yes |
+| `docs/performance/baseline-windows.tsv` | [`evidence/performance/baseline-windows.tsv`](evidence/performance/baseline-windows.tsv) | `engine-desktop/build.gradle`, `AssetSupportMatrixTest`, `SampleInventoryTest`, `TemplateAuditTest` | Yes |
+| `docs/reports/world-first-ux-audit.md` | [`reports/world-first-ux-audit.md`](reports/world-first-ux-audit.md) | `ActionInventoryTest.java` | Yes |
+| `docs/reports/sample-asset-migration-inventory.md` | [`reports/sample-asset-migration-inventory.md`](reports/sample-asset-migration-inventory.md) | `SampleInventoryTest.java` | Yes |
+| `docs/reports/fully-editable-template-audit.md` | [`reports/fully-editable-template-audit.md`](reports/fully-editable-template-audit.md) | `TemplateAuditTest.java` | Yes |
+| `docs/web-ui-ux-spec.md` | [`specifications/web-ui-ux-spec.md`](specifications/web-ui-ux-spec.md) | `WebUxContractTest.java` | Yes |
+| `docs/reports/alpha-a14/*.png` *(2 files)* | [`evidence/alpha-a14/`](evidence/alpha-a14/) | `engine-babylon/e2e/worldJourney.spec.ts` | Yes |
 
 ---
 
@@ -69,7 +71,7 @@ Every legacy urGameForge document audited across `docs/` and `project-roadmap/` 
 | `docs/milestone-roadmap.md`, `docs/urGameForge-roadmap-and-references/*`, `docs/urGameForge-roadmap-and-references.zip`, `docs/ROADMAP.md`, `docs/ALL_IN_ONE_STUDIO_ROADMAP.md`, `docs/13-nov-forgeroom-roadmap.md`, `docs/forgeroom-roadmap-revised-2026-11-14.md`, `docs/ForgeRoom_Master_Roadmap_2026-11-14_*.md`, `docs/ForgeRoom_Master_Roadmap_2026-11-15_Desktop_Web_Scoped.md`, `docs/milestone-chart.md`, `docs/milestone-chart - Copy.md`, `docs/forgeroom-milestone-chart-*.md` | SUPERSEDED / DUPLICATE | [`milestone-roadmap.md`](milestone-roadmap.md), [`todo-list.md`](todo-list.md) | Yes | Eliminated 14 competing roadmap/chart copies & duplicate zip; preserved `V00`–`V09`, `A00`–`A21`, post-Alpha `R4`/`R5`/`R8`/`R10`, and full cross-reference table |
 | `docs/agent-handover/*` (`antigravity-handover.md`, `architecture-baseline.md`, `milestone-reconciliation.md`, `verification-baseline.md`) | SUPERSEDED (Migrated) | [`agent-handover.md`](agent-handover.md), [`architecture.md`](architecture.md), [`project-status.md`](project-status.md), [`testing-strategy.md`](testing-strategy.md) | Yes | Replaced agent-specific handover folder with single shared `agent-handover.md` for all coding agents |
 | `docs/TEST_STRATEGY.md`, `docs/12-nov-test-plan.md`, `docs/19-nov-test-plan.md`, `docs/reports/e2e-checklist-2026-11-19.md`, `docs/reports/visual-check-checklist.md` | PARTIALLY CURRENT / SUPERSEDED | [`testing-strategy.md`](testing-strategy.md), [`todo-list.md`](todo-list.md) | Yes | Unified desktop JUnit 5, smoke captures, performance baselines, Babylon Vitest/Playwright, and manual acceptance rules |
-| `docs/PERFORMANCE_BASELINES.md` | CURRENT (Migrated) | [`specifications/performance-baselines.md`](specifications/performance-baselines.md) | Yes | Moved cleanly with updated links to retained `docs/performance/baseline-windows.tsv` & evidence copy |
+| `docs/PERFORMANCE_BASELINES.md` | CURRENT (Migrated) | [`specifications/performance-baselines.md`](specifications/performance-baselines.md) | Yes | Moved cleanly with updated links to migrated [`evidence/performance/baseline-windows.tsv`](evidence/performance/baseline-windows.tsv) & [`specifications/backend-support-matrix.md`](specifications/backend-support-matrix.md) |
 | `docs/ASSET_LIBRARY_GUIDE.md` | CURRENT (Migrated) | [`specifications/asset-library-guide.md`](specifications/asset-library-guide.md) | Yes | Moved cleanly with updated relative links |
 | `docs/AI_AGENT_ARCHITECTURE_AUDIT.md` | PARTIALLY CURRENT (Migrated) | [`specifications/ai-agent-architecture.md`](specifications/ai-agent-architecture.md), [`todo-list.md`](todo-list.md) (`AI-001`) | Yes | Preserved decoupled editor-only AI tool architecture reference |
 | `docs/contracts/*` (`project-manifest.schema.json`, `scenario.schema.json`, `capability-matrix.md`) | CURRENT (Migrated) | [`specifications/contracts/`](specifications/contracts/) | Yes | Verified zero code/test runtime reads of `docs/contracts/` (fixtures live in `fixtures/contract-v1/`) |

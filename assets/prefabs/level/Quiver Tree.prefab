@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Quiver Tree",
+  "rootId": "3048d52c-dab0-59f4-86d8-ffedb785e8a8",
+  "entities": [
+    {
+      "id": "3048d52c-dab0-59f4-86d8-ffedb785e8a8",
+      "parentId": null,
+      "name": "Quiver Tree",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "e5c1b20a-be19-5767-a814-e71928071f4d",
+      "parentId": "3048d52c-dab0-59f4-86d8-ffedb785e8a8",
+      "name": "Quiver tree (Poly Haven)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/polyhaven/quiver_tree_01/quiver_tree_01_1k.gltf",
+            "importScale": 95.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 23.0,
+            "sizeY": 258.0,
+            "sizeZ": 23.0,
+            "offsetX": 0.0,
+            "offsetY": 125.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

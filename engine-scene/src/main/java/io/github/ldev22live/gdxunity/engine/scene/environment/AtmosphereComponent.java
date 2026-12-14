@@ -33,6 +33,16 @@ public class AtmosphereComponent extends BaseComponent {
 
     /** Largest sunlight multiplier; past this the scene only clips to white. */
     public static final float MAX_SUNLIGHT = 4f;
+    /** Largest ambient intensity multiplier. */
+    public static final float MAX_AMBIENT_INTENSITY = 4f;
+    /** Default height fog falloff per world unit. */
+    public static final float DEFAULT_HEIGHT_FOG_FALLOFF = 0.002f;
+    /** Default time-of-day hour (solar noon). */
+    public static final float DEFAULT_TIME_HOURS = 12.0f;
+    /** Default time-of-day progression speed (in-game hours per real second). */
+    public static final float DEFAULT_TIME_SPEED = 0.25f;
+    /** Default sun azimuth angle in degrees. */
+    public static final float DEFAULT_SUN_AZIMUTH = 35.0f;
     /** Fog distances closer than this, in world units, count as the same in {@link #sameSettings}. */
     static final float DISTANCE_TOLERANCE = 0.5f;
 
@@ -45,6 +55,18 @@ public class AtmosphereComponent extends BaseComponent {
     private Weather weather = Weather.CLEAR;
     private float weatherIntensity;
     private float sunlight = 1f;
+
+    // V04 optional atmosphere, preset, height-fog & time-of-day settings (omitted when default in JSON)
+    private String presetId = "";
+    private float ambientIntensity = 1f;
+    private boolean heightFogEnabled = false;
+    private float heightFogBase = 0f;
+    private float heightFogFalloff = DEFAULT_HEIGHT_FOG_FALLOFF;
+    private boolean timeOfDayEnabled = false;
+    private float timeOfDayHours = DEFAULT_TIME_HOURS;
+    private boolean timeOfDayPlaying = false;
+    private float timeOfDaySpeed = DEFAULT_TIME_SPEED;
+    private float sunAzimuthDegrees = DEFAULT_SUN_AZIMUTH;
 
     /** A clear day ({@link AtmospherePreset#CLEAR_DAY}). */
     public AtmosphereComponent() {
@@ -172,6 +194,111 @@ public class AtmosphereComponent extends BaseComponent {
         this.sunlight = sunlight;
     }
 
+    /** Optional V04 {@link LightingPreset} id last applied, or empty string for custom. */
+    public String getPresetId() {
+        return presetId;
+    }
+
+    public void setPresetId(String presetId) {
+        this.presetId = presetId == null ? "" : presetId.trim();
+    }
+
+    /** Ambient / environment fill intensity multiplier (default 1.0, range 0..4). */
+    public float getAmbientIntensity() {
+        return ambientIntensity;
+    }
+
+    public void setAmbientIntensity(float ambientIntensity) {
+        if (!(ambientIntensity >= 0f && ambientIntensity <= MAX_AMBIENT_INTENSITY)) {
+            throw new IllegalArgumentException("Ambient intensity must be within 0 and " + MAX_AMBIENT_INTENSITY + ": " + ambientIntensity);
+        }
+        this.ambientIntensity = ambientIntensity;
+    }
+
+    /** Whether subtle height-based fog modulation is enabled alongside distance fog (V04). */
+    public boolean isHeightFogEnabled() {
+        return heightFogEnabled;
+    }
+
+    public void setHeightFogEnabled(boolean heightFogEnabled) {
+        this.heightFogEnabled = heightFogEnabled;
+    }
+
+    /** World Y elevation where height fog density is strongest. */
+    public float getHeightFogBase() {
+        return heightFogBase;
+    }
+
+    public void setHeightFogBase(float heightFogBase) {
+        if (!Float.isFinite(heightFogBase)) {
+            throw new IllegalArgumentException("heightFogBase must be finite: " + heightFogBase);
+        }
+        this.heightFogBase = heightFogBase;
+    }
+
+    /** Vertical falloff rate of height fog per world unit (> 0). */
+    public float getHeightFogFalloff() {
+        return heightFogFalloff;
+    }
+
+    public void setHeightFogFalloff(float heightFogFalloff) {
+        if (!(heightFogFalloff > 0f) || Float.isInfinite(heightFogFalloff)) {
+            throw new IllegalArgumentException("heightFogFalloff must be finite and > 0: " + heightFogFalloff);
+        }
+        this.heightFogFalloff = heightFogFalloff;
+    }
+
+    /** Whether the V04 24-hour time-of-day cycle drives sun/sky interpolation. Default false. */
+    public boolean isTimeOfDayEnabled() {
+        return timeOfDayEnabled;
+    }
+
+    public void setTimeOfDayEnabled(boolean timeOfDayEnabled) {
+        this.timeOfDayEnabled = timeOfDayEnabled;
+    }
+
+    /** Time of day in hours, wrapped to {@code [0, 24)}. Default 12.0 (noon). */
+    public float getTimeOfDayHours() {
+        return timeOfDayHours;
+    }
+
+    public void setTimeOfDayHours(float hours) {
+        this.timeOfDayHours = TimeOfDayCycle.normalizeHours(hours);
+    }
+
+    /** Whether time of day advances automatically each frame while enabled. */
+    public boolean isTimeOfDayPlaying() {
+        return timeOfDayPlaying;
+    }
+
+    public void setTimeOfDayPlaying(boolean timeOfDayPlaying) {
+        this.timeOfDayPlaying = timeOfDayPlaying;
+    }
+
+    /** In-game hours advanced per real second when time-of-day playback is running (0..24). */
+    public float getTimeOfDaySpeed() {
+        return timeOfDaySpeed;
+    }
+
+    public void setTimeOfDaySpeed(float speed) {
+        if (!(speed >= 0f && speed <= 24f)) {
+            throw new IllegalArgumentException("timeOfDaySpeed must be in [0, 24]: " + speed);
+        }
+        this.timeOfDaySpeed = speed;
+    }
+
+    /** Horizontal azimuth of the sun arc in degrees. */
+    public float getSunAzimuthDegrees() {
+        return sunAzimuthDegrees;
+    }
+
+    public void setSunAzimuthDegrees(float azimuthDegrees) {
+        if (!Float.isFinite(azimuthDegrees)) {
+            throw new IllegalArgumentException("sunAzimuthDegrees must be finite: " + azimuthDegrees);
+        }
+        this.sunAzimuthDegrees = azimuthDegrees;
+    }
+
     /** A new component with the same settings; enabled like this one. */
     public AtmosphereComponent copy() {
         AtmosphereComponent copy = new AtmosphereComponent();
@@ -191,6 +318,16 @@ public class AtmosphereComponent extends BaseComponent {
         weather = other.weather;
         weatherIntensity = other.weatherIntensity;
         sunlight = other.sunlight;
+        presetId = other.presetId;
+        ambientIntensity = other.ambientIntensity;
+        heightFogEnabled = other.heightFogEnabled;
+        heightFogBase = other.heightFogBase;
+        heightFogFalloff = other.heightFogFalloff;
+        timeOfDayEnabled = other.timeOfDayEnabled;
+        timeOfDayHours = other.timeOfDayHours;
+        timeOfDayPlaying = other.timeOfDayPlaying;
+        timeOfDaySpeed = other.timeOfDaySpeed;
+        sunAzimuthDegrees = other.sunAzimuthDegrees;
         setEnabled(other.isEnabled());
     }
 

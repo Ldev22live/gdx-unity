@@ -26,6 +26,7 @@ import { ScriptRegistry, type ScriptComponent } from "./ScriptComponent";
 import { bool, num, str, type SceneFile } from "../scene/types";
 import type { SoundSink } from "./GameEntity";
 import { graphEntity } from "./GraphEntity";
+import { NpcBehaviour, startNpcs } from "./NpcBehaviour";
 
 /** What the player knows about the scene it holds, for the UI. */
 export interface SceneReport {
@@ -33,6 +34,8 @@ export interface SceneReport {
   entityCount: number;
   /** Component types in the file this player cannot run, with counts. */
   unsupportedComponents: Map<string, number>;
+  /** Water and waterfall features the web draws only in part (WEB-001), with counts. */
+  notDrawnFeatures: Map<string, number>;
   /** Script classes the scene binds that have no web version, so those entities do nothing in Play. */
   missingScripts: string[];
 }
@@ -83,6 +86,8 @@ export class ScenePlayer {
   private readonly sfx: SfxPlayer;
   /** How many of the 3D physics warnings were passed to {@link onAssetProblem}. */
   private reportedPhysicsWarnings = 0;
+  /** Elapsed time for lightweight V05 water and waterfall fallback animations. */
+  private waterElapsedSeconds = 0;
 
   constructor(
     private readonly engine: AbstractEngine,
@@ -147,6 +152,8 @@ export class ScenePlayer {
   private groundCheckPending = false;
   /** The genre profile's per-frame parts (the player's mover, the camera's turn keys) of this Play (TD-110). */
   private profileParts: ProfilePart[] = [];
+  /** The scene's NPCs while playing (TD-117). */
+  private npcs: NpcBehaviour[] = [];
   /** The scene a Play is waiting to start, while the 3D physics engine loads; Stop and loading another scene cancel it. */
   private pendingPlay: SceneFile | null = null;
 
@@ -274,6 +281,10 @@ export class ScenePlayer {
       this.onProfileMessage(resolution.message, false);
     }
     this.startScenario(built);
+    // NPCs after the profile, so a follower or chaser sees the player where the profile put it (TD-117)
+    const npcStart = startNpcs(built.game, this.physics3d);
+    this.npcs = npcStart.npcs;
+    if (npcStart.problems.length > 0) this.onProfileMessage(`These NPCs stand still: ${npcStart.problems.join("; ")}`, true);
     this.scripts = [];
     for (const entity of built.game.entities) {
       const binding = entity.getComponent("EntityScriptBindingComponent");
@@ -312,6 +323,7 @@ export class ScenePlayer {
     this.physics3d?.dispose();
     this.physics3d = null;
     this.profileParts = [];
+    this.npcs = [];
     this.groundCheckPending = false;
     this.scenario = null;
     this.scenarioView?.remove();
@@ -342,6 +354,7 @@ export class ScenePlayer {
       name: this.file!.name,
       entityCount: built.game.entities.length,
       unsupportedComponents: built.unsupported,
+      notDrawnFeatures: built.notDrawn,
       missingScripts: [...missing].sort(),
     };
   }
@@ -664,6 +677,7 @@ export class ScenePlayer {
       }
       // The profile's mover and turn keys, after physics like the desktop's runtime-only components
       for (const part of this.profileParts) part.update(delta);
+      for (const npc of this.npcs) npc.update(delta);
       // After physics and scripts: a rig sees the pose a character just reached and the turn a script just asked for
       for (const rig of built.game.rigs.values()) rig.update(delta, this.physics3d);
       // After physics: the rules see this frame's trigger entries, as on the desktop (the rules entity updates after physics)
@@ -671,6 +685,8 @@ export class ScenePlayer {
       this.input.endFrame();
     }
     this.drawScenario();
+    this.waterElapsedSeconds += Math.min(Math.max(delta, 0), 0.1);
+    for (const waterAnim of built.waterAnimations) waterAnim.update(this.waterElapsedSeconds);
     if (built.gameCamera && !this.viewerActive) {
       const aspect = this.engine.getRenderWidth() / Math.max(1, this.engine.getRenderHeight());
       built.gameCamera.sync(aspect);

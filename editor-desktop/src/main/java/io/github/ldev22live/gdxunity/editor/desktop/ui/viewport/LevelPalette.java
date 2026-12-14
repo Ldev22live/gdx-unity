@@ -14,6 +14,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.scenes.scene2d.ui.Cell;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
@@ -56,7 +58,7 @@ import java.util.function.Supplier;
  * and under them what the tool in hand needs (the ground to paint, the objects to place, the brush size and strength). The state is
  * the {@link LevelSession}'s; this only draws it and sends clicks back.
  *
- * <p>Objects and Buildings (roadmap M2b.3) show their prefabs as thumbnails in groups (Trees, Rocks, Plants, Buildings) with a search
+ * <p>Objects, Buildings (roadmap M2b.3) and Characters (PP-2) show their prefabs as thumbnails in groups (Trees, Rocks, Plants, Buildings) with a search
  * box, and the chosen one's licence under them ({@link ObjectPalette}); the thumbnails are textures this palette owns, freed by
  * {@link #dispose()}.
  */
@@ -88,6 +90,16 @@ public class LevelPalette extends Table {
     private static final float THUMBNAIL_SIZE = 64f;
     private static final int TILES_PER_ROW = 4;
     private static final float TILE_WIDTH = 98f;
+    /** Shown when a palette lists the built-in library because the project has none of its own (PP-1). */
+    static final String LIBRARY_NOTE = "Built-in library: placing one adds it to this project";
+    /** Testing aid (TD-054): the name of a Characters or Buildings tile whose larger preview opens on its own. */
+    static final String PREVIEW_AID = "GDXUNITY_EDITOR_PALETTE_PREVIEW";
+    /** Two clicks in this many on a tile open its larger preview. */
+    private static final int PREVIEW_TAPS = 2;
+    /** How faint a tile that cannot be placed is drawn. */
+    private static final float UNSUPPORTED_ALPHA = 0.55f;
+    /** Width of the turn readout between the -15 and +15 buttons (PP-3). */
+    private static final float TURN_LABEL_WIDTH = 54f;
     /** Width of the palette's search box and of its licence line. */
     private static final float SEARCH_WIDTH = 220f;
     private static final float LICENCE_WIDTH = 360f;
@@ -133,22 +145,34 @@ public class LevelPalette extends Table {
     private TextButton mapOptionsHeader;
     private Cell<Table> mapOptionsBodyCell;
     private boolean mapOptionsOpen;
+    /** Prominent empty-state callout shown at the top of Terrain when the scene has no ground yet (Fix C). */
+    private final Table emptyGroundCard;
+    private final Cell<Table> emptyGroundCell;
+    private SelectBox<MapSize> emptyMapSizeSelect;
+    private SelectBox<String> emptySurfaceSelect;
+    private TextButton emptyNewLevelButton;
     private final Table context;
     private final Label status;
-    private final List<TextButton> objectButtons = new ArrayList<>();
-    private final List<String> objectPaths = new ArrayList<>();
-    /** The thumbnail tiles of Objects and Buildings (M2b.3), the chosen one checked, and the paths they place. */
+    /** The thumbnail tiles of Objects, Buildings and Characters (M2b.3, PP-2), the chosen one checked, and the paths they place. */
     private final List<Button> objectTiles = new ArrayList<>();
     private final List<String> tilePaths = new ArrayList<>();
     /** Thumbnails by project path, loaded once; owned here and disposed by {@link #dispose()}. */
     private final Map<String, Texture> thumbnails = new HashMap<>();
     private List<ObjectPalette.Item> paletteItems = List.of();
     private String paletteQuery = "";
-    private ObjectPalette.Category paletteCategory;
+    /** The group chosen in the palette (Trees, Players, Houses...), or null for All. */
+    private String paletteGroup;
+    /** GDXUNITY_EDITOR_PALETTE_PREVIEW (testing aid, TD-054): the tile whose preview opens once the palette shows it. */
+    private String pendingPreview = System.getenv(PREVIEW_AID);
     private Table objectGrid;
     private Table categoryRow;
     private Label licenceLabel;
     private String licenceShownFor;
+    /** The turn readout and the Objects' random-turn toggle of the Place browser (PP-3); null when not shown. */
+    private Label turnLabel;
+    private TextButton randomTurnButton;
+    /** The turn the readout shows, in whole degrees, or -1 for random; {@link Integer#MIN_VALUE} before it shows any. */
+    private int turnShown = Integer.MIN_VALUE;
     /** The drawer the search and group were chosen in; another drawer starts with none. */
     private LevelSession.Focus browserFocus;
     /** The ground swatches of the Paint tool (UI M3b): one colour square per surface, the chosen one checked. */
@@ -324,7 +348,45 @@ public class LevelPalette extends Table {
 
         mapOptionsSection = new Table(skin);
         mapOptionsSection.left();
+        emptyGroundCard = new Table(skin);
+        emptyGroundCard.left();
         if (!inRow) {
+            emptyGroundCard.setBackground("card-bg");
+            emptyGroundCard.pad(6f);
+            Label emptyHeading = new Label("No ground in this level yet", skin);
+            emptyGroundCard.add(emptyHeading).left().colspan(2).padBottom(2f).row();
+            Label emptyHint = new Label("Choose a map size and surface, then press New Level to create editable terrain.", skin, "muted");
+            emptyHint.setWrap(true);
+            emptyGroundCard.add(emptyHint).width(COMPACT_SELECT_WIDTH - 12f).left().colspan(2).padBottom(6f).row();
+
+            emptyMapSizeSelect = new SelectBox<>(skin);
+            emptyMapSizeSelect.setItems(MapSize.values());
+            emptyMapSizeSelect.setSelected(MapSize.STANDARD);
+            emptyMapSizeSelect.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    if (mapSize.getSelected() != emptyMapSizeSelect.getSelected()) {
+                        mapSize.setSelected(emptyMapSizeSelect.getSelected());
+                    }
+                }
+            });
+            emptyGroundCard.add(new Label("Map Size", skin, "muted")).width(64f).left().padBottom(3f);
+            emptyGroundCard.add(emptyMapSizeSelect).width(COMPACT_SELECT_WIDTH - 76f).height(BUTTON_HEIGHT).left().padBottom(3f).row();
+
+            emptySurfaceSelect = new SelectBox<>(skin);
+            String[] starterSurfaces = new String[GROUNDS.length];
+            for (int i = 0; i < GROUNDS.length; i++) {
+                starterSurfaces[i] = GROUNDS[i].getLabel();
+            }
+            emptySurfaceSelect.setItems(starterSurfaces);
+            emptySurfaceSelect.setSelected(Surface.GRASS.getLabel());
+            emptyGroundCard.add(new Label("Surface", skin, "muted")).width(64f).left().padBottom(6f);
+            emptyGroundCard.add(emptySurfaceSelect).width(COMPACT_SELECT_WIDTH - 76f).height(BUTTON_HEIGHT).left().padBottom(6f).row();
+
+            emptyNewLevelButton = button("New Level", "primary", this::createLevelFromEmptyState);
+            emptyGroundCard.add(emptyNewLevelButton).width(COMPACT_SELECT_WIDTH - 12f).height(BUTTON_HEIGHT + 2f)
+                .colspan(2).left().row();
+
             mapOptionsHeader = new TextButton("", skin, "flat");
             mapOptionsHeader.getLabel().setAlignment(Align.left);
             mapOptionsHeader.addListener(new ChangeListener() {
@@ -336,6 +398,13 @@ public class LevelPalette extends Table {
             mapOptionsSection.add(mapOptionsHeader).width(COMPACT_SELECT_WIDTH).left().row();
             mapOptionsBodyCell = mapOptionsSection.add((Table) null).left().padTop(3f);
             setMapOptionsOpen(false);
+        }
+
+        if (!inRow) {
+            emptyGroundCell = add((Table) null).left();
+            row();
+        } else {
+            emptyGroundCell = null;
         }
 
         Cell<Table> resolvedBaseCell = null;
@@ -370,7 +439,48 @@ public class LevelPalette extends Table {
         }
         this.baseCell = resolvedBaseCell;
         buildTools();
+        syncEmptyGroundPrompt();
         pack();
+    }
+
+    private void createLevelFromEmptyState() {
+        Surface chosenSurface = Surface.GRASS;
+        if (emptySurfaceSelect != null) {
+            String selected = emptySurfaceSelect.getSelected();
+            for (Surface surface : GROUNDS) {
+                if (surface.getLabel().equals(selected)) {
+                    chosenSurface = surface;
+                    break;
+                }
+            }
+        }
+        MapSize chosenSize = emptyMapSizeSelect != null ? emptyMapSizeSelect.getSelected() : mapSize.getSelected();
+        mapSize.setSelected(chosenSize);
+        level.createLevel(chosenSurface, chosenSize);
+        syncEmptyGroundPrompt();
+    }
+
+    /** Whether the direct New Level empty-state card should be shown at the top of the compact Terrain palette. */
+    public boolean isEmptyGroundPromptShown() {
+        return emptyGroundCell != null && emptyGroundCell.getActor() != null;
+    }
+
+    private boolean shouldShowEmptyGroundPrompt() {
+        LevelSession.Focus focus = level.getFocus();
+        return !inRow && level.findGround() == null
+            && (focus == LevelSession.Focus.TERRAIN || focus == LevelSession.Focus.ALL);
+    }
+
+    private void syncEmptyGroundPrompt() {
+        if (emptyGroundCell == null) {
+            return;
+        }
+        boolean show = shouldShowEmptyGroundPrompt();
+        if ((emptyGroundCell.getActor() != null) != show) {
+            emptyGroundCell.setActor(show ? emptyGroundCard : null);
+            emptyGroundCell.padTop(show ? 4f : 0f).padBottom(show ? 4f : 0f);
+            invalidateHierarchy();
+        }
     }
 
     /** Changes the terrain base surface, or creates a new terrain on it if the scene has no ground yet. */
@@ -516,6 +626,7 @@ public class LevelPalette extends Table {
         boolean hideBase = focus == LevelSession.Focus.OBJECTS || focus == LevelSession.Focus.CHARACTERS
             || focus == LevelSession.Focus.BUILDINGS;
         baseCell.setActor(hideBase ? null : (inRow ? base : mapOptionsSection));
+        syncEmptyGroundPrompt();
         titleLabel.setText(focus.getLabel());
         shownFocus = focus;
         shownTool = null;
@@ -525,12 +636,12 @@ public class LevelPalette extends Table {
     /** Rebuilds the row under the tools for the tool in hand. */
     private void buildContext() {
         context.clearChildren();
-        objectButtons.clear();
-        objectPaths.clear();
         objectTiles.clear();
         tilePaths.clear();
         licenceLabel = null;
         licenceShownFor = null;
+        turnLabel = null;
+        randomTurnButton = null;
         paintButtons.clear();
         LevelSession.Tool tool = level.getTool();
         // In the compact side panel (TD-112), brush sliders sit directly under the tool dropdown, followed by Material swatches
@@ -614,52 +725,12 @@ public class LevelPalette extends Table {
                 besideRow.add(besideSelect).width(COMPACT_SUB_SELECT_WIDTH).height(BUTTON_HEIGHT).left();
                 context.add(besideRow).left().row();
             }
-        } else if (tool == LevelSession.Tool.PLACE && level.getFocus() != LevelSession.Focus.CHARACTERS) {
+        } else if (tool == LevelSession.Tool.PLACE) {
+            // Objects, Buildings and Characters share one browser (PP-2); the player and spawn point rules stay in LevelSession
             buildObjectBrowser();
         } else if (tool == LevelSession.Tool.SCATTER) {
             buildObjectBrowser();
             buildScatterSettings();
-        } else if (tool == LevelSession.Tool.PLACE) {
-            List<String> objects = level.listObjects();
-            boolean characters = level.getFocus() == LevelSession.Focus.CHARACTERS;
-            boolean buildings = level.getFocus() == LevelSession.Focus.BUILDINGS;
-            if (inRow) {
-                context.add(new Label(characters ? "Place" : buildings ? "Building" : "Object", skin, "muted")).width(LABEL_WIDTH).left();
-                if (objects.isEmpty()) {
-                    context.add(new Label("No prefabs in " + level.getObjectFolder(), skin, "muted")).left();
-                }
-                for (String path : objects) {
-                    TextButton b = button(LevelSession.objectLabel(path), "flat", () -> level.setObjectPath(path));
-                    objectButtons.add(b);
-                    objectPaths.add(path);
-                    context.add(b).height(BUTTON_HEIGHT).padRight(2);
-                }
-                context.row();
-            } else {
-                context.add(new Label(characters ? "Place" : buildings ? "Building" : "Object", skin, "muted")).left().padBottom(2f).row();
-                if (objects.isEmpty()) {
-                    Label none = new Label("No prefabs in " + level.getObjectFolder(), skin, "muted");
-                    none.setWrap(true);
-                    context.add(none).width(COMPACT_LICENCE_WIDTH).left().row();
-                } else {
-                    Table list = new Table(skin);
-                    list.left();
-                    int col = 0;
-                    for (String path : objects) {
-                        TextButton b = button(LevelSession.objectLabel(path), "flat", () -> level.setObjectPath(path));
-                        objectButtons.add(b);
-                        objectPaths.add(path);
-                        list.add(b).width(COMPACT_TILE_WIDTH).height(BUTTON_HEIGHT).pad(1f);
-                        if (++col % COMPACT_TILES_PER_ROW == 0) {
-                            list.row();
-                        }
-                    }
-                    context.add(list).left().row();
-                }
-            }
-            if (!objects.isEmpty() && level.getObjectPath().isEmpty()) {
-                level.setObjectPath(objects.get(0));
-            }
         }
         if (inRow && tool.isBrush()) {
             buildBrushSliders(tool);
@@ -705,6 +776,20 @@ public class LevelPalette extends Table {
             });
             size.add(strength).width(sliderW).padRight(4f);
             size.add(strengthValue).width(valueW).left().row();
+            // Falloff controls brush edge softness (V03: 0% = crisp disc, 100% = full smoothstep)
+            size.add(new Label("Falloff", skin, "muted")).width(labelW).left();
+            Label falloffValue = new Label(percent(brush.getFalloff()), skin);
+            Slider falloff = new Slider(0f, 1f, 0.01f, false, skin);
+            falloff.setValue(brush.getFalloff());
+            falloff.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    brush.setFalloff(falloff.getValue());
+                    falloffValue.setText(percent(brush.getFalloff()));
+                }
+            });
+            size.add(falloff).width(sliderW).padRight(4f);
+            size.add(falloffValue).width(valueW).left().row();
         }
         context.add(size).left().row();
     }
@@ -718,6 +803,7 @@ public class LevelPalette extends Table {
         if (shownFocus != level.getFocus()) {
             buildTools();
         }
+        syncEmptyGroundPrompt();
         if (shownTool != level.getTool()) {
             buildContext();
         }
@@ -748,22 +834,30 @@ public class LevelPalette extends Table {
             entry.getValue().setProgrammaticChangeEvents(false);
             entry.getValue().setChecked(entry.getKey() == level.getPaintSurface());
         }
-        for (int i = 0; i < objectButtons.size(); i++) {
-            objectButtons.get(i).setColor(skin.getColor(objectPaths.get(i).equals(level.getObjectPath()) ? "accent" : "text-primary"));
-        }
         for (int i = 0; i < objectTiles.size(); i++) {
             objectTiles.get(i).setProgrammaticChangeEvents(false);
             objectTiles.get(i).setChecked(tilePaths.get(i).equals(level.getObjectPath()));
             objectTiles.get(i).setProgrammaticChangeEvents(true);
         }
+        syncTurnRow();
+        if (pendingPreview != null && getStage() != null && showsDetails() && !paletteItems.isEmpty()) {
+            String wanted = pendingPreview;
+            pendingPreview = null;
+            paletteItems.stream().filter(item -> item.label().equals(wanted)).findFirst().ifPresentOrElse(item -> {
+                choose(item);
+                openPreview(item);
+            }, () -> level.getEditorState().setStatusMessage(PREVIEW_AID + ": no tile named " + wanted, true));
+        }
         if (licenceLabel != null && !level.getObjectPath().equals(licenceShownFor)) {
             licenceShownFor = level.getObjectPath();
             licenceLabel.setText(paletteItems.stream().filter(item -> item.path().equals(licenceShownFor)).findFirst()
-                .map(item -> item.label() + ": " + item.licence()).orElse(""));
+                .map(item -> item.label() + ": " + (showsDetails() ? item.details().summary() + ". " : "") + item.licence()).orElse(""));
         }
         TerrainBrush brush = level.getTerrainSession().getBrush();
         String text = level.findGround() == null
-            ? "No ground yet: press New Level"
+            ? (shouldShowEmptyGroundPrompt()
+                ? "Empty level: press New Level above to create terrain."
+                : "No ground yet: open Terrain and press New Level.")
             : level.getTool().isBrush()
                 ? level.getTool() == LevelSession.Tool.RAMP
                     ? String.format(Locale.ROOT, "Ramp: drag from one point to another; %.0f wide.", brush.getRadius() * 2f)
@@ -772,7 +866,7 @@ public class LevelPalette extends Table {
                     : String.format(Locale.ROOT, "%s: size %.0f, strength %.1f. Ctrl inverts, Shift smooths.", level.getTool().getLabel(),
                         brush.getRadius(), brush.getStrength())
                 : level.getTool() == LevelSession.Tool.PATH ? pathStatus()
-                : level.getTool() == LevelSession.Tool.PLACE ? "Click the ground to place"
+                : level.getTool() == LevelSession.Tool.PLACE ? placeStatus()
                 : level.getTool() == LevelSession.Tool.SCATTER
                     ? String.format(Locale.ROOT, "Scatter: drag, size %.0f. Ctrl-drag removes.", brush.getRadius())
                 : "Click an object to remove it";
@@ -826,32 +920,34 @@ public class LevelPalette extends Table {
     }
 
     /**
-     * Objects or Buildings with Place in hand (roadmap M2b.3): a search box, the groups present (All, Trees, Rocks, Plants,
+     * Objects, Buildings or Characters with Place in hand (roadmap M2b.3, PP-2): a search box, the groups present (All, Trees, Rocks, Plants,
      * Buildings), the prefabs as thumbnail tiles, and the chosen one's licence.
      */
     private void buildObjectBrowser() {
         if (browserFocus != level.getFocus()) {
             browserFocus = level.getFocus();
             paletteQuery = "";
-            paletteCategory = null;
+            paletteGroup = null;
         }
         List<String> objects = level.listObjects();
         try {
-            paletteItems = ObjectPalette.describe(level.getAssetRoot(), objects);
+            paletteItems = describe(objects);
         } catch (IOException | RuntimeException e) {
             // The palette still places by name; it says why the thumbnails and licences are missing
             paletteItems = objects.stream().map(path -> new ObjectPalette.Item(path, LevelSession.objectLabel(path),
                 ObjectPalette.Category.OTHER, "", "Licence unknown: " + e.getMessage())).toList();
         }
-        if (paletteCategory != null && !ObjectPalette.categories(paletteItems).contains(paletteCategory)) {
-            paletteCategory = null;
+        paletteItems = withUnsupported(paletteItems);
+        if (paletteGroup != null && !ObjectPalette.groups(paletteItems).contains(paletteGroup)) {
+            paletteGroup = null;
         }
         Table browser = new Table(skin);
         browser.top().left();
         browser.defaults().left();
         if (objects.isEmpty()) {
-            browser.add(new Label("No prefabs in " + level.getObjectFolder(), skin, "muted")).row();
+            browser.add(new Label(emptyFolderText(), skin, "muted")).row();
         } else {
+            addLibraryNote(browser);
             TextField search = new TextField(paletteQuery, skin);
             search.setMessageText("Search " + level.getFocus().getLabel().toLowerCase(Locale.ROOT));
             search.addListener(new ChangeListener() {
@@ -877,7 +973,8 @@ public class LevelPalette extends Table {
                 column.defaults().left();
                 column.add(search).width(SEARCH_WIDTH).padBottom(3).row();
                 column.add(categoryRow).padBottom(3).row();
-                column.add(licenceLabel).width(SEARCH_WIDTH);
+                column.add(licenceLabel).width(SEARCH_WIDTH).row();
+                addPreviewButton(column);
                 browser.add(column).top().padRight(ROW_SECTION_GAP);
                 browser.add(objectGrid).top();
             } else {
@@ -885,13 +982,104 @@ public class LevelPalette extends Table {
                 browser.add(categoryRow).padBottom(3).row();
                 browser.add(objectGrid).row();
                 browser.add(licenceLabel).width(COMPACT_LICENCE_WIDTH).padTop(3).row();
+                addPreviewButton(browser);
             }
             fillObjectGrid();
-            if (level.getObjectPath().isEmpty() || !objects.contains(level.getObjectPath())) {
+            if (level.getTool() == LevelSession.Tool.PLACE) {
+                // Placing starts only when a tile is chosen (PP-3); a choice from another drawer is dropped
+                if (!objects.contains(level.getObjectPath())) {
+                    level.setObjectPath("");
+                }
+                addTurnRow(browser);
+            } else if (level.getObjectPath().isEmpty() || !objects.contains(level.getObjectPath())) {
                 level.setObjectPath(objects.get(0));
             }
         }
         context.add(browser).colspan(2).left().row();
+    }
+
+    /**
+     * The turn of the next placement (PP-3): -15 and +15 buttons around the current turn, and for Objects whether they get a random
+     * turn instead. [ and ] in the view do the same as the buttons.
+     */
+    private void addTurnRow(Table browser) {
+        Table row = new Table(skin);
+        row.left();
+        row.add(new Label("Turn", skin, "muted")).padRight(4f);
+        row.add(button("-" + Math.round(LevelSession.PLACEMENT_TURN_STEP), "flat", () -> level.turnPlacement(-1)))
+            .height(BUTTON_HEIGHT).padRight(2f);
+        turnLabel = new Label("", skin);
+        turnShown = Integer.MIN_VALUE;
+        row.add(turnLabel).width(TURN_LABEL_WIDTH).center();
+        row.add(button("+" + Math.round(LevelSession.PLACEMENT_TURN_STEP), "flat", () -> level.turnPlacement(1)))
+            .height(BUTTON_HEIGHT).padRight(4f);
+        if (level.getFocus() != LevelSession.Focus.BUILDINGS && level.getFocus() != LevelSession.Focus.CHARACTERS) {
+            randomTurnButton = button("", "flat", () -> level.setRandomTurn(!level.isRandomTurn()));
+            row.add(randomTurnButton).height(BUTTON_HEIGHT);
+        } else {
+            randomTurnButton = null;
+        }
+        browser.add(row).padTop(3).row();
+        syncTurnRow();
+    }
+
+    /** Shows the current turn, or "random" when Objects get a random one. */
+    private void syncTurnRow() {
+        if (turnLabel == null) {
+            return;
+        }
+        boolean random = randomTurnButton != null && level.isRandomTurn();
+        int degrees = random ? -1 : Math.round(level.getPlacementYaw());
+        if (degrees == turnShown) {
+            return; // runs every frame: the text changes only with the turn
+        }
+        turnShown = degrees;
+        turnLabel.setText(random ? "random" : degrees + "°");
+        if (randomTurnButton != null) {
+            randomTurnButton.setText(level.isRandomTurn() ? "Random: on" : "Random: off");
+        }
+    }
+
+    /** What the status line says with Place in hand: what to do next, or what is armed and how it is turned (PP-3). */
+    private String placeStatus() {
+        if (level.getObjectPath().isEmpty()) {
+            return "Choose a tile, then click the ground to place it";
+        }
+        return "Placing " + LevelSession.objectLabel(level.getObjectPath()) + ": click the ground. [ ] turn, Esc stops";
+    }
+
+    /**
+     * Describes the tiles in the order given: the project's prefabs from the project, the built-in library's (PP-4) from the library,
+     * each read once per rebuild.
+     */
+    private List<ObjectPalette.Item> describe(List<String> objects) throws IOException {
+        List<String> own = objects.stream().filter(path -> !level.isFromLibrary(path)).toList();
+        List<String> library = objects.stream().filter(level::isFromLibrary).toList();
+        Map<String, ObjectPalette.Item> byPath = new HashMap<>();
+        for (ObjectPalette.Item item : ObjectPalette.describe(level.getAssetRoot(), own)) {
+            byPath.put(item.path(), item);
+        }
+        if (!library.isEmpty()) {
+            for (ObjectPalette.Item item : ObjectPalette.describe(level.getStarterLibrary(), library)) {
+                byPath.put(item.path(), item);
+            }
+        }
+        return objects.stream().map(byPath::get).toList();
+    }
+
+    /** What an empty palette says: which project folder its prefabs go in. */
+    private String emptyFolderText() {
+        return "Nothing to place yet: add a .prefab to " + level.getObjectFolder() + " in this project";
+    }
+
+    /** Under the search box: that the tiles come from the built-in library and are copied in on first placement (PP-1). */
+    private void addLibraryNote(Table browser) {
+        if (!level.isShowingStarterLibrary(level.getObjectFolder())) {
+            return;
+        }
+        Label note = new Label(LIBRARY_NOTE, skin, "muted");
+        note.setWrap(true);
+        browser.add(note).width(inRow ? SEARCH_WIDTH : COMPACT_LICENCE_WIDTH).padBottom(3).row();
     }
 
     /** Fills the group buttons and the tiles for the group and search text chosen now. */
@@ -899,13 +1087,13 @@ public class LevelPalette extends Table {
         float gap = inRow ? GROUP_GAP : COMPACT_GROUP_GAP;
         categoryRow.clearChildren();
         categoryRow.add(categoryButton("All", null)).height(BUTTON_HEIGHT).padRight(gap);
-        for (ObjectPalette.Category category : ObjectPalette.categories(paletteItems)) {
-            categoryRow.add(categoryButton(category.label(), category)).height(BUTTON_HEIGHT).padRight(gap);
+        for (String group : ObjectPalette.groups(paletteItems)) {
+            categoryRow.add(categoryButton(group, group)).height(BUTTON_HEIGHT).padRight(gap);
         }
         objectGrid.clearChildren();
         objectTiles.clear();
         tilePaths.clear();
-        List<ObjectPalette.Item> shown = ObjectPalette.filter(paletteItems, paletteCategory, paletteQuery);
+        List<ObjectPalette.Item> shown = ObjectPalette.filterGroup(paletteItems, paletteGroup, paletteQuery);
         if (shown.isEmpty()) {
             objectGrid.add(new Label("Nothing matches \"" + paletteQuery.trim() + "\"", skin, "muted"));
         }
@@ -924,13 +1112,87 @@ public class LevelPalette extends Table {
         licenceShownFor = null;
     }
 
-    private TextButton categoryButton(String label, ObjectPalette.Category category) {
+    private TextButton categoryButton(String label, String group) {
         TextButton button = button(label, "flat", () -> {
-            paletteCategory = category;
+            paletteGroup = group;
             fillObjectGrid();
         });
-        button.setColor(skin.getColor(category == paletteCategory ? "accent" : "text-primary"));
+        button.setColor(skin.getColor(Objects.equals(group, paletteGroup) ? "accent" : "text-primary"));
         return button;
+    }
+
+    /** Whether the drawer shows each tile's group, 2D/3D and animation (Characters and Buildings, CART-006). */
+    private boolean showsDetails() {
+        return level.getFocus() == LevelSession.Focus.CHARACTERS || level.getFocus() == LevelSession.Focus.BUILDINGS;
+    }
+
+    /**
+     * Characters and Buildings also list the models of the asset library that cannot be placed, with the reason (CART-006): from the
+     * project's palette folder and the built-in library's, once each.
+     */
+    private List<ObjectPalette.Item> withUnsupported(List<ObjectPalette.Item> items) {
+        if (!showsDetails()) {
+            return items;
+        }
+        List<ObjectPalette.Item> all = new ArrayList<>(items);
+        List<File> roots = new ArrayList<>(List.of(level.getAssetRoot()));
+        if (level.getStarterLibrary() != null && !level.getStarterLibrary().equals(level.getAssetRoot())) {
+            roots.add(level.getStarterLibrary());
+        }
+        for (File root : roots) {
+            try {
+                for (ObjectPalette.Item item : ObjectPalette.unsupported(root, level.getObjectFolder())) {
+                    if (all.stream().noneMatch(known -> known.path().equals(item.path()))) {
+                        all.add(item);
+                    }
+                }
+            } catch (IOException e) {
+                level.getEditorState().setStatusMessage("Could not read the list of unsupported models: " + e.getMessage(), true);
+            }
+        }
+        return all;
+    }
+
+    /** "Preview" under the licence line: the larger preview of the chosen tile (CART-006), for Characters and Buildings. */
+    private void addPreviewButton(Table into) {
+        if (!showsDetails()) {
+            return;
+        }
+        into.add(button("Preview", "flat", () -> {
+            ObjectPalette.Item chosen = paletteItems.stream().filter(item -> item.path().equals(level.getObjectPath())).findFirst()
+                .orElse(null);
+            if (chosen == null) {
+                level.getEditorState().setStatusMessage("Choose a tile first, or double-click one, to preview it", false);
+            } else {
+                openPreview(chosen);
+            }
+        })).height(BUTTON_HEIGHT).left().padTop(3).row();
+    }
+
+    /** Opens the larger preview of {@code item}; Place in it arms the tile, Cancel changes nothing (CART-006). */
+    void openPreview(ObjectPalette.Item item) {
+        if (!item.details().placeable()) {
+            level.getEditorState().setStatusMessage(item.label() + ": " + item.details().unsupported(), true);
+            return;
+        }
+        if (getStage() == null) {
+            return;
+        }
+        new PalettePreviewDialog(skin, item, level.sourceRootOf(item.path()), () -> choose(item)).show(getStage());
+    }
+
+    /** Chooses a tile: arms it for placing (PP-3), as clicking it does. */
+    private void choose(ObjectPalette.Item item) {
+        if (!item.details().placeable()) {
+            level.getEditorState().setStatusMessage(item.label() + ": " + item.details().unsupported(), true);
+            return;
+        }
+        level.setObjectPath(item.path());
+        if (level.getTool() == LevelSession.Tool.PLACE) {
+            // Choosing a tile only arms it; the click on the ground places it (PP-3)
+            level.getEditorState().setStatusMessage("Ready to place " + item.label()
+                + ": click the ground. [ and ] turn it, Esc stops.", false);
+        }
     }
 
     /** One object: its thumbnail (or its group's name when it has none) over its name; the checked look marks the chosen one. */
@@ -954,14 +1216,43 @@ public class LevelPalette extends Table {
         }
         name.setAlignment(Align.center);
         button.add(name).width(tileWidth - 6f);
+        if (showsDetails()) {
+            // 3D or 2D, animated or static, or Not supported (CART-006)
+            Label badge = new Label(item.details().badge(), skin, "muted");
+            badge.setAlignment(Align.center);
+            badge.setEllipsis(true);
+            button.row();
+            button.add(badge).width(tileWidth - 6f);
+        }
         button.pad(2f);
-        button.addListener(new TextTooltip(item.label() + "\n" + item.licence(), skin));
+        boolean placeable = item.details().placeable();
+        button.addListener(new TextTooltip(item.label() + (showsDetails() ? "\n" + item.details().summary() : "") + "\n" + item.licence()
+            + (placeable && level.isFromLibrary(item.path()) ? "\nBuilt-in library: placing it adds it to this project" : "")
+            + (placeable && showsDetails() ? "\nDouble-click for a larger preview" : ""), skin));
+        if (!placeable) {
+            button.setColor(1f, 1f, 1f, UNSUPPORTED_ALPHA);
+        }
         button.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
-                level.setObjectPath(item.path());
+                if (!placeable) {
+                    button.setProgrammaticChangeEvents(false);
+                    button.setChecked(false); // nothing to arm: it says why instead
+                    button.setProgrammaticChangeEvents(true);
+                }
+                choose(item);
             }
         });
+        if (showsDetails() && placeable) {
+            button.addListener(new ClickListener() {
+                @Override
+                public void clicked(InputEvent event, float x, float y) {
+                    if (getTapCount() == PREVIEW_TAPS) {
+                        openPreview(item);
+                    }
+                }
+            });
+        }
         return button;
     }
 
@@ -975,7 +1266,7 @@ public class LevelPalette extends Table {
         }
         Texture texture;
         try {
-            texture = new Texture(Gdx.files.absolute(new File(level.getAssetRoot(), path).getAbsolutePath()));
+            texture = new Texture(Gdx.files.absolute(new File(level.sourceRootOf(path), path).getAbsolutePath()));
             texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         } catch (GdxRuntimeException e) {
             level.getEditorState().setStatusMessage("Could not read the thumbnail " + path + ": " + e.getMessage(), true);
@@ -1054,6 +1345,42 @@ public class LevelPalette extends Table {
             v -> settings.setHeightRange(Math.min(settings.getMinHeight(), v >= 1f ? Float.POSITIVE_INFINITY : heightAt(v, range)),
                 v >= 1f ? Float.POSITIVE_INFINITY : heightAt(v, range)),
             () -> heightLabel(settings.getMaxHeight()));
+        settingRow(rows, "Max Count", settings.getMaxInstances(), 1f, ScatterSettings.MAX_INSTANCES_CAP, 5f,
+            v -> settings.setMaxInstances(Math.max(1, Math.round(v))),
+            () -> Integer.toString(settings.getMaxInstances()));
+        settingRow(rows, "Seed", (float) Math.max(1L, Math.min(9999L, settings.getSeed())), 1f, 9999f, 1f,
+            v -> settings.setSeed(Math.round(v)),
+            () -> Long.toString(settings.getSeed()));
+        Table toggles = new Table(skin);
+        toggles.left();
+        TextButton rotBtn = new TextButton(settings.isRandomRotation() ? "Rot:Rnd" : "Rot:Fix", skin, "flat");
+        rotBtn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                settings.setRandomRotation(!settings.isRandomRotation());
+                rotBtn.setText(settings.isRandomRotation() ? "Rot:Rnd" : "Rot:Fix");
+            }
+        });
+        TextButton alignBtn = new TextButton(settings.isAlignToTerrain() ? "Align:ON" : "Align:OFF", skin, "flat");
+        alignBtn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                settings.setAlignToTerrain(!settings.isAlignToTerrain());
+                alignBtn.setText(settings.isAlignToTerrain() ? "Align:ON" : "Align:OFF");
+            }
+        });
+        TextButton eraseBtn = new TextButton(settings.isEraseMode() ? "Erase:ON" : "Erase:OFF", skin, "flat");
+        eraseBtn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                settings.setEraseMode(!settings.isEraseMode());
+                eraseBtn.setText(settings.isEraseMode() ? "Erase:ON" : "Erase:OFF");
+            }
+        });
+        toggles.add(rotBtn).height(BUTTON_HEIGHT).padRight(3f);
+        toggles.add(alignBtn).height(BUTTON_HEIGHT).padRight(3f);
+        toggles.add(eraseBtn).height(BUTTON_HEIGHT);
+        rows.add(toggles).colspan(3).left().padTop(2f).row();
         context.add(rows).left().row();
     }
 

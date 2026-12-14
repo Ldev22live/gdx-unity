@@ -47,14 +47,15 @@ class EditabilityAuditTest {
      */
     private static final Set<String> LOGIC_GAPS = Set.of("arena-fps-3d.json", "blockworld-3d.json", "breakout-2d.json",
         "character-playground-3d.json", "collector-3d.json", "fighter-25d.json", "grapple-gorge-25d.json", "hopper-3d.json",
-        "obby-3d.json", "physics-sandbox-3d.json", "pixel-adventure-2d.json", "platformer-2d.json", "platformer-profile-3d.json", "platformer-tiles-2d.json", "puzzle-3d.json",
+        "obby-3d.json", "physics-sandbox-3d.json", "pixel-adventure-2d.json", "platformer-2d.json", "platformer-tiles-2d.json", "puzzle-3d.json",
         "racing-3d.json", "ruins-runner-25d.json", "runner-3d.json", "shooter-2d.json", "sprite-25d.json", "three-heroes-25d.json");
     /**
      * Asset types the samples use that no editor opens: glTF models have a Details editor on their component but no viewer of their own,
      * materials are edited in the Details of the surface that uses them until the Material Editor tab exists (roadmap R2), and terrains
-     * are painted in the 3D view from the Details of the Terrain component (roadmap R3).
+     * are painted in the 3D view from the Details of the Terrain component (roadmap R3). Prefabs (first referenced by the cartoon
+     * samples, CART-001) are edited through a placed instance's prefab bar (TD-027), not opened by a tab of their own.
      */
-    private static final Set<String> TYPES_WITHOUT_EDITOR = Set.of("model", "material", "terrain");
+    private static final Set<String> TYPES_WITHOUT_EDITOR = Set.of("model", "material", "prefab", "terrain");
 
     @TempDir
     static Path temp;

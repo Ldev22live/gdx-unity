@@ -2,9 +2,11 @@ package io.github.ldev22live.gdxunity.editor.core;
 
 import io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapSettings;
 import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabService;
+import io.github.ldev22live.gdxunity.engine.core.io.AtomicFiles;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.GameMode;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
+import io.github.ldev22live.gdxunity.engine.scene.play.PlayAs;
 import io.github.ldev22live.gdxunity.engine.scene.serialization.SceneSerializer;
 
 import java.io.File;
@@ -31,6 +33,9 @@ public class EditorState {
         default void onGameModeChanged(GameMode oldMode, GameMode newMode) {}
         /** The scene's genre id (TD-088) changed; either may be null for "none". */
         default void onGameGenreChanged(String oldGenre, String newGenre) {}
+        /** What Play tests the active scene as changed (TD-118); null is "as the scene". */
+        default void onPlayAsChanged(PlayAs oldPlayAs,
+                                     PlayAs newPlayAs) {}
         default void onStatusMessage(String message, boolean isError) {}
         default void onHierarchyModified() {}
         default void onEntityTransformModified(Entity entity) {}
@@ -267,6 +272,37 @@ public class EditorState {
         }
         for (Listener l : listeners) {
             l.onGameGenreChanged(old, now);
+        }
+        return true;
+    }
+
+    /** What Play tests the active scene as (TD-118), or null for its own genre and game mode. */
+    public PlayAs getPlayAs() {
+        return activeScene == null ? null : activeScene.getPlayAs();
+    }
+
+    /**
+     * Sets what Play tests the active scene as (TD-118); null plays it as its own genre and game mode. The scene's game mode, the
+     * editor's view and the scene's content are not changed. Saved with the scene; not an undo step, like the genre. Refused during
+     * Play, whose scene is the copy: {@code PlayAsChoices.choose} stops Play, sets it and starts Play again.
+     *
+     * @return false when nothing changed or the change was refused
+     */
+    public boolean setPlayAs(PlayAs playAs) {
+        if (isPlayModeActive()) {
+            setStatusMessage("Cannot change Test As during Play/Pause mode", true);
+            return false;
+        }
+        if (activeScene == null) {
+            return false;
+        }
+        PlayAs old = activeScene.getPlayAs();
+        if (Objects.equals(old, playAs)) {
+            return false;
+        }
+        activeScene.setPlayAs(playAs);
+        for (Listener l : listeners) {
+            l.onPlayAsChanged(old, playAs);
         }
         return true;
     }
@@ -613,10 +649,8 @@ public class EditorState {
         }
 
         String json = sceneJsonForSave();
-        if (file.getParentFile() != null) {
-            file.getParentFile().mkdirs();
-        }
-        Files.writeString(file.toPath(), json);
+        // Replaced in one move (V10): a crash or full disk during Save leaves the previous scene file whole
+        AtomicFiles.writeString(file.toPath(), json);
         setStatusMessage("Saved scene to: " + file.getName(), false);
     }
 

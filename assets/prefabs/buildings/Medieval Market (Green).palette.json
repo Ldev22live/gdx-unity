@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Shops",
+  "dimension": "3D",
+  "animations": [],
+  "sizeMetres": [
+    7.2,
+    3.93,
+    5.26
+  ]
+}

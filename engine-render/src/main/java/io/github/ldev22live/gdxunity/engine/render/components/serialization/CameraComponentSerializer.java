@@ -8,10 +8,12 @@ import io.github.ldev22live.gdxunity.engine.scene.serialization.SceneSerializati
 
 /**
  * Serializer for {@link CameraComponent}. Keys: {@code projection}, {@code orthographicHeight}, {@code fieldOfView},
- * {@code nearPlane}, {@code farPlane}; missing keys take the component defaults.
+ * {@code nearPlane}, {@code farPlane}, and {@code orthographicSection} only when on (TD-118); missing keys take the component defaults.
  */
 public class CameraComponentSerializer implements ComponentSerializer<CameraComponent> {
     public static final String TYPE_ID = "CameraComponent";
+    /** Key of {@link CameraComponent#isOrthographicSection()}. */
+    static final String ORTHOGRAPHIC_SECTION = "orthographicSection";
 
     @Override
     public String getTypeId() {
@@ -30,6 +32,10 @@ public class CameraComponentSerializer implements ComponentSerializer<CameraComp
         json.writeValue("fieldOfView", component.getFieldOfView());
         json.writeValue("nearPlane", component.getNearPlane());
         json.writeValue("farPlane", component.getFarPlane());
+        // Only when on, so existing cameras are written as before
+        if (component.isOrthographicSection()) {
+            json.writeValue(ORTHOGRAPHIC_SECTION, true);
+        }
     }
 
     @Override
@@ -41,6 +47,7 @@ public class CameraComponentSerializer implements ComponentSerializer<CameraComp
             component.setFieldOfView(jsonData.getFloat("fieldOfView", CameraComponent.DEFAULT_FIELD_OF_VIEW));
             component.setClipPlanes(jsonData.getFloat("nearPlane", CameraComponent.DEFAULT_NEAR_PLANE),
                 jsonData.getFloat("farPlane", CameraComponent.DEFAULT_FAR_PLANE));
+            component.setOrthographicSection(jsonData.getBoolean(ORTHOGRAPHIC_SECTION, false));
             return component;
         } catch (IllegalArgumentException e) {
             throw new SceneSerializationException("Invalid CameraComponent (projection '" + projection + "'): "

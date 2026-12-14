@@ -123,7 +123,8 @@ class TemplateAuditTest {
         }
         Set<String> javaLogic = rows.stream().filter(r -> status(r, Gate.LOGIC) == Status.FAIL).map(TemplateAudit.SampleRow::sample)
             .collect(Collectors.toCollection(TreeSet::new));
-        assertEquals(21, javaLogic.size(), javaLogic.toString());
+        // 20 since TD-121: the Platformer Profile 3D hero animates through a Character Animation, not a Java script
+        assertEquals(20, javaLogic.size(), javaLogic.toString());
     }
 
     @Test

@@ -432,7 +432,7 @@ public final class SampleInventory {
             case MATERIAL -> "Details of the surface using it";
             case TERRAIN -> "World: Terrain";
             case VECTOR -> "2D Studio: through the sprite layers drawn from it";
-            case UNKNOWN -> "not a Forgeroom asset";
+            case UNKNOWN -> "not a urGameForge asset";
         };
     }
 

@@ -168,6 +168,100 @@ class ObjectPaletteTest {
         return found;
     }
 
+    @Test
+    void shouldReadGroupDimensionClipsAndSizeFromThePaletteEntryBesideAPrefab() throws IOException {
+        Files.createDirectories(temp.resolve("prefabs/characters"));
+        Files.writeString(temp.resolve("prefabs/characters/Knight.prefab"), "{\"kind\": \"prefab\", \"entities\": [{\"components\": ["
+            + "{\"type\": \"ModelComponent\", \"data\": {\"model\": \"thirdparty/k/Knight.glb\", \"animation\": \"Idle\"}}]}]}");
+        Files.writeString(temp.resolve("prefabs/characters/Knight.palette.json"), "{\"schemaVersion\": 1, \"kind\": \"palette-entry\","
+            + " \"group\": \"Players\", \"dimension\": \"3D\", \"animations\": [\"Idle\", \"Walk\"], \"sizeMetres\": [1.3, 1.7, 0.88]}");
+
+        ObjectPalette.Item knight = ObjectPalette.describe(temp.toFile(), List.of("prefabs/characters/Knight.prefab")).get(0);
+
+        assertEquals(ObjectPalette.Category.CHARACTERS, knight.category());
+        assertEquals("Players", knight.group());
+        assertEquals(List.of("Idle", "Walk"), knight.details().animations());
+        assertEquals("thirdparty/k/Knight.glb", knight.details().model());
+        assertEquals("3D · animated", knight.details().badge());
+        assertEquals("Players · 3D · animated (Idle, Walk) · 1.3 × 1.7 × 0.9 m", knight.details().summary());
+        assertTrue(knight.matches("players kni"), "search also finds the group");
+    }
+
+    @Test
+    void shouldTellDimensionAndClipFromThePrefabWhenItHasNoPaletteEntry() throws IOException {
+        Files.createDirectories(temp.resolve("prefabs/level"));
+        Files.writeString(temp.resolve("prefabs/level/Oak.prefab"), "{\"kind\": \"prefab\", \"entities\": [{\"components\": ["
+            + "{\"type\": \"ModelComponent\", \"data\": {\"model\": \"models/oak.glb\"}}]}]}");
+
+        ObjectPalette.Item oak = ObjectPalette.describe(temp.toFile(), List.of("prefabs/level/Oak.prefab")).get(0);
+
+        assertEquals("Trees", oak.group());
+        assertEquals("3D", oak.details().dimension());
+        assertFalse(oak.details().animated());
+        assertEquals("3D · static", oak.details().badge());
+        assertEquals("", oak.details().sizeText(), "no size is made up");
+    }
+
+    @Test
+    void shouldListModelsThatCannotBePlacedWithTheirReason() throws IOException {
+        Files.createDirectories(temp.resolve("prefabs/characters"));
+        Files.writeString(temp.resolve("prefabs/characters/unsupported.json"), "{\"kind\": \"palette-unsupported\", \"entries\": ["
+            + "{\"name\": \"Villagers\", \"archive\": \"cartoon-style/humans.zip\", \"models\": [\"Baker.glb\"],"
+            + " \"reason\": \"7 morph targets: the renderer cannot draw them\"}]}");
+
+        List<ObjectPalette.Item> unsupported = ObjectPalette.unsupported(temp.toFile(), StarterPalette.CHARACTER_FOLDER);
+
+        assertEquals(1, unsupported.size());
+        ObjectPalette.Item villagers = unsupported.get(0);
+        assertFalse(villagers.details().placeable());
+        assertEquals(ObjectPalette.NOT_SUPPORTED_GROUP, villagers.group());
+        assertEquals("Not supported", villagers.details().badge());
+        assertEquals("7 morph targets: the renderer cannot draw them", villagers.details().summary());
+        assertEquals(List.of(), ObjectPalette.unsupported(temp.toFile(), StarterPalette.BUILDING_FOLDER), "none listed");
+    }
+
+    @Test
+    void shouldOrderGroupsAndPutUnsupportedLast() {
+        ObjectPalette.Details none = new ObjectPalette.Details("x", "", List.of(), List.of(), "", "");
+        List<ObjectPalette.Item> items = List.of(
+            item("Zed", new ObjectPalette.Details(ObjectPalette.NOT_SUPPORTED_GROUP, "", List.of(), List.of(), "", "why")),
+            item("Fox", new ObjectPalette.Details("Animals", "3D", List.of(), List.of(), "", "")),
+            item("Odd", new ObjectPalette.Details("Bakeries", "3D", List.of(), List.of(), "", "")),
+            item("Hero", new ObjectPalette.Details("Players", "3D", List.of(), List.of(), "", "")));
+
+        assertEquals(List.of("Players", "Animals", "Bakeries", "Not supported"), ObjectPalette.groups(items));
+        assertEquals(List.of("Fox"), labels(ObjectPalette.filterGroup(items, "Animals", "")));
+        assertEquals(List.of("Hero"), labels(ObjectPalette.filterGroup(items, null, "hero")));
+        assertEquals("x", none.group());
+    }
+
+    @Test
+    void shouldDescribeEveryShippedCharacterAndBuildingFromAPaletteEntryWhoseModelExists() throws IOException {
+        List<String> prefabs = new ArrayList<>();
+        for (String folder : List.of(StarterPalette.CHARACTER_FOLDER, StarterPalette.BUILDING_FOLDER)) {
+            try (var files = Files.list(SHIPPED.toPath().resolve(folder))) {
+                files.map(f -> f.getFileName().toString()).filter(n -> n.endsWith(".prefab")).sorted()
+                    .forEach(n -> prefabs.add(folder + "/" + n));
+            }
+        }
+        List<ObjectPalette.Item> items = ObjectPalette.describe(SHIPPED, prefabs);
+
+        assertTrue(items.size() > 300, "the cartoon library's characters and buildings are offered: " + items.size());
+        for (ObjectPalette.Item item : items) {
+            assertTrue(Files.isRegularFile(SHIPPED.toPath().resolve(item.path().replace(".prefab", ObjectPalette.PALETTE_ENTRY_EXTENSION))),
+                item.label() + " has a palette entry");
+            assertTrue(ObjectPalette.GROUP_ORDER.contains(item.group()), item.label() + " is in a known group: " + item.group());
+            assertTrue(item.details().model().isEmpty() || new File(SHIPPED, item.details().model()).isFile(),
+                item.label() + " places a model that exists: " + item.details().model());
+        }
+        assertFalse(ObjectPalette.unsupported(SHIPPED, StarterPalette.CHARACTER_FOLDER).isEmpty(),
+            "the morph-target humans are named, not hidden");
+    }
+
+    private static ObjectPalette.Item item(String label, ObjectPalette.Details details) {
+        return new ObjectPalette.Item("prefabs/characters/" + label + ".prefab", label, ObjectPalette.Category.CHARACTERS, "", "", details);
+    }
+
     private static String model(JsonValue entity) {
         for (JsonValue component = entity.get("components").child; component != null; component = component.next) {
             if ("ModelComponent".equals(component.getString("type"))) {

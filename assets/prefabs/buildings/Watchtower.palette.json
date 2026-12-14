@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Towers & castles",
+  "dimension": "3D",
+  "animations": [],
+  "sizeMetres": [
+    2.8,
+    5.1,
+    2.8
+  ]
+}

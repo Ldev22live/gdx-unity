@@ -1,8 +1,10 @@
 package io.github.ldev22live.gdxunity.editor.terrain;
 
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.math.collision.BoundingBox;
 import com.badlogic.gdx.utils.JsonValue;
 import io.github.ldev22live.gdxunity.editor.core.project.StarterPalette;
 import io.github.ldev22live.gdxunity.editor.core.EditorState;
@@ -12,6 +14,7 @@ import io.github.ldev22live.gdxunity.editor.core.command.DeleteEntityCommand;
 import io.github.ldev22live.gdxunity.editor.core.command.EditorCommand;
 import io.github.ldev22live.gdxunity.editor.core.command.ModifyComponentPropertyCommand;
 import io.github.ldev22live.gdxunity.editor.core.command.SceneSnapshotCommand;
+import io.github.ldev22live.gdxunity.editor.core.picking.ViewportPicker;
 import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabDocument;
 import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabService;
 import io.github.ldev22live.gdxunity.editor.core.scenario.ScenarioSetup;
@@ -22,6 +25,8 @@ import io.github.ldev22live.gdxunity.engine.render.components.TerrainPathCompone
 import io.github.ldev22live.gdxunity.engine.scene.Component;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.Scene;
+import io.github.ldev22live.gdxunity.engine.scene.Transform;
+import io.github.ldev22live.gdxunity.engine.scene.environment.WaterBodyComponent;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.BoxCollider3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.TerrainCollider3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.play.PlayerComponent;
@@ -42,6 +47,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.TreeSet;
 import java.util.Random;
 
 /**
@@ -154,6 +160,12 @@ public final class LevelSession {
     public static final float SCATTER_DAB_SPACING = 0.5f;
     /** Nothing is scattered this near the player or the spawn point, in world units, so the start stays clear. */
     public static final float CHARACTER_KEEP_OUT = 150f;
+    /** How far [ and ] turn the next placement, in degrees (PP-3). */
+    public static final float PLACEMENT_TURN_STEP = 15f;
+    /** How deep two buildings may reach into each other before placing is refused, in world units, so walls can touch (PP-3). */
+    public static final float OVERLAP_TOLERANCE = 1f;
+    /** Below this determinant a root's matrix (a zero scale) cannot be turned back, and its footprint is unknown. */
+    private static final float SINGULAR_EPSILON = 1e-9f;
 
     private final EditorState editorState;
     private final TerrainSession terrainSession;
@@ -172,10 +184,22 @@ public final class LevelSession {
     private Tool tool = Tool.RAISE;
     private Focus focus = Focus.ALL;
     private String objectPath = "";
+    /**
+     * The editor's built-in prefab library (PP-1): offered for a palette folder the project has no prefabs in, and copied into the
+     * project on first placement; null when there is none.
+     */
+    private File starterLibrary;
+    /** The turn about the up axis the next building, character, or object (without a random turn) gets, in degrees (PP-3). */
+    private float placementYaw;
+    /** Whether placed Objects get a random turn and size, as before PP-3; Buildings and Characters never do. */
+    private boolean randomTurn = true;
     /** Where the Place tool would drop the chosen object now (roadmap A03 ghost preview); null when not hovering the ground. */
     private PlacementPreview preview;
     /** The prefab whose root roles (player, spawn point) {@link #characterRoles} last read, so hovering does not reread the file. */
     private String rolesReadFor;
+    /** The armed prefab the see-through preview was read for (PP-GHOST), and its parts. */
+    private String ghostReadFor;
+    private List<PlacementGhost.Part> ghostParts = List.of();
     private boolean rolesPlayer;
     private boolean rolesSpawn;
     /** The scenario player that owns what is placed next (TD-108); null for Unowned, the default. */
@@ -190,17 +214,59 @@ public final class LevelSession {
      * The view draws it green when {@link #refusal} is null and red otherwise; the click goes through the same check, so the
      * preview and the click agree.
      *
-     * @param position the point on the ground, in world space
-     * @param refusal  why a click would place nothing, or null when it would place the object
+     * @param position   the point on the ground, in world space
+     * @param refusal    why a click would place nothing, or null when it would place the object
+     * @param yawDegrees the turn the object would get about the up axis (PP-3)
+     * @param footprint  the object's footprint on the ground, or null while its size is not known yet
      */
-    public record PlacementPreview(Vector3 position, String refusal) {
+    public record PlacementPreview(Vector3 position, String refusal, float yawDegrees, Footprint footprint) {
         public PlacementPreview {
             position = new Vector3(Objects.requireNonNull(position, "position cannot be null"));
+        }
+
+        /** A preview without a turn or a known footprint. */
+        public PlacementPreview(Vector3 position, String refusal) {
+            this(position, refusal, 0f, null);
         }
 
         /** True when a click here would place the object. */
         public boolean valid() {
             return refusal == null;
+        }
+    }
+
+    /**
+     * A placed object's ground footprint (PP-3): a box in the object's own space before it is turned, measured from an instance of
+     * the same prefab already in the scene.
+     *
+     * @param centerX centre of the box along the object's own X axis, relative to its root
+     * @param centerZ centre of the box along the object's own Z axis, relative to its root
+     * @param halfX   half its width along X
+     * @param halfZ   half its depth along Z
+     */
+    public record Footprint(float centerX, float centerZ, float halfX, float halfZ) {
+        public Footprint {
+            if (!(halfX >= 0f) || !(halfZ >= 0f)) {
+                throw new IllegalArgumentException("A footprint has no negative size: " + halfX + " x " + halfZ);
+            }
+        }
+
+        /**
+         * The box's four ground corners in world space for an object standing at {@code at} turned by {@code yawDegrees}, as x, z
+         * pairs in order around the box.
+         */
+        public float[] corners(Vector3 at, float yawDegrees) {
+            float cos = MathUtils.cosDeg(yawDegrees);
+            float sin = MathUtils.sinDeg(yawDegrees);
+            float[] local = {centerX - halfX, centerZ - halfZ, centerX + halfX, centerZ - halfZ,
+                centerX + halfX, centerZ + halfZ, centerX - halfX, centerZ + halfZ};
+            float[] world = new float[local.length];
+            for (int i = 0; i < local.length; i += 2) {
+                // A turn about the up axis, as the transform's rotation applies it
+                world[i] = at.x + local[i] * cos + local[i + 1] * sin;
+                world[i + 1] = at.z - local[i] * sin + local[i + 1] * cos;
+            }
+            return world;
         }
     }
 
@@ -328,7 +394,11 @@ public final class LevelSession {
             return null;
         }
         Vector3 world = new Vector3(localX, localY, localZ).mul(ground.getTransform().getWorldMatrix());
-        preview = new PlacementPreview(world, placementRefusal());
+        String refusal = placementRefusal();
+        if (refusal == null) {
+            refusal = overlapRefusal(world);
+        }
+        preview = new PlacementPreview(world, refusal, previewYaw(), footprintOf(objectPath));
         return preview;
     }
 
@@ -340,6 +410,167 @@ public final class LevelSession {
     /** The placement preview, or null when none is shown. */
     public PlacementPreview getPlacementPreview() {
         return preview;
+    }
+
+    /** The turn the next placement gets about the up axis, in degrees from 0 up to 360 (PP-3). */
+    public float getPlacementYaw() {
+        return placementYaw;
+    }
+
+    /** Sets the turn the next placement gets, in degrees; any value is brought into 0 up to 360. */
+    public void setPlacementYaw(float degrees) {
+        if (!Float.isFinite(degrees)) {
+            throw new IllegalArgumentException("A turn must be a number of degrees: " + degrees);
+        }
+        float wrapped = degrees % 360f;
+        placementYaw = wrapped < 0f ? wrapped + 360f : wrapped;
+        if (preview != null) {
+            preview = new PlacementPreview(preview.position(), preview.refusal(), previewYaw(), preview.footprint());
+        }
+    }
+
+    /**
+     * Turns the next placement by {@code steps} of {@link #PLACEMENT_TURN_STEP} ([ and ] while placing). Turning an Object switches
+     * its random turn off, so the chosen turn is the one it gets.
+     */
+    public void turnPlacement(int steps) {
+        if (focus != Focus.BUILDINGS && focus != Focus.CHARACTERS) {
+            randomTurn = false;
+        }
+        setPlacementYaw(placementYaw + steps * PLACEMENT_TURN_STEP);
+        editorState.setStatusMessage("Placing turned to " + Math.round(placementYaw) + "°", false);
+    }
+
+    /** Whether placed Objects get a random turn and size (the default); Buildings and Characters always use the chosen turn. */
+    public boolean isRandomTurn() {
+        return randomTurn;
+    }
+
+    public void setRandomTurn(boolean randomTurn) {
+        this.randomTurn = randomTurn;
+    }
+
+    /** The turn a placement of the armed prefab gets: the chosen one, or 0 shown for a random one. */
+    private float previewYaw() {
+        return usesRandomTurn() ? 0f : placementYaw;
+    }
+
+    private boolean usesRandomTurn() {
+        return randomTurn && !objectPath.startsWith(BUILDING_FOLDER + "/") && !objectPath.startsWith(CHARACTER_FOLDER + "/");
+    }
+
+    /**
+     * Stops placing (Esc): nothing is armed any more and no ring follows the mouse. The Place tool stays in hand.
+     *
+     * @return false when nothing was armed
+     */
+    public boolean stopPlacing() {
+        if (objectPath.isEmpty()) {
+            return false;
+        }
+        objectPath = "";
+        preview = null;
+        editorState.setStatusMessage("Stopped placing. Choose a tile to place again.", false);
+        return true;
+    }
+
+    /**
+     * The ground footprint of {@code prefabPath} (PP-3), measured from the first instance of it in the scene whose shapes or models
+     * have a size; null when there is none yet, or when none of them has loaded.
+     */
+    public Footprint footprintOf(String prefabPath) {
+        Objects.requireNonNull(prefabPath, "prefabPath cannot be null");
+        Scene scene = editorState.getActiveScene();
+        if (scene == null || prefabPath.isEmpty()) {
+            return null;
+        }
+        for (Entity entity : scene.getAllEntities()) {
+            PrefabInstanceComponent link = entity.getComponent(PrefabInstanceComponent.class);
+            if (link == null || !link.isRoot() || !prefabPath.equals(link.getPrefabPath())) {
+                continue;
+            }
+            BoundingBox local = localBoundsOf(entity);
+            if (local != null) {
+                return new Footprint((local.min.x + local.max.x) / 2f, (local.min.z + local.max.z) / 2f,
+                    (local.max.x - local.min.x) / 2f, (local.max.z - local.min.z) / 2f);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Why a building or character may not stand at {@code world}: it would overlap a building already placed from the palette
+     * (PP-3). Null when it may, and always for Objects, which are meant to stand close together.
+     */
+    String overlapRefusal(Vector3 world) {
+        if (!objectPath.startsWith(BUILDING_FOLDER + "/") && !objectPath.startsWith(CHARACTER_FOLDER + "/")) {
+            return null;
+        }
+        Scene scene = editorState.getActiveScene();
+        if (scene == null) {
+            return null;
+        }
+        Footprint own = footprintOf(objectPath);
+        float minX = world.x;
+        float maxX = world.x;
+        float minZ = world.z;
+        float maxZ = world.z;
+        if (own != null) {
+            float[] corners = own.corners(world, previewYaw());
+            for (int i = 0; i < corners.length; i += 2) {
+                minX = Math.min(minX, corners[i]);
+                maxX = Math.max(maxX, corners[i]);
+                minZ = Math.min(minZ, corners[i + 1]);
+                maxZ = Math.max(maxZ, corners[i + 1]);
+            }
+        }
+        for (Entity entity : scene.getAllEntities()) {
+            PrefabInstanceComponent link = entity.getComponent(PrefabInstanceComponent.class);
+            if (link == null || !link.isRoot() || !link.getPrefabPath().startsWith(BUILDING_FOLDER + "/")
+                || !entity.isActiveInHierarchy()) {
+                continue;
+            }
+            BoundingBox box = worldBoundsOf(entity);
+            if (box == null) {
+                continue;
+            }
+            // Touching is allowed: walls may stand side by side
+            if (minX < box.max.x - OVERLAP_TOLERANCE && maxX > box.min.x + OVERLAP_TOLERANCE
+                && minZ < box.max.z - OVERLAP_TOLERANCE && maxZ > box.min.z + OVERLAP_TOLERANCE) {
+                return "Overlaps " + entity.getName() + ": move it, turn it ([ and ]), or place it elsewhere";
+            }
+        }
+        return null;
+    }
+
+    /** The world box around the shapes and models of {@code root} and everything under it; null when none has a size. */
+    private static BoundingBox worldBoundsOf(Entity root) {
+        BoundingBox union = null;
+        List<Entity> pending = new ArrayList<>(List.of(root));
+        while (!pending.isEmpty()) {
+            Entity entity = pending.remove(pending.size() - 1);
+            for (Transform child : entity.getTransform().getChildren()) {
+                pending.add(child.getEntity());
+            }
+            BoundingBox box = ViewportPicker.computeMeshBounds(entity);
+            if (box != null) {
+                union = union == null ? new BoundingBox(box) : union.ext(box);
+            }
+        }
+        return union;
+    }
+
+    /** {@link #worldBoundsOf} brought back into {@code root}'s own space, so it does not depend on where the root stands. */
+    private static BoundingBox localBoundsOf(Entity root) {
+        BoundingBox world = worldBoundsOf(root);
+        if (world == null) {
+            return null;
+        }
+        Matrix4 toLocal = new Matrix4(root.getTransform().getWorldMatrix());
+        if (Math.abs(toLocal.det()) < SINGULAR_EPSILON) {
+            return null;
+        }
+        return world.mul(toLocal.inv());
     }
 
     /** The scenario player id that owns objects placed next (TD-108), or null for Unowned (the default). */
@@ -418,12 +649,39 @@ public final class LevelSession {
         return null;
     }
 
+    /**
+     * The armed prefab's shapes and models for the see-through placement preview (PP-GHOST), read once per prefab; empty when nothing
+     * is armed, the prefab has nothing to draw, or its file cannot be read (the ring and its refusal still show then).
+     */
+    public List<PlacementGhost.Part> getPlacementGhost() {
+        if (objectPath.isEmpty()) {
+            return List.of();
+        }
+        if (!objectPath.equals(ghostReadFor)) {
+            ghostReadFor = objectPath;
+            try {
+                ghostParts = PlacementGhost.partsOf(prefabDocument(objectPath));
+            } catch (IOException | RuntimeException e) {
+                // No preview mesh for a prefab that cannot be read; placing it reports the same problem in the status line
+                ghostParts = List.of();
+            }
+        }
+        return ghostParts;
+    }
+
+    /** The prefab at {@code path}: the project's own copy, else the built-in library's (as {@link #characterRoles} reads it). */
+    private PrefabDocument prefabDocument(String path) throws IOException {
+        return sourceRootOf(path).equals(assetRoot)
+            ? editorState.getPrefabService().getDocument(path)
+            : PrefabDocument.parse(Files.readString(new File(starterLibrary, path).toPath()));
+    }
+
     /** Reads whether the chosen character prefab's root is the player or a spawn point, once per prefab. */
     private void characterRoles() throws IOException {
         if (objectPath.equals(rolesReadFor)) {
             return;
         }
-        PrefabDocument document = editorState.getPrefabService().getDocument(objectPath);
+        PrefabDocument document = prefabDocument(objectPath);
         JsonValue root = document.getEntity(document.getRootId());
         rolesPlayer = rootComponent(root, PLAYER_TYPE) != null;
         rolesSpawn = rootComponent(root, SPAWN_TYPE) != null;
@@ -447,10 +705,89 @@ public final class LevelSession {
         return listObjects(getObjectFolder());
     }
 
-    /** The prefabs in a project folder, by name, as project-relative paths; empty when the folder has none. */
+    /**
+     * The prefabs in a project folder, by name, as project-relative paths, followed in the same name order by the prefabs of the same
+     * folder of the built-in library ({@link #setStarterLibrary}) that the project does not have (PP-1, PP-4). A library prefab is
+     * copied into the project when first placed; where the project has a prefab of the same path, the project's own is listed. Empty
+     * when neither has any.
+     */
     public List<String> listObjects(String folderPath) {
         Objects.requireNonNull(folderPath, "folderPath cannot be null");
-        File folder = new File(assetRoot, folderPath);
+        List<String> own = prefabsIn(assetRoot, folderPath);
+        if (!hasSeparateLibrary()) {
+            return own;
+        }
+        TreeSet<String> merged = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+        merged.addAll(own);
+        merged.addAll(prefabsIn(starterLibrary, folderPath));
+        return List.copyOf(merged);
+    }
+
+    /** Whether {@code path} is offered from the built-in library: the project does not have it yet, and placing it copies it in. */
+    public boolean isFromLibrary(String path) {
+        Objects.requireNonNull(path, "path cannot be null");
+        return hasSeparateLibrary() && !new File(assetRoot, path).isFile() && new File(starterLibrary, path).isFile();
+    }
+
+    /**
+     * Sets the editor's built-in prefab library (PP-1), or null for none. A library that is this project's own folder is ignored.
+     */
+    public void setStarterLibrary(File library) {
+        starterLibrary = library;
+    }
+
+    /** The built-in prefab library, or null when there is none. */
+    public File getStarterLibrary() {
+        return starterLibrary;
+    }
+
+    /** Whether the palette for {@code folderPath} shows any prefab from the built-in library that the project does not have yet. */
+    public boolean isShowingStarterLibrary(String folderPath) {
+        Objects.requireNonNull(folderPath, "folderPath cannot be null");
+        return hasSeparateLibrary() && listObjects(folderPath).stream().anyMatch(this::isFromLibrary);
+    }
+
+    /**
+     * The folder {@code path}'s thumbnail and licence are read from: the project when it has the prefab, else the built-in library
+     * when that has it, else the project.
+     */
+    public File sourceRootOf(String path) {
+        Objects.requireNonNull(path, "path cannot be null");
+        if (new File(assetRoot, path).isFile() || !hasSeparateLibrary() || !new File(starterLibrary, path).isFile()) {
+            return assetRoot;
+        }
+        return starterLibrary;
+    }
+
+    /**
+     * Makes sure the project has {@code path} before it is placed: a prefab only in the built-in library is copied in with what it
+     * needs and its licence records (PP-1). Copying is not undone by Undo; the files stay in the project, as an import does.
+     *
+     * @return false when the copy failed (the status bar says why)
+     */
+    boolean ensureInProject(String path) {
+        if (path.isEmpty() || new File(assetRoot, path).isFile() || !hasSeparateLibrary()
+            || !new File(starterLibrary, path).isFile()) {
+            return true;
+        }
+        try {
+            StarterPalette.copyPrefabs(starterLibrary, assetRoot, List.of(path));
+        } catch (IOException | IllegalArgumentException e) {
+            editorState.setStatusMessage("Cannot add " + objectLabel(path) + " to this project: " + e.getMessage(), true);
+            return false;
+        }
+        return true;
+    }
+
+    private boolean hasSeparateLibrary() {
+        if (starterLibrary == null) {
+            return false;
+        }
+        return !starterLibrary.toPath().toAbsolutePath().normalize().equals(assetRoot.toPath().toAbsolutePath().normalize());
+    }
+
+    private static List<String> prefabsIn(File root, String folderPath) {
+        File folder = new File(root, folderPath);
         String[] names = folder.list((dir, name) -> name.toLowerCase(Locale.ROOT).endsWith(PrefabService.EXTENSION));
         if (names == null) {
             return List.of();
@@ -709,6 +1046,9 @@ public final class LevelSession {
         // Meshes stand on the carved ground: read it before putting the terrain back for the command to redo
         List<Vector3> spots = new ArrayList<>();
         List<Float> turns = new ArrayList<>();
+        if (!path.getPrefabPath().isEmpty() && !ensureInProject(path.getPrefabPath())) {
+            return null;
+        }
         if (!path.getPrefabPath().isEmpty() && editorState.getPrefabService() != null) {
             TerrainPath.Samples line = TerrainPath.sample(xs, zs, path.getSpacing());
             float offset = path.getWidth() / 2f + PATH_MESH_MARGIN;
@@ -954,24 +1294,38 @@ public final class LevelSession {
             editorState.setStatusMessage("Cannot scatter during Play/Pause mode", true);
             return false;
         }
-        if (objectPath.isEmpty() || !objectPath.startsWith(OBJECT_FOLDER + "/")) {
-            editorState.setStatusMessage("Choose an object from Objects to scatter first", true);
+        boolean isModelAsset = isScatterableModelPath(objectPath);
+        if (objectPath.isEmpty() || (!objectPath.startsWith(OBJECT_FOLDER + "/") && !isModelAsset)) {
+            editorState.setStatusMessage("Choose an object from Objects or a glTF/GLB model to scatter first", true);
             return false;
         }
-        if (findGround() == null || findTerrain() == null || editorState.getPrefabService() == null) {
+        if (findGround() == null || findTerrain() == null || (!isModelAsset && editorState.getPrefabService() == null)) {
             editorState.setStatusMessage("There is no ground yet: press New Level", true);
             return false;
         }
-        String ownerProblem = erase ? null : ownerRefusal();
+        boolean effectiveErase = erase || scatterSettings.isEraseMode();
+        if (!effectiveErase && !isModelAsset && !ensureInProject(objectPath)) {
+            return false;
+        }
+        String ownerProblem = effectiveErase ? null : ownerRefusal();
         if (ownerProblem != null) {
             editorState.setStatusMessage(ownerProblem, true);
             return false;
         }
+        random.setSeed(scatterSettings.getSeed());
         scatterRecording = SceneSnapshotCommand.begin(editorState);
-        scatterErasing = erase;
+        scatterErasing = effectiveErase;
         scatterHasDab = false;
         scatterCount = 0;
         return true;
+    }
+
+    private static boolean isScatterableModelPath(String path) {
+        if (path == null || path.isEmpty()) {
+            return false;
+        }
+        String lower = path.toLowerCase(Locale.ROOT);
+        return lower.endsWith(".glb") || lower.endsWith(".gltf");
     }
 
     /**
@@ -1027,15 +1381,48 @@ public final class LevelSession {
     }
 
     private int scatterCopies(Entity ground, Terrain terrain, float localX, float localZ, float radius) {
+        int remainingBudget = scatterSettings.getMaxInstances() - scatterCount;
+        if (remainingBudget <= 0) {
+            return 0;
+        }
         Matrix4 toWorld = ground.getTransform().getWorldMatrix();
-        ScatterPlanner.Plan plan = ScatterPlanner.plan(terrain, localX, localZ, radius, scatterSettings, obstacles(ground), random);
+        float sceneWaterY = highestWaterElevationAt(ground, localX, localZ, radius);
+        ScatterPlanner.Plan plan = ScatterPlanner.plan(terrain, localX, localZ, radius, scatterSettings, obstacles(ground), random, sceneWaterY);
+        boolean isModelAsset = isScatterableModelPath(objectPath);
         PrefabService prefabs = editorState.getPrefabService();
-        AssetReference prefab = new AssetReference(objectPath);
+        AssetReference prefab = isModelAsset ? null : new AssetReference(objectPath);
+        Scene scene = editorState.getActiveScene();
         int placed = 0;
         for (ScatterPlanner.Placement placement : plan.placements()) {
+            if (placed >= remainingBudget) {
+                break;
+            }
             Vector3 world = new Vector3(placement.x(), placement.y(), placement.z()).mul(toWorld);
             try {
-                Entity copy = prefabs.placeUnrecorded(prefab, world, placement.yawDegrees(), placement.scale());
+                Entity copy;
+                if (isModelAsset) {
+                    String name = objectLabel(objectPath);
+                    int dot = name.lastIndexOf('.');
+                    if (dot > 0) {
+                        name = name.substring(0, dot);
+                    }
+                    copy = scene.createEntity(name);
+                    copy.getTransform().setLocalPosition(world);
+                    copy.getTransform().setLocalScale(placement.scale(), placement.scale(), placement.scale());
+                    if (scatterSettings.isAlignToTerrain()) {
+                        copy.getTransform().setLocalRotation(
+                            ScatterPlanner.alignedRotation(terrain, placement.x(), placement.z(), placement.yawDegrees()));
+                    } else {
+                        copy.getTransform().setLocalRotation(new com.badlogic.gdx.math.Quaternion().setFromAxis(Vector3.Y, placement.yawDegrees()));
+                    }
+                    copy.addComponent(new ModelComponent(objectPath));
+                } else {
+                    copy = prefabs.placeUnrecorded(prefab, world, placement.yawDegrees(), placement.scale());
+                    if (scatterSettings.isAlignToTerrain()) {
+                        copy.getTransform().setLocalRotation(
+                            ScatterPlanner.alignedRotation(terrain, placement.x(), placement.z(), placement.yawDegrees()));
+                    }
+                }
                 if (placementOwner != null) {
                     copy.addComponent(new OwnerComponent(placementOwner));
                 }
@@ -1048,14 +1435,52 @@ public final class LevelSession {
         return placed;
     }
 
+    /** Highest V05 WaterBodyComponent elevation (in terrain local Y) overlapping the brush circle, or NaN if none. */
+    private float highestWaterElevationAt(Entity ground, float localX, float localZ, float radius) {
+        Scene scene = editorState.getActiveScene();
+        if (scene == null) {
+            return Float.NaN;
+        }
+        Vector3 worldCenter = new Vector3(localX, 0f, localZ).mul(ground.getTransform().getWorldMatrix());
+        Matrix4 toLocal = new Matrix4(ground.getTransform().getWorldMatrix()).inv();
+        float highest = Float.NaN;
+        for (Entity entity : scene.getAllEntities()) {
+            if (!entity.isActiveInHierarchy()) {
+                continue;
+            }
+            WaterBodyComponent water = entity.getComponent(WaterBodyComponent.class);
+            if (water == null || !water.isEnabled()) {
+                continue;
+            }
+            Vector3 wPos = entity.getTransform().getWorldPosition();
+            float halfW = water.getWidth() * 0.5f + radius;
+            float halfL = water.getLength() * 0.5f + radius;
+            if (Math.abs(worldCenter.x - wPos.x) <= halfW && Math.abs(worldCenter.z - wPos.z) <= halfL) {
+                Vector3 localWater = new Vector3(worldCenter.x, wPos.y, worldCenter.z).mul(toLocal);
+                if (Float.isNaN(highest) || localWater.y > highest) {
+                    highest = localWater.y;
+                }
+            }
+        }
+        return highest;
+    }
+
     private int eraseCopies(Entity ground, float localX, float localZ, float radius) {
         Scene scene = editorState.getActiveScene();
         Matrix4 toLocal = new Matrix4(ground.getTransform().getWorldMatrix()).inv();
+        boolean isModelAsset = isScatterableModelPath(objectPath);
         List<Entity> inside = new ArrayList<>();
         Vector3 at = new Vector3();
         for (Entity entity : scene.getAllEntities()) {
-            PrefabInstanceComponent link = PrefabService.linkOf(entity);
-            if (link == null || !link.isRoot() || !link.getPrefabPath().equals(objectPath)) {
+            boolean match;
+            if (isModelAsset) {
+                ModelComponent model = entity.getComponent(ModelComponent.class);
+                match = model != null && objectPath.equals(model.getModelPath());
+            } else {
+                PrefabInstanceComponent link = PrefabService.linkOf(entity);
+                match = link != null && link.isRoot() && link.getPrefabPath().equals(objectPath);
+            }
+            if (!match) {
                 continue;
             }
             at.set(entity.getTransform().getWorldPosition()).mul(toLocal);
@@ -1149,7 +1574,11 @@ public final class LevelSession {
         rolesReadFor = null; // the prefab file may have changed since the preview read it
         String refusal = placementRefusal();
         if (refusal != null) {
-            editorState.setStatusMessage(refusal, true);
+            // Nothing chosen yet is a hint, not an error
+            editorState.setStatusMessage(refusal, !objectPath.isEmpty());
+            return null;
+        }
+        if (!ensureInProject(objectPath)) {
             return null;
         }
         PrefabService prefabs = editorState.getPrefabService();
@@ -1172,15 +1601,28 @@ public final class LevelSession {
             }
         }
         if (objectPath.startsWith(CHARACTER_FOLDER + "/")) {
+            String overlap = overlapRefusal(world);
+            if (overlap != null) {
+                editorState.setStatusMessage(overlap, true);
+                return null;
+            }
             return placeCharacter(prefabs, world);
         }
         if (objectPath.startsWith(BUILDING_FOLDER + "/")) {
             // A building stands square at its own size, never turned or scaled at random, and is selected to be moved or turned next
-            Entity building = instantiateOwned(prefabs, new AssetReference(objectPath), world, 0f, 1f, true);
+            String overlap = overlapRefusal(world);
+            if (overlap != null) {
+                editorState.setStatusMessage(overlap, true);
+                return null;
+            }
+            Entity building = instantiateOwned(prefabs, new AssetReference(objectPath), world, placementYaw, 1f, true);
             if (building != null) {
                 editorState.setStatusMessage("Placed " + objectLabel(objectPath) + ". Move or turn it with the tools.", false);
             }
             return building;
+        }
+        if (!usesRandomTurn()) {
+            return instantiateOwned(prefabs, new AssetReference(objectPath), world, placementYaw, 1f, false);
         }
         float yaw = random.nextFloat() * 360f;
         float scale = 1f + (random.nextFloat() * 2f - 1f) * SCALE_JITTER;
@@ -1255,10 +1697,14 @@ public final class LevelSession {
         if (character != null) {
             world.y += character.getFloat("height", 0f) / 2f + character.getFloat("radius", 0f) + CHARACTER_CLEARANCE;
         }
-        Entity placed = instantiateOwned(prefabs, new AssetReference(objectPath), world, 0f, 1f, true);
-        if (placed != null) {
+        Entity placed = instantiateOwned(prefabs, new AssetReference(objectPath), world, placementYaw, 1f, true);
+        if (placed != null && (character != null || rootComponent(root, SPAWN_TYPE) != null)) {
             editorState.setStatusMessage("Placed " + name + ". Move or turn it with the tools; in Play the player starts at the spawn "
                 + "point.", false);
+        } else if (placed != null) {
+            // A character model with no behaviour (PP-4): it stands where it is placed
+            editorState.setStatusMessage("Placed " + name + ": a model that stands and plays its idle animation; it has no behaviour.",
+                false);
         }
         return placed;
     }

@@ -40,13 +40,28 @@ ORIGINS = [
      lambda path: path[:-len(".png")] + ".prefab"),
     ("prefabs/buildings/*.png", "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
      lambda path: path[:-len(".png")] + ".prefab"),
+    ("prefabs/characters/*.png", "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+     lambda path: path[:-len(".png")] + ".prefab"),
     ("textures/brick.png", "tools/make_material_samples.py (drawn with Pillow)", None),
     ("textures/brick_normal.png", "tools/make_material_samples.py (drawn with Pillow)", None),
     ("textures/checker.png", "tools/make_material_samples.py (drawn with Pillow)", None),
     ("textures/neon.png", "tools/make_material_samples.py (drawn with Pillow)", None),
     ("sprites/*.sprite", "by hand in this repository (the pixels are in the file; no generator)", None),
+    ("converted/*/sprites/*.sprite", "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's "
+     "models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+     lambda path: converted_sources(path)),
     ("libgdx.png", "the gdx-liftoff project template (the libGDX logo); used only by the unbuilt core/ module", None),
 ]
+
+
+def converted_sources(path):
+    """The files a converted sprite was drawn from, as its folder's conversion.json records them (TD-119)."""
+    folder = Path(path).parent.parent
+    record = json.loads((ASSETS / folder / "conversion.json").read_text(encoding="utf-8"))
+    for sprite in record.get("sprites", []):
+        if sprite["path"] == path:
+            return list(sprite["from"])
+    return []
 
 
 def sha256(path):
@@ -103,7 +118,8 @@ def build():
         source = rule[2](relative) if rule[2] else None
         record = {"path": relative, "bytes": (ASSETS / relative).stat().st_size, "sha256": digest, "licence": LICENCE,
                   "madeWith": rule[1]}
-        shown = downloads_shown(source, by_path) if source else []
+        sources = source if isinstance(source, list) else ([source] if source else [])
+        shown = sorted({i for start in sources for i in downloads_shown(start, by_path)})
         if shown:
             record["derivedFrom"] = shown
         files.append(record)

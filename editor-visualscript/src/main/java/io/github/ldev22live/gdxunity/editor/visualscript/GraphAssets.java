@@ -13,7 +13,12 @@ import io.github.ldev22live.gdxunity.engine.visualscript.NodeRegistry;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 /** Creates, reads and writes {@code .graph} files under the asset root (TD-029). */
 public class GraphAssets {
@@ -158,6 +163,25 @@ public class GraphAssets {
             // Not comparable: the graph is imported all the same
         }
         return new ImportResult(asset, edit);
+    }
+
+    /**
+     * Lists every {@code .graph} file under the project's asset root in deterministic sorted order.
+     */
+    public List<AssetReference> listGraphs() throws IOException {
+        if (!assetRoot.isDirectory()) {
+            return List.of();
+        }
+        Path rootPath = assetRoot.toPath();
+        List<AssetReference> found = new ArrayList<>();
+        try (Stream<Path> walk = Files.walk(rootPath)) {
+            walk.filter(Files::isRegularFile)
+                .filter(p -> p.getFileName().toString().endsWith(EXTENSION))
+                .map(p -> rootPath.relativize(p).toString().replace('\\', '/'))
+                .sorted(Comparator.naturalOrder())
+                .forEach(rel -> found.add(new AssetReference(rel)));
+        }
+        return List.copyOf(found);
     }
 
     private File fileOf(String path) {

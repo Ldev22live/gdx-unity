@@ -65,5 +65,13 @@ class SceneSemanticDiffTest {
         assertEquals(List.of(), differences(SceneSemanticDiff.DESKTOP, light, unit), "the same direction");
         assertEquals(3, differences(SceneSemanticDiff.DESKTOP, light, turned).size(),
             "a different direction is a change in every component that differs");
+
+        String waterRaw = scene("", "{\"type\": \"WaterBodyComponent\", \"data\": {\"flowDirectionX\": 0.2, \"flowDirectionZ\": 0.98}}");
+        String waterUnit = scene("", "{\"type\": \"WaterBodyComponent\", \"data\": {\"flowDirectionX\": 0.19996001, \"flowDirectionZ\": 0.97980404}}");
+        String waterTurned = scene("", "{\"type\": \"WaterBodyComponent\", \"data\": {\"flowDirectionX\": -0.19996001, \"flowDirectionZ\": 0.97980404}}");
+        assertEquals(List.of(), differences(SceneSemanticDiff.DESKTOP, waterRaw, waterUnit),
+            "WaterBodyComponent 2D XZ flow direction normalised to unit length is semantically identical (V08-003)");
+        assertEquals(2, differences(SceneSemanticDiff.DESKTOP, waterRaw, waterTurned).size(),
+            "a different 2D flow direction is reported on the changed XZ components");
     }
 }

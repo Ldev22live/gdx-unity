@@ -210,7 +210,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 100.0,
@@ -264,7 +264,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 100.0,
@@ -318,7 +318,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 2600.0,
@@ -372,7 +372,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 2600.0,
@@ -426,7 +426,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 120.0,
@@ -480,7 +480,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 140.0,
@@ -619,7 +619,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 60.0,
@@ -682,7 +682,7 @@
           "type": "TextComponent",
           "enabled": true,
           "data": {
-            "text": "WASD or the arrows walk across the courtyard, Space jumps. No scripts: the Action RPG genre and 2.5D mode supply it all.",
+            "text": "Goal: reach the treasure chest by the far wall. WASD or the arrows run (hold Shift to walk), Space jumps, F attacks.",
             "colorR": 0.9,
             "colorG": 0.95,
             "colorB": 1.0,
@@ -760,18 +760,4512 @@
           "type": "TextComponent",
           "enabled": true,
           "data": {
-            "text": "Warrior low poly by jjmoser (CC BY 3.0)\nF1 for full asset credits in the desktop game",
+            "text": "Warrior low poly by jjmoser (CC BY 3.0)\nCartoon models: KayKit by Kay Lousberg and Gobkit (CC0)\nF1 for full asset credits in the desktop game",
             "colorR": 0.93,
             "colorG": 0.95,
             "colorB": 1.0,
             "colorA": 1.0,
             "scale": 1.0,
-            "anchor": "TOP_LEFT",
-            "offsetX": 16.0,
+            "anchor": "TOP_RIGHT",
+            "offsetX": -16.0,
             "offsetY": -16.0
           }
         }
       ]
+    },
+    {
+      "id": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "name": "Scenery",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "f98f5c29-cfa0-5c77-aad1-fde3df64786d",
+      "name": "Hero Look",
+      "active": true,
+      "parentId": "3268ac65-20a2-554b-8f01-e4b57a23547f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -70.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 6.123233995736766e-17
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/adventurers-animated/Barbarian.glb",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "CharacterAnimationComponent",
+          "enabled": true,
+          "data": {
+            "walkSpeed": 160.0,
+            "runSpeed": 400.0,
+            "runFrom": 260.0,
+            "fadeSeconds": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea576b38-b129-50e0-ad35-99f49a37f52b",
+      "name": "North Wall Piece 1",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": -1200.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "8ce9b0a9-1806-53c2-9dec-8e704e532b6a",
+      "name": "North Wall Piece 2",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": -1000.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2d78a243-c7e0-5cc7-97af-4882c6d676b3",
+      "name": "North Wall Piece 3",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": -800.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b923ed0b-03ff-563c-9adf-39f85bdb2630",
+      "name": "North Wall Piece 4",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": -600.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "0f54a0a9-c25b-52e2-9dbe-a9aa98bb39d6",
+      "name": "North Wall Piece 5",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": -400.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "71e1b031-512e-5dfe-b51c-0fe940e665b3",
+      "name": "North Wall Piece 6",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": -200.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "5c924d3d-d17f-595b-a2b8-f3339abc71c6",
+      "name": "North Wall Piece 7",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "3372c452-e0e7-53d4-bdb3-0ef61d714746",
+      "name": "North Wall Piece 8",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 200.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "661b6866-7470-58cb-8a24-84f48b30e3b4",
+      "name": "North Wall Piece 9",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 400.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "0f886590-b9b3-5f4e-9927-4fa6dbcc6490",
+      "name": "North Wall Piece 10",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 600.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "9dee6356-7990-5bfb-a948-c9ef7e9c4af9",
+      "name": "North Wall Piece 11",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 800.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "0d7c5d83-ff5f-5322-b30a-8dd46be4f186",
+      "name": "North Wall Piece 12",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 1000.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f691261a-21c7-5b7c-979e-06e17b1f744b",
+      "name": "North Wall Piece 13",
+      "active": true,
+      "parentId": "d9ead87a-9a5d-5a62-8cb7-3861a4a0ad48",
+      "transform": {
+        "position": {
+          "x": 1200.0,
+          "y": -100.0,
+          "z": 25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea99b3e1-989d-51ce-8af6-034ceb148f4d",
+      "name": "South Wall Piece 1",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": -1200.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "062ff3ee-49d1-5b6f-acbc-b76391bb4cdb",
+      "name": "South Wall Piece 2",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": -1000.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "14a1881c-a332-57bf-96c9-ad66c7e63b93",
+      "name": "South Wall Piece 3",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": -800.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "3c44472d-de53-51ee-ae3c-c7d979aa5396",
+      "name": "South Wall Piece 4",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": -600.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "be48facb-40ca-59e6-9659-b2d27c97e4ff",
+      "name": "South Wall Piece 5",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": -400.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "02fb1905-cdef-5c83-a58a-7bdc264547a2",
+      "name": "South Wall Piece 6",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": -200.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2f3d2702-273e-56f8-8b2c-5300b88e2c43",
+      "name": "South Wall Piece 7",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7640509-d1f8-56bc-b19c-41c239ae07ae",
+      "name": "South Wall Piece 8",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 200.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2c8a38d1-a447-5814-96d6-19238a9d7612",
+      "name": "South Wall Piece 9",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 400.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "d4d54fa4-3649-5649-bcc9-8c54115a7362",
+      "name": "South Wall Piece 10",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 600.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2cdc8614-ac71-5f78-be5b-af9eebc0821f",
+      "name": "South Wall Piece 11",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 800.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8877bdd-5cf5-54e2-99fe-628add5f20ee",
+      "name": "South Wall Piece 12",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 1000.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "8498177f-5f31-5687-98c0-e14bdf09c444",
+      "name": "South Wall Piece 13",
+      "active": true,
+      "parentId": "dcd29da8-e53f-5c21-87db-67e5ff23ade9",
+      "transform": {
+        "position": {
+          "x": 1200.0,
+          "y": -100.0,
+          "z": -25.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2b81bc21-34a0-5d03-8117-c67fa9eb9dc9",
+      "name": "East Wall Piece 1",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -1400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "d98f75d0-4654-5983-9a30-6f8f2de9dd3f",
+      "name": "East Wall Piece 2",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -1200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e2eb47a3-7014-5357-b7ad-9cf50751048d",
+      "name": "East Wall Piece 3",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -1000.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "455bea26-b655-5795-8dfd-593966ef2233",
+      "name": "East Wall Piece 4",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3d53ef1-6ffd-57cf-96d4-9df6f5f79be3",
+      "name": "East Wall Piece 5",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -600.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "283d1dfb-c5ce-5d51-8926-fe46fc272bc4",
+      "name": "East Wall Piece 6",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "6660a7be-da46-5c13-973c-c3e39e18f032",
+      "name": "East Wall Piece 7",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": -200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "88ed4d98-dc5e-553c-a765-2a8644c21853",
+      "name": "East Wall Piece 8",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1bd193b-eafb-5ca6-948f-b718416a115e",
+      "name": "East Wall Piece 9",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "531f3182-b82a-5562-ae07-9eebb3e2b6cd",
+      "name": "East Wall Piece 10",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "eb30032c-50f9-5aaf-b288-bcccfd02ac42",
+      "name": "East Wall Piece 11",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 600.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "763a829d-3d9d-592f-a1ea-362df10d4561",
+      "name": "East Wall Piece 12",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f1f2a6a7-de6b-5cca-8de8-bfd846e6ff4f",
+      "name": "East Wall Piece 13",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 1000.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b398d53e-2877-5dff-a8e1-62025a2a822d",
+      "name": "East Wall Piece 14",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 1200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "6e22858e-a39e-5438-95bc-27e57a0743a0",
+      "name": "East Wall Piece 15",
+      "active": true,
+      "parentId": "8de244bc-09f6-58a1-9d69-1bbc4588c93c",
+      "transform": {
+        "position": {
+          "x": -25.0,
+          "y": -100.0,
+          "z": 1400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e5e8bbcc-509c-54f4-bd3c-175b5b96d2ae",
+      "name": "West Wall Piece 1",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -1400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "6424faba-a2f3-56f6-b7b6-2ef5981d8e7d",
+      "name": "West Wall Piece 2",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -1200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e54aefeb-c128-5016-a509-94c88d9de927",
+      "name": "West Wall Piece 3",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -1000.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "a8370ccc-ecf9-51f9-998e-09f9baf1ed69",
+      "name": "West Wall Piece 4",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ee4ddde9-c6e6-54d7-9170-aef29aaed057",
+      "name": "West Wall Piece 5",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -600.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e8ea5568-4029-55fb-86cc-c79ad77af808",
+      "name": "West Wall Piece 6",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "29e62a51-a52e-56b9-b9f2-7265432b42e1",
+      "name": "West Wall Piece 7",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": -200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc84f800-75f8-5ce8-addb-7f48adbab7b4",
+      "name": "West Wall Piece 8",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c1a7a3c6-3132-58a1-8d8e-53ed20c3187d",
+      "name": "West Wall Piece 9",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "7116e7a3-d99f-55e4-9d7d-d0da01a09567",
+      "name": "West Wall Piece 10",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cd0e742e-b287-5898-a206-f8d4c75b7c49",
+      "name": "West Wall Piece 11",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 600.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "711a3fa5-c4cf-5528-ac41-242a510468d9",
+      "name": "West Wall Piece 12",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f57b681d-d527-5b3b-a910-83ee0a04bca9",
+      "name": "West Wall Piece 13",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 1000.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ef02f98e-2bc9-5ffe-9bac-2e813870cc89",
+      "name": "West Wall Piece 14",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 1200.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "84dfacf4-aed8-51ce-be3d-a7d882ab9b2c",
+      "name": "West Wall Piece 15",
+      "active": true,
+      "parentId": "6dafe314-f3af-5bb0-902f-47baf8d6d537",
+      "transform": {
+        "position": {
+          "x": 25.0,
+          "y": -100.0,
+          "z": 1400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/wall.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "50232d22-4feb-51ba-94a0-e2a1d4106b10",
+      "name": "Corner Tower 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 1000.0,
+          "y": 0.0,
+          "z": -1500.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+              "7cafd202-f749-5704-8054-05cdd4a16540"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4856a97c-aa56-50e3-8b43-69810fa6a600",
+      "name": "Pillar (KayKit Dungeon)",
+      "active": true,
+      "parentId": "50232d22-4feb-51ba-94a0-e2a1d4106b10",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 112.5,
+            "sizeY": 300.0,
+            "sizeZ": 112.5,
+            "offsetX": -0.0,
+            "offsetY": 150.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "7cafd202-f749-5704-8054-05cdd4a16540",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "c8984357-f96a-5bf5-aa7a-0600d637a6ca",
+      "name": "Corner Tower 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 1000.0,
+          "y": 0.0,
+          "z": 1500.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+              "7cafd202-f749-5704-8054-05cdd4a16540"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "deb62400-456e-5a94-91f7-780254149671",
+      "name": "Pillar (KayKit Dungeon)",
+      "active": true,
+      "parentId": "c8984357-f96a-5bf5-aa7a-0600d637a6ca",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 112.5,
+            "sizeY": 300.0,
+            "sizeZ": 112.5,
+            "offsetX": -0.0,
+            "offsetY": 150.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "7cafd202-f749-5704-8054-05cdd4a16540",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "f4b508dd-26d8-5f6c-a8de-6ab80a595fe2",
+      "name": "Corner Tower 3",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1500.0,
+          "y": 0.0,
+          "z": -1500.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+              "7cafd202-f749-5704-8054-05cdd4a16540"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "5fa2bcde-06a6-5bbe-b3ff-b2cdf1ee1d3b",
+      "name": "Pillar (KayKit Dungeon)",
+      "active": true,
+      "parentId": "f4b508dd-26d8-5f6c-a8de-6ab80a595fe2",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 112.5,
+            "sizeY": 300.0,
+            "sizeZ": 112.5,
+            "offsetX": -0.0,
+            "offsetY": 150.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "7cafd202-f749-5704-8054-05cdd4a16540",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "097afd49-0f76-5dc6-a9c9-8612994ab800",
+      "name": "Corner Tower 4",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1500.0,
+          "y": 0.0,
+          "z": 1500.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "5f58846d-8f2b-5fdd-b91d-7bb58d349f7b",
+              "7cafd202-f749-5704-8054-05cdd4a16540"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "552546ae-2079-5ba6-bee1-e60634c593e5",
+      "name": "Pillar (KayKit Dungeon)",
+      "active": true,
+      "parentId": "097afd49-0f76-5dc6-a9c9-8612994ab800",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 112.5,
+            "sizeY": 300.0,
+            "sizeZ": 112.5,
+            "offsetX": -0.0,
+            "offsetY": 150.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Dungeon Pillar.prefab",
+            "sourceId": "7cafd202-f749-5704-8054-05cdd4a16540",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "8d326797-61da-593e-88d5-e5e9d2e632c6",
+      "name": "Pillar Look",
+      "active": true,
+      "parentId": "0fab29da-1022-53ca-9066-35d2d2ef1ec0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -150.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.933,
+          "y": 0.75,
+          "z": 0.933
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/pillar.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e9531a9d-aaeb-59a4-bfae-1625deea5c15",
+      "name": "Crate Look",
+      "active": true,
+      "parentId": "c8b3528b-720a-5cbf-8427-6f0ba0aa2ef0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -60.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/box_large.gltf",
+            "importScale": 80.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "3c36cf42-5259-50a7-b57f-baf05a6991b2",
+      "name": "Torch 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1380.0,
+          "y": 40.0,
+          "z": -1380.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+              "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "facdb470-60e4-5a91-a060-7bf4106667a1",
+      "name": "Lit torch (KayKit Dungeon)",
+      "active": true,
+      "parentId": "3c36cf42-5259-50a7-b57f-baf05a6991b2",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_lit.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "285d1aa1-1f9f-557a-a8c4-9c9d1c899d09",
+      "name": "Torch 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 880.0,
+          "y": 40.0,
+          "z": -1380.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+              "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b0b6dba5-1636-5be6-9b3c-a605f8648046",
+      "name": "Lit torch (KayKit Dungeon)",
+      "active": true,
+      "parentId": "285d1aa1-1f9f-557a-a8c4-9c9d1c899d09",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_lit.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "243688ed-e6bf-5b8b-952e-4de664ad552c",
+      "name": "Torch 3",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1380.0,
+          "y": 40.0,
+          "z": 1380.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+              "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "78a8152e-7df8-5ef1-8915-0c3116834b40",
+      "name": "Lit torch (KayKit Dungeon)",
+      "active": true,
+      "parentId": "243688ed-e6bf-5b8b-952e-4de664ad552c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_lit.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "02577dfc-fdec-5b76-b6d6-b766c56861ee",
+      "name": "Torch 4",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 880.0,
+          "y": 40.0,
+          "z": 1380.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+              "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "9ff437f0-421a-56e2-93e7-b828bd258cae",
+      "name": "Lit torch (KayKit Dungeon)",
+      "active": true,
+      "parentId": "02577dfc-fdec-5b76-b6d6-b766c56861ee",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_lit.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "83531aab-74ac-508a-b6a1-5df3a02e317b",
+      "name": "Treasure Chest",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 720.0,
+          "y": 0.0,
+          "z": -1330.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Gold Chest.prefab",
+            "sourceId": "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+              "59c91cb0-97f6-547f-9f33-28b7db4a7466"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2916d37b-6f89-554b-b19e-89e37b0b3678",
+      "name": "Gold chest (KayKit Dungeon)",
+      "active": true,
+      "parentId": "83531aab-74ac-508a-b6a1-5df3a02e317b",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/chest_gold.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 85.0,
+            "sizeY": 65.0,
+            "sizeZ": 72.3,
+            "offsetX": 0.0,
+            "offsetY": 32.5,
+            "offsetZ": 1.1,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Gold Chest.prefab",
+            "sourceId": "59c91cb0-97f6-547f-9f33-28b7db4a7466",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "16e28379-a615-5c32-9ff5-6ecc027411bf",
+      "name": "Barrel 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 860.0,
+          "y": 0.0,
+          "z": -1150.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.25881904510252074,
+          "z": 0.0,
+          "w": 0.9659258262890683
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+              "554a243f-9070-5143-a454-2e9d22baca08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1f207c44-3189-5e09-aabf-539b0a46b221",
+      "name": "Barrel (KayKit Dungeon)",
+      "active": true,
+      "parentId": "16e28379-a615-5c32-9ff5-6ecc027411bf",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/barrel_large.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 90.0,
+            "sizeY": 100.0,
+            "sizeZ": 90.0,
+            "offsetX": -0.0,
+            "offsetY": 50.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "554a243f-9070-5143-a454-2e9d22baca08",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "1152634d-155d-5dff-955c-8ff0a9956516",
+      "name": "Barrel 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 860.0,
+          "y": 0.0,
+          "z": -1020.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.6087614290087207,
+          "z": 0.0,
+          "w": 0.7933533402912352
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+              "554a243f-9070-5143-a454-2e9d22baca08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "efa52874-3a53-5d44-99af-e8cd27c85663",
+      "name": "Barrel (KayKit Dungeon)",
+      "active": true,
+      "parentId": "1152634d-155d-5dff-955c-8ff0a9956516",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/barrel_large.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 90.0,
+            "sizeY": 100.0,
+            "sizeZ": 90.0,
+            "offsetX": -0.0,
+            "offsetY": 50.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "554a243f-9070-5143-a454-2e9d22baca08",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "5a58956f-6ff3-5f54-9112-21b136c48e0c",
+      "name": "Supply Crates 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1340.0,
+          "y": 0.0,
+          "z": -300.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+              "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e407fae6-933a-5c47-9915-f25f480d08d6",
+      "name": "Stacked crates (KayKit Dungeon)",
+      "active": true,
+      "parentId": "5a58956f-6ff3-5f54-9112-21b136c48e0c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/crates_stacked.gltf",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 125.4,
+            "sizeY": 128.5,
+            "sizeZ": 135.0,
+            "offsetX": -2.7,
+            "offsetY": 64.3,
+            "offsetZ": -2.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "edd222d6-5ad4-5370-9b13-87126b90ecdc",
+      "name": "Supply Crates 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1340.0,
+          "y": 0.0,
+          "z": -100.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.6427876096865393,
+          "z": 0.0,
+          "w": 0.766044443118978
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+              "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "de6e3a4e-7a15-50e5-a207-c8da53892baa",
+      "name": "Stacked crates (KayKit Dungeon)",
+      "active": true,
+      "parentId": "edd222d6-5ad4-5370-9b13-87126b90ecdc",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/crates_stacked.gltf",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 125.4,
+            "sizeY": 128.5,
+            "sizeZ": 135.0,
+            "offsetX": -2.7,
+            "offsetY": 64.3,
+            "offsetZ": -2.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "dce3539e-678a-5d3e-93e4-dff8e8596266",
+      "name": "Training Target 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -120.0,
+          "y": 0.0,
+          "z": 420.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.984807753012208,
+          "z": 0.0,
+          "w": -0.1736481776669303
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+              "ef33c2d6-981c-522c-b162-d26342c01570"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "9628775f-abfe-5e3b-9d09-83bbd5bd9205",
+      "name": "Target stand (KayKit Prototype)",
+      "active": true,
+      "parentId": "dce3539e-678a-5d3e-93e4-dff8e8596266",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/target_stand_A.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 75.0,
+            "sizeY": 150.0,
+            "sizeZ": 112.5,
+            "offsetX": 0.0,
+            "offsetY": 75.0,
+            "offsetZ": -26.3,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "ef33c2d6-981c-522c-b162-d26342c01570",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "3c0c5f7f-f079-5606-9ca9-5607a7715fbd",
+      "name": "Training Target 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -520.0,
+          "y": 0.0,
+          "z": 300.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.984807753012208,
+          "z": 0.0,
+          "w": 0.17364817766693041
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+              "ef33c2d6-981c-522c-b162-d26342c01570"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f886825a-4df6-500a-8c28-13cb6b0b39a9",
+      "name": "Target stand (KayKit Prototype)",
+      "active": true,
+      "parentId": "3c0c5f7f-f079-5606-9ca9-5607a7715fbd",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/target_stand_A.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 75.0,
+            "sizeY": 150.0,
+            "sizeZ": 112.5,
+            "offsetX": 0.0,
+            "offsetY": 75.0,
+            "offsetZ": -26.3,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "ef33c2d6-981c-522c-b162-d26342c01570",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "662c7b93-d17b-532c-9cbe-760655320b29",
+      "name": "Gate Guard 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -200.0,
+          "y": 0.0,
+          "z": -1350.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Orc Iron Guard (model).prefab",
+            "sourceId": "7de03491-35bc-5c0a-bce6-fa5f657cc770",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "7de03491-35bc-5c0a-bce6-fa5f657cc770",
+              "59838ab7-5ce1-54cb-88ff-b3ca267bff81"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "57364abe-f5df-531d-9056-1e2acdf8b4be",
+      "name": "Orc iron guard (Gobkit)",
+      "active": true,
+      "parentId": "662c7b93-d17b-532c-9cbe-760655320b29",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human006-pack/OrcIronGuard.glb",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Orc Iron Guard (model).prefab",
+            "sourceId": "59838ab7-5ce1-54cb-88ff-b3ca267bff81",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "49689f89-9819-53d8-8e15-6f62b686f24f",
+      "name": "Gate Guard 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 200.0,
+          "y": 0.0,
+          "z": -1350.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Orc Iron Guard (model).prefab",
+            "sourceId": "7de03491-35bc-5c0a-bce6-fa5f657cc770",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "7de03491-35bc-5c0a-bce6-fa5f657cc770",
+              "59838ab7-5ce1-54cb-88ff-b3ca267bff81"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "2da1dead-9c5b-5160-933f-fc468c9130ec",
+      "name": "Orc iron guard (Gobkit)",
+      "active": true,
+      "parentId": "49689f89-9819-53d8-8e15-6f62b686f24f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human006-pack/OrcIronGuard.glb",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Orc Iron Guard (model).prefab",
+            "sourceId": "59838ab7-5ce1-54cb-88ff-b3ca267bff81",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "f20cacbb-6a7f-5c9c-a535-490091dc219f",
+      "name": "Archer on Watch",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 720.0,
+          "y": 0.0,
+          "z": 900.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.90630778703665,
+          "z": 0.0,
+          "w": -0.42261826174069933
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Orc Archer (model).prefab",
+            "sourceId": "8b695e6a-2f38-5ae3-ba5a-225d4b39b6db",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "8b695e6a-2f38-5ae3-ba5a-225d4b39b6db",
+              "f86601b5-d7a1-5acf-9589-788f2659aa6e"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f7c596e2-9169-5328-915f-16c1dc89f9ca",
+      "name": "Orc archer (Gobkit)",
+      "active": true,
+      "parentId": "f20cacbb-6a7f-5c9c-a535-490091dc219f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/human006-pack/OrcLegionArcher.glb",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Orc Archer (model).prefab",
+            "sourceId": "f86601b5-d7a1-5acf-9589-788f2659aa6e",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "c89f4b02-65e4-5b40-ad33-2072918d7044",
+      "name": "Courtyard Oak 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1280.0,
+          "y": 0.0,
+          "z": 1220.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.3420201433256687,
+          "z": 0.0,
+          "w": 0.9396926207859084
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "097cd86d-d4ec-542e-b241-3d20d3e7fc0f",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "c89f4b02-65e4-5b40-ad33-2072918d7044",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "cf62e4cd-8a13-5d3f-9755-3b45263bd44a",
+      "name": "Courtyard Oak 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 760.0,
+          "y": 0.0,
+          "z": 1240.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9961946980917455,
+          "z": 0.0,
+          "w": 0.08715574274765814
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "121b1f5e-dcf4-57a1-9442-8d60d40d8782",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "cf62e4cd-8a13-5d3f-9755-3b45263bd44a",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "42972061-026e-5445-858b-404b80c57272",
+      "name": "Courtyard Bush 1",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1060.0,
+          "y": 0.0,
+          "z": 1340.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "9cd54d3f-c7a9-552f-bf06-3a0681212d89",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "42972061-026e-5445-858b-404b80c57272",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "7d9b207f-1585-57e9-9d50-0c0b717f3c1c",
+      "name": "Courtyard Bush 2",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": 520.0,
+          "y": 0.0,
+          "z": 1350.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "914e9eb8-4bb0-5847-9b80-66d7d295b76d",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "7d9b207f-1585-57e9-9d50-0c0b717f3c1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bcbcdf94-48af-5d45-ab91-bcb8d33c8b1c",
+      "name": "Courtyard Bush 3",
+      "active": true,
+      "parentId": "e22d08d0-6c69-5848-b792-6f4f4e61fee3",
+      "transform": {
+        "position": {
+          "x": -1360.0,
+          "y": 0.0,
+          "z": 900.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.3826834323650898,
+          "z": 0.0,
+          "w": 0.9238795325112867
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "59d7b60b-809b-587e-99b8-6d4eeee90d49",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "bcbcdf94-48af-5d45-ab91-bcb8d33c8b1c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "9d05f7d4-eea8-568b-aeee-ac463199b7df",
+      "name": "Treasure Area",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 720.0,
+          "y": 0.0,
+          "z": -1330.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 120.0,
+            "offsetZ": 0.0,
+            "trigger": true,
+            "sizeX": 360.0,
+            "sizeY": 240.0,
+            "sizeZ": 300.0
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "scenario": {
+    "version": 1,
+    "players": [
+      {
+        "id": "5f9ccc27-686b-51ed-a3b0-92b629cbc0d7",
+        "name": "Hero",
+        "color": "#2e7dff",
+        "neutral": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "931ba3b4-83f6-5bd9-942a-3afe7356f37c",
+        "text": "Reach the treasure chest",
+        "initial": "active"
+      }
+    ],
+    "rules": [
+      {
+        "id": "0a6e2f35-eaf1-5fdb-afdc-06fe0ee1e602",
+        "name": "Welcome",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "timer",
+          "seconds": 0.5
+        },
+        "then": [
+          {
+            "type": "showMessage",
+            "text": "Find the treasure chest!",
+            "seconds": 5.0
+          }
+        ]
+      },
+      {
+        "id": "3ac817e0-6be5-5cfc-a04d-2c1572e0b600",
+        "name": "Reach the goal",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "enterArea",
+          "area": "9d05f7d4-eea8-568b-aeee-ac463199b7df",
+          "who": "player"
+        },
+        "then": [
+          {
+            "type": "completeObjective",
+            "objective": "931ba3b4-83f6-5bd9-942a-3afe7356f37c"
+          },
+          {
+            "type": "showMessage",
+            "text": "The treasure is yours!",
+            "seconds": 5.0
+          },
+          {
+            "type": "endScenario",
+            "result": "victory"
+          }
+        ]
+      }
+    ]
+  }
 }

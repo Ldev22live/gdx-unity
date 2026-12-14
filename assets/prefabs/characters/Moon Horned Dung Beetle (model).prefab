@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Moon Horned Dung Beetle (model)",
+  "rootId": "4d53f9d7-7b04-5ac2-a2b8-0b294ebc1a1b",
+  "entities": [
+    {
+      "id": "4d53f9d7-7b04-5ac2-a2b8-0b294ebc1a1b",
+      "parentId": null,
+      "name": "Moon Horned Dung Beetle (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "8b6ab85d-755e-5e67-b859-ea33c5af2c07",
+      "parentId": "4d53f9d7-7b04-5ac2-a2b8-0b294ebc1a1b",
+      "name": "Moon Horned Dung Beetle",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/insect002-pack/MoonHornedDungBeetle.glb",
+            "importScale": 7.3,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

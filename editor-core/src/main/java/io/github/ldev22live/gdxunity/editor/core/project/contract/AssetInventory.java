@@ -2,21 +2,28 @@ package io.github.ldev22live.gdxunity.editor.core.project.contract;
 
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
+import io.github.ldev22live.gdxunity.editor.core.project.EditorProject;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.TreeMap;
 
 /**
@@ -26,24 +33,38 @@ import java.util.TreeMap;
  * file; then, transitively, string values in reached JSON assets ({@code .material}, {@code .prefab}, {@code .sprite} and other JSON
  * files, paths relative to the project root) and the {@code uri}s of a reached {@code .gltf} (relative to the glTF's folder).
  * Strings that are not existing project files (names, tags, text) are ignored; a path that would leave the project is never
- * followed. The list is sorted by path, so the same project gives the same manifest.
+ * followed. The list is sorted by path, so the same project gives the same manifest. The editor's saves also list every other
+ * declared project file ({@link #declaredInventory}, TD-116 G5).
  *
  * <p><b>Hashes.</b> SHA-256 of the file's bytes, lowercase hex, as the schema says.
  */
 public final class AssetInventory {
     private static final int BUFFER_BYTES = 64 * 1024;
+    /** Folders of build output, never declared project files. */
+    private static final String BUILD_FOLDER = "build";
+    /** Files the operating system adds to folders (lowercase), never declared project files. */
+    private static final Set<String> SYSTEM_FILES = Set.of("thumbs.db", "desktop.ini");
 
     private AssetInventory() {
     }
 
-    /** The SHA-256 of {@code file}, lowercase hex. */
-    public static String sha256(Path file) throws IOException {
-        MessageDigest digest;
+    /** The SHA-256 of {@code bytes}, lowercase hex. */
+    public static String sha256(byte[] bytes) {
+        MessageDigest digest = sha256Digest();
+        return HexFormat.of().formatHex(digest.digest(Objects.requireNonNull(bytes, "bytes cannot be null")));
+    }
+
+    private static MessageDigest sha256Digest() {
         try {
-            digest = MessageDigest.getInstance("SHA-256");
+            return MessageDigest.getInstance("SHA-256");
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("SHA-256 is required by every Java runtime", e);
         }
+    }
+
+    /** The SHA-256 of {@code file}, lowercase hex. */
+    public static String sha256(Path file) throws IOException {
+        MessageDigest digest = sha256Digest();
         try (InputStream in = Files.newInputStream(file)) {
             byte[] buffer = new byte[BUFFER_BYTES];
             for (int n; (n = in.read(buffer)) > 0; ) {
@@ -65,9 +86,72 @@ public final class AssetInventory {
 
     static List<ProjectManifest.AssetEntry> inventory(Path projectRoot, List<String> scenePaths, Map<String, String> licences,
                                                       Map<String, Path> stagedScenes) throws IOException {
+        return inventory(projectRoot, scenePaths, licences, stagedScenes, false);
+    }
+
+    /**
+     * The manifest entries under the TD-116 rules: every file a scene reaches, as {@link #inventory}, and also every other
+     * {@linkplain #declaredFiles declared project file} (G5), so a file used only from code, an unreferenced terrain, song or graph,
+     * is synced and verified too. Each path is the file's own spelling on disk, so a scene that names a file in another case does
+     * not list it twice (G10).
+     *
+     * @param stagedScenes scene texts being saved, by project path, already written to these files
+     */
+    static List<ProjectManifest.AssetEntry> declaredInventory(Path projectRoot, List<String> scenePaths, Map<String, String> licences,
+                                                              Map<String, Path> stagedScenes) throws IOException {
+        Set<String> staged = new HashSet<>();
+        stagedScenes.keySet().forEach(path -> staged.add(path.toLowerCase(Locale.ROOT)));
+        List<String> seeds = new ArrayList<>(scenePaths);
+        for (String path : declaredFiles(projectRoot)) {
+            // A scene being saved is listed under the path it is saved as, whatever its old file's spelling
+            if (!staged.contains(path.toLowerCase(Locale.ROOT))) {
+                seeds.add(path);
+            }
+        }
+        return inventory(projectRoot, seeds, licences, stagedScenes, true);
+    }
+
+    /**
+     * Every declared project file (TD-116 G5): each regular file under {@code projectRoot}, as a project path, sorted. Left out are the
+     * contract's own files at the root ({@value ProjectManifest#FILE_NAME} and the project marker), and transient local files: anything
+     * whose name starts with a dot (the save lock and journal, a sync record such as {@code .urgameforge-remote.json}, version-control
+     * folders), unfinished save files ({@value LocalProjectStore#PENDING}), {@code build} folders, and the {@code Thumbs.db} and
+     * {@code desktop.ini} files Windows adds. Symbolic links are not followed; a file reached through one is still listed when a
+     * scene names it and it stays inside the project.
+     */
+    public static List<String> declaredFiles(Path projectRoot) throws IOException {
+        Path root = Objects.requireNonNull(projectRoot, "projectRoot cannot be null").toRealPath();
+        List<String> out = new ArrayList<>();
+        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
+                String name = dir.getFileName() == null ? "" : dir.getFileName().toString();
+                return dir.equals(root) || !(name.equals(BUILD_FOLDER) || name.startsWith(".")) ? FileVisitResult.CONTINUE
+                    : FileVisitResult.SKIP_SUBTREE;
+            }
+
+            @Override
+            public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+                String name = file.getFileName().toString();
+                boolean contractFile = file.getParent().equals(root)
+                    && (name.equals(ProjectManifest.FILE_NAME) || name.equals(EditorProject.MARKER_FILE));
+                if (attrs.isRegularFile() && !contractFile && !name.startsWith(".") && !name.contains(LocalProjectStore.PENDING)
+                    && !SYSTEM_FILES.contains(name.toLowerCase(Locale.ROOT))) {
+                    out.add(root.relativize(file).toString().replace(File.separatorChar, '/'));
+                }
+                return FileVisitResult.CONTINUE;
+            }
+        });
+        out.sort(null);
+        return out;
+    }
+
+    private static List<ProjectManifest.AssetEntry> inventory(Path projectRoot, List<String> scenePaths, Map<String, String> licences,
+                                                              Map<String, Path> stagedScenes, boolean diskSpelling) throws IOException {
         Objects.requireNonNull(licences, "licences cannot be null");
         Map<String, ProjectManifest.AssetEntry> found = new TreeMap<>();
         Deque<String> queue = new ArrayDeque<>(scenePaths);
+        Path realRoot = diskSpelling ? projectRoot.toRealPath() : null;
         while (!queue.isEmpty()) {
             String path = queue.poll();
             if (found.containsKey(path)) {
@@ -76,6 +160,12 @@ public final class AssetInventory {
             Path file = stagedScenes.getOrDefault(path, ProjectPaths.resolve(projectRoot, path));
             if (!Files.isRegularFile(file)) {
                 continue;
+            }
+            if (diskSpelling && !stagedScenes.containsKey(path)) {
+                path = realRoot.relativize(file.toRealPath()).toString().replace(File.separatorChar, '/');
+                if (found.containsKey(path)) {
+                    continue;
+                }
             }
             found.put(path, new ProjectManifest.AssetEntry(path, stagedScenes.containsKey(path) ? "scene" : kindOf(path), Files.size(file), sha256(file), licences.get(path)));
             String lower = path.toLowerCase(Locale.ROOT);
@@ -100,12 +190,14 @@ public final class AssetInventory {
         if (candidate.isEmpty() || candidate.length() > ProjectPaths.MAX_LENGTH || candidate.startsWith("data:")) {
             return;
         }
+        Path file;
         try {
-            ProjectPaths.checkText(candidate);
+            file = ProjectPaths.resolve(projectRoot, candidate);
         } catch (ProjectPaths.UnsafePathException e) {
-            return; // not a project path (text, an absolute path, a name): never followed
+            // Not a project path (text such as a rule message, an absolute path, a name this file system cannot hold): never followed
+            return;
         }
-        if (Files.isRegularFile(ProjectPaths.resolve(projectRoot, candidate))) {
+        if (Files.isRegularFile(file)) {
             queue.add(candidate);
         }
     }

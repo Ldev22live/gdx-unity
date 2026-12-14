@@ -39,6 +39,16 @@ rebuilds the scene from the file, so Play never changes what was loaded.
 `npm run dev`, then open http://localhost:5173/editor.html (`?scene=hopper-3d.json` opens a sample). It edits the same
 scene files the desktop editor and the player use.
 
+Since V08 the page opens in the **Studio** layout, the desktop's default composition (TD-112): a header with the world
+name, Create, Undo, Redo, Save, a round Play button, Project and Settings; a tab row (Terrain, Objects, Buildings, Characters,
+Assets, Layers, Scripts, and a disabled AI Assistant) with Grid, Snap, Fit and the camera (Isometric, Top, Perspective) on the
+right; a tool rail (Select Q, Paint P, Sculpt U, Move W, Rotate E, Scale R, Erase); the map; **Properties** with the tab's
+controls, Details and **World Settings** (General, Lighting, Water, Players, Rules); and a status bar with the Assets, Layers
+and Console drawers, the map size and the saved state. The map opens in the desktop's isometric view; the wheel zooms about
+the pointer, right-drag pans, Home (or Fit) frames the world, G toggles the grid and X the snap (10 units, 15 degrees, 0.1).
+Below 1100 pixels wide Properties floats over the map; × hides it and the status bar brings it back. `?layout=world` and
+`?layout=classic` open the earlier World and Classic layouts, which keep working. The description below is the Classic one.
+
 - **Outline** (left): the entities as a tree. Click to select; drag one onto another to make it a child, or onto the empty
   area to move it to the top level.
 - **Details** (right): name, active, position / rotation (degrees) / scale, and every field of every component
@@ -136,6 +146,12 @@ of the scene still shows. The sample `landscape-3d.json` (`?scene=landscape-3d.j
   copies `assets/materials` and `assets/textures` to `public/`. Try `?scene=materials-3d.json`.
 - Terrain (roadmap M3.11): a Terrain component's `.terrain` file is drawn with the desktop's shape, ground colours, paint
   layers, holes and water, and a Terrain Collider 3D is ground in Jolt; Play waits for the file. Try `?scene=terrain-3d.json`.
+  Since V08 (TD-113) the ground blends the desktop's six splat layers (Grass, Sand, Snow, Gravel, Rock, Dirt) per pixel, each
+  with procedural world-space detail and a small bump and triplanar rock on cliffs (`src/runtime/environmentLook.ts`; WebGL
+  only, WebGPU keeps the vertex colours), and water bodies over a terrain are tinted shallow to deep by their depth, with foam
+  and a soft edge at the shore.
+- Atmosphere (V08): the sky's zenith-to-horizon gradient behind the scene and its distance fog in perspective views. Weather,
+  height fog and time of day are not drawn and are named in the status line.
 - `?scene=<sample file>` opens that sample first, for testing.
 - Runs scripts. See below.
 - Lists what it cannot do: the status line names component types it does not support and script classes that have no web

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-entry",
+  "group": "Enemies",
+  "dimension": "3D",
+  "animations": [
+    "Attack",
+    "Special",
+    "Death",
+    "Hit",
+    "Idle",
+    "Run",
+    "Walk"
+  ],
+  "sizeMetres": [
+    3.22,
+    1.69,
+    1.87
+  ]
+}

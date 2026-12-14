@@ -1,0 +1,877 @@
+{
+  "schemaVersion": 1,
+  "name": "Platformer Profile 3D",
+  "gameMode": "3d",
+  "gameGenre": "platformer",
+  "active": true,
+  "entities": [
+    {
+      "id": "4b65a739-55c6-5c41-8951-588fe01c2a96",
+      "name": "Sun",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 800.0,
+          "z": 400.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "DirectionalLightComponent",
+          "enabled": true,
+          "data": {
+            "directionX": -0.4,
+            "directionY": -1.0,
+            "directionZ": -0.6,
+            "colorR": 1.0,
+            "colorG": 0.96,
+            "colorB": 0.88,
+            "colorA": 1.0,
+            "intensity": 1.0,
+            "castShadows": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "f0530bf5-55be-5f03-9d6a-ec8ffa651915",
+      "name": "Sky Light",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "SkyLightComponent",
+          "enabled": true,
+          "data": {
+            "skyR": 0.58,
+            "skyG": 0.74,
+            "skyB": 0.96,
+            "groundR": 0.32,
+            "groundG": 0.29,
+            "groundB": 0.26,
+            "intensity": 0.6
+          }
+        },
+        {
+          "type": "ToneMappingComponent",
+          "enabled": true,
+          "data": {
+            "exposure": 1.0,
+            "operator": "ACES_FILMIC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c80054c2-ae40-5960-84be-20d8cd9247b4",
+      "name": "Main Camera",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 700.0,
+          "z": 1300.0
+        },
+        "rotation": {
+          "x": -0.1908089953765448,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.981627183447664
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "CameraComponent",
+          "enabled": true,
+          "data": {
+            "projection": "PERSPECTIVE",
+            "orthographicHeight": 480.0,
+            "fieldOfView": 60.0,
+            "nearPlane": 1.0,
+            "farPlane": 50000.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "6f7e7b34-0e1e-57f2-8b07-367e63f7a8e6",
+      "name": "Start Platform",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 600.0,
+            "sizeY": 80.0,
+            "sizeZ": 600.0,
+            "colorR": 0.45,
+            "colorG": 0.62,
+            "colorB": 0.4,
+            "colorA": 1.0,
+            "materialPath": "materials/HexPaverB.material"
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "trigger": false,
+            "sizeX": 600.0,
+            "sizeY": 80.0,
+            "sizeZ": 600.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "07db2e60-162e-56ca-8c2b-a15775a0c83b",
+      "name": "Stone 1",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": -700.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 300.0,
+            "sizeY": 80.0,
+            "sizeZ": 300.0,
+            "colorR": 0.72,
+            "colorG": 0.56,
+            "colorB": 0.36,
+            "colorA": 1.0,
+            "materialPath": "materials/RockyTerrain02.material"
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "trigger": false,
+            "sizeX": 300.0,
+            "sizeY": 80.0,
+            "sizeZ": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "1ac6caed-c669-5ec1-b767-808b240257c0",
+      "name": "Stone 2",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 80.0,
+          "z": -1150.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 300.0,
+            "sizeY": 80.0,
+            "sizeZ": 300.0,
+            "colorR": 0.72,
+            "colorG": 0.56,
+            "colorB": 0.36,
+            "colorA": 1.0,
+            "materialPath": "materials/RockyTerrain02.material"
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "trigger": false,
+            "sizeX": 300.0,
+            "sizeY": 80.0,
+            "sizeZ": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "22b27ebb-c8a6-5cdc-807d-e3324ff12c97",
+      "name": "Stone 3",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 350.0,
+          "y": 200.0,
+          "z": -1550.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 300.0,
+            "sizeY": 80.0,
+            "sizeZ": 300.0,
+            "colorR": 0.72,
+            "colorG": 0.56,
+            "colorB": 0.36,
+            "colorA": 1.0,
+            "materialPath": "materials/RockyTerrain02.material"
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "trigger": false,
+            "sizeX": 300.0,
+            "sizeY": 80.0,
+            "sizeZ": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "99b3f4d1-697d-5f28-9596-86d6f312ebd8",
+      "name": "Goal Platform",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 350.0,
+          "y": 200.0,
+          "z": -2150.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 600.0,
+            "sizeY": 80.0,
+            "sizeZ": 600.0,
+            "colorR": 0.92,
+            "colorG": 0.78,
+            "colorB": 0.3,
+            "colorA": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 0.0,
+            "offsetZ": 0.0,
+            "trigger": false,
+            "sizeX": 600.0,
+            "sizeY": 80.0,
+            "sizeZ": 600.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "77610844-af60-5263-9741-66d57340144a",
+      "name": "Flag Pole",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 350.0,
+          "y": 390.0,
+          "z": -2350.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 16.0,
+            "sizeY": 300.0,
+            "sizeZ": 16.0,
+            "colorR": 0.85,
+            "colorG": 0.85,
+            "colorB": 0.88,
+            "colorA": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "408886b0-27e8-5b3c-a159-373a00bb35e3",
+      "name": "Flag",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 410.0,
+          "y": 500.0,
+          "z": -2350.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "MeshPrimitiveComponent",
+          "enabled": false,
+          "data": {
+            "shape": "BOX",
+            "sizeX": 110.0,
+            "sizeY": 70.0,
+            "sizeZ": 6.0,
+            "colorR": 0.9,
+            "colorG": 0.25,
+            "colorB": 0.22,
+            "colorA": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "8287b584-1de6-5b13-903e-da50495381dd",
+      "name": "Jumper",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 71.0,
+          "z": 150.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "CharacterController3DComponent",
+          "enabled": true,
+          "data": {
+            "radius": 30.0,
+            "height": 80.0,
+            "slopeLimitDegrees": 45.0,
+            "stepHeight": 30.0,
+            "mass": 70.0,
+            "gravityScale": 1.0,
+            "layer": 0,
+            "collisionMask": 65535
+          }
+        },
+        {
+          "type": "PlayerComponent",
+          "enabled": true,
+          "data": {
+            "useProfileMovement": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "c070142c-166b-575a-affd-bbf731731be5",
+      "name": "Detective Bunny",
+      "active": true,
+      "parentId": "8287b584-1de6-5b13-903e-da50495381dd",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -58.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 6.123233995736766e-17
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "models/thirdparty/opengameart/detective-bunny/detective-bunny.glb",
+            "importScale": 45.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "EntityScriptBindingComponent",
+          "enabled": true,
+          "data": {
+            "scriptPath": "scripts/samples/common/CharacterVisualPlayback.java",
+            "scriptClassName": "samples.common.CharacterVisualPlayback",
+            "language": "JAVA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c3b137d1-92c1-57f5-8892-358ca403c11d",
+      "name": "Help Text",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "TextComponent",
+          "enabled": true,
+          "data": {
+            "text": "WASD or the arrows run, Space jumps, Q and E turn the camera. Falling returns you to the start.",
+            "colorR": 0.9,
+            "colorG": 0.95,
+            "colorB": 1.0,
+            "colorA": 1,
+            "scale": 1.0,
+            "anchor": "BOTTOM_LEFT",
+            "offsetX": 16.0,
+            "offsetY": 24.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e9a23544-9a76-5ec6-87f1-be6828b96cc1",
+      "name": "Start Platform Look",
+      "active": true,
+      "parentId": "6f7e7b34-0e1e-57f2-8b07-367e63f7a8e6",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 0.8,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/green/platform_6x6x1_green.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "a88fe3c3-2fb9-5996-bccb-90a7c1d5b500",
+      "name": "Stone 1 Look",
+      "active": true,
+      "parentId": "07db2e60-162e-56ca-8c2b-a15775a0c83b",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.75,
+          "y": 0.8,
+          "z": 0.75
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/blue/platform_4x4x1_blue.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "4aa88066-8fce-53e7-86e1-563c9a3fb333",
+      "name": "Stone 2 Look",
+      "active": true,
+      "parentId": "1ac6caed-c669-5ec1-b767-808b240257c0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.75,
+          "y": 0.8,
+          "z": 0.75
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/yellow/platform_4x4x1_yellow.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc955312-4c23-5505-b57c-9035ae7d9b2b",
+      "name": "Stone 3 Look",
+      "active": true,
+      "parentId": "22b27ebb-c8a6-5cdc-807d-e3324ff12c97",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 0.75,
+          "y": 0.8,
+          "z": 0.75
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/red/platform_4x4x1_red.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed6f26b1-7fec-5595-a83a-24a08d07e6ef",
+      "name": "Goal Platform Look",
+      "active": true,
+      "parentId": "99b3f4d1-697d-5f28-9596-86d6f312ebd8",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 0.8,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/yellow/platform_6x6x1_yellow.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f595a325-64b2-51be-aa2b-2808265c0d1a",
+      "name": "Goal Flag Look",
+      "active": true,
+      "parentId": "77610844-af60-5263-9741-66d57340144a",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -150.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/green/flag_A_green.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "5f01ffb3-b99f-5a2d-b504-dc2aa15a26bc",
+      "name": "Finish Sign",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 350.0,
+          "y": 240.0,
+          "z": -1910.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/platformer-pack/KayKit_Platformer_Pack_1.0_FREE/Assets/gltf/neutral/signage_finish.gltf",
+            "importScale": 90.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

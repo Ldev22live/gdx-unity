@@ -1,0 +1,97 @@
+{
+  "description": "Number to Text (text.fromFloat) on the desktop, the reference behaviour on 2026-12-06 (UVSG v3 review section 4). Infinity and NaN cannot be file literals and both interpreters stop on a zero divisor, so they are covered by unit tests instead. Each case prints one line, in order, from semantics/number-to-text.graph.",
+  "cases": [
+    {
+      "value": "0",
+      "text": "0"
+    },
+    {
+      "value": "-0.0",
+      "text": "0"
+    },
+    {
+      "value": "3",
+      "text": "3"
+    },
+    {
+      "value": "-3",
+      "text": "-3"
+    },
+    {
+      "value": "2.5",
+      "text": "2.5"
+    },
+    {
+      "value": "-2.5",
+      "text": "-2.5"
+    },
+    {
+      "value": "0.1",
+      "text": "0.1"
+    },
+    {
+      "value": "0.333333",
+      "text": "0.333"
+    },
+    {
+      "value": "1.0005",
+      "text": "1"
+    },
+    {
+      "value": "2.0005",
+      "text": "2"
+    },
+    {
+      "value": "0.0005",
+      "text": "0.001"
+    },
+    {
+      "value": "0.0625",
+      "text": "0.063"
+    },
+    {
+      "value": "-0.0625",
+      "text": "-0.063"
+    },
+    {
+      "value": "1.2345",
+      "text": "1.235"
+    },
+    {
+      "value": "123456.7",
+      "text": "123456.703"
+    },
+    {
+      "value": "16777217",
+      "text": "16777216"
+    },
+    {
+      "value": "1e10",
+      "text": "10000000000"
+    },
+    {
+      "value": "1e20",
+      "text": "9223372036854775807"
+    },
+    {
+      "value": "-1e20",
+      "text": "-9223372036854775808"
+    },
+    {
+      "value": "1e-7",
+      "text": "0"
+    },
+    {
+      "value": "-0.0004",
+      "text": "-0"
+    },
+    {
+      "value": "0.9999",
+      "text": "1"
+    },
+    {
+      "value": "1234.5678",
+      "text": "1234.568"
+    }
+  ]
+}

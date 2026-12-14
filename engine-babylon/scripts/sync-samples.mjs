@@ -188,11 +188,20 @@ const thirdPartySource = join(root, "..", "assets", "thirdparty");
 const thirdPartyTarget = join(root, "public", "thirdparty");
 rmSync(thirdPartyTarget, { recursive: true, force: true });
 let thirdPartyCount = 0;
+// Which downloaded files the web gets: the Kenney-style packs' "/Models/" folders; the cartoon-style library's packs (CART-006), whose
+// models the Characters and Buildings palettes and the upgraded samples place: KayKit's "/Assets/gltf/" folders and its characters with
+// merged clips ("-animated/"), and the "gobkit" packs (one GLB per model, nothing else to leave out). AssetSupportMatrix.WEB_RULES mirrors this.
+function servedThirdParty(path) {
+  if (path.includes("/Models/")) return true;
+  const [, provider] = path.split("/");
+  if (provider === "kaykit") return path.includes("/Assets/gltf/") || path.includes("-animated/");
+  return provider === "gobkit";
+}
 function copyThirdParty(from, to, relative) {
   for (const entry of readdirSync(from, { withFileTypes: true })) {
     const path = `${relative}/${entry.name}`;
     if (entry.isDirectory()) copyThirdParty(join(from, entry.name), join(to, entry.name), path);
-    else if (path.includes("/Models/") && /\.(gltf|glb|bin|png|jpg)$/i.test(entry.name)) {
+    else if (servedThirdParty(path) && /\.(gltf|glb|bin|png|jpg)$/i.test(entry.name)) {
       mkdirSync(to, { recursive: true });
       copyFileSync(join(from, entry.name), join(to, entry.name));
       thirdPartyCount++;
@@ -219,10 +228,14 @@ for (const folder of ["level", "buildings", "characters"]) {
     const hasThumbnail = existsSync(join(from, png));
     if (hasThumbnail) copyFileSync(join(from, png), join(prefabTarget, folder, png));
     const prefab = JSON.parse(readFileSync(join(from, name), "utf8"));
+    // The palette entry beside the prefab (CART-006): group, 2D/2.5D/3D, clips and size, shown on the tile
+    const paletteFile = join(from, name.replace(/\.prefab$/, ".palette.json"));
+    const palette = existsSync(paletteFile) ? JSON.parse(readFileSync(paletteFile, "utf8")) : null;
     prefabIndex.push({
       path: `prefabs/${folder}/${name}`,
       name: prefab.name ?? name.replace(/\.prefab$/, ""),
       thumbnail: hasThumbnail ? `prefabs/${folder}/${png}` : null,
+      ...(palette ? { group: palette.group, dimension: palette.dimension, animations: palette.animations, sizeMetres: palette.sizeMetres } : {}),
     });
   }
 }

@@ -43,10 +43,20 @@ public class ModelComponent extends BaseComponent {
     private boolean loop = true;
     private boolean playOnStart = true;
     private float speed = 1f;
+    private boolean castShadows = true;
+    private boolean receiveShadows = true;
 
     private float time;
     private boolean playing;
     private ModelInfo info = ModelInfo.NONE;
+
+    /** The clip being faded out by {@link #crossFadeTo}, or null when no fade runs. Not saved. */
+    private String fadeFrom;
+    private float fadeFromTime;
+    private float fadeFromSpeed;
+    private boolean fadeFromLoop;
+    private float fadeLength;
+    private float fadeElapsed;
 
     public ModelComponent(String modelPath) {
         setModelPath(modelPath);
@@ -86,12 +96,58 @@ public class ModelComponent extends BaseComponent {
         return animation;
     }
 
+    /** Shows {@code animation} at once, from its start; a running {@link #crossFadeTo} fade ends. */
     public void setAnimation(String animation) {
         String clean = (animation == null || animation.isBlank()) ? null : animation;
         if (!Objects.equals(clean, this.animation)) {
             this.animation = clean;
             this.time = 0f;
         }
+        fadeFrom = null;
+    }
+
+    /**
+     * Changes to {@code animation} from its start, blending from the pose of the clip shown now over {@code seconds} so the change
+     * does not snap (TD-121). The clip faded out keeps playing at its own speed while it fades. With no clip shown now, or
+     * {@code seconds} not above 0, it is {@link #setAnimation}. Choosing the clip already shown does nothing.
+     *
+     * @throws IllegalArgumentException when {@code seconds} is not finite
+     */
+    public void crossFadeTo(String animation, float seconds) {
+        if (!Float.isFinite(seconds)) {
+            throw new IllegalArgumentException("seconds must be finite, got: " + seconds);
+        }
+        String clean = (animation == null || animation.isBlank()) ? null : animation;
+        if (Objects.equals(clean, this.animation)) {
+            return;
+        }
+        if (this.animation == null || clean == null || !(seconds > 0f)) {
+            setAnimation(clean);
+            return;
+        }
+        fadeFrom = this.animation;
+        fadeFromTime = time;
+        fadeFromSpeed = speed;
+        fadeFromLoop = loop;
+        fadeLength = seconds;
+        fadeElapsed = 0f;
+        this.animation = clean;
+        this.time = 0f;
+    }
+
+    /** The clip being faded out, or null when no fade runs. */
+    public String getFadeFromAnimation() {
+        return fadeFrom;
+    }
+
+    /** Position in the clip being faded out, in seconds; meaningful only while {@link #getFadeFromAnimation()} is not null. */
+    public float getFadeFromTime() {
+        return fadeFromTime;
+    }
+
+    /** How much of the pose is the current clip, from 0 when a fade starts to 1 when it ends (1 when no fade runs). */
+    public float getFadeWeight() {
+        return fadeFrom == null ? 1f : Math.min(1f, fadeElapsed / fadeLength);
     }
 
     public boolean isLoop() {
@@ -170,6 +226,7 @@ public class ModelComponent extends BaseComponent {
 
     @Override
     public void onUpdate(float deltaTime) {
+        advanceFade(deltaTime);
         if (!playing || animation == null) {
             return;
         }
@@ -184,6 +241,28 @@ public class ModelComponent extends BaseComponent {
         time = fitTime(next);
     }
 
+    /** Moves the faded-out clip on at its own speed and ends the fade when it is over. */
+    private void advanceFade(float deltaTime) {
+        if (fadeFrom == null) {
+            return;
+        }
+        fadeElapsed += deltaTime;
+        if (fadeElapsed >= fadeLength) {
+            fadeFrom = null;
+            return;
+        }
+        Float duration = info.animationDurations().get(fadeFrom);
+        float next = fadeFromTime + deltaTime * fadeFromSpeed;
+        if (duration == null || duration <= 0f) {
+            fadeFromTime = next;
+        } else if (fadeFromLoop) {
+            float wrapped = next % duration;
+            fadeFromTime = wrapped < 0f ? wrapped + duration : wrapped;
+        } else {
+            fadeFromTime = Math.max(0f, Math.min(duration, next));
+        }
+    }
+
     private float fitTime(float t) {
         float duration = getAnimationDuration();
         if (duration <= 0f) {
@@ -194,5 +273,23 @@ public class ModelComponent extends BaseComponent {
             return wrapped < 0f ? wrapped + duration : wrapped;
         }
         return Math.max(0f, Math.min(duration, t));
+    }
+
+    /** Whether this model casts shadows into the directional shadow map (V04). Default true. */
+    public boolean isCastShadows() {
+        return castShadows;
+    }
+
+    public void setCastShadows(boolean castShadows) {
+        this.castShadows = castShadows;
+    }
+
+    /** Whether this model receives directional shadows (V04). Default true. */
+    public boolean isReceiveShadows() {
+        return receiveShadows;
+    }
+
+    public void setReceiveShadows(boolean receiveShadows) {
+        this.receiveShadows = receiveShadows;
     }
 }

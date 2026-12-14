@@ -1,0 +1,33 @@
+{
+  "contractVersion": 1,
+  "projectId": "a631be9a-4f81-3f21-9518-086dc13ee65e",
+  "name": "Reference Valley Journey",
+  "startScene": "scenes/reference-valley.json",
+  "scenes": [
+    {"id": "7e2c7d93-9365-3ead-9879-4f35174f2043", "path": "scenes/reference-valley.json"}
+  ],
+  "assets": [
+    {"path": "models/edited/Cottage wall carved.gltf", "kind": "model", "size": 19120, "sha256": "2512a0944fd2e7dd1ed8495fb43fe136a9427cea469284318d98af59a8d06709"},
+    {"path": "scenes/reference-valley.json", "kind": "scene", "size": 61691, "sha256": "71d39d8c1048c413ad47b8857a111c36a8c34dea6bede2f99db441662aaed41d"},
+    {"path": "terrains/ReferenceValley64.terrain", "kind": "terrain", "size": 56500, "sha256": "45f69b157f17b0071cf2131d9116f153568e88f4ba560d6180833bdaed9b0477"},
+    {"path": "thirdparty/kenney/building-kit/Models/GLB format/roof-flat-square.glb", "kind": "model", "size": 8556, "sha256": "f9c96d5bfa9523c6629c89c5ffb89b5afc594fef219ab4ec9e10b7c7693825c7"},
+    {"path": "thirdparty/kenney/building-kit/Models/GLB format/stairs-closed-short.glb", "kind": "model", "size": 8720, "sha256": "53a79347445187d56cab4fbd97d433dc996ac0cd0f1f905d0c7fae33c5252f57"},
+    {"path": "thirdparty/kenney/building-kit/Models/GLB format/wall-doorway-square.glb", "kind": "model", "size": 6308, "sha256": "5fc3ab4d17545ffcca24d73a77589d6f4816d2bd21b29614be3e0819c97f0410"},
+    {"path": "thirdparty/kenney/building-kit/Models/GLB format/wall-window-square-detailed.glb", "kind": "model", "size": 11424, "sha256": "5ae5b2636977c0d7fb4943853356ee11bb4e5dbfaf699b40a389366271669caa"},
+    {"path": "thirdparty/kenney/building-kit/Models/GLB format/wall.glb", "kind": "model", "size": 2664, "sha256": "769a02a70327132ba864c04299631c65fb08e96e01e1796ba73ddf7f44679a36"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/bridge_wood.glb", "kind": "model", "size": 15692, "sha256": "3da4c208b0f72b7f2ba42db521b62ec4b0278050c75256a6982c40d21aab5701"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/fence_gate.glb", "kind": "model", "size": 27652, "sha256": "34d10d5620179b8a211a01eea837caa828c0782422f0b408e1a5838788888436"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/fence_simple.glb", "kind": "model", "size": 5712, "sha256": "ecaf6c29532aa9fd305a8ef71df769d60748bd797f2eb1c63bdefc4edb8062a7"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/flower_purpleA.glb", "kind": "model", "size": 7112, "sha256": "f6fc34c96a03420a74fe36d4c2d0ec88f15204fcad99cd1416c3c4ecb22e48c4"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/flower_yellowA.glb", "kind": "model", "size": 7120, "sha256": "8a3b08cd2ca411c21f9c581d5bda651d78b13c50cba45ad8fa0389398ead6d1d"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/lily_large.glb", "kind": "model", "size": 8044, "sha256": "c8f7080df0ae3166e9d33f523b66360c2ac7556dff36cc9c8ee78b6a676c7db2"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/lily_small.glb", "kind": "model", "size": 5664, "sha256": "38184c9eeb560acabd4d7f1d16852422df056edf0b318c97854c250e048cad3c"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_detailed.glb", "kind": "model", "size": 31412, "sha256": "c041daf2f0fb1d49e4325227cbcd58667adbe51e9b55e8c1f0a94b74cc521b3b"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_oak.glb", "kind": "model", "size": 14644, "sha256": "d7fd8773674928c50c11b66d12c636d49bdcc15a8b1c7fbb98e6f63a3439a3f3"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineDefaultA.glb", "kind": "model", "size": 17220, "sha256": "60d8f352fa3659ed275e06cbddfecf8f92c8effe2977c2f2d7b29b6c9b582e46"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallA.glb", "kind": "model", "size": 7200, "sha256": "e0a56eb196d8a64ba86c7304d607136e17e6f9ad748dffcf86bd53b18b91b196"},
+    {"path": "thirdparty/kenney/nature-kit/Models/GLTF format/tree_pineTallB.glb", "kind": "model", "size": 7204, "sha256": "49b54146351e1e009e97ee592f997a90a16b10c5467baf734d352df1cddec5d1"}
+  ],
+  "capabilities": {"required": ["scene/1", "preserve-unknown/1", "ownership/1", "scenario/1"], "optional": []},
+  "revision": {"id": "75a07ace-bfe5-3c64-b32a-e4f73592f489", "base": "4692241c-44d7-3ec0-8360-0f770e91728f", "savedBy": {"client": "desktop", "version": "1.0.0-interop"}, "savedAt": "2026-12-07T19:20:00Z"}
+}

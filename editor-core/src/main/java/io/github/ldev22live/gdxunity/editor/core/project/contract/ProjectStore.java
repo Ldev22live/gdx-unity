@@ -1,6 +1,7 @@
 package io.github.ldev22live.gdxunity.editor.core.project.contract;
 
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -15,6 +16,12 @@ import java.util.Set;
  * automatic sync.
  */
 public interface ProjectStore {
+    /**
+     * The local folder the editor reads and writes: the project folder itself for {@link LocalProjectStore}; for a cloud store, its
+     * working copy on this computer (TD-116). Scene paths given to {@link #save} are relative to it.
+     */
+    Path root();
+
     /** The project as stored now, with how this client may use it. */
     OpenResult open() throws IOException;
 

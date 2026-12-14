@@ -270,7 +270,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 120.0,
@@ -324,7 +324,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 60.0,
@@ -537,7 +537,7 @@
           "type": "TextComponent",
           "enabled": true,
           "data": {
-            "text": "WASD or the arrows walk, Space jumps, Q and E turn the camera. No scripts: the Action RPG genre and 3D mode supply it all.",
+            "text": "Goal: find the chest at the far end of the valley. WASD or the arrows run (hold Shift to walk), Space jumps, F attacks, Q and E turn the camera.",
             "colorR": 0.9,
             "colorG": 0.95,
             "colorB": 1.0,
@@ -549,6 +549,5828 @@
           }
         }
       ]
+    },
+    {
+      "id": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "name": "Scenery",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "c1788561-b2f6-5922-99f6-f29df869a642",
+      "name": "Hero Look",
+      "active": true,
+      "parentId": "e2114d78-a937-5dd7-a04f-d0ad77637049",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -70.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0,
+          "w": 6.123233995736766e-17
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/adventurers-animated/Knight.glb",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "Idle"
+          }
+        },
+        {
+          "type": "CharacterAnimationComponent",
+          "enabled": true,
+          "data": {
+            "walkSpeed": 160.0,
+            "runSpeed": 400.0,
+            "runFrom": 260.0,
+            "fadeSeconds": 0.15
+          }
+        }
+      ]
+    },
+    {
+      "id": "b90a150d-cbbc-5de8-862b-6bf62a1a6f22",
+      "name": "Crate Look",
+      "active": true,
+      "parentId": "3561d40d-8ed2-5489-8cd3-e05d6fc9531c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -60.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/box_large.gltf",
+            "importScale": 80.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ba74de66-d2cf-573b-83cd-cddd3e5efcc5",
+      "name": "Oak 1",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -791.749880851004,
+          "y": 170.90063340813975,
+          "z": 808.3354608850086
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.6600542197845591,
+          "z": 0.0,
+          "w": 0.7512179623415544
+        },
+        "scale": {
+          "x": 0.937,
+          "y": 0.937,
+          "z": 0.937
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "38645774-777c-55da-9953-33e375ca0a1c",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "ba74de66-d2cf-573b-83cd-cddd3e5efcc5",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ecb2d166-ce88-5dcc-88ed-170d9d048ede",
+      "name": "Pine 2",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1657.7139588852392,
+          "y": 383.6538179094241,
+          "z": 1457.4824191810076
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8244369747920182,
+          "z": 0.0,
+          "w": -0.5659537742570371
+        },
+        "scale": {
+          "x": 1.089,
+          "y": 1.089,
+          "z": 1.089
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3a6958c4-f28a-52ce-b17f-37369cf96c64",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "ecb2d166-ce88-5dcc-88ed-170d9d048ede",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bad62373-423a-506e-9461-d92ffbcd391b",
+      "name": "Umbrella Tree 3",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1428.8072881547469,
+          "y": 252.95448834097698,
+          "z": 945.0873422446889
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.460440175321287,
+          "z": 0.0,
+          "w": 0.8876907372222054
+        },
+        "scale": {
+          "x": 1.03,
+          "y": 1.03,
+          "z": 1.03
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+              "9b156110-c1b9-5386-82fc-ce6dae029ff2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ae2797c3-8632-527e-a3cd-6627d33319da",
+      "name": "Umbrella tree (KayKit Forest)",
+      "active": true,
+      "parentId": "bad62373-423a-506e-9461-d92ffbcd391b",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 77.3,
+            "sizeY": 350.7,
+            "sizeZ": 77.3,
+            "offsetX": 0.0,
+            "offsetY": 149.2,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "9b156110-c1b9-5386-82fc-ce6dae029ff2",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "510ede9f-01cc-5b44-87d2-b23ddfec82a2",
+      "name": "Pine 4",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -997.7108696999769,
+          "y": 113.07268006820388,
+          "z": 212.04218179634336
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7423480791974182,
+          "z": 0.0,
+          "w": 0.6700144247043519
+        },
+        "scale": {
+          "x": 0.858,
+          "y": 0.858,
+          "z": 0.858
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "842d4d70-b4f6-5f07-bd93-524200d850b9",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "510ede9f-01cc-5b44-87d2-b23ddfec82a2",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "d875b76f-3e1d-5bf0-9349-188b93ada34d",
+      "name": "Oak 5",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1274.8589583525004,
+          "y": 326.5444292971921,
+          "z": -1409.47926181951
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.776557472793611,
+          "z": 0.0,
+          "w": 0.6300464200742674
+        },
+        "scale": {
+          "x": 1.185,
+          "y": 1.185,
+          "z": 1.185
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "6ed81f8c-389a-59d9-97ec-5ff59db17b3a",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "d875b76f-3e1d-5bf0-9349-188b93ada34d",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "f2797fb5-6139-5146-81fa-17d0d25dd02e",
+      "name": "Bare Tree 6",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1701.6160324764733,
+          "y": 330.4415861633919,
+          "z": 1026.3721737002256
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8254102566796951,
+          "z": 0.0,
+          "w": -0.564533354344949
+        },
+        "scale": {
+          "x": 0.936,
+          "y": 0.936,
+          "z": 0.936
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "c83a66b7-90ab-5f85-962c-669101c99cda",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "c83a66b7-90ab-5f85-962c-669101c99cda",
+              "5a125230-e0ce-53ae-8688-826a5f0d416d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c9e125f4-c872-5a77-9530-b5bc20610500",
+      "name": "Bare tree (KayKit Forest)",
+      "active": true,
+      "parentId": "f2797fb5-6139-5146-81fa-17d0d25dd02e",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_Bare_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 25.9,
+            "sizeY": 285.7,
+            "sizeZ": 25.9,
+            "offsetX": 0.0,
+            "offsetY": 116.7,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "5a125230-e0ce-53ae-8688-826a5f0d416d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "f2208f73-5af6-569e-b94f-d6725f297c7e",
+      "name": "Oak 7",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -521.2478971791775,
+          "y": 57.7184039126483,
+          "z": 1423.4615019945977
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.07775092130835878,
+          "z": 0.0,
+          "w": -0.9969728151939257
+        },
+        "scale": {
+          "x": 1.098,
+          "y": 1.098,
+          "z": 1.098
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "607ec555-d2ce-5205-94ef-f68a42bbe99d",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "f2208f73-5af6-569e-b94f-d6725f297c7e",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "9f8d878d-837e-5187-b8fd-2407c9082409",
+      "name": "Pine 8",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -398.752954630379,
+          "y": 33.165282465290176,
+          "z": -93.78420807836437
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.05228206119582192,
+          "z": 0.0,
+          "w": 0.9986323578159865
+        },
+        "scale": {
+          "x": 1.107,
+          "y": 1.107,
+          "z": 1.107
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "62804e5e-b5f1-5a9a-a679-1dd1ea2eb1f7",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "9f8d878d-837e-5187-b8fd-2407c9082409",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "89d55f40-e5ab-5b82-b1a1-06b400410223",
+      "name": "Umbrella Tree 9",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -560.2570848097885,
+          "y": 112.20269920052476,
+          "z": 1864.0796806898752
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9999701325063558,
+          "z": 0.0,
+          "w": 0.0077287835537784965
+        },
+        "scale": {
+          "x": 1.085,
+          "y": 1.085,
+          "z": 1.085
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+              "9b156110-c1b9-5386-82fc-ce6dae029ff2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "645bed1e-a66f-515f-9dbb-0e29c350f5a1",
+      "name": "Umbrella tree (KayKit Forest)",
+      "active": true,
+      "parentId": "89d55f40-e5ab-5b82-b1a1-06b400410223",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 77.3,
+            "sizeY": 350.7,
+            "sizeZ": 77.3,
+            "offsetX": 0.0,
+            "offsetY": 149.2,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "9b156110-c1b9-5386-82fc-ce6dae029ff2",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "66b50348-a151-521b-a16f-8c99740b24f3",
+      "name": "Pine 10",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -725.7801056732378,
+          "y": 124.99013148704285,
+          "z": 439.6513683575399
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0514869918438704,
+          "z": 0.0,
+          "w": -0.9986736652535048
+        },
+        "scale": {
+          "x": 1.095,
+          "y": 1.095,
+          "z": 1.095
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bb8aa638-6217-56f5-b914-681dc795e65f",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "66b50348-a151-521b-a16f-8c99740b24f3",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "3c873b43-a296-535f-995c-d75067c89569",
+      "name": "Oak 11",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 457.9170718895966,
+          "y": 54.869070680487056,
+          "z": -2107.668419921073
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8139600914705295,
+          "z": 0.0,
+          "w": -0.5809207945092749
+        },
+        "scale": {
+          "x": 1.068,
+          "y": 1.068,
+          "z": 1.068
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c1f0a8a7-b153-5914-ba64-cf71832ebae1",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "3c873b43-a296-535f-995c-d75067c89569",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "cbb799e4-b109-517c-92f9-f706015c4907",
+      "name": "Bare Tree 12",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1116.8012666546074,
+          "y": 256.69091793726733,
+          "z": 1225.4808689034194
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9890459979066524,
+          "z": 0.0,
+          "w": -0.14760763538799096
+        },
+        "scale": {
+          "x": 0.893,
+          "y": 0.893,
+          "z": 0.893
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "c83a66b7-90ab-5f85-962c-669101c99cda",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "c83a66b7-90ab-5f85-962c-669101c99cda",
+              "5a125230-e0ce-53ae-8688-826a5f0d416d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "0a6fd7d7-2882-5e4e-a15b-99e2c25a34d3",
+      "name": "Bare tree (KayKit Forest)",
+      "active": true,
+      "parentId": "cbb799e4-b109-517c-92f9-f706015c4907",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_Bare_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 25.9,
+            "sizeY": 285.7,
+            "sizeZ": 25.9,
+            "offsetX": 0.0,
+            "offsetY": 116.7,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "5a125230-e0ce-53ae-8688-826a5f0d416d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "85ecc16a-b972-5616-a583-4867ccd9b8ee",
+      "name": "Oak 13",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1139.6296387852772,
+          "y": 277.62232007109515,
+          "z": 1119.7267285285839
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.5737814528101783,
+          "z": 0.0,
+          "w": -0.8190084519777809
+        },
+        "scale": {
+          "x": 1.032,
+          "y": 1.032,
+          "z": 1.032
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "64077ee8-21f3-54a1-af9a-91f6b79f8f80",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "85ecc16a-b972-5616-a583-4867ccd9b8ee",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ae4ecf8b-d1bf-5ba2-bc3b-90a15970edd3",
+      "name": "Pine 14",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -2291.961732567839,
+          "y": 308.47659653794904,
+          "z": 1204.6614351673752
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.34430744727020485,
+          "z": 0.0,
+          "w": -0.9388569548947673
+        },
+        "scale": {
+          "x": 1.141,
+          "y": 1.141,
+          "z": 1.141
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1071fd20-c70d-5a12-aee6-113e4265fe3e",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "ae4ecf8b-d1bf-5ba2-bc3b-90a15970edd3",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "e22bdb60-e0f7-5b5e-a82e-8e735e502e08",
+      "name": "Umbrella Tree 15",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 260.5372181829439,
+          "y": 11.388804757362017,
+          "z": -520.8557146490982
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9347128393843187,
+          "z": 0.0,
+          "w": -0.35540386589077066
+        },
+        "scale": {
+          "x": 0.883,
+          "y": 0.883,
+          "z": 0.883
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+              "9b156110-c1b9-5386-82fc-ce6dae029ff2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dee13901-71ba-5329-9902-db6daf06ebef",
+      "name": "Umbrella tree (KayKit Forest)",
+      "active": true,
+      "parentId": "e22bdb60-e0f7-5b5e-a82e-8e735e502e08",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 77.3,
+            "sizeY": 350.7,
+            "sizeZ": 77.3,
+            "offsetX": 0.0,
+            "offsetY": 149.2,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "9b156110-c1b9-5386-82fc-ce6dae029ff2",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "56c4b76d-cdf9-57f1-9d59-11184769fd0b",
+      "name": "Pine 16",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1041.3333295430737,
+          "y": 269.68228118942943,
+          "z": -2085.2290670025427
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7848594840466199,
+          "z": 0.0,
+          "w": 0.6196737773232571
+        },
+        "scale": {
+          "x": 0.978,
+          "y": 0.978,
+          "z": 0.978
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ea1c23ef-d960-5d87-9ffc-91b34df2bad0",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "56c4b76d-cdf9-57f1-9d59-11184769fd0b",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "6cb7a3b0-325c-530c-818c-b740e84f0a0f",
+      "name": "Oak 17",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 2080.666326776227,
+          "y": 322.51499272569833,
+          "z": -233.71236025477856
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9652997755337359,
+          "z": 0.0,
+          "w": 0.261144296040559
+        },
+        "scale": {
+          "x": 1.195,
+          "y": 1.195,
+          "z": 1.195
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "eac2d1b7-5c61-582c-9c29-85350cde9927",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "6cb7a3b0-325c-530c-818c-b740e84f0a0f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "9be9bad6-3c27-5920-b3e5-588373cce32f",
+      "name": "Bare Tree 18",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1357.3667413264418,
+          "y": 290.63296363310985,
+          "z": 842.0200103770585
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.4303101299801952,
+          "z": 0.0,
+          "w": 0.9026811131492823
+        },
+        "scale": {
+          "x": 1.015,
+          "y": 1.015,
+          "z": 1.015
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "c83a66b7-90ab-5f85-962c-669101c99cda",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "c83a66b7-90ab-5f85-962c-669101c99cda",
+              "5a125230-e0ce-53ae-8688-826a5f0d416d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c46f560b-d595-532d-a9a9-35f42ad3fc0c",
+      "name": "Bare tree (KayKit Forest)",
+      "active": true,
+      "parentId": "9be9bad6-3c27-5920-b3e5-588373cce32f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_Bare_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 25.9,
+            "sizeY": 285.7,
+            "sizeZ": 25.9,
+            "offsetX": 0.0,
+            "offsetY": 116.7,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "5a125230-e0ce-53ae-8688-826a5f0d416d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "d00943e0-8d19-535c-ad91-2868102e710f",
+      "name": "Oak 19",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -626.3380119159006,
+          "y": 115.95654679300101,
+          "z": -1993.3369473940452
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.5991751288310526,
+          "z": 0.0,
+          "w": 0.8006179894246016
+        },
+        "scale": {
+          "x": 1.104,
+          "y": 1.104,
+          "z": 1.104
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7317cabf-0ddb-583a-8dd3-e259e59c7373",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "d00943e0-8d19-535c-ad91-2868102e710f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "73a5fbf6-33ec-5825-a116-d54e879cb93f",
+      "name": "Pine 20",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -345.5424481637301,
+          "y": 21.255988517314893,
+          "z": -1761.4112057995194
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.4152787217704218,
+          "z": 0.0,
+          "w": 0.9096942251354159
+        },
+        "scale": {
+          "x": 1.007,
+          "y": 1.007,
+          "z": 1.007
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "633ec09b-8c48-5cd6-b06a-d7dc2d5aed14",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "73a5fbf6-33ec-5825-a116-d54e879cb93f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "3067e3cf-3617-5802-a36e-9882b6fc5b41",
+      "name": "Umbrella Tree 21",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1323.1982328533245,
+          "y": 291.5384474365856,
+          "z": -1076.9970510724618
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.2165412871589664,
+          "z": 0.0,
+          "w": 0.976273461154987
+        },
+        "scale": {
+          "x": 0.865,
+          "y": 0.865,
+          "z": 0.865
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4801bd98-099d-5b3e-a1e8-e47f48d84f94",
+              "9b156110-c1b9-5386-82fc-ce6dae029ff2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1b76aa90-7515-5171-93c0-d37095257a7b",
+      "name": "Umbrella tree (KayKit Forest)",
+      "active": true,
+      "parentId": "3067e3cf-3617-5802-a36e-9882b6fc5b41",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_3_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 77.3,
+            "sizeY": 350.7,
+            "sizeZ": 77.3,
+            "offsetX": 0.0,
+            "offsetY": 149.2,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Umbrella Tree.prefab",
+            "sourceId": "9b156110-c1b9-5386-82fc-ce6dae029ff2",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "5d6744cf-794e-52b9-9bf9-3f22fc2d40bd",
+      "name": "Pine 22",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -473.1869565029506,
+          "y": 81.2566494197508,
+          "z": -1246.7956872332495
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9999943563257311,
+          "z": 0.0,
+          "w": 0.003359660204063888
+        },
+        "scale": {
+          "x": 1.004,
+          "y": 1.004,
+          "z": 1.004
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "6dfc2c53-87bb-5344-951f-d2c4884d6f18",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "5d6744cf-794e-52b9-9bf9-3f22fc2d40bd",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "15eb771b-b64a-5c2f-aa5d-500a7e8efb84",
+      "name": "Oak 23",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1056.024163416268,
+          "y": 188.52265473648424,
+          "z": -560.5374271380044
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9729340031052092,
+          "z": 0.0,
+          "w": -0.23108315733015428
+        },
+        "scale": {
+          "x": 1.063,
+          "y": 1.063,
+          "z": 1.063
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e9e46fdc-e359-5a48-becd-e4b9c08d9363",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "15eb771b-b64a-5c2f-aa5d-500a7e8efb84",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "10ca8ed9-15f8-5c16-bb77-305b63d64f3a",
+      "name": "Bare Tree 24",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1762.8697500191283,
+          "y": 296.3363190178603,
+          "z": 1586.3212052683994
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9279061249675021,
+          "z": 0.0,
+          "w": -0.3728139257696717
+        },
+        "scale": {
+          "x": 1.014,
+          "y": 1.014,
+          "z": 1.014
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "c83a66b7-90ab-5f85-962c-669101c99cda",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "c83a66b7-90ab-5f85-962c-669101c99cda",
+              "5a125230-e0ce-53ae-8688-826a5f0d416d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e9fe07b7-8a04-5111-8870-6d814a30a38d",
+      "name": "Bare tree (KayKit Forest)",
+      "active": true,
+      "parentId": "10ca8ed9-15f8-5c16-bb77-305b63d64f3a",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_Bare_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 25.9,
+            "sizeY": 285.7,
+            "sizeZ": 25.9,
+            "offsetX": 0.0,
+            "offsetY": 116.7,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bare Tree.prefab",
+            "sourceId": "5a125230-e0ce-53ae-8688-826a5f0d416d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "2ab0279a-63f3-5455-9d5f-57bc4f63b4a0",
+      "name": "Oak 25",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 706.3464745082488,
+          "y": 122.290630800896,
+          "z": 1355.860685714485
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9877042600586657,
+          "z": 0.0,
+          "w": 0.1563339203818659
+        },
+        "scale": {
+          "x": 1.051,
+          "y": 1.051,
+          "z": 1.051
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "792668ac-df06-5b3e-9adf-0ab306a200cd",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "792668ac-df06-5b3e-9adf-0ab306a200cd",
+              "4089f6c3-add9-50ba-b474-48fe7f3e1c71"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "d2b84e0f-a828-5709-bbb1-a83701221b41",
+      "name": "Round oak (KayKit Forest)",
+      "active": true,
+      "parentId": "2ab0279a-63f3-5455-9d5f-57bc4f63b4a0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_1_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 79.5,
+            "sizeY": 416.1,
+            "sizeZ": 79.5,
+            "offsetX": 0.0,
+            "offsetY": 181.9,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Oak.prefab",
+            "sourceId": "4089f6c3-add9-50ba-b474-48fe7f3e1c71",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "aa14a722-9d72-5115-a504-82162f565285",
+      "name": "Pine 26",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1598.9632228431512,
+          "y": 330.0738796944573,
+          "z": -1850.7994722732415
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9902274023973202,
+          "z": 0.0,
+          "w": -0.13946215092796932
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "5c7536c3-0851-57ac-a75a-5f60a136014f",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "5c7536c3-0851-57ac-a75a-5f60a136014f",
+              "0e8b279b-90e2-522f-a97d-ba3119099355"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "0846d65b-5353-59c8-9051-d3ff162bf2e4",
+      "name": "Pine (KayKit Forest)",
+      "active": true,
+      "parentId": "aa14a722-9d72-5115-a504-82162f565285",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.2,
+          "y": 1.2,
+          "z": 1.2
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Tree_4_A_Color1.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 50.1,
+            "sizeY": 527.4,
+            "sizeZ": 50.1,
+            "offsetX": 0.0,
+            "offsetY": 229.5,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Pine.prefab",
+            "sourceId": "0e8b279b-90e2-522f-a97d-ba3119099355",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "53ceffe4-e01a-5a61-8a0e-80b78255a06f",
+      "name": "Bush 1",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1183.11431843726,
+          "y": 291.7707449880811,
+          "z": -1841.0770363629338
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9810246369164687,
+          "z": 0.0,
+          "w": 0.19388311366106822
+        },
+        "scale": {
+          "x": 1.219,
+          "y": 1.219,
+          "z": 1.219
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a44be77d-7c66-5603-936d-86d24bd5805b",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "53ceffe4-e01a-5a61-8a0e-80b78255a06f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "2a7b7539-006a-58cf-ac64-f7a2982d61e0",
+      "name": "Bush 2",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 619.2013315593335,
+          "y": 75.89096708665014,
+          "z": 907.2163776990283
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.47381043317929983,
+          "z": 0.0,
+          "w": 0.8806268638932406
+        },
+        "scale": {
+          "x": 1.116,
+          "y": 1.116,
+          "z": 1.116
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c0b54450-3b59-5445-b890-d3bb3477871d",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "2a7b7539-006a-58cf-ac64-f7a2982d61e0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "73ac3b91-3267-5191-9703-5f0be4bea3f0",
+      "name": "Bush 3",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1610.6839345236958,
+          "y": 202.6594087262563,
+          "z": 336.3923364283942
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.6623907849452296,
+          "z": 0.0,
+          "w": -0.7491584932573631
+        },
+        "scale": {
+          "x": 0.989,
+          "y": 0.989,
+          "z": 0.989
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fde2caa6-f05d-5dda-aeb5-0aa1981c6154",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "73ac3b91-3267-5191-9703-5f0be4bea3f0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "51fdaa12-005e-5e5d-bc7f-b113b5114393",
+      "name": "Bush 4",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 776.6508272446781,
+          "y": 114.35131713064534,
+          "z": -776.4813043994968
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.35769843421665215,
+          "z": 0.0,
+          "w": 0.933837153982939
+        },
+        "scale": {
+          "x": 0.871,
+          "y": 0.871,
+          "z": 0.871
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "07c539be-a251-5bf5-98cc-abd2db0eaad6",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "51fdaa12-005e-5e5d-bc7f-b113b5114393",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1fe7f11-a580-5e23-a712-720cf6bad681",
+      "name": "Bush 5",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 9.376521705872847,
+          "y": 2.7146977371535064,
+          "z": -875.9612881967971
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.5355908941960305,
+          "z": 0.0,
+          "w": -0.8444775864724277
+        },
+        "scale": {
+          "x": 0.978,
+          "y": 0.978,
+          "z": 0.978
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "525607a4-b988-5de1-bf88-511826752340",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "a1fe7f11-a580-5e23-a712-720cf6bad681",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "498df6fc-ba98-53d5-a63e-79663f93ada3",
+      "name": "Bush 6",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1920.99627509621,
+          "y": 270.74815719311306,
+          "z": 776.4793488274968
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8513046663620978,
+          "z": 0.0,
+          "w": 0.5246716735541546
+        },
+        "scale": {
+          "x": 1.115,
+          "y": 1.115,
+          "z": 1.115
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1a9728e4-1969-59db-9d0a-011d8d8a10a5",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "498df6fc-ba98-53d5-a63e-79663f93ada3",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "703e2326-f636-5b2f-b683-6b0493eb6605",
+      "name": "Bush 7",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1624.131889599797,
+          "y": 255.46738044503877,
+          "z": -405.23298974387967
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.09887220205112267,
+          "z": 0.0,
+          "w": 0.9951001395143918
+        },
+        "scale": {
+          "x": 1.197,
+          "y": 1.197,
+          "z": 1.197
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7461dea-7609-5b61-9f15-2f6746bbfca6",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "703e2326-f636-5b2f-b683-6b0493eb6605",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "309ead94-7ab6-5f68-bb2b-86f964e840df",
+      "name": "Bush 8",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 864.3437938994775,
+          "y": 221.2041606225678,
+          "z": 1562.5417505756222
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.24721809151134502,
+          "z": 0.0,
+          "w": 0.9689598625482317
+        },
+        "scale": {
+          "x": 1.095,
+          "y": 1.095,
+          "z": 1.095
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7d79c73b-70f6-566a-b7bd-a8376a139f40",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "309ead94-7ab6-5f68-bb2b-86f964e840df",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "15b1d458-8bdf-5efe-961d-55cd366a7e09",
+      "name": "Bush 9",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 620.6458631513765,
+          "y": 95.17957650050087,
+          "z": -397.16941426113135
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9558434139724875,
+          "z": 0.0,
+          "w": -0.29387645017153013
+        },
+        "scale": {
+          "x": 1.045,
+          "y": 1.045,
+          "z": 1.045
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e3278080-b3ea-5eed-8320-cfc47a353237",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "15b1d458-8bdf-5efe-961d-55cd366a7e09",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bab97738-0454-5f91-9310-a3458defd634",
+      "name": "Bush 10",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1664.456161159038,
+          "y": 380.16156602883916,
+          "z": -2036.8462190051303
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9602957672427768,
+          "z": 0.0,
+          "w": -0.278983941142867
+        },
+        "scale": {
+          "x": 0.834,
+          "y": 0.834,
+          "z": 0.834
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3d244ad4-d791-59a4-9a58-e48a2607e111",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "bab97738-0454-5f91-9310-a3458defd634",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "9b38bef9-cf0d-59f1-a8a6-fdfad9e8a3cb",
+      "name": "Bush 11",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1942.2416563248316,
+          "y": 274.33138932886067,
+          "z": -1116.4221275434275
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9726555262806214,
+          "z": 0.0,
+          "w": -0.23225250740469422
+        },
+        "scale": {
+          "x": 1.285,
+          "y": 1.285,
+          "z": 1.285
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fb417c77-a0ab-561e-bb72-aa7b65a3af7b",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "9b38bef9-cf0d-59f1-a8a6-fdfad9e8a3cb",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "a1a509bd-d1fe-5c7a-b989-dfe133a0f7a8",
+      "name": "Bush 12",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1128.1314360835495,
+          "y": 260.94201596138015,
+          "z": 821.6142540152559
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.757613179930563,
+          "z": 0.0,
+          "w": 0.6527038146016158
+        },
+        "scale": {
+          "x": 1.246,
+          "y": 1.246,
+          "z": 1.246
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "311b4eb6-9936-5968-aa3d-312a2a927f35",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "a1a509bd-d1fe-5c7a-b989-dfe133a0f7a8",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ca8758bc-96dd-5c08-bf2a-4a1882c725a8",
+      "name": "Bush 13",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1817.8517054592894,
+          "y": 243.66195331320222,
+          "z": 404.2196283644148
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.4521822421075651,
+          "z": 0.0,
+          "w": -0.8919255686000797
+        },
+        "scale": {
+          "x": 1.243,
+          "y": 1.243,
+          "z": 1.243
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "0f4aa020-965c-5964-be7d-6ec3ad75a64c",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "ca8758bc-96dd-5c08-bf2a-4a1882c725a8",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "78891ff9-50a6-5822-ab2d-b9456575f9a0",
+      "name": "Bush 14",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1126.5031597169514,
+          "y": 305.411929656668,
+          "z": -1929.4598986551737
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.20325680001738136,
+          "z": 0.0,
+          "w": -0.9791254634860102
+        },
+        "scale": {
+          "x": 0.974,
+          "y": 0.974,
+          "z": 0.974
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c07dcc29-e90b-58ca-a550-0e2d2dbd8f5a",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "78891ff9-50a6-5822-ab2d-b9456575f9a0",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "70bd67bf-2046-5f7c-948f-3b79a38f58e8",
+      "name": "Bush 15",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -765.8398403220583,
+          "y": 165.00505250665978,
+          "z": 1031.5359703638906
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9993192867843237,
+          "z": 0.0,
+          "w": -0.03689123284563309
+        },
+        "scale": {
+          "x": 0.916,
+          "y": 0.916,
+          "z": 0.916
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "1a20dcc1-ca6e-5f16-9a77-4d8ce35b5df6",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "70bd67bf-2046-5f7c-948f-3b79a38f58e8",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "df5d3d08-3887-5bb0-8bef-6be369413c8f",
+      "name": "Bush 16",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1451.468129174415,
+          "y": 190.69411157219852,
+          "z": 534.6492441210648
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.48671888264253493,
+          "z": 0.0,
+          "w": 0.8735586581788325
+        },
+        "scale": {
+          "x": 1.169,
+          "y": 1.169,
+          "z": 1.169
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "0cbbfff2-7d09-56de-8de1-52dd960f9d45",
+              "83f3c117-8af3-596c-b131-d25231fc6a38"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "e6aec167-af6b-507d-bc4e-6e7d4de6363d",
+      "name": "Wide bush (KayKit Forest)",
+      "active": true,
+      "parentId": "df5d3d08-3887-5bb0-8bef-6be369413c8f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_3_A_Color1.gltf",
+            "importScale": 250.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Wide Bush.prefab",
+            "sourceId": "83f3c117-8af3-596c-b131-d25231fc6a38",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "e2c2bd3d-8c51-56f4-9ec1-ea19fd3acd46",
+      "name": "Bush 17",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1997.3484320581401,
+          "y": 359.0678118507767,
+          "z": -2093.926970071381
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.5736913412024174,
+          "z": 0.0,
+          "w": 0.8190715750344236
+        },
+        "scale": {
+          "x": 1.135,
+          "y": 1.135,
+          "z": 1.135
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc7f6f34-3e64-5170-8a7e-8be7819ab165",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "e2c2bd3d-8c51-56f4-9ec1-ea19fd3acd46",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "2117fefb-c61a-56b0-aeca-b2eecb7184d1",
+      "name": "Bush 18",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -75.38580711473446,
+          "y": 5.568536466396278,
+          "z": -271.12538859922074
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8072851718504432,
+          "z": 0.0,
+          "w": -0.5901615467907073
+        },
+        "scale": {
+          "x": 1.241,
+          "y": 1.241,
+          "z": 1.241
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "4f1269f3-4a67-5c9d-8e27-0ae9c1cee45a",
+              "e850e591-5b98-5d73-baee-2c5f9a526c3d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "0cc96e08-add9-5570-9c1b-2d4f90bc083c",
+      "name": "Round bush (KayKit Forest)",
+      "active": true,
+      "parentId": "2117fefb-c61a-56b0-aeca-b2eecb7184d1",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Bush_1_A_Color1.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Bush.prefab",
+            "sourceId": "e850e591-5b98-5d73-baee-2c5f9a526c3d",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "baa9f3e1-1555-5e3c-b8d5-7c69183c3a53",
+      "name": "Rock 1",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 836.9552264728932,
+          "y": 196.06647934921799,
+          "z": -1337.7429073702374
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9329624816396579,
+          "z": 0.0,
+          "w": -0.35997362105128056
+        },
+        "scale": {
+          "x": 0.994,
+          "y": 0.994,
+          "z": 0.994
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "22ec1a52-3ceb-5235-9d12-9871febdb0f5",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "baa9f3e1-1555-5e3c-b8d5-7c69183c3a53",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "7c6fb12f-2dea-5399-8e0c-894640ed28e7",
+      "name": "Rock 2",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1047.375261523699,
+          "y": 244.81118651060058,
+          "z": -1468.4840295921542
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8137831930774683,
+          "z": 0.0,
+          "w": 0.5811685768042177
+        },
+        "scale": {
+          "x": 1.225,
+          "y": 1.225,
+          "z": 1.225
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c955ebdd-8fcc-5a29-9426-0c536fa030f3",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "7c6fb12f-2dea-5399-8e0c-894640ed28e7",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "e7d85196-edb4-543f-b818-834d805003fb",
+      "name": "Rock 3",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 431.846587902141,
+          "y": 37.508501945899795,
+          "z": -746.8953800974525
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.55171685202043,
+          "z": 0.0,
+          "w": 0.8340314833366106
+        },
+        "scale": {
+          "x": 1.05,
+          "y": 1.05,
+          "z": 1.05
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f968a2fb-5ca8-50e4-8661-1461a94c3f5f",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "e7d85196-edb4-543f-b818-834d805003fb",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "a15c53a9-f26d-5270-b391-d02e1456289d",
+      "name": "Rock 4",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 1041.72978099177,
+          "y": 173.70995006748262,
+          "z": -315.4267261804032
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8553792280242666,
+          "z": 0.0,
+          "w": 0.5180022936866301
+        },
+        "scale": {
+          "x": 1.356,
+          "y": 1.356,
+          "z": 1.356
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "12bae27f-a8d1-530b-b43a-b8427882b093",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "a15c53a9-f26d-5270-b391-d02e1456289d",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "ebfde17d-cda8-5887-a2e1-a6174c69639f",
+      "name": "Rock 5",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -515.3893747634875,
+          "y": 68.75633211183064,
+          "z": -594.7807568456622
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.1703017079661894,
+          "z": 0.0,
+          "w": -0.9853919668151343
+        },
+        "scale": {
+          "x": 1.044,
+          "y": 1.044,
+          "z": 1.044
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bf226a1e-2fb7-51cd-a35c-93f2128294f2",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "ebfde17d-cda8-5887-a2e1-a6174c69639f",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "754d457a-3987-5e90-9d30-766a4e51be2a",
+      "name": "Rock 6",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -1363.9821713086208,
+          "y": 294.167868551099,
+          "z": -1614.8112866113456
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.5739657139987766,
+          "z": 0.0,
+          "w": -0.8188793312533138
+        },
+        "scale": {
+          "x": 1.224,
+          "y": 1.224,
+          "z": 1.224
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "3f24183a-1f29-553a-a256-abdf99eb23ec",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "754d457a-3987-5e90-9d30-766a4e51be2a",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "c76cb717-0a40-5e0f-b976-95c730a3aded",
+      "name": "Rock 7",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 447.0323341543676,
+          "y": 56.784111856868435,
+          "z": 1598.520552258623
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9229860396220132,
+          "z": 0.0,
+          "w": 0.38483343236115997
+        },
+        "scale": {
+          "x": 1.13,
+          "y": 1.13,
+          "z": 1.13
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+            "root": true,
+            "overrides": [
+              "transform/scale/x",
+              "transform/scale/y",
+              "transform/scale/z"
+            ],
+            "knownSourceIds": [
+              "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+              "93c8b28b-af3b-55ea-9c58-388d016ccb6c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "0d6e0905-2048-52b1-b83b-cc76eca15a47",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "parentId": "c76cb717-0a40-5e0f-b976-95c730a3aded",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Cartoon Rock.prefab",
+            "sourceId": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "8fd5b690-d673-526e-9fc1-fbaf1bc8a466",
+      "name": "Valley Doe 1",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -620.0,
+          "y": 115.92873001098633,
+          "z": 420.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9659258262890683,
+          "z": 0.0,
+          "w": -0.25881904510252085
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Doe (model).prefab",
+            "sourceId": "dcd8fe60-6f00-5c71-9e61-b668d5caf2be",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "dcd8fe60-6f00-5c71-9e61-b668d5caf2be",
+              "8ba86293-ae27-5eb6-ac47-c28e275ada23"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "11ba28b2-c589-551c-9ad3-b789134b4cf6",
+      "name": "Doe (Gobkit)",
+      "active": true,
+      "parentId": "8fd5b690-d673-526e-9fc1-fbaf1bc8a466",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal006-pack/Doe.glb",
+            "importScale": 30.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Doe (model).prefab",
+            "sourceId": "8ba86293-ae27-5eb6-ac47-c28e275ada23",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "da270127-0012-5e7a-8571-dd1125802a82",
+      "name": "Valley Doe 2",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -760.0,
+          "y": 119.20146560668945,
+          "z": 300.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.984807753012208,
+          "z": 0.0,
+          "w": 0.17364817766693041
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Doe (model).prefab",
+            "sourceId": "dcd8fe60-6f00-5c71-9e61-b668d5caf2be",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "dcd8fe60-6f00-5c71-9e61-b668d5caf2be",
+              "8ba86293-ae27-5eb6-ac47-c28e275ada23"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fd0c79ab-8e8e-588d-8fd3-fec21ede804a",
+      "name": "Doe (Gobkit)",
+      "active": true,
+      "parentId": "da270127-0012-5e7a-8571-dd1125802a82",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal006-pack/Doe.glb",
+            "importScale": 30.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Doe (model).prefab",
+            "sourceId": "8ba86293-ae27-5eb6-ac47-c28e275ada23",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bf396a5b-5b91-5a21-9b71-a20c03707b28",
+      "name": "Valley Hare 3",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 560.0,
+          "y": 79.15431213378906,
+          "z": 760.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8191520442889917,
+          "z": 0.0,
+          "w": -0.5735764363510462
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Hare (model).prefab",
+            "sourceId": "67b95ba5-acc1-58bd-9257-6f8b5d9adaf6",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "67b95ba5-acc1-58bd-9257-6f8b5d9adaf6",
+              "20ce9450-7a4d-57bf-b48b-e84072098506"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "897bf29a-a344-5c82-8c24-fea2c22f9f99",
+      "name": "Hare (Gobkit)",
+      "active": true,
+      "parentId": "bf396a5b-5b91-5a21-9b71-a20c03707b28",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal006-pack/Hare.glb",
+            "importScale": 15.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Hare (model).prefab",
+            "sourceId": "20ce9450-7a4d-57bf-b48b-e84072098506",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "9e3d3cd0-8277-5edc-95cb-eb55fe27d77c",
+      "name": "Valley Hare 4",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": -380.0,
+          "y": 29.97057342529297,
+          "z": 1180.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.8660254037844386,
+          "z": 0.0,
+          "w": 0.5000000000000001
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Hare (model).prefab",
+            "sourceId": "67b95ba5-acc1-58bd-9257-6f8b5d9adaf6",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "67b95ba5-acc1-58bd-9257-6f8b5d9adaf6",
+              "20ce9450-7a4d-57bf-b48b-e84072098506"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7ee1e908-a562-5678-9d32-69c6f875ce7f",
+      "name": "Hare (Gobkit)",
+      "active": true,
+      "parentId": "9e3d3cd0-8277-5edc-95cb-eb55fe27d77c",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal006-pack/Hare.glb",
+            "importScale": 15.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Hare (model).prefab",
+            "sourceId": "20ce9450-7a4d-57bf-b48b-e84072098506",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "9de19f31-5084-5521-9098-7447473557e5",
+      "name": "Valley Squirrel 5",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 700.0,
+          "y": 148.63910293579102,
+          "z": 380.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.49999999999999994,
+          "z": 0.0,
+          "w": -0.8660254037844387
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Squirrel (model).prefab",
+            "sourceId": "f4de5b0d-da66-57b2-a9e7-69e6c3766f91",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "f4de5b0d-da66-57b2-a9e7-69e6c3766f91",
+              "5b2fda86-62b6-5d88-99fa-3635bf9a3b3b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "acff4f8f-1412-5443-85eb-cda65739b7e7",
+      "name": "Squirrel (Gobkit)",
+      "active": true,
+      "parentId": "9de19f31-5084-5521-9098-7447473557e5",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/animal006-pack/Squirrel.glb",
+            "importScale": 12.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/characters/Squirrel (model).prefab",
+            "sourceId": "5b2fda86-62b6-5d88-99fa-3635bf9a3b3b",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "c692e94d-2383-5602-b4ac-eadc963d7c8e",
+      "name": "Valley Chest",
+      "active": true,
+      "parentId": "c4c66f47-15c5-5731-abe0-99ac91aad591",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -0.2135315090417862,
+          "z": -1800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Gold Chest.prefab",
+            "sourceId": "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "d5ebd528-e3b1-5b79-8f62-6ffe9fb1ad3e",
+              "59c91cb0-97f6-547f-9f33-28b7db4a7466"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4b45961a-53cc-5fc1-8010-e6a45afca05a",
+      "name": "Gold chest (KayKit Dungeon)",
+      "active": true,
+      "parentId": "c692e94d-2383-5602-b4ac-eadc963d7c8e",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/chest_gold.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 85.0,
+            "sizeY": 65.0,
+            "sizeZ": 72.3,
+            "offsetX": 0.0,
+            "offsetY": 32.5,
+            "offsetZ": 1.1,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Gold Chest.prefab",
+            "sourceId": "59c91cb0-97f6-547f-9f33-28b7db4a7466",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "00ec4b08-e6a1-5674-adfc-6619259c8bae",
+      "name": "Chest Area",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -0.2135315090417862,
+          "z": -1800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "offsetX": 0.0,
+            "offsetY": 120.0,
+            "offsetZ": 0.0,
+            "trigger": true,
+            "sizeX": 400.0,
+            "sizeY": 240.0,
+            "sizeZ": 400.0
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "scenario": {
+    "version": 1,
+    "players": [
+      {
+        "id": "d89f074d-b6f5-5c26-be71-0d229c6776ae",
+        "name": "Hero",
+        "color": "#2e7dff",
+        "neutral": false
+      }
+    ],
+    "objectives": [
+      {
+        "id": "88a5d7b7-ca7b-5f3a-9a53-f84545bda986",
+        "text": "Find the chest at the far end of the valley",
+        "initial": "active"
+      }
+    ],
+    "rules": [
+      {
+        "id": "83d64274-3800-5731-b839-eebbf2d7a6d3",
+        "name": "Welcome",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "timer",
+          "seconds": 0.5
+        },
+        "then": [
+          {
+            "type": "showMessage",
+            "text": "Walk down the valley and find the chest at its far end.",
+            "seconds": 5.0
+          }
+        ]
+      },
+      {
+        "id": "cd68231e-9738-5b00-8c7c-2af4e151e205",
+        "name": "Reach the goal",
+        "enabled": true,
+        "once": true,
+        "when": {
+          "type": "enterArea",
+          "area": "00ec4b08-e6a1-5674-adfc-6619259c8bae",
+          "who": "player"
+        },
+        "then": [
+          {
+            "type": "completeObjective",
+            "objective": "88a5d7b7-ca7b-5f3a-9a53-f84545bda986"
+          },
+          {
+            "type": "showMessage",
+            "text": "You found the chest!",
+            "seconds": 5.0
+          },
+          {
+            "type": "endScenario",
+            "result": "victory"
+          }
+        ]
+      }
+    ]
+  }
 }

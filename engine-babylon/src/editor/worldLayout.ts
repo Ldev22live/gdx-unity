@@ -1,19 +1,14 @@
 import { byId, h } from "./dom";
 import type { EditorApp } from "./EditorApp";
-import { entriesIn, parsePrefab, placePrefab, type PaletteEntry } from "./prefabPalette";
-import { newId } from "./presets";
+import { entriesIn, type PaletteEntry } from "./prefabPalette";
 import type { BrushType as BrushTypeName } from "../terrain/terrainStroke";
-import { applyProfileFix } from "./profileFixes";
+import { armPrefab, DESKTOP_HANDOFF, fixButtons, loadPrefabIndex, prefabTile, saveTerrainFiles } from "./palettes";
 import type { ProfileProblem } from "../runtime/PlayProfiles";
 import { MAP_SIZES, type MapSize } from "./terrainEditing";
 import * as scenarioEdit from "./scenarioEditing";
 import { ownerChoices, renderPlayers, renderRules } from "./scenarioPanels";
 import { CATEGORIES, genreAndMode, type Category, type ViewPreset } from "./worldShell";
 import { resolveProfile } from "../runtime/PlayProfiles";
-
-/** What the Customize menu says about editing a model's geometry or a sprite, which the web does not do (no fake editors). */
-const DESKTOP_HANDOFF = "3D model geometry, 2D sprites and terrain are edited in the desktop editor (Customize → Edit 3D Model or "
-  + "Edit 2D Asset). Changes made there show here after reopening.";
 
 /**
  * Re-composes the editor page into the World shell (roadmap A13, the same composition as the desktop's TD-107 World layout): a thin
@@ -41,7 +36,6 @@ export class WorldLayout {
   private readonly ownerRow = h("div", { class: "row owner" });
   /** The header's Add, Frame and Samples controls, which the Map palette shows (captured once: the palette detaches them). */
   private readonly mapControls: HTMLElement[];
-  private index: PaletteEntry[] | null = null;
 
   constructor(private readonly app: EditorApp) {
     document.body.classList.add("layout-world");
@@ -252,102 +246,38 @@ export class WorldLayout {
 
   /** Shows the refused Play's safe fixes as buttons; each applies one undo step and clears the list. */
   private showFixes(problems: ProfileProblem[]): void {
-    this.fixes.replaceChildren();
-    for (const problem of problems) {
-      const fix = problem.fix;
-      if (!fix) continue;
-      const button = h("button", { title: problem.message }, fix.label);
-      button.addEventListener("click", () => {
-        const refused = applyProfileFix(this.app.model, fix);
-        if (refused) this.app.showStatus(refused, true);
-        else this.app.showStatus(`${fix.label}: done. Press Play again.`);
-        this.fixes.replaceChildren();
-      });
-      this.fixes.append(button);
-    }
+    this.fixes.replaceChildren(...fixButtons(this.app, problems, () => this.fixes.replaceChildren()));
   }
 
-  /** Saves every edited terrain file: to the file the browser allows, otherwise a download named like the original. */
+  /** Saves every edited terrain file, then redraws the Terrain row's saved state. */
   private async saveTerrains(): Promise<void> {
-    const paths = this.app.terrain.unsavedPaths;
-    if (paths.length === 0) {
-      this.app.showStatus("No terrain edits to save");
-      return;
-    }
-    for (const path of paths) {
-      const text = this.app.terrain.saveTerrain(path);
-      const name = path.split("/").pop() ?? "ground.terrain";
-      const picker = (window as unknown as { showSaveFilePicker?: (o: object) => Promise<FileSystemFileHandle> }).showSaveFilePicker;
-      try {
-        if (picker) {
-          const handle = await picker({ suggestedName: name, types: [{ description: "Forgeroom terrain", accept: { "application/json": [".terrain"] } }] });
-          const writable = await handle.createWritable();
-          await writable.write(text);
-          await writable.close();
-        } else {
-          const link = h("a", { download: name }) as HTMLAnchorElement;
-          link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-          link.click();
-          URL.revokeObjectURL(link.href);
-        }
-        this.app.showStatus(`Saved ${path}: put it in the project's ${path.slice(0, path.lastIndexOf("/") + 1) || "terrains/"} folder`);
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        this.app.showStatus(`Cannot save ${path}: ${String(error)}`, true);
-      }
-    }
+    await saveTerrainFiles(this.app);
     this.renderPalette();
   }
 
   private async renderPrefabs(folder: string): Promise<void> {
     const showing = this.open;
+    let index: PaletteEntry[];
     try {
-      this.index ??= await (await fetch("prefabs/index.json")).json() as PaletteEntry[];
+      index = await loadPrefabIndex();
     } catch (error) {
       this.app.showStatus(`Cannot read the palette (prefabs/index.json): ${String(error)}`, true);
       return;
     }
     if (this.open !== showing) return;
-    const entries = entriesIn(this.index, folder);
+    const entries = entriesIn(index, folder);
     if (entries.length === 0) this.palette.append(h("div", { class: "note" }, `No prefabs in ${folder}.`));
     for (const entry of entries) {
-      const tile = h("button", { class: "tile", title: `Place ${entry.name}: click it, then click the map (Esc stops)` },
-        entry.thumbnail ? h("img", { src: entry.thumbnail, alt: "" }) : h("span", { class: "noimage" }, "□"),
-        h("span", {}, entry.name));
+      const tile = prefabTile(entry);
       tile.addEventListener("click", () => void this.arm(entry, tile));
       this.palette.append(tile);
     }
   }
 
   private async arm(entry: PaletteEntry, tile: HTMLElement): Promise<void> {
-    let text: string;
-    try {
-      const response = await fetch(entry.path);
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      text = await response.text();
-    } catch (error) {
-      this.app.showStatus(`Cannot read ${entry.path}: ${String(error)}`, true);
-      return;
-    }
-    let prefab;
-    try {
-      prefab = parsePrefab(text, entry.path);
-    } catch (error) {
-      this.app.showStatus(String(error instanceof Error ? error.message : error), true);
-      return;
-    }
+    if (!(await armPrefab(this.app, entry, () => this.placementOwner))) return;
     for (const other of this.palette.querySelectorAll(".tile.armed")) other.classList.remove("armed");
     tile.classList.add("armed");
-    this.app.armPlacement((point) => {
-      const owner = this.placementOwner;
-      if (owner !== null && !scenarioEdit.playersOf(this.app.model.file).some((p) => p.id === owner)) {
-        // Never placed silently unowned: the chosen owner is gone (TD-108)
-        this.app.showStatus("The owner chosen for placing is not a player of this scene any more: choose another in Players", true);
-        return;
-      }
-      placePrefab(this.app.model, prefab, entry.path, point, newId, owner);
-    });
-    this.app.showStatus(`Click the map to place ${entry.name}; Esc stops`);
   }
 
   // ---- State ---------------------------------------------------------------------------------------------------------------

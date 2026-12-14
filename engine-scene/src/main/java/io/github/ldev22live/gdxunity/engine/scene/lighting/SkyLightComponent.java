@@ -58,4 +58,20 @@ public class SkyLightComponent extends BaseComponent {
         }
         this.intensity = intensity;
     }
+
+    /** Returns an independent copy of this component's settings (including enabled state). */
+    public SkyLightComponent copy() {
+        SkyLightComponent copy = new SkyLightComponent();
+        copy.set(this);
+        return copy;
+    }
+
+    /** Copies all settings from {@code other}. */
+    public void set(SkyLightComponent other) {
+        Objects.requireNonNull(other, "other cannot be null");
+        this.skyColor.set(other.skyColor);
+        this.groundColor.set(other.groundColor);
+        this.intensity = other.intensity;
+        setEnabled(other.isEnabled());
+    }
 }

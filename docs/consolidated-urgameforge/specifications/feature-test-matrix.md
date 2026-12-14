@@ -293,8 +293,8 @@ are the fronts of phases R2 to R5 and are **not audited yet**; "no logic" means 
 <!-- editability-audit:begin -->
 | Sample | Entities | Component types | Scene (no Details editor) | Logic | Missing files | Assets with no opening editor |
 |---|---|---|---|---|---|---|
-| `action-rpg-iso-25d.json` | 16 | 11 | complete | no logic | none | material, model |
-| `action-rpg-valley-3d.json` | 12 | 13 | complete | no logic | none | material, model, terrain |
+| `action-rpg-iso-25d.json` | 123 | 13 | complete | no logic | none | material, model, prefab |
+| `action-rpg-valley-3d.json` | 130 | 15 | complete | no logic | none | material, model, terrain |
 | `animation-samples-3d.json` | 9 | 6 | complete | no logic | none | none |
 | `arena-fps-3d.json` | 80 | 8 | complete | **Java (gap)** | none | none |
 | `blockworld-3d.json` | 10 | 8 | complete | **Java (gap)** | none | none |
@@ -329,12 +329,13 @@ are the fronts of phases R2 to R5 and are **not audited yet**; "no logic" means 
 | `pixel-adventure-2d.json` | 15 | 7 | complete | **Java (gap)** | none | none |
 | `platformer-2d.json` | 25 | 6 | complete | **Java (gap)** | none | none |
 | `platformer-profile-25d.json` | 13 | 9 | complete | no logic | none | none |
-| `platformer-profile-3d.json` | 13 | 11 | complete | **Java (gap)** | none | material, model |
+| `platformer-profile-3d.json` | 21 | 11 | complete | no logic | none | material, model |
 | `platformer-profile-terrain-25d.json` | 13 | 11 | complete | no logic | none | material |
 | `platformer-tiles-2d.json` | 18 | 7 | complete | **Java (gap)** | none | none |
 | `polyhaven-showcase-3d.json` | 9 | 7 | complete | no logic | none | material, model |
 | `puzzle-3d.json` | 13 | 8 | complete | **Java (gap)** | none | none |
 | `racing-3d.json` | 222 | 11 | complete | **Java (gap)** | none | none |
+| `reference-valley-64-3d.json` | 75 | 16 | complete | no logic | none | model, terrain |
 | `ruins-runner-25d.json` | 55 | 9 | complete | **Java (gap)** | none | none |
 | `runner-3d.json` | 33 | 10 | complete | **graph + Java (gap)** | none | none |
 | `sculpted-rock-3d.json` | 5 | 6 | complete | no logic | none | model |
@@ -345,7 +346,7 @@ are the fronts of phases R2 to R5 and are **not audited yet**; "no logic" means 
 | `sprite-25d.json` | 22 | 9 | complete | **Java (gap)** | none | none |
 | `sprite-animation-2d.json` | 5 | 3 | complete | no logic | none | none |
 | `terrain-3d.json` | 6 | 11 | complete | graph | none | terrain |
-| `third-person-yard-3d.json` | 13 | 10 | complete | no logic | none | none |
+| `third-person-yard-3d.json` | 69 | 13 | complete | no logic | none | model, prefab |
 | `three-heroes-25d.json` | 35 | 8 | complete | **Java (gap)** | none | none |
 | `tilemap-platformer-2d.json` | 5 | 6 | complete | no logic | none | none |
 | `visual-scripting-3d.json` | 7 | 6 | complete | graph | none | none |
@@ -360,7 +361,7 @@ Source: [milestone-chart.md](milestone-chart.md) M1.1, roadmap Appendix F. For e
 <!-- template-matrix:begin -->
 | Sample | World | Terrain | 3D models | 2D art | Logic | Animation | Materials, light | Sound effects | Music | UI text | Gameplay, physics | Label (Appendix F5) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `action-rpg-iso-25d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | n/a | n/a | PASS | n/a | n/a | PASS | PASS | Technical Demo / Partially Editable; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy |
+| `action-rpg-iso-25d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | n/a | **FAIL** (clip baked into the glTF) | PASS | n/a | n/a | PASS | PASS | INCOMPLETE; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy; flattened: clips baked into a glTF: no editable replacement in the template |
 | `action-rpg-valley-3d.json` | PASS | PASS | **FAIL** (glTF models, no mesh editor) | n/a | n/a | **FAIL** (clip baked into the glTF) | PASS | n/a | n/a | PASS | PASS | INCOMPLETE; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy; flattened: clips baked into a glTF: no editable replacement in the template |
 | `animation-samples-3d.json` | PASS | n/a | n/a | n/a | n/a | PASS | PASS | n/a | n/a | PASS | n/a | Not yet rated (checks pending) |
 | `arena-fps-3d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | PASS | PASS | n/a | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
@@ -396,12 +397,13 @@ Source: [milestone-chart.md](milestone-chart.md) M1.1, roadmap Appendix F. For e
 | `pixel-adventure-2d.json` | PASS | n/a | n/a | PASS | **FAIL** (behaviour is Java source) | PASS | n/a | PASS | n/a | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `platformer-2d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | n/a | PASS | PASS | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `platformer-profile-25d.json` | PASS | n/a | n/a | n/a | n/a | n/a | PASS | n/a | n/a | PASS | PASS | Not yet rated (checks pending) |
-| `platformer-profile-3d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | **FAIL** (behaviour is Java source) | **FAIL** (clip baked into the glTF) | PASS | n/a | n/a | PASS | **FAIL** (rules are Java source) | INCOMPLETE; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy; flattened: clips baked into a glTF: no editable replacement in the template |
+| `platformer-profile-3d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | n/a | **FAIL** (clip baked into the glTF) | PASS | n/a | n/a | PASS | PASS | INCOMPLETE; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy; flattened: clips baked into a glTF: no editable replacement in the template |
 | `platformer-profile-terrain-25d.json` | PASS | PASS | n/a | n/a | n/a | n/a | PASS | n/a | n/a | PASS | PASS | Not yet rated (checks pending) |
 | `platformer-tiles-2d.json` | PASS | n/a | n/a | PASS | **FAIL** (behaviour is Java source) | n/a | n/a | PASS | PASS | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `polyhaven-showcase-3d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | n/a | n/a | PASS | n/a | n/a | PASS | n/a | Technical Demo / Partially Editable; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy |
 | `puzzle-3d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | PASS | PASS | n/a | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `racing-3d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | PASS | PASS | PASS | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
+| `reference-valley-64-3d.json` | PASS | PASS | **FAIL** (glTF models, no mesh editor) | n/a | n/a | n/a | PASS | n/a | n/a | n/a | PASS | Technical Demo / Partially Editable; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy |
 | `ruins-runner-25d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | PASS | PASS | PASS | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `runner-3d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | PASS | PASS | PASS | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `sculpted-rock-3d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | n/a | n/a | PASS | n/a | n/a | n/a | n/a | Technical Demo / Partially Editable; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy |
@@ -412,7 +414,7 @@ Source: [milestone-chart.md](milestone-chart.md) M1.1, roadmap Appendix F. For e
 | `sprite-25d.json` | PASS | n/a | n/a | PASS | **FAIL** (behaviour is Java source) | PASS | PASS | PASS | n/a | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `sprite-animation-2d.json` | PASS | n/a | n/a | PASS | n/a | PASS | n/a | n/a | n/a | n/a | n/a | Not yet rated (checks pending) |
 | `terrain-3d.json` | PASS | PASS | n/a | n/a | PASS | n/a | PASS | n/a | n/a | PASS | PASS | Not yet rated (checks pending) |
-| `third-person-yard-3d.json` | PASS | n/a | n/a | n/a | n/a | n/a | PASS | n/a | n/a | PASS | PASS | Not yet rated (checks pending) |
+| `third-person-yard-3d.json` | PASS | n/a | **FAIL** (glTF models, no mesh editor) | n/a | n/a | **FAIL** (clip baked into the glTF) | PASS | n/a | n/a | PASS | PASS | INCOMPLETE; flattened: glTF models: Customize > Edit in 3D sculpts a project-owned copy; flattened: clips baked into a glTF: no editable replacement in the template |
 | `three-heroes-25d.json` | PASS | n/a | n/a | n/a | **FAIL** (behaviour is Java source) | n/a | PASS | PASS | n/a | PASS | **FAIL** (rules are Java source) | Technical Demo / Partially Editable |
 | `tilemap-platformer-2d.json` | PASS | n/a | n/a | PASS | n/a | PASS | n/a | n/a | n/a | n/a | PASS | Not yet rated (checks pending) |
 | `visual-scripting-3d.json` | PASS | n/a | n/a | n/a | PASS | n/a | PASS | n/a | n/a | n/a | PASS | Not yet rated (checks pending) |

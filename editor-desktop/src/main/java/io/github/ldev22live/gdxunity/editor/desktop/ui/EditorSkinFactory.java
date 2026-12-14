@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageTextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -46,6 +47,32 @@ public final class EditorSkinFactory implements Disposable {
     private static final String SEMIBOLD_FONT = "fonts/Inter-SemiBold.ttf";
     /** UI text size in logical pixels. */
     private static final int BASE_FONT_SIZE = 14;
+    /** Type scale (UI-MD3): the application title and workspace headings. */
+    private static final int TITLE_FONT_SIZE = 16;
+    /** Type scale (UI-MD3): small metadata, badges and status text. */
+    private static final int CAPTION_FONT_SIZE = 12;
+    /** Corner radius of buttons, fields and drop-downs (UI-MD3), in UI units. */
+    private static final int CONTROL_RADIUS = 5;
+    /** Inner padding of an asset card or row. */
+    private static final float CARD_PAD = 4f;
+    /** Corner radius of filter chips: a pill at their height. */
+    private static final int CHIP_RADIUS = 11;
+    /** Corner radius of dialogs and floating panels. */
+    private static final int DIALOG_RADIUS = 8;
+    /** Room between a button's edge and its text (UI-MD3); small, so compact rows keep their width. */
+    private static final float BUTTON_PAD_X = 4f;
+    private static final float BUTTON_PAD_Y = 1f;
+    /** Room between a text field's edge and its text. */
+    private static final float FIELD_PAD_X = 6f;
+    private static final float FIELD_PAD_Y = 2f;
+    /** Room around a chip's label. */
+    private static final float CHIP_PAD_X = 10f;
+    private static final float CHIP_PAD_Y = 2f;
+    /** Room inside a dialog. */
+    private static final float DIALOG_PAD = 10f;
+    /** Size of a toggle switch (check box style), in UI units. */
+    private static final int SWITCH_WIDTH = 28;
+    private static final int SWITCH_HEIGHT = 16;
     /** Space between a drop-down's edge and its text, in pixels. */
     private static final float SELECT_BOX_TEXT_INSET = 6f;
     /** Thickness of a scroll bar, in pixels. */
@@ -63,6 +90,18 @@ public final class EditorSkinFactory implements Disposable {
     public static final String DRAWER_STYLE_PREFIX = "drawer-";
     /** Name of a one-pixel white drawable, tinted with {@code Skin.newDrawable} for colour swatches. */
     public static final String WHITE_PIXEL = "white-pixel";
+    /** Drawable behind drop-down and right-click menus (UI-MD3 phase 5): an outlined, rounded raised surface. */
+    public static final String MENU_BACKGROUND = "menu-bg";
+    /** Drawable of the one-pixel line between menu groups. */
+    public static final String MENU_DIVIDER = "menu-divider";
+    /** {@link TextButton.TextButtonStyle} of a menu row; its hover shows on the menu surface. */
+    public static final String MENU_ITEM_STYLE = "menu-item";
+    /** Room inside the menu surface, in UI units. */
+    private static final float MENU_PAD = 4f;
+    /** Room each side of a menu row's text. */
+    private static final float MENU_ITEM_PAD_X = 8f;
+    /** How far a hovered menu row moves from the menu surface towards the text colour (a state layer). */
+    private static final float MENU_HOVER_LAYER = 0.10f;
     /** Corner radius of the rounded tabs and cards, in UI units. */
     private static final int ROUNDED_RADIUS = 6;
     /** Size of a drawer tab's icon, in UI units. */
@@ -94,6 +133,10 @@ public final class EditorSkinFactory implements Disposable {
         BitmapFont headingFont = generateFont(SEMIBOLD_FONT, BASE_FONT_SIZE);
         skin.add("default", font);
         skin.add("heading", headingFont);
+        BitmapFont titleFont = generateFont(SEMIBOLD_FONT, TITLE_FONT_SIZE);
+        BitmapFont captionFont = generateFont(REGULAR_FONT, CAPTION_FONT_SIZE);
+        skin.add("title-large", titleFont);
+        skin.add("caption", captionFont);
 
         // 2. Semantic Color Registration
         skin.add("background", palette.getBackground());
@@ -117,6 +160,10 @@ public final class EditorSkinFactory implements Disposable {
         skin.add("warning", palette.getWarning());
         skin.add("error", palette.getError());
         skin.add("disabled", palette.getDisabled());
+        skin.add("secondary-container", palette.getSecondaryContainer());
+        skin.add("on-secondary-container", palette.getOnSecondaryContainer());
+        skin.add("outline", palette.getOutline());
+        skin.add("secondary-accent", palette.getSecondaryAccent());
 
         // Backward compatibility color names
         skin.add("white", Color.WHITE);
@@ -132,12 +179,16 @@ public final class EditorSkinFactory implements Disposable {
         Drawable subheaderBg = createColorDrawable(palette.getSubheader());
         Drawable elevatedBg = createColorDrawable(palette.getSurfaceElevated());
 
-        Drawable btnUp = createColorDrawable(palette.getSurfaceVariant());
-        Drawable btnDown = createColorDrawable(palette.getPrimaryActive());
-        Drawable btnOver = createColorDrawable(palette.getSurfaceElevated());
-        Drawable btnChecked = createColorDrawable(palette.getPrimary());
+        // UI-MD3: rounded controls; a selected (checked) control is tonal, not the bright primary fill
+        Drawable btnUp = createRoundedDrawable(palette.getSurfaceVariant(), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
+        Drawable btnDown = createRoundedDrawable(palette.getSecondaryContainer(), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
+        Drawable btnOver = createRoundedDrawable(palette.getSurfaceElevated(), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
+        Drawable btnChecked = createRoundedDrawable(palette.getSecondaryContainer(), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
+        Drawable flatUp = createRoundedDrawable(new Color(0f, 0f, 0f, 0f), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
 
-        Drawable inputBg = createColorDrawable(palette.getBackground());
+        Drawable inputBg = createOutlinedDrawable(palette.getBackground(), palette.getOutline(), CONTROL_RADIUS, FIELD_PAD_X, FIELD_PAD_Y);
+        Drawable inputFocused = createOutlinedDrawable(palette.getBackground(), palette.getFocus(), CONTROL_RADIUS, FIELD_PAD_X,
+            FIELD_PAD_Y);
         Drawable cursor = createColorDrawable(palette.getCursor());
         Drawable selection = createColorDrawable(palette.getSelection());
         Drawable splitHandle = createColorDrawable(palette.getSplitHandle());
@@ -146,14 +197,14 @@ public final class EditorSkinFactory implements Disposable {
         Drawable tabInactiveBg = createColorDrawable(palette.getHeader());
 
         // Primary Accent Button Drawables
-        Drawable btnPrimaryUp = createColorDrawable(palette.getPrimary());
-        Drawable btnPrimaryOver = createColorDrawable(palette.getPrimaryActive());
-        Drawable btnPrimaryDown = createColorDrawable(new Color(
+        Drawable btnPrimaryUp = createRoundedDrawable(palette.getPrimary(), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
+        Drawable btnPrimaryOver = createRoundedDrawable(palette.getPrimaryActive(), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
+        Drawable btnPrimaryDown = createRoundedDrawable(new Color(
             Math.max(0f, palette.getPrimary().r - 0.1f),
             Math.max(0f, palette.getPrimary().g - 0.1f),
             Math.max(0f, palette.getPrimary().b - 0.1f),
             1f
-        ));
+        ), CONTROL_RADIUS, BUTTON_PAD_X, BUTTON_PAD_Y);
 
         skin.add("bg", bgDrawable, Drawable.class);
         skin.add("panel-bg", panelBg, Drawable.class);
@@ -178,7 +229,8 @@ public final class EditorSkinFactory implements Disposable {
         titleStyle.background = headerBg;
         skin.add("title", titleStyle);
 
-        Label.LabelStyle sectionStyle = new Label.LabelStyle(headingFont, palette.getPrimary());
+        // Section titles are told apart by weight, not hue (UI-MD3 phase 3); the accent is kept for state
+        Label.LabelStyle sectionStyle = new Label.LabelStyle(headingFont, palette.getTextPrimary());
         skin.add("section", sectionStyle);
 
         Label.LabelStyle errorStyle = new Label.LabelStyle(font, palette.getError());
@@ -190,12 +242,19 @@ public final class EditorSkinFactory implements Disposable {
         Label.LabelStyle warningStyle = new Label.LabelStyle(font, palette.getWarning());
         skin.add("warning", warningStyle);
 
+        // Type scale (UI-MD3): application title, panel headings, captions
+        skin.add("app-title", new Label.LabelStyle(titleFont, palette.getTextPrimary()));
+        skin.add("panel-title", new Label.LabelStyle(headingFont, palette.getTextPrimary()));
+        skin.add("caption", new Label.LabelStyle(captionFont, palette.getTextMuted()));
+        skin.add("caption-secondary", new Label.LabelStyle(captionFont, palette.getTextSecondary()));
+
         // 5. TextButtonStyles
         // Default (Tonal / Surface-Variant)
         TextButton.TextButtonStyle btnStyle = new TextButton.TextButtonStyle();
         btnStyle.font = font;
         btnStyle.fontColor = palette.getTextPrimary();
-        btnStyle.downFontColor = palette.getTextOnAccent();
+        btnStyle.downFontColor = palette.getOnSecondaryContainer();
+        btnStyle.checkedFontColor = palette.getOnSecondaryContainer();
         btnStyle.overFontColor = palette.getTextPrimary();
         btnStyle.disabledFontColor = palette.getDisabled();
         btnStyle.up = btnUp;
@@ -220,7 +279,7 @@ public final class EditorSkinFactory implements Disposable {
         // Active / Toggle button style
         TextButton.TextButtonStyle activeBtnStyle = new TextButton.TextButtonStyle();
         activeBtnStyle.font = font;
-        activeBtnStyle.fontColor = palette.getTextOnAccent();
+        activeBtnStyle.fontColor = palette.getOnSecondaryContainer();
         activeBtnStyle.up = btnChecked;
         activeBtnStyle.down = btnDown;
         activeBtnStyle.over = btnOver;
@@ -230,21 +289,36 @@ public final class EditorSkinFactory implements Disposable {
         TextButton.TextButtonStyle flatBtnStyle = new TextButton.TextButtonStyle();
         flatBtnStyle.font = font;
         flatBtnStyle.fontColor = palette.getTextPrimary();
-        flatBtnStyle.overFontColor = palette.getPrimary();
-        flatBtnStyle.downFontColor = palette.getPrimaryActive();
+        flatBtnStyle.overFontColor = palette.getTextPrimary();
+        flatBtnStyle.downFontColor = palette.getOnSecondaryContainer();
+        flatBtnStyle.checkedFontColor = palette.getOnSecondaryContainer();
         flatBtnStyle.disabledFontColor = palette.getDisabled();
-        flatBtnStyle.up = null;
+        flatBtnStyle.up = flatUp; // transparent, with the same padding as hover, so hovering does not move the text
         flatBtnStyle.over = btnOver;
         flatBtnStyle.down = btnDown;
         flatBtnStyle.checked = btnChecked;
         skin.add("flat", flatBtnStyle);
+
+        // Menus (UI-MD3 phase 5): "flat" hovers in the raised surface colour, which is the menu's own colour, so a hovered row
+        // did not show; menu rows get a state layer over the menu surface instead
+        skin.add(MENU_BACKGROUND, createOutlinedDrawable(palette.getSurfaceElevated(), palette.getOutline(), DIALOG_RADIUS, MENU_PAD,
+            MENU_PAD), Drawable.class);
+        skin.add(MENU_DIVIDER, createColorDrawable(palette.getOutline()), Drawable.class);
+        TextButton.TextButtonStyle menuItemStyle = new TextButton.TextButtonStyle(flatBtnStyle);
+        menuItemStyle.up = createRoundedDrawable(new Color(0f, 0f, 0f, 0f), CONTROL_RADIUS, MENU_ITEM_PAD_X, BUTTON_PAD_Y);
+        menuItemStyle.over = createRoundedDrawable(palette.getSurfaceElevated().cpy().lerp(palette.getTextPrimary(), MENU_HOVER_LAYER),
+            CONTROL_RADIUS, MENU_ITEM_PAD_X, BUTTON_PAD_Y);
+        menuItemStyle.down = createRoundedDrawable(palette.getSecondaryContainer(), CONTROL_RADIUS, MENU_ITEM_PAD_X, BUTTON_PAD_Y);
+        menuItemStyle.checked = null;
+        skin.add(MENU_ITEM_STYLE, menuItemStyle);
 
         // Tab button style for Scene / Game / Workspace tabs
         TextButton.TextButtonStyle tabBtnStyle = new TextButton.TextButtonStyle();
         tabBtnStyle.font = font;
         tabBtnStyle.fontColor = palette.getTextSecondary();
         tabBtnStyle.overFontColor = palette.getTextPrimary();
-        tabBtnStyle.downFontColor = palette.getTextOnAccent();
+        tabBtnStyle.downFontColor = palette.getTextPrimary();
+        tabBtnStyle.checkedFontColor = palette.getTextPrimary();
         tabBtnStyle.up = tabInactiveBg;
         tabBtnStyle.over = btnOver;
         tabBtnStyle.down = tabActiveBg;
@@ -256,13 +330,47 @@ public final class EditorSkinFactory implements Disposable {
         barBtnStyle.font = font;
         barBtnStyle.fontColor = palette.getTextPrimary();
         barBtnStyle.overFontColor = palette.getTextPrimary();
-        barBtnStyle.downFontColor = palette.getTextOnAccent();
-        barBtnStyle.checkedFontColor = palette.getTextOnAccent();
+        barBtnStyle.downFontColor = palette.getOnSecondaryContainer();
+        barBtnStyle.checkedFontColor = palette.getOnSecondaryContainer();
         barBtnStyle.disabledFontColor = palette.getDisabled();
-        barBtnStyle.up = createBorderedDrawable(palette.getSurfaceElevated(), BAR_BUTTON_BORDER);
-        barBtnStyle.over = createBorderedDrawable(BAR_BUTTON_HOVER, BAR_BUTTON_BORDER);
-        barBtnStyle.down = createBorderedDrawable(BAR_BUTTON_SELECTED, palette.getPrimary());
-        barBtnStyle.checked = createBorderedDrawable(BAR_BUTTON_SELECTED, palette.getPrimary());
+        barBtnStyle.up = createOutlinedDrawable(palette.getSurfaceElevated(), BAR_BUTTON_BORDER, CONTROL_RADIUS, BAR_BUTTON_PAD_X,
+            BAR_BUTTON_PAD_Y);
+        barBtnStyle.over = createOutlinedDrawable(BAR_BUTTON_HOVER, BAR_BUTTON_BORDER, CONTROL_RADIUS, BAR_BUTTON_PAD_X,
+            BAR_BUTTON_PAD_Y);
+        barBtnStyle.down = createOutlinedDrawable(palette.getSecondaryContainer(), palette.getPrimary(), CONTROL_RADIUS,
+            BAR_BUTTON_PAD_X, BAR_BUTTON_PAD_Y);
+        barBtnStyle.checked = barBtnStyle.down;
+
+        // Filter chips (UI-MD3): an outlined pill; a chosen one is tonal with no outline
+        TextButton.TextButtonStyle chipStyle = new TextButton.TextButtonStyle();
+        chipStyle.font = captionFont;
+        chipStyle.fontColor = palette.getTextSecondary();
+        chipStyle.overFontColor = palette.getTextPrimary();
+        chipStyle.downFontColor = palette.getOnSecondaryContainer();
+        chipStyle.checkedFontColor = palette.getOnSecondaryContainer();
+        chipStyle.disabledFontColor = palette.getDisabled();
+        chipStyle.up = createOutlinedDrawable(palette.getSurface(), palette.getOutline(), CHIP_RADIUS, CHIP_PAD_X, CHIP_PAD_Y);
+        chipStyle.over = createOutlinedDrawable(palette.getSurfaceVariant(), palette.getOutline(), CHIP_RADIUS, CHIP_PAD_X, CHIP_PAD_Y);
+        chipStyle.down = createRoundedDrawable(palette.getSecondaryContainer(), CHIP_RADIUS, CHIP_PAD_X, CHIP_PAD_Y);
+        chipStyle.checked = chipStyle.down;
+        skin.add("chip", chipStyle);
+
+        // Asset cards and rows (UI-MD3 phase 4): an outlined surface card, and a tonal one with an accent outline when selected.
+        // Two styles rather than a checked state, so a click on the selected card does not toggle its look
+        TextButton.TextButtonStyle cardStyle = new TextButton.TextButtonStyle();
+        cardStyle.font = font;
+        cardStyle.fontColor = palette.getTextPrimary();
+        cardStyle.disabledFontColor = palette.getDisabled();
+        cardStyle.up = createOutlinedDrawable(palette.getSurface(), palette.getOutline(), CONTROL_RADIUS, CARD_PAD, CARD_PAD);
+        cardStyle.over = createOutlinedDrawable(palette.getSurfaceVariant(), palette.getOutline(), CONTROL_RADIUS, CARD_PAD, CARD_PAD);
+        cardStyle.down = createRoundedDrawable(palette.getSecondaryContainer(), CONTROL_RADIUS, CARD_PAD, CARD_PAD);
+        skin.add("card", cardStyle);
+        TextButton.TextButtonStyle cardSelectedStyle = new TextButton.TextButtonStyle(cardStyle);
+        cardSelectedStyle.fontColor = palette.getOnSecondaryContainer();
+        cardSelectedStyle.up = createOutlinedDrawable(palette.getSecondaryContainer(), palette.getPrimary(), CONTROL_RADIUS, CARD_PAD,
+            CARD_PAD);
+        cardSelectedStyle.over = cardSelectedStyle.up;
+        skin.add("card-selected", cardSelectedStyle);
         skin.add("bar", barBtnStyle);
 
         // Play-control buttons: default button look with a drawn icon before the text
@@ -298,20 +406,20 @@ public final class EditorSkinFactory implements Disposable {
         // rounded cards for the panels around the map
         Drawable tabUp = createRoundedDrawable(palette.getSurfaceVariant(), ROUNDED_RADIUS, DRAWER_TAB_PAD_X, DRAWER_TAB_PAD_Y);
         Drawable tabOver = createRoundedDrawable(BAR_BUTTON_HOVER, ROUNDED_RADIUS, DRAWER_TAB_PAD_X, DRAWER_TAB_PAD_Y);
-        Drawable tabOn = createRoundedDrawable(palette.getPrimary(), ROUNDED_RADIUS, DRAWER_TAB_PAD_X, DRAWER_TAB_PAD_Y);
+        Drawable tabOn = createRoundedDrawable(palette.getSecondaryContainer(), ROUNDED_RADIUS, DRAWER_TAB_PAD_X, DRAWER_TAB_PAD_Y);
         for (EditorIcon icon : EditorIcon.values()) {
             if (icon.tool) {
                 ImageTextButton.ImageTextButtonStyle drawerStyle = new ImageTextButton.ImageTextButtonStyle();
                 drawerStyle.font = font;
                 drawerStyle.fontColor = palette.getTextPrimary();
-                drawerStyle.checkedFontColor = palette.getTextOnAccent();
+                drawerStyle.checkedFontColor = palette.getOnSecondaryContainer();
                 drawerStyle.disabledFontColor = palette.getDisabled();
                 drawerStyle.up = tabUp;
                 drawerStyle.over = tabOver;
                 drawerStyle.down = tabOn;
                 drawerStyle.checked = tabOn;
                 drawerStyle.imageUp = createIconDrawable(icon, palette.getTextPrimary(), DRAWER_ICON_SIZE);
-                drawerStyle.imageChecked = createIconDrawable(icon, palette.getTextOnAccent(), DRAWER_ICON_SIZE);
+                drawerStyle.imageChecked = createIconDrawable(icon, palette.getPrimary(), DRAWER_ICON_SIZE);
                 drawerStyle.imageDisabled = createIconDrawable(icon, palette.getDisabled(), DRAWER_ICON_SIZE);
                 skin.add(DRAWER_STYLE_PREFIX + icon.name().toLowerCase(java.util.Locale.ROOT), drawerStyle);
             }
@@ -330,6 +438,8 @@ public final class EditorSkinFactory implements Disposable {
         txtStyle.fontColor = palette.getTextPrimary();
         txtStyle.messageFontColor = palette.getTextMuted();
         txtStyle.background = inputBg;
+        txtStyle.focusedBackground = inputFocused;
+        txtStyle.disabledFontColor = palette.getDisabled();
         txtStyle.cursor = cursor;
         txtStyle.selection = selection;
         skin.add("default", txtStyle);
@@ -338,41 +448,57 @@ public final class EditorSkinFactory implements Disposable {
         ScrollPane.ScrollPaneStyle scrollStyle = new ScrollPane.ScrollPaneStyle();
         scrollStyle.background = panelBg;
         // The style had no scroll bars, so content past the edge scrolled with nothing to show there was more (TD-076)
-        scrollStyle.vScroll = scrollBar(palette.getBackground(), true);
-        scrollStyle.vScrollKnob = scrollBar(palette.getTextMuted(), true);
-        scrollStyle.hScroll = scrollBar(palette.getBackground(), false);
-        scrollStyle.hScrollKnob = scrollBar(palette.getTextMuted(), false);
+        scrollStyle.vScroll = scrollBar(palette.getSurface(), true);
+        scrollStyle.vScrollKnob = scrollKnob(palette.getOutline().cpy().lerp(palette.getTextMuted(), 0.5f), true);
+        scrollStyle.hScroll = scrollBar(palette.getSurface(), false);
+        scrollStyle.hScrollKnob = scrollKnob(palette.getOutline().cpy().lerp(palette.getTextMuted(), 0.5f), false);
         skin.add("default", scrollStyle);
 
         // 8. ListStyle
         List.ListStyle listStyle = new List.ListStyle();
         listStyle.font = font;
-        listStyle.fontColorSelected = palette.getTextOnAccent();
+        listStyle.fontColorSelected = palette.getOnSecondaryContainer();
         listStyle.fontColorUnselected = palette.getTextPrimary();
-        listStyle.selection = selection;
+        listStyle.selection = createRoundedDrawable(palette.getSecondaryContainer(), CONTROL_RADIUS, 4f, 1f);
+        listStyle.over = createRoundedDrawable(palette.getSurfaceVariant(), CONTROL_RADIUS, 4f, 1f);
         skin.add("default", listStyle);
 
         // 8b. SelectBoxStyle (drop-downs in Details, the Graph tab and the Timeline)
-        Drawable selectBg = createColorDrawable(palette.getBackground());
-        selectBg.setLeftWidth(SELECT_BOX_TEXT_INSET);
-        selectBg.setRightWidth(SELECT_BOX_TEXT_INSET);
-        Drawable selectOverBg = createColorDrawable(palette.getSurfaceElevated());
-        selectOverBg.setLeftWidth(SELECT_BOX_TEXT_INSET);
-        selectOverBg.setRightWidth(SELECT_BOX_TEXT_INSET);
+        Drawable selectBg = createOutlinedDrawable(palette.getBackground(), palette.getOutline(), CONTROL_RADIUS,
+            SELECT_BOX_TEXT_INSET, 0f);
+        Drawable selectOverBg = createOutlinedDrawable(palette.getSurfaceVariant(), palette.getOutline(), CONTROL_RADIUS,
+            SELECT_BOX_TEXT_INSET, 0f);
         ScrollPane.ScrollPaneStyle selectScrollStyle = new ScrollPane.ScrollPaneStyle();
-        selectScrollStyle.background = elevatedBg;
+        selectScrollStyle.background = createOutlinedDrawable(palette.getSurfaceElevated(), palette.getOutline(), CONTROL_RADIUS, 2f, 2f);
+        selectScrollStyle.vScrollKnob = scrollKnob(palette.getTextMuted(), true);
         SelectBox.SelectBoxStyle selectStyle = new SelectBox.SelectBoxStyle(font, palette.getTextPrimary(), selectBg,
             selectScrollStyle, listStyle);
         selectStyle.backgroundOver = selectOverBg;
+        selectStyle.backgroundOpen = createOutlinedDrawable(palette.getBackground(), palette.getFocus(), CONTROL_RADIUS,
+            SELECT_BOX_TEXT_INSET, 0f);
         selectStyle.disabledFontColor = palette.getDisabled();
         skin.add("default", selectStyle);
 
         // 9. WindowStyle / DialogStyle
         Window.WindowStyle winStyle = new Window.WindowStyle();
-        winStyle.titleFont = font;
+        winStyle.titleFont = headingFont;
         winStyle.titleFontColor = palette.getTextPrimary();
-        winStyle.background = elevatedBg;
+        winStyle.background = createOutlinedDrawable(palette.getSurfaceElevated(), palette.getOutline(), DIALOG_RADIUS, DIALOG_PAD,
+            DIALOG_PAD);
+        // Behind a modal dialog: the editor dimmed, so the dialog reads as the one thing to answer
+        winStyle.stageBackground = createColorDrawable(new Color(0f, 0f, 0f, 0.45f));
         skin.add("default", winStyle);
+
+        // Toggle switch (UI-MD3), the check box style for on/off properties
+        CheckBox.CheckBoxStyle switchStyle = new CheckBox.CheckBoxStyle(
+            createSwitchDrawable(palette.getSurfaceVariant(), palette.getOutline(), palette.getTextMuted(), false),
+            createSwitchDrawable(palette.getPrimary(), palette.getPrimary(), palette.getTextOnAccent(), true), font,
+            palette.getTextPrimary());
+        switchStyle.checkboxOffDisabled = createSwitchDrawable(palette.getSurface(), palette.getBorderMuted(), palette.getDisabled(),
+            false);
+        switchStyle.disabledFontColor = palette.getDisabled();
+        skin.add("default", switchStyle);
+        skin.add("switch", switchStyle);
 
         // 10. SplitPaneStyle
         Drawable splitHandleH = createSplitHandleDrawable(palette.getSplitHandle(), 4, 1);
@@ -404,7 +530,15 @@ public final class EditorSkinFactory implements Disposable {
         PHYSICS(true), RESET_VIEW(true), SCULPT(true),
         // The reference layout (UI M3b): drawer tabs, the tool rail and the header; drawn here, original to ForgeRoom
         TERRAIN(true), OBJECTS(true), BUILDINGS(true), CHARACTERS(true), TILES(true), SPRITES(true), ASSETS(true), LAYERS(true),
-        SCRIPTS(true), ASSISTANT(true), SAVE(true), SETTINGS(true), UNDO(true), REDO(true), LEVEL(true), ERASE(true);
+        SCRIPTS(true), ASSISTANT(true), SAVE(true), SETTINGS(true), UNDO(true), REDO(true), LEVEL(true), ERASE(true),
+        // The outline's visibility toggle (UI-MD3): an open eye, and one struck through for a hidden entity
+        VISIBLE(true), HIDDEN(true),
+        // Panel header actions (UI-MD3 phase 2): create, duplicate, delete and close
+        ADD(true), DUPLICATE(true), DELETE(true), CLOSE(true),
+        // Section fold chevrons (UI-MD3 phase 3): right while folded, down while open
+        CHEVRON_RIGHT(true), CHEVRON_DOWN(true),
+        // Asset browser (UI-MD3 phase 4): list view, folder, rescan, previous page / up
+        LIST(true), FOLDER(true), REFRESH(true), CHEVRON_LEFT(true);
 
         /** True for the icons of the viewport tool strip. */
         final boolean tool;
@@ -613,6 +747,83 @@ public final class EditorSkinFactory implements Disposable {
                 thickLine(pixmap, max, 0.28f, 0.46f, 0.68f, 0.68f, w);
                 thickLine(pixmap, max, 0.12f, 0.88f, 0.90f, 0.88f, w);
             }
+            case VISIBLE, HIDDEN -> {
+                // An almond eye outline with a round pupil; HIDDEN adds a slash across it (UI-MD3 outline)
+                float[] top = {0.06f, 0.5f, 0.28f, 0.27f, 0.5f, 0.22f, 0.72f, 0.27f, 0.94f, 0.5f};
+                for (int i = 0; i + 3 < top.length; i += 2) {
+                    thickLine(pixmap, max, top[i], top[i + 1], top[i + 2], top[i + 3], w);
+                    thickLine(pixmap, max, top[i], 1f - top[i + 1], top[i + 2], 1f - top[i + 3], w);
+                }
+                pixmap.fillCircle(Math.round(max * 0.5f), Math.round(max * 0.5f), Math.max(1, Math.round(size * 0.14f)));
+                if (icon == EditorIcon.HIDDEN) {
+                    thickLine(pixmap, max, 0.14f, 0.88f, 0.86f, 0.12f, w);
+                }
+            }
+            case ADD -> {
+                thickLine(pixmap, max, 0.5f, 0.16f, 0.5f, 0.84f, w + 1);
+                thickLine(pixmap, max, 0.16f, 0.5f, 0.84f, 0.5f, w + 1);
+            }
+            case DUPLICATE -> {
+                // A front sheet and the corner of the one behind it
+                box(pixmap, max, 0.08f, 0.32f, 0.68f, 0.92f, w);
+                thickLine(pixmap, max, 0.32f, 0.32f, 0.32f, 0.08f, w);
+                thickLine(pixmap, max, 0.32f, 0.08f, 0.92f, 0.08f, w);
+                thickLine(pixmap, max, 0.92f, 0.08f, 0.92f, 0.68f, w);
+                thickLine(pixmap, max, 0.92f, 0.68f, 0.68f, 0.68f, w);
+            }
+            case DELETE -> {
+                // A bin: lid, handle, tapered body and two ribs
+                thickLine(pixmap, max, 0.12f, 0.22f, 0.88f, 0.22f, w);
+                thickLine(pixmap, max, 0.38f, 0.08f, 0.62f, 0.08f, w);
+                thickLine(pixmap, max, 0.38f, 0.08f, 0.38f, 0.22f, w);
+                thickLine(pixmap, max, 0.62f, 0.08f, 0.62f, 0.22f, w);
+                thickLine(pixmap, max, 0.22f, 0.3f, 0.3f, 0.92f, w);
+                thickLine(pixmap, max, 0.3f, 0.92f, 0.7f, 0.92f, w);
+                thickLine(pixmap, max, 0.7f, 0.92f, 0.78f, 0.3f, w);
+                thickLine(pixmap, max, 0.43f, 0.4f, 0.43f, 0.8f, w);
+                thickLine(pixmap, max, 0.57f, 0.4f, 0.57f, 0.8f, w);
+            }
+            case CLOSE -> {
+                thickLine(pixmap, max, 0.2f, 0.2f, 0.8f, 0.8f, w + 1);
+                thickLine(pixmap, max, 0.8f, 0.2f, 0.2f, 0.8f, w + 1);
+            }
+            case CHEVRON_RIGHT -> {
+                thickLine(pixmap, max, 0.36f, 0.18f, 0.68f, 0.5f, w + 1);
+                thickLine(pixmap, max, 0.68f, 0.5f, 0.36f, 0.82f, w + 1);
+            }
+            case CHEVRON_DOWN -> {
+                thickLine(pixmap, max, 0.18f, 0.36f, 0.5f, 0.68f, w + 1);
+                thickLine(pixmap, max, 0.5f, 0.68f, 0.82f, 0.36f, w + 1);
+            }
+            case CHEVRON_LEFT -> {
+                thickLine(pixmap, max, 0.64f, 0.18f, 0.32f, 0.5f, w + 1);
+                thickLine(pixmap, max, 0.32f, 0.5f, 0.64f, 0.82f, w + 1);
+            }
+            case LIST -> {
+                // Three rows, each a dot and a line
+                for (float y : new float[] {0.2f, 0.5f, 0.8f}) {
+                    pixmap.fillRectangle(Math.round(max * 0.06f), Math.round(max * (y - 0.07f)), Math.max(2, w + 1), Math.max(2, w + 1));
+                    thickLine(pixmap, max, 0.32f, y, 0.94f, y, w);
+                }
+            }
+            case FOLDER -> {
+                // A folder: body and the tab on its top left
+                box(pixmap, max, 0.06f, 0.3f, 0.94f, 0.86f, w);
+                thickLine(pixmap, max, 0.06f, 0.3f, 0.06f, 0.14f, w);
+                thickLine(pixmap, max, 0.06f, 0.14f, 0.4f, 0.14f, w);
+                thickLine(pixmap, max, 0.4f, 0.14f, 0.5f, 0.3f, w);
+            }
+            case REFRESH -> {
+                // Most of a circle and an arrow head at its open end
+                int segments = 10;
+                for (int i = 0; i < segments; i++) {
+                    double a0 = Math.toRadians(-40 + 280.0 * i / segments);
+                    double a1 = Math.toRadians(-40 + 280.0 * (i + 1) / segments);
+                    thickLine(pixmap, max, 0.5f + 0.36f * (float) Math.cos(a0), 0.5f + 0.36f * (float) Math.sin(a0),
+                        0.5f + 0.36f * (float) Math.cos(a1), 0.5f + 0.36f * (float) Math.sin(a1), w);
+                }
+                triangle(pixmap, max, 0.96f, 0.12f, 0.92f, 0.44f, 0.64f, 0.3f);
+            }
             default -> throw new IllegalArgumentException("Not a tool icon: " + icon);
         }
     }
@@ -803,19 +1014,74 @@ public final class EditorSkinFactory implements Disposable {
         return drawable;
     }
 
-    /** A box of {@code fill} with a one pixel {@code border}, stretched to any size, with room around the text. */
-    private Drawable createBorderedDrawable(Color fill, Color border) {
-        Pixmap pixmap = new Pixmap(3, 3, Pixmap.Format.RGBA8888);
-        pixmap.setColor(border);
+    /** A rounded box of {@code fill} with a one pixel {@code outline} (UI-MD3 fields, chips, dialogs), stretched to any size. */
+    private Drawable createOutlinedDrawable(Color fill, Color outline, int radius, float padX, float padY) {
+        int r = Math.max(2, Math.round(radius * uiDensity()));
+        int size = 2 * r + 1;
+        Pixmap pixmap = new Pixmap(size, size, Pixmap.Format.RGBA8888);
+        pixmap.setBlending(Pixmap.Blending.None);
+        pixmap.setColor(0f, 0f, 0f, 0f);
         pixmap.fill();
+        pixmap.setColor(outline);
+        pixmap.fillCircle(r, r, r);
+        pixmap.fillRectangle(r, 0, 1, size);
+        pixmap.fillRectangle(0, r, size, 1);
         pixmap.setColor(fill);
-        pixmap.drawPixel(1, 1);
+        pixmap.fillCircle(r, r, r - 1);
+        pixmap.fillRectangle(r, 1, 1, size - 2);
+        pixmap.fillRectangle(1, r, size - 2, 1);
         Texture texture = new Texture(pixmap);
+        texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
         pixmap.dispose();
         ownedResources.add(texture);
-        NinePatch patch = new NinePatch(new TextureRegion(texture), 1, 1, 1, 1);
-        patch.setPadding(BAR_BUTTON_PAD_X, BAR_BUTTON_PAD_X, BAR_BUTTON_PAD_Y, BAR_BUTTON_PAD_Y);
+        NinePatch patch = new NinePatch(new TextureRegion(texture), r, r, r, r);
+        patch.scale(1f / uiDensity(), 1f / uiDensity());
+        patch.setPadding(padX, padX, padY, padY);
         return new NinePatchDrawable(patch);
+    }
+
+    /** A slim rounded scroll bar knob, as thick as {@link #SCROLL_BAR_SIZE} with room around it, so it floats on the track. */
+    private Drawable scrollKnob(Color color, boolean vertical) {
+        Drawable knob = createRoundedDrawable(color, 3, 0f, 0f);
+        if (vertical) {
+            knob.setMinWidth(SCROLL_BAR_SIZE);
+            knob.setMinHeight(SCROLL_BAR_SIZE * 2f);
+        } else {
+            knob.setMinHeight(SCROLL_BAR_SIZE);
+            knob.setMinWidth(SCROLL_BAR_SIZE * 2f);
+        }
+        return knob;
+    }
+
+    /** A toggle switch: a pill track of {@code track} with a round knob, at the right when {@code on}. */
+    private Drawable createSwitchDrawable(Color track, Color outline, Color knob, boolean on) {
+        float density = uiDensity();
+        int width = Math.round(SWITCH_WIDTH * density);
+        int height = Math.round(SWITCH_HEIGHT * density);
+        int r = height / 2;
+        Pixmap pixmap = new Pixmap(width, height, Pixmap.Format.RGBA8888);
+        pixmap.setBlending(Pixmap.Blending.None);
+        pixmap.setColor(0f, 0f, 0f, 0f);
+        pixmap.fill();
+        pixmap.setColor(outline);
+        pixmap.fillCircle(r, r, r - 1);
+        pixmap.fillCircle(width - r - 1, r, r - 1);
+        pixmap.fillRectangle(r, 0, width - 2 * r, height);
+        pixmap.setColor(track);
+        pixmap.fillCircle(r, r, r - 2);
+        pixmap.fillCircle(width - r - 1, r, r - 2);
+        pixmap.fillRectangle(r, 1, width - 2 * r, height - 2);
+        pixmap.setBlending(Pixmap.Blending.SourceOver);
+        pixmap.setColor(knob);
+        int knobRadius = Math.max(2, r - Math.round(3 * density));
+        pixmap.fillCircle(on ? width - r - 1 : r, r, knobRadius);
+        Texture texture = new Texture(pixmap);
+        texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
+        pixmap.dispose();
+        ownedResources.add(texture);
+        TextureRegionDrawable drawable = new TextureRegionDrawable(new TextureRegion(texture));
+        drawable.setMinSize(SWITCH_WIDTH, SWITCH_HEIGHT);
+        return drawable;
     }
 
     private Drawable createSplitHandleDrawable(Color color, int width, int height) {

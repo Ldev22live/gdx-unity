@@ -6,9 +6,11 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 /**
@@ -26,6 +28,8 @@ public final class EditorProjectLocator {
     public static final String SAMPLE_PROJECT_NAME = "Sample Project";
     /** Subfolder checked when the working directory is a repository checkout. */
     static final String ASSETS_FOLDER = "assets";
+    /** File that marks a working directory as a repository checkout (development runs). */
+    static final String REPOSITORY_BUILD_FILE = "settings.gradle";
 
     /** How the project was found, for the Output Log. */
     public enum Source {
@@ -66,17 +70,48 @@ public final class EditorProjectLocator {
             return new Result(new EditorProject(sample), Source.SAMPLE_PROJECT);
         }
         if (sample.exists()) {
-            throw new IllegalStateException("'" + sample.getAbsolutePath() + "' exists but is not a Forgeroom project "
+            throw new IllegalStateException("'" + sample.getAbsolutePath() + "' exists but is not a urGameForge project "
                 + "(no " + EditorProject.MARKER_FILE + " file); it was left untouched. Rename it, or start the editor "
                 + "with --project <folder>.");
         }
         if (bundledSample == null || !EditorProject.isProject(bundledSample)) {
             throw new IllegalStateException("No project to open: the working directory '"
-                + workingDirectory.getAbsolutePath() + "' is not a Forgeroom project and no sample project is bundled. "
+                + workingDirectory.getAbsolutePath() + "' is not a urGameForge project and no sample project is bundled. "
                 + "Start the editor with --project <folder>.");
         }
         installSample(bundledSample.toPath(), sample.toPath());
         return new Result(new EditorProject(sample), Source.SAMPLE_PROJECT_INSTALLED);
+    }
+
+    /**
+     * The editor's built-in prefab library (PP-1): the folder whose {@link StarterPalette} prefabs the World strip offers when the open
+     * project has none of a palette folder's own. That is the sample project shipped with the app; in a development run from a
+     * repository checkout (a working directory with {@code settings.gradle}), its {@code assets} folder. Empty when neither exists or
+     * neither holds a palette prefab: nothing is guessed.
+     *
+     * @param workingDirectory the JVM's working directory
+     * @param bundledSample    the sample project shipped with the app, or null when there is none (development)
+     */
+    public static Optional<File> starterLibrary(File workingDirectory, File bundledSample) {
+        Objects.requireNonNull(workingDirectory, "workingDirectory cannot be null");
+        List<File> candidates = new ArrayList<>();
+        if (bundledSample != null) {
+            candidates.add(bundledSample);
+        }
+        if (new File(workingDirectory, REPOSITORY_BUILD_FILE).isFile()) {
+            candidates.add(new File(workingDirectory, ASSETS_FOLDER));
+        }
+        for (File candidate : candidates) {
+            try {
+                if (EditorProject.isProject(candidate) && !StarterPalette.prefabs(candidate).isEmpty()) {
+                    return Optional.of(candidate);
+                }
+            } catch (IOException e) {
+                // An unreadable candidate is no library; the next one is tried
+                continue;
+            }
+        }
+        return Optional.empty();
     }
 
     /** Copies into a temporary sibling first, so a failed copy never leaves a half-filled sample project. */

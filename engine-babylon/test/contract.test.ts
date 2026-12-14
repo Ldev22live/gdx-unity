@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Scene } from "@babylonjs/core";
 import { describe, expect, it } from "vitest";
 import { EditorModel } from "../src/editor/EditorModel";
 import { buildScene } from "../src/runtime/SceneBuilder";
 import {
-  checkPath, ContractError, describeUnsupported, evaluate, manifestToJson, nextManifest, parseManifest, RevisionConflict, verifyAssets,
+  checkPath, ContractError, describeMissingScripts, describeUnsupported, evaluate, manifestToJson, nextManifest, parseManifest, RevisionConflict, verifyAssets,
 } from "../src/project/contract";
 import { compareScenes, DESKTOP_NORMALIZATIONS } from "../src/scene/semanticDiff";
 import { parseSceneFile } from "../src/scene/types";
@@ -59,6 +60,24 @@ describe("project manifest on the web", () => {
     expect(next.optional).toEqual(manifest.optional);
     await expect(nextManifest(next, manifest.revision.id, {}, options)).rejects.toBeInstanceOf(RevisionConflict);
   });
+
+  it("refuses asset or scene paths that differ only in case, as the desktop does (TD-116 G10)", () => {
+    const manifest = parseManifest(manifestText());
+    const asset = manifest.assets.find((a) => a.path === "materials/Meadow.material")!;
+    const twin = { ...manifest, assets: [...manifest.assets, { ...asset, path: "Materials/meadow.MATERIAL" }] };
+    expect(() => parseManifest(manifestToJson(twin))).toThrow(/asset paths must be unique ignoring case: 'materials\/Meadow.material' and 'Materials\/meadow.MATERIAL'/);
+    const scene = manifest.scenes[0]!;
+    const twinScene = { ...manifest, scenes: [...manifest.scenes, { id: "00000000-0000-4000-8000-000000000001", path: scene.path.toUpperCase() }] };
+    expect(() => parseManifest(manifestToJson(twinScene))).toThrow(/scene paths must be unique ignoring case/);
+  });
+
+  it("keeps each asset's licence record id through a web save (TD-116 G6)", async () => {
+    const manifest = parseManifest(manifestText());
+    const licensed = { ...manifest, assets: manifest.assets.map((a) => (a.path === "materials/Meadow.material" ? { ...a, licence: "kenney-nature-kit" } : a)) };
+    const next = await nextManifest(parseManifest(manifestToJson(licensed)), manifest.revision.id, { "scenes/valley.json": "{}" }, options);
+    expect(next.assets.find((a) => a.path === "materials/Meadow.material")?.licence).toBe("kenney-nature-kit");
+    expect(manifestToJson(next)).toContain('"licence": "kenney-nature-kit"');
+  });
 });
 
 describe("unknown data in the web editor", () => {
@@ -90,12 +109,20 @@ describe("unknown data in the web editor", () => {
     engine.dispose();
   });
 
-  it("keeps the valley's atmosphere data through a web save and says it is not drawn (optional on the web, TD-106)", () => {
+  it("names the desktop-only scripts by class name, and nothing when every script has a web version (WEB-001)", () => {
+    expect(describeMissingScripts([])).toBe("");
+    expect(describeMissingScripts(["com.example.game.DoorScript", "Spinner"])).toBe(
+      "Scripts that run on the desktop only: DoorScript, Spinner. Their logic does not run in web Play; edit and play them in urGameForge Desktop.");
+  });
+
+  it("keeps the valley's atmosphere data through a web save and draws its sky and fog (V08; optional on the web, TD-106)", () => {
     const original = readFileSync(join(SAMPLES_DIR, "action-rpg-valley-3d.json"), "utf8");
     const engine = createHeadlessEngine();
     const built = buildScene(engine, loadSample("action-rpg-valley-3d.json"));
-    expect(built.unsupported.get("AtmosphereComponent")).toBe(1);
-    expect(describeUnsupported(built.unsupported)).toContain("AtmosphereComponent");
+    // V08 draws a clear day's sky and fog, so nothing of it is reported as not shown
+    expect([...built.unsupported.keys()].some((k) => k.startsWith("AtmosphereComponent"))).toBe(false);
+    expect(built.scene.fogMode).toBe(Scene.FOGMODE_LINEAR);
+    expect(built.scene.layers.map((l) => l.name)).toContain("sky");
     built.scene.dispose();
     engine.dispose();
 

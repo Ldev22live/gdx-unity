@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Cartoon Rock",
+  "rootId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+  "entities": [
+    {
+      "id": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+      "parentId": null,
+      "name": "Cartoon Rock",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "93c8b28b-af3b-55ea-9c58-388d016ccb6c",
+      "parentId": "2988b0a5-0863-5c6f-8b7c-2277b9961dbe",
+      "name": "Flat rock (KayKit Forest)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/forest-nature-pack/KayKit_Forest_Nature_Pack_1.0_FREE/Assets/gltf/Rock_3_A_Color1.gltf",
+            "importScale": 150.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 143.4,
+            "sizeY": 128.8,
+            "sizeZ": 121.1,
+            "offsetX": -7.7,
+            "offsetY": -5.4,
+            "offsetZ": -1.7,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

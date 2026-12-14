@@ -61,7 +61,7 @@ public final class CrashLog {
     static String format(Throwable failure, LocalDateTime time, String[] arguments, Map<?, ?> properties) {
         StringWriter text = new StringWriter();
         PrintWriter out = new PrintWriter(text);
-        out.println("Forgeroom Editor crash report");
+        out.println("urGameForge Editor crash report");
         out.println("time: " + time);
         for (String key : REPORTED_PROPERTIES) {
             out.println(key + ": " + properties.get(key));

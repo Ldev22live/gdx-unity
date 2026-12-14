@@ -286,7 +286,7 @@ public final class GameExporter {
                 return candidate;
             }
         }
-        throw new IOException(template.getAbsolutePath() + " is not a packaged Forgeroom editor with a game launcher. Expected "
+        throw new IOException(template.getAbsolutePath() + " is not a packaged urGameForge editor with a game launcher. Expected "
             + LAUNCHER_NAME + ".exe with app/ and runtime/ (Windows), bin/" + LAUNCHER_NAME + " with lib/app/ and lib/runtime/ "
             + "(Linux), or Contents/MacOS/" + LAUNCHER_NAME + " with Contents/app/ and Contents/runtime/ (macOS).");
     }
@@ -457,7 +457,7 @@ public final class GameExporter {
             properties.setProperty("windowIcon", windowIcon);
         }
         try (OutputStream out = Files.newOutputStream(file)) {
-            properties.store(new OutputStreamWriter(out, StandardCharsets.UTF_8), "Forgeroom game (exported)");
+            properties.store(new OutputStreamWriter(out, StandardCharsets.UTF_8), "urGameForge game (exported)");
         }
     }
 }

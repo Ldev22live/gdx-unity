@@ -57,7 +57,17 @@ public final class ProjectLicences {
         if (!new File(sourceRoot, ThirdPartyManifest.PATH).isFile()) {
             return Optional.empty();
         }
-        ThirdPartyManifest source = ThirdPartyManifest.read(sourceRoot);
+        return merge(ThirdPartyManifest.read(sourceRoot), target, copied);
+    }
+
+    /**
+     * {@code target} with {@code source}'s records of the files {@code copied} added (records the target already has are kept); empty
+     * when nothing was added. The paths are the same in both, relative to each one's root.
+     */
+    public static Optional<ThirdPartyManifest> merge(ThirdPartyManifest source, ThirdPartyManifest target, Collection<String> copied) {
+        Objects.requireNonNull(source, "source cannot be null");
+        Objects.requireNonNull(target, "target cannot be null");
+        Objects.requireNonNull(copied, "copied cannot be null");
         Set<String> wanted = new HashSet<>(copied);
         boolean changed = false;
         for (ThirdPartyManifest.Entry entry : source.entries()) {

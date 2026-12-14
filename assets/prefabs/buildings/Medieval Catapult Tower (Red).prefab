@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Catapult Tower (Red)",
+  "rootId": "faa7110a-ac79-5990-bf16-af5c69b55a42",
+  "entities": [
+    {
+      "id": "faa7110a-ac79-5990-bf16-af5c69b55a42",
+      "parentId": null,
+      "name": "Medieval Catapult Tower (Red)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "0057fc0e-802b-5d9d-b631-8e6762477f3c",
+      "parentId": "faa7110a-ac79-5990-bf16-af5c69b55a42",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/red/building_tower_catapult_red.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 371.9,
+            "sizeY": 785.6,
+            "sizeZ": 521.3,
+            "offsetX": 0.0,
+            "offsetY": 392.8,
+            "offsetZ": -28.7,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

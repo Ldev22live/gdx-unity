@@ -73,7 +73,7 @@ public class EditorLauncher {
         if (options.isGameExport()) {
             return exportGame(options, located.project());
         }
-        System.out.println("Forgeroom Editor: opening " + located.project() + " (" + located.source() + ")");
+        System.out.println("urGameForge Editor: opening " + located.project() + " (" + located.source() + ")");
 
         EditorApplication editor = new EditorApplication(located.project(), directories, options);
         createApplication(editor);
@@ -93,7 +93,7 @@ public class EditorLauncher {
             }
             throw new IllegalStateException(message.toString());
         }
-        System.out.println("Forgeroom Editor: smoke test passed (" + options.smokeTestFrames() + " frames)");
+        System.out.println("urGameForge Editor: smoke test passed (" + options.smokeTestFrames() + " frames)");
         return 0;
     }
 
@@ -105,11 +105,11 @@ public class EditorLauncher {
         try {
             String scene = options.scene() == null ? null : options.scene().getPath();
             GameExporter.Result result = GameExportCommand.run(project, scene, GameExporter.locateTemplate(), options.exportGame());
-            System.out.println("Forgeroom Editor: exported the game to " + result.folder() + " (" + result.projectFiles()
+            System.out.println("urGameForge Editor: exported the game to " + result.folder() + " (" + result.projectFiles()
                 + " project files); start " + result.executable().getName());
             return 0;
         } catch (IOException e) {
-            System.err.println("Forgeroom Editor: cannot export the game: " + e.getMessage());
+            System.err.println("urGameForge Editor: cannot export the game: " + e.getMessage());
             return EXIT_FAILURE;
         }
     }
@@ -141,12 +141,12 @@ public class EditorLauncher {
             failure.addSuppressed(logFailure);
             where = "No crash log could be written to " + directories.logDir().getAbsolutePath();
         }
-        System.err.println("Forgeroom Editor stopped: " + failure.getMessage());
+        System.err.println("urGameForge Editor stopped: " + failure.getMessage());
         System.err.println(where);
         failure.printStackTrace();
         if (showDialog) {
             try {
-                new TinyFileDialogService().showError("Forgeroom Editor stopped",
+                new TinyFileDialogService().showError("urGameForge Editor stopped",
                     failure.getMessage() + System.lineSeparator() + System.lineSeparator() + where);
             } catch (Throwable dialogFailure) {
                 System.err.println("The error dialog could not be shown: " + dialogFailure);

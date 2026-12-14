@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Castle Wall Corner A (inside)",
+  "rootId": "067de544-4d89-5a5c-8ab5-529b593be2b8",
+  "entities": [
+    {
+      "id": "067de544-4d89-5a5c-8ab5-529b593be2b8",
+      "parentId": null,
+      "name": "Castle Wall Corner A (inside)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "8d06cf00-33e6-588d-be2d-81d2e4fe53ad",
+      "parentId": "067de544-4d89-5a5c-8ab5-529b593be2b8",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/wall_corner_A_inside.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 738.6,
+            "sizeY": 440.0,
+            "sizeZ": 566.4,
+            "offsetX": -30.7,
+            "offsetY": 220.0,
+            "offsetZ": -123.2,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

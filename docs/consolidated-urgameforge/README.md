@@ -31,7 +31,7 @@ Do **not** scan the entire documentation tree on every task, and do **not** crea
 | [`agent-handover.md`](agent-handover.md) | Single shared handover for all coding agents (checkpoint, working tree, blockers, next task) |
 | [`project-vision.md`](project-vision.md) | Authoritative product vision, desktop vs. web scope, and strict boundary from UrConnex / unrelated projects |
 | [`architecture.md`](architecture.md) | Verified technology stack, 24 Gradle modules + `engine-babylon`, rendering, physics, persistence, and integration boundaries |
-| [`technical-decisions.md`](technical-decisions.md) | Consolidated register of `TD-001`–`TD-113` with binding approvals (`TD-112`, `TD-113`), supersessions, and compatibility rules |
+| [`technical-decisions.md`](technical-decisions.md) | Consolidated register of `TD-001`–`TD-116` with binding approvals (`TD-112`, `TD-113`, `TD-115`, `TD-116`), supersessions, and compatibility rules |
 | [`feature-matrix.md`](feature-matrix.md) | Desktop vs. web feature matrix with automated verification, manual verification status, and limitations |
 | [`development-guidelines.md`](development-guidelines.md) | Coding conventions, ECS/command/resource/physics/AI architecture rules, and Git governance |
 | [`testing-strategy.md`](testing-strategy.md) | Unit, integration, desktop smoke, Babylon Vitest/Playwright E2E, performance baselines, and manual verification rules |

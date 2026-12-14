@@ -93,6 +93,12 @@ public class MeshPrimitiveComponentEditorProvider implements ComponentEditorProv
         InspectorFieldRows.colorRow(container, skin, "Color (RGB)", primitive.getColor(), color ->
             editorState.executeCommand(new ModifyComponentPropertyCommand<MeshPrimitiveComponent, Color>(
                 editorState, entity.getId(), primitive, primitive.getColor(), color, primitive::setColor, "Change Mesh Color")));
+        InspectorFieldRows.toggleRow(container, skin, "Cast Shadows", primitive.isCastShadows(), cast ->
+            editorState.executeCommand(new ModifyComponentPropertyCommand<>(
+                editorState, entity.getId(), primitive, primitive.isCastShadows(), cast, primitive::setCastShadows, "Change Cast Shadows")));
+        InspectorFieldRows.toggleRow(container, skin, "Recv Shadows", primitive.isReceiveShadows(), recv ->
+            editorState.executeCommand(new ModifyComponentPropertyCommand<>(
+                editorState, entity.getId(), primitive, primitive.isReceiveShadows(), recv, primitive::setReceiveShadows, "Change Receive Shadows")));
         if (materials != null) {
             buildMaterialSection(container, entity, primitive, editorState, skin);
         }
@@ -128,7 +134,7 @@ public class MeshPrimitiveComponentEditorProvider implements ComponentEditorProv
             }
         });
         buttons.add(useSelected).height(24).padRight(6);
-        TextButton create = new TextButton("New Material", skin, "primary");
+        TextButton create = new TextButton("New Material", skin);
         create.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {

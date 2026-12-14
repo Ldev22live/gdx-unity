@@ -10,10 +10,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import io.github.ldev22live.gdxunity.editor.core.EditorState;
 import io.github.ldev22live.gdxunity.editor.core.action.EditorActionRegistry;
+import io.github.ldev22live.gdxunity.editor.core.command.ChangeEntityActiveCommand;
 import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabService;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.menu.ContextMenu;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
@@ -29,6 +32,8 @@ import java.util.UUID;
  * Styled with clear parent-child indentation, selection highlights, and accessible controls.
  */
 public class HierarchyPanel extends Table {
+    /** How far each level of children is indented in the outline (UI-MD3), in UI units. */
+    private static final float INDENT_PER_LEVEL = 16f;
     /** Text color of entities that belong to a prefab instance. */
     static final Color PREFAB_TEXT_COLOR = new Color(0.45f, 0.72f, 1f, 1f);
     private final EditorState editorState;
@@ -36,7 +41,12 @@ public class HierarchyPanel extends Table {
 
     private final Table listTable;
     private final ScrollPane scrollPane;
-    private final Label countLabel;
+    /** Widest the outline's filter field grows to. */
+    private static final float FILTER_MAX_WIDTH = 220f;
+    /** Narrowest the outline's filter field gets. */
+    private static final float FILTER_MIN_WIDTH = 80f;
+
+    private final PanelHeader header;
     private String searchFilter = "";
 
     private final com.badlogic.gdx.scenes.scene2d.utils.DragAndDrop dragAndDrop;
@@ -66,21 +76,8 @@ public class HierarchyPanel extends Table {
         setBackground("panel-bg");
         top().left();
 
-        // 1. Header bar
-        Table headerBar = new Table(skin);
-        headerBar.setBackground("subheader-bg");
-        headerBar.left();
-
-        Label titleLabel = new Label("OUTLINE", skin);
-        if (skin.has("text-primary", Color.class)) {
-            titleLabel.setColor(skin.getColor("text-primary"));
-        } else {
-            titleLabel.setColor(new Color(0.92f, 0.92f, 0.95f, 1f));
-        }
-        headerBar.add(titleLabel).padLeft(8).left();
-
-        this.countLabel = new Label("", skin, "muted");
-        headerBar.add(countLabel).left().padLeft(4);
+        // 1. Header bar (UI-MD3 phase 2): "Outline", the entity count, the filter field, and Create, Duplicate and Delete as icons
+        this.header = new PanelHeader(skin, "Outline");
 
         // Search/Filter box
         com.badlogic.gdx.scenes.scene2d.ui.TextField searchField = new com.badlogic.gdx.scenes.scene2d.ui.TextField("", skin);
@@ -92,38 +89,13 @@ public class HierarchyPanel extends Table {
                 refresh();
             }
         });
-        headerBar.add(searchField).width(110).minWidth(80).height(22).padLeft(6).padRight(4);
+        header.getMiddle().add(searchField).growX().maxWidth(FILTER_MAX_WIDTH).minWidth(FILTER_MIN_WIDTH).height(22).padRight(4);
 
-        headerBar.add(new Table()).expandX();
+        header.addAction("add", "Create entity", () -> editorState.createEntity("New Entity"));
+        header.addAction("duplicate", "Duplicate selection", editorState::duplicateSelectedEntity);
+        header.addAction("delete", "Delete selection", editorState::deleteSelectedEntity);
 
-        TextButton addBtn = new TextButton("+ Create", skin);
-        addBtn.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                editorState.createEntity("New Entity");
-            }
-        });
-        headerBar.add(addBtn).height(22).padRight(3);
-
-        TextButton dupBtn = new TextButton("Duplicate", skin);
-        dupBtn.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                editorState.duplicateSelectedEntity();
-            }
-        });
-        headerBar.add(dupBtn).height(22).padRight(3);
-
-        TextButton delBtn = new TextButton("- Delete", skin);
-        delBtn.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                editorState.deleteSelectedEntity();
-            }
-        });
-        headerBar.add(delBtn).height(22).padRight(6);
-
-        add(headerBar).growX().height(30).row();
+        add(header).growX().height(PanelHeader.HEIGHT).row();
 
         // 2. Scrollable list table
         this.listTable = new Table(skin);
@@ -183,6 +155,11 @@ public class HierarchyPanel extends Table {
         refresh();
     }
 
+    /** The panel's header bar (UI-MD3 phase 2): title, entity count, filter and icon actions. */
+    public PanelHeader getHeader() {
+        return header;
+    }
+
     public void refresh() {
         dragAndDrop.clear();
 
@@ -219,13 +196,13 @@ public class HierarchyPanel extends Table {
 
         Scene scene = editorState.getActiveScene();
         if (scene == null || scene.getEntityCount() == 0) {
-            countLabel.setText("(0)");
+            header.setCount(0);
             Label empty = new Label("(Scene is empty)", skin, "muted");
             listTable.add(empty).pad(12).left().row();
             return;
         }
 
-        countLabel.setText("(" + scene.getEntityCount() + ")");
+        header.setCount(scene.getEntityCount());
         List<Entity> roots = scene.getRootEntities();
         for (Entity root : roots) {
             buildHierarchyRow(root, 0);
@@ -241,19 +218,33 @@ public class HierarchyPanel extends Table {
         Table row = new Table(skin);
         row.left();
 
-        // Clean ASCII indentation prefix
-        StringBuilder prefix = new StringBuilder();
-        for (int i = 0; i < depth; i++) {
-            prefix.append("   ");
-        }
-        if (depth > 0) {
-            prefix.append("|- ");
-        }
+        // UI-MD3: a child is indented under its parent instead of drawn with ASCII guides
+        float indent = depth * INDENT_PER_LEVEL;
 
         boolean isSelected = editorState.isSelected(entity.getId());
         boolean isPrimary = Objects.equals(editorState.getSelectedEntityId(), entity.getId());
-        String activeBadge = entity.isActiveSelf() ? "[*] " : "[ ] ";
-        String labelText = prefix + activeBadge + entity.getName();
+        boolean activeInHierarchy = entity.isActiveInHierarchy();
+        String labelText = entity.getName();
+
+        // An eye: open while the entity is active, struck through while it is hidden (UI-MD3)
+        ImageButton visibilityBtn = new ImageButton(skin, EditorSkinFactory.TOOL_STYLE_PREFIX
+            + (entity.isActiveSelf() ? "visible" : "hidden"));
+        visibilityBtn.addListener(new TextTooltip(entity.isActiveSelf() ? "Hide " + entity.getName() : "Show " + entity.getName(),
+            skin));
+        visibilityBtn.setColor(activeInHierarchy
+            ? (skin.has("text-primary", Color.class) ? skin.getColor("text-primary") : Color.WHITE)
+            : (skin.has("text-muted", Color.class) ? skin.getColor("text-muted") : new Color(0.55f, 0.55f, 0.58f, 1f)));
+        visibilityBtn.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                if (!editorState.isPlayModeActive()) {
+                    boolean nextActive = !entity.isActiveSelf();
+                    editorState.executeCommand(new ChangeEntityActiveCommand(
+                        editorState, entity.getId(), entity.isActiveSelf(), nextActive));
+                    refresh();
+                }
+            }
+        });
 
         TextButton itemBtn = new TextButton(labelText, skin, "flat");
         itemBtn.getLabel().setAlignment(com.badlogic.gdx.utils.Align.left);
@@ -264,11 +255,11 @@ public class HierarchyPanel extends Table {
         Color textMutedColor = skin.has("text-muted", Color.class) ? skin.getColor("text-muted") : new Color(0.55f, 0.55f, 0.58f, 1f);
         Color textPrimaryColor = skin.has("text-primary", Color.class) ? skin.getColor("text-primary") : Color.WHITE;
 
-        if (isPrimary) {
-            normalColor = accentColor;
-        } else if (isSelected) {
-            normalColor = accentActiveColor;
-        } else if (!entity.isActiveSelf()) {
+        if (isPrimary || isSelected) {
+            // A selected row is drawn tonal (the flat style's checked look); its text stays readable on it
+            normalColor = skin.has("on-secondary-container", Color.class) ? skin.getColor("on-secondary-container")
+                : (isPrimary ? accentColor : accentActiveColor);
+        } else if (!activeInHierarchy) {
             normalColor = textMutedColor;
         } else if (PrefabService.linkOf(entity) != null) {
             normalColor = PREFAB_TEXT_COLOR;
@@ -276,6 +267,9 @@ public class HierarchyPanel extends Table {
             normalColor = textPrimaryColor;
         }
         itemBtn.setColor(normalColor);
+        itemBtn.setProgrammaticChangeEvents(false);
+        itemBtn.setChecked(isSelected);
+        itemBtn.setProgrammaticChangeEvents(true);
 
         // Right-click: select the entity and open its context menu
         itemBtn.addListener(new InputListener() {
@@ -392,6 +386,7 @@ public class HierarchyPanel extends Table {
             }
         });
 
+        row.add(visibilityBtn).width(28).height(24).left().pad(1, 2 + indent, 1, 0);
         row.add(itemBtn).growX().height(24).left().pad(1, 2, 1, 2);
         listTable.add(row).growX().padBottom(1).row();
 

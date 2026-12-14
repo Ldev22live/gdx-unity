@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Medieval Watermill (Green)",
+  "rootId": "e70036fe-7341-5e89-9893-d109c5c3e0a2",
+  "entities": [
+    {
+      "id": "e70036fe-7341-5e89-9893-d109c5c3e0a2",
+      "parentId": null,
+      "name": "Medieval Watermill (Green)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "c52c4a03-516c-55d6-8955-e4d864a21688",
+      "parentId": "e70036fe-7341-5e89-9893-d109c5c3e0a2",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_watermill_green.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 420.0,
+            "sizeY": 627.2,
+            "sizeZ": 494.4,
+            "offsetX": 0.0,
+            "offsetY": 173.6,
+            "offsetZ": 99.2,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

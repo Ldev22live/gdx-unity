@@ -1,5 +1,8 @@
 package io.github.ldev22live.gdxunity.editor.desktop.ui;
 
+import com.badlogic.gdx.scenes.scene2d.ui.TextTooltip;
+import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
+import com.badlogic.gdx.scenes.scene2d.ui.CheckBox;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.math.Vector3;
@@ -24,6 +27,7 @@ import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.BoxCollider2DCo
 import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.CircleCollider2DComponentEditorProvider;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.Physics3DComponentEditorProviders;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.PlayerComponentEditorProvider;
+import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.NpcBehaviourComponentEditorProvider;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.SpawnPointComponentEditorProvider;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.TerrainPathComponentEditorProvider;
 import io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.RigidBody2DComponentEditorProvider;
@@ -50,6 +54,15 @@ import java.util.UUID;
  * and clean Unity dark styling.
  */
 public class InspectorPanel extends Table {
+    /** Width of the name in a Position, Rotation or Scale row; a longer name ends in "..." (O2). */
+    /** Width of the Position / Rotation / Scale labels; fits "Rotation" whole (UI-MD3 phase 3, was 55). */
+    private static final float VECTOR_LABEL_WIDTH = 64f;
+    /** Collapse-state key of the Transform section. */
+    private static final String TRANSFORM_SECTION = "Transform";
+    /** Height of a section header bar. */
+    private static final float SECTION_BAR_HEIGHT = 24f;
+    /** Size of the chevron and bin icons in a section header. */
+    private static final float SECTION_ICON_SIZE = 22f;
     private final EditorState editorState;
     private final Skin skin;
     private final ComponentEditorRegistry<Table> componentRegistry;
@@ -81,23 +94,13 @@ public class InspectorPanel extends Table {
         setBackground("panel-bg");
         top().left();
 
-        // Header bar
-        Table headerBar = new Table(skin);
-        headerBar.setBackground("subheader-bg");
-        headerBar.left();
-        Label titleLabel = new Label("DETAILS", skin);
-        if (skin.has("text-primary", Color.class)) {
-            titleLabel.setColor(skin.getColor("text-primary"));
-        } else {
-            titleLabel.setColor(new Color(0.92f, 0.92f, 0.95f, 1f));
-        }
-        headerBar.add(titleLabel).padLeft(8).left().expandX();
-        add(headerBar).growX().height(30).row();
+        // Header bar: the shared panel header (UI-MD3 phase 3, was "DETAILS")
+        add(new PanelHeader(skin, "Details")).growX().height(PanelHeader.HEIGHT).row();
 
         this.contentTable = new Table(skin);
         this.contentTable.top().left();
-        this.scrollPane = new ScrollPane(contentTable, skin);
-        this.scrollPane.setFadeScrollBars(false);
+        // Up and down only: the rows take the panel's width, so the Z fields and long paths stay inside it (O2)
+        this.scrollPane = InspectorLayout.verticalOnly(new ScrollPane(contentTable, skin));
         add(scrollPane).grow().pad(4).row();
 
         // Listen for editor state events
@@ -141,16 +144,20 @@ public class InspectorPanel extends Table {
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.MeshPrimitiveComponentEditorProvider());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.LightComponentEditorProviders.Directional());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.LightComponentEditorProviders.Point());
+        reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.LightComponentEditorProviders.Spot());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.LightComponentEditorProviders.Sky());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.LightComponentEditorProviders.ToneMapping());
         // Sky, weather and water presets (roadmap M3.9, TD-090)
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.EnvironmentComponentEditorProviders.Sky());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.EnvironmentComponentEditorProviders.Water());
+        reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.EnvironmentComponentEditorProviders.Waterfall());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.EnvironmentComponentEditorProviders.PostProcess());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.NavigationComponentEditorProviders.Bounds());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.NavigationComponentEditorProviders.Agent());
+        reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.OwnerComponentEditorProvider());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.GameComponentEditorProviders.Camera());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.CameraRigComponentEditorProvider());
+        reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.CharacterAnimationComponentEditorProvider());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.Joint3DComponentEditorProvider());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.GameComponentEditorProviders.Text());
         reg.register(new io.github.ldev22live.gdxunity.editor.desktop.ui.inspector.AudioSourceComponentEditorProvider());
@@ -167,6 +174,7 @@ public class InspectorPanel extends Table {
         reg.register(new Physics3DComponentEditorProviders.TerrainCollider());
         reg.register(new PlayerComponentEditorProvider());
         reg.register(new SpawnPointComponentEditorProvider());
+        reg.register(new NpcBehaviourComponentEditorProvider());
         reg.register(new TerrainPathComponentEditorProvider());
         reg.register(new Physics3DComponentEditorProviders.CharacterController());
         return reg;
@@ -205,18 +213,14 @@ public class InspectorPanel extends Table {
         Table identityTable = new Table(skin);
         identityTable.left();
 
-        TextButton activeToggle = new TextButton(inspector.isActive() ? "[X]" : "[ ]", skin);
-        activeToggle.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                boolean newActive = !selected.isActiveSelf();
-                editorState.executeCommand(new io.github.ldev22live.gdxunity.editor.core.command.ChangeEntityActiveCommand(
-                    editorState, selected.getId(), selected.isActiveSelf(), newActive
-                ));
-                refresh();
-            }
+        // The entity's active switch (UI-MD3 phase 3, was "[X]" / "[ ]" text); the command is unchanged
+        CheckBox activeToggle = InspectorControls.switchToggle(skin, "", inspector.isActive(), "Active", newActive -> {
+            editorState.executeCommand(new io.github.ldev22live.gdxunity.editor.core.command.ChangeEntityActiveCommand(
+                editorState, selected.getId(), selected.isActiveSelf(), newActive
+            ));
+            refresh();
         });
-        identityTable.add(activeToggle).width(34).height(24).padRight(4);
+        identityTable.add(activeToggle).height(24).padRight(6);
 
         TextField nameField = new TextField(inspector.getName(), skin);
         nameField.addListener(new ChangeListener() {
@@ -245,48 +249,49 @@ public class InspectorPanel extends Table {
         }
 
         // 2. Transform Section
-        addSectionHeader("Transform");
+        if (!addSectionHeader("Transform", TRANSFORM_SECTION)) {
 
-        Vector3 pos = inspector.getLocalPosition();
-        addVector3Row("Position", pos.x, pos.y, pos.z, (x, y, z) -> {
-            io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot before =
-                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
-            inspector.setLocalPosition(x, y, z);
-            io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot after =
-                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
-            editorState.getCommandHistory().execute(new io.github.ldev22live.gdxunity.editor.core.command.ChangeTransformCommand(
-                editorState, selected.getId(), before, after, "Move Entity via Inspector"
-            ));
-        });
+            Vector3 pos = inspector.getLocalPosition();
+            addVector3Row("Position", pos.x, pos.y, pos.z, (x, y, z) -> {
+                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot before =
+                    io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
+                inspector.setLocalPosition(x, y, z);
+                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot after =
+                    io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
+                editorState.getCommandHistory().execute(new io.github.ldev22live.gdxunity.editor.core.command.ChangeTransformCommand(
+                    editorState, selected.getId(), before, after, "Move Entity via Inspector"
+                ));
+            });
 
-        Vector3 rot = inspector.getLocalEulerAngles();
-        addVector3Row("Rotation", rot.x, rot.y, rot.z, (yaw, pitch, roll) -> {
-            io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot before =
-                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
-            inspector.setLocalEulerAngles(yaw, pitch, roll);
-            io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot after =
-                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
-            editorState.getCommandHistory().execute(new io.github.ldev22live.gdxunity.editor.core.command.ChangeTransformCommand(
-                editorState, selected.getId(), before, after, "Rotate Entity via Inspector"
-            ));
-        });
+            Vector3 rot = inspector.getLocalEulerAngles();
+            addVector3Row("Rotation", rot.x, rot.y, rot.z, (yaw, pitch, roll) -> {
+                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot before =
+                    io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
+                inspector.setLocalEulerAngles(yaw, pitch, roll);
+                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot after =
+                    io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
+                editorState.getCommandHistory().execute(new io.github.ldev22live.gdxunity.editor.core.command.ChangeTransformCommand(
+                    editorState, selected.getId(), before, after, "Rotate Entity via Inspector"
+                ));
+            });
 
-        Vector3 scale = inspector.getLocalScale();
-        addVector3Row("Scale", scale.x, scale.y, scale.z, (x, y, z) -> {
-            io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot before =
-                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
-            inspector.setLocalScale(x, y, z);
-            io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot after =
-                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
-            editorState.getCommandHistory().execute(new io.github.ldev22live.gdxunity.editor.core.command.ChangeTransformCommand(
-                editorState, selected.getId(), before, after, "Scale Entity via Inspector"
-            ));
-        });
+            Vector3 scale = inspector.getLocalScale();
+            addVector3Row("Scale", scale.x, scale.y, scale.z, (x, y, z) -> {
+                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot before =
+                    io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
+                inspector.setLocalScale(x, y, z);
+                io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot after =
+                    io.github.ldev22live.gdxunity.editor.core.gizmo.TransformSnapshot.capture(selected.getTransform());
+                editorState.getCommandHistory().execute(new io.github.ldev22live.gdxunity.editor.core.command.ChangeTransformCommand(
+                    editorState, selected.getId(), before, after, "Scale Entity via Inspector"
+                ));
+            });
 
-        // World Coordinates readout
-        Vector3 wPos = inspector.getWorldPosition();
-        Label wPosLabel = new Label(String.format("World: (%.1f, %.1f, %.1f)", wPos.x, wPos.y, wPos.z), skin, "muted");
-        contentTable.add(wPosLabel).left().padLeft(6).padTop(2).padBottom(6).row();
+            // World Coordinates readout
+            Vector3 wPos = inspector.getWorldPosition();
+            Label wPosLabel = new Label(String.format("World: (%.1f, %.1f, %.1f)", wPos.x, wPos.y, wPos.z), skin, "muted");
+            contentTable.add(wPosLabel).left().padLeft(6).padTop(2).padBottom(6).row();
+        }
 
         // 3. Component sections (collapsible, with enable toggle and Remove)
         List<Component> components = selected.getAllComponents();
@@ -403,29 +408,16 @@ public class InspectorPanel extends Table {
         bar.setBackground("subheader-bg");
         bar.left();
 
-        TextButton collapseToggle = new TextButton(collapsed ? "+" : "-", skin, "flat");
-        collapseToggle.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                if (!collapsedSections.remove(sectionKey)) {
-                    collapsedSections.add(sectionKey);
-                }
-                refresh();
-            }
-        });
-        bar.add(collapseToggle).width(22).height(22);
+        // UI-MD3 phase 3: a chevron folds the section, a switch enables the component (were "+"/"-" and "[x]"/"[ ]" text)
+        bar.add(InspectorControls.sectionChevron(skin, collapsed, () -> toggleSection(sectionKey))).size(SECTION_ICON_SIZE);
 
-        TextButton enabledToggle = new TextButton(comp.isEnabled() ? "[x]" : "[ ]", skin, "flat");
-        enabledToggle.addListener(new ChangeListener() {
-            @Override
-            public void changed(ChangeEvent event, Actor actor) {
-                boolean oldValue = comp.isEnabled();
-                editorState.executeCommand(new ModifyComponentPropertyCommand<>(editorState, entity.getId(), comp,
-                    oldValue, !oldValue, comp::setEnabled, (oldValue ? "Disable " : "Enable ") + title));
-                refresh();
-            }
+        CheckBox enabledToggle = InspectorControls.switchToggle(skin, "", comp.isEnabled(), "Enabled", enabled -> {
+            boolean oldValue = comp.isEnabled();
+            editorState.executeCommand(new ModifyComponentPropertyCommand<>(editorState, entity.getId(), comp,
+                oldValue, enabled, comp::setEnabled, (oldValue ? "Disable " : "Enable ") + title));
+            refresh();
         });
-        bar.add(enabledToggle).width(30).height(22);
+        bar.add(enabledToggle).height(SECTION_BAR_HEIGHT).padLeft(2);
         String componentKey = overrides.isEmpty() ? null
             : PrefabState.componentKey(editorState.getSerializer(), entity, comp);
         boolean overridden = componentKey != null
@@ -439,7 +431,9 @@ public class InspectorPanel extends Table {
             bar.add(prefabButton("Revert", () -> editorState.getPrefabService().revertComponent(entity, comp))).height(22);
         }
 
-        TextButton removeButton = new TextButton("Remove", skin, "flat");
+        // Remove as a bin icon named on hover (UI-MD3 phase 3, was the word "Remove")
+        ImageButton removeButton = new ImageButton(skin, EditorSkinFactory.TOOL_STYLE_PREFIX + "delete");
+        removeButton.addListener(new TextTooltip("Remove " + title, skin));
         removeButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
@@ -447,8 +441,8 @@ public class InspectorPanel extends Table {
                 refresh();
             }
         });
-        bar.add(removeButton).height(22).padRight(4);
-        contentTable.add(bar).growX().height(24).padTop(8).padBottom(4).row();
+        bar.add(removeButton).size(SECTION_ICON_SIZE).padRight(4);
+        contentTable.add(bar).growX().height(SECTION_BAR_HEIGHT).padTop(8).padBottom(4).row();
 
         if (collapsed) {
             return;
@@ -499,13 +493,25 @@ public class InspectorPanel extends Table {
         contentTable.add(multiTable).pad(16).left().row();
     }
 
-    private void addSectionHeader(String title) {
+    /** Adds a foldable section header (UI-MD3 phase 3) and returns whether the section is folded. */
+    private boolean addSectionHeader(String title, String sectionKey) {
+        boolean folded = collapsedSections.contains(sectionKey);
         Table bar = new Table(skin);
         bar.setBackground("subheader-bg");
         bar.left();
+        bar.add(InspectorControls.sectionChevron(skin, folded, () -> toggleSection(sectionKey))).size(SECTION_ICON_SIZE);
         Label lbl = new Label(title, skin, "section");
-        bar.add(lbl).padLeft(6).left();
-        contentTable.add(bar).growX().height(22).padTop(8).padBottom(4).row();
+        bar.add(lbl).padLeft(4).left();
+        contentTable.add(bar).growX().height(SECTION_BAR_HEIGHT).padTop(8).padBottom(4).row();
+        return folded;
+    }
+
+    /** Folds an open section or opens a folded one, then rebuilds the panel. */
+    private void toggleSection(String sectionKey) {
+        if (!collapsedSections.remove(sectionKey)) {
+            collapsedSections.add(sectionKey);
+        }
+        refresh();
     }
 
     @FunctionalInterface
@@ -517,8 +523,7 @@ public class InspectorPanel extends Table {
         Table row = new Table(skin);
         row.left();
 
-        Label label = new Label(labelText, skin, "muted");
-        row.add(label).width(55).left();
+        row.add(InspectorLayout.rowLabel(labelText, skin)).width(VECTOR_LABEL_WIDTH).left();
 
         TextField fX = new TextField(String.format("%.1f", initX), skin);
         TextField fY = new TextField(String.format("%.1f", initY), skin);
@@ -546,11 +551,11 @@ public class InspectorPanel extends Table {
         Label lblZ = new Label("Z", skin, "muted");
 
         row.add(lblX).padLeft(2).padRight(2);
-        row.add(fX).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fX)).height(22).pad(1);
         row.add(lblY).padLeft(4).padRight(2);
-        row.add(fY).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fY)).height(22).pad(1);
         row.add(lblZ).padLeft(4).padRight(2);
-        row.add(fZ).growX().height(22).pad(1);
+        InspectorLayout.sharedWidth(row.add(fZ)).height(22).pad(1);
 
         contentTable.add(row).growX().padTop(2).padBottom(2).row();
     }

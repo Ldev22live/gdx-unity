@@ -8,6 +8,7 @@ import io.github.ldev22live.gdxunity.editor.core.ViewportMode;
 import io.github.ldev22live.gdxunity.editor.core.command.CreateEntityCommand;
 import io.github.ldev22live.gdxunity.editor.core.component.ComponentCatalog;
 import io.github.ldev22live.gdxunity.editor.core.file.EditorDialogService;
+import io.github.ldev22live.gdxunity.editor.core.file.RecentFiles;
 import io.github.ldev22live.gdxunity.editor.core.file.SceneFileController;
 import io.github.ldev22live.gdxunity.editor.core.input.EditorKeyboardDispatcher;
 import io.github.ldev22live.gdxunity.editor.core.prefab.PrefabService;
@@ -17,11 +18,14 @@ import io.github.ldev22live.gdxunity.engine.render.components.MeshPrimitiveCompo
 import io.github.ldev22live.gdxunity.engine.scene.Component;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.GameMode;
+import io.github.ldev22live.gdxunity.engine.scene.environment.WaterBodyComponent;
+import io.github.ldev22live.gdxunity.engine.scene.environment.WaterfallComponent;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.DirectionalLightComponent;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.SkyLightComponent;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.ToneMappingComponent;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -58,6 +62,11 @@ public final class DefaultEditorActions {
     public static final String FILE_SAVE_SCENE = "file.save-scene";
     public static final String FILE_SAVE_SCENE_AS = "file.save-scene-as";
     public static final String FILE_EXIT = "file.exit";
+    /**
+     * The Project menu's recent files (EDT-002): one entry per slot, {@code file.recent.1} the newest. They have no menu of their own;
+     * {@link HeaderMenus} lists the filled ones in a section of the Project dropdown.
+     */
+    public static final List<String> FILE_RECENT = recentIds();
     public static final String EDIT_UNDO = "edit.undo";
     public static final String EDIT_REDO = "edit.redo";
     public static final String EDIT_REDO_ALTERNATE = "edit.redo.ctrl-shift-z";
@@ -75,6 +84,8 @@ public final class DefaultEditorActions {
     public static final String CREATE_POINT_LIGHT = "create.point-light";
     public static final String CREATE_SKY_LIGHT = "create.sky-light";
     public static final String CREATE_TONE_MAPPING = "create.tone-mapping";
+    public static final String CREATE_WATER_BODY = "create.water-body";
+    public static final String CREATE_WATERFALL = "create.waterfall";
     public static final String VIEW_TOGGLE_SHADOWS = "view.toggle-shadows";
     /** Followed by the lowercase {@link RenderQuality3D} name, e.g. {@code view.lighting-quality.high}. */
     public static final String VIEW_LIGHTING_QUALITY_PREFIX = "view.lighting-quality.";
@@ -158,8 +169,8 @@ public final class DefaultEditorActions {
             .build());
 
         // Help
-        registry.register(EditorAction.builder(HELP_ABOUT, "About Forgeroom",
-                () -> editorState.setStatusMessage("Forgeroom Editor — Java 21, libGDX", false))
+        registry.register(EditorAction.builder(HELP_ABOUT, "About urGameForge",
+                () -> editorState.setStatusMessage("urGameForge Editor — Java 21, libGDX", false))
             .menu(MENU_HELP, GROUP_FIRST)
             .build());
     }
@@ -234,7 +245,7 @@ public final class DefaultEditorActions {
      */
     public static boolean importAsset(EditorState editorState, EditorDialogService dialogs, File projectRoot,
                                       java.util.function.Consumer<String> onImported) {
-        java.util.Optional<File> chosen = dialogs.chooseOpenFile("Import Asset", null, "Forgeroom assets",
+        java.util.Optional<File> chosen = dialogs.chooseOpenFile("Import Asset", null, "urGameForge assets",
             io.github.ldev22live.gdxunity.editor.core.asset.AssetImport.importableExtensions());
         if (chosen.isEmpty()) {
             return false;
@@ -297,6 +308,13 @@ public final class DefaultEditorActions {
             .shortcut(Input.Keys.S, EditorKeyboardDispatcher.MOD_CTRL | EditorKeyboardDispatcher.MOD_SHIFT)
             .enabledWhen(() -> editing.getAsBoolean() && editorState.getActiveScene() != null)
             .build());
+        for (int i = 0; i < FILE_RECENT.size(); i++) {
+            int slot = i;
+            registry.register(EditorAction.builder(FILE_RECENT.get(i), "Recent file " + (i + 1), () -> files.openRecent(slot))
+                .labelFrom(() -> files.getRecentFiles().label(slot))
+                .enabledWhen(() -> editing.getAsBoolean() && files.getRecentFiles().get(slot) != null)
+                .build());
+        }
         registry.register(EditorAction.builder(FILE_EXIT, "Exit", () -> {
                 if (files.confirmDiscardChanges()) {
                     requestExit.run();
@@ -304,6 +322,14 @@ public final class DefaultEditorActions {
             })
             .menu(MENU_FILE, GROUP_THIRD)
             .build());
+    }
+
+    private static List<String> recentIds() {
+        List<String> ids = new ArrayList<>();
+        for (int i = 1; i <= RecentFiles.MAX_ENTRIES; i++) {
+            ids.add("file.recent." + i);
+        }
+        return List.copyOf(ids);
     }
 
     /**
@@ -329,6 +355,10 @@ public final class DefaultEditorActions {
             SkyLightComponent::new);
         registerCreate(registry, editorState, canCreate, spawnPosition, CREATE_TONE_MAPPING, "Tone Mapping", GROUP_THIRD,
             ToneMappingComponent::new);
+        registerCreate(registry, editorState, canCreate, spawnPosition, CREATE_WATER_BODY, "Water Body", GROUP_THIRD,
+            WaterBodyComponent::new);
+        registerCreate(registry, editorState, canCreate, spawnPosition, CREATE_WATERFALL, "Waterfall", GROUP_THIRD,
+            WaterfallComponent::new);
     }
 
     /**

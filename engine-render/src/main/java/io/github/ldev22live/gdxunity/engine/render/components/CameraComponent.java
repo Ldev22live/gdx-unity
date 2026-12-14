@@ -33,6 +33,7 @@ public class CameraComponent extends BaseComponent {
     private float fieldOfView = DEFAULT_FIELD_OF_VIEW;
     private float nearPlane = DEFAULT_NEAR_PLANE;
     private float farPlane = DEFAULT_FAR_PLANE;
+    private boolean orthographicSection;
 
     public CameraComponent() {
         this(Projection.ORTHOGRAPHIC);
@@ -83,6 +84,21 @@ public class CameraComponent extends BaseComponent {
 
     public float getFarPlane() {
         return farPlane;
+    }
+
+    /**
+     * Whether an orthographic camera is a cross-section of a 3D world (TD-118): it sits at its entity's full position, depth
+     * included, looks along -Z and draws only from its near to its far plane, so what is nearer than the near plane is cut away.
+     * Off (the default), an orthographic camera is a 2D view at depth 0 that draws every depth, as before. Not used by a
+     * perspective camera.
+     */
+    public boolean isOrthographicSection() {
+        return orthographicSection;
+    }
+
+    /** See {@link #isOrthographicSection()}. */
+    public void setOrthographicSection(boolean orthographicSection) {
+        this.orthographicSection = orthographicSection;
     }
 
     /** @throws IllegalArgumentException unless 0 < near < far and both are finite */

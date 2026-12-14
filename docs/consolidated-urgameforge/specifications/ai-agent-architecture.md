@@ -10,6 +10,12 @@
 **First Target AI Vertical Slice:** A playable 2D platform game with player movement, jumping, collisions, and a goal  
 **Status:** Audit & Architecture Completed — READ-ONLY mode, awaiting approval gate  
 
+> [!IMPORTANT]
+> **Binding Governance Override — `TD-116` (Approved 2026-12-08):**
+> 1. **Production-First Sequencing:** urGameForge Desktop (`LibGDX`) and Web (`Vite + Babylon.js`) must reach full production readiness (**Phases 1–4**, including UrConnex `A16` project persistence and verification) **before** any AI functionality (**Phase 5**, `A18`/`A19`) is implemented or integrated.
+> 2. **Provider Layer Superseded:** The direct multi-provider switcher and local/cloud LLM adapter proposals below (§4.1 Provider Switcher, §5 `OllamaLocalProvider` / `OpenAiCloudProvider`, Phase 9C) are **superseded by `TD-116`**. `ModelProviderRegistry` and `OllamaModelProvider` in `editor-core` are frozen (no creative-generation or GPU-provider expansion), the desktop `AI Assistant` tab stays disabled (`TD-112`) until Phase 5, and all future AI/creative-generation calls must route through a **single UrConnex-facing gateway adapter** (never directly to UCX-AI, TrueForge, Ollama, ComfyUI, or external creative providers).
+> 3. **Preserved Local Foundations:** `AgentTool`, `AgentPlanValidator`, `CompoundCommand` / `EditorCommand`, and `PlayModeController` isolation remain valid strictly for validated local editing operations and Undo/Redo. Generated assets in Phase 5 must enter a staging inbox (never mutating `headRevision`), carry full provenance/licence/redistribution/training-rights metadata (default-deny on unknown redistribution rights), and pass portable `TD-106` / `TD-062` checks. See [`technical-decisions.md`](../technical-decisions.md) (`TD-116`).
+
 ---
 
 ## 1. Executive Summary

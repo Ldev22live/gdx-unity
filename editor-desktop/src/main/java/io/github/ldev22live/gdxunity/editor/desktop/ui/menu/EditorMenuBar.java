@@ -14,7 +14,9 @@ import io.github.ldev22live.gdxunity.editor.core.action.EditorActionRegistry;
 import io.github.ldev22live.gdxunity.editor.core.action.HeaderMenus;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -28,6 +30,9 @@ public class EditorMenuBar extends Table {
 
     private final EditorActionRegistry actions;
     private final ContextMenu dropDown;
+    /** Each menu's button, by its label, for {@link #openMenu(String)}. */
+    private final Map<String, TextButton> menuButtons = new LinkedHashMap<>();
+    private final Map<String, Supplier<List<ContextMenu.Item>>> menuItems = new LinkedHashMap<>();
 
     /** One dropdown per registry menu, labelled with the menu's name; menus with no actions are left out. */
     public EditorMenuBar(EditorActionRegistry actions, List<String> menuOrder, Skin skin) {
@@ -78,8 +83,30 @@ public class EditorMenuBar extends Table {
         dropDown.close();
     }
 
+    /** The menus' labels, left to right. */
+    public List<String> getMenuLabels() {
+        return List.copyOf(menuButtons.keySet());
+    }
+
+    /**
+     * Opens the menu with this label below its button, as a click would (testing aid {@code GDXUNITY_EDITOR_MENU}, UI-MD3
+     * phase 5).
+     *
+     * @return false when this bar has no such menu, it is not on a stage, or the menu has no items
+     */
+    public boolean openMenu(String label) {
+        TextButton button = menuButtons.get(Objects.requireNonNull(label, "label cannot be null"));
+        if (button == null) {
+            return false;
+        }
+        openMenu(menuItems.get(label).get(), button);
+        return dropDown.isOpen();
+    }
+
     private void addMenu(String label, Supplier<List<ContextMenu.Item>> items) {
         TextButton menuButton = new TextButton(label, getSkin(), "flat");
+        menuButtons.put(label, menuButton);
+        menuItems.put(label, items);
         menuButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {

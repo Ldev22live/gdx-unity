@@ -45,15 +45,19 @@ Until one of those is repaired or the backend is retired, the TeaVM column says 
 | `SpriteRendererComponent` | Sprite Renderer | Works | Blocked | No: reported as unsupported | Babylon draws sprites through Sprite Animator only |
 | `SpriteAnimatorComponent` | Sprite Animator | Works (and `getHitboxes()` of the frame shown, TD-104) | Blocked | Works: `.sprite` tags, speed, flip, tint; hitboxes parsed, not yet exposed to web scripts | |
 | `TilemapComponent` | Tile Map | Works | Blocked | Works: drawn, and its solid tiles collide in 2D physics | Babylon: `tilemap-platformer-2d` drawn ([screenshot](reports/m9-4/babylon-tilemap-platformer-2d.png), 2026-11-18) |
+| `ParallaxLayerComponent` | Parallax Layer | Works | Blocked | No: reported as unsupported (the layer is drawn where it was placed and does not scroll) | Desktop: `ParallaxLayerComponentTest`, `GenreConversionAcceptanceTest` (TD-119) |
+| `CharacterAnimationComponent` | Character Animation | Works | Blocked | No: reported as unsupported (the model keeps the clip it was saved with) | Desktop: `CharacterAnimationComponentTest`, `CharacterAnimationStateMachineTest`, `CharacterAnimationSamplesTest`, `PlatformerChaseProfileOnJoltTest` (TD-121) |
 | `TextComponent` | Text | Works | Blocked | Works: HTML over the canvas, nine anchors | |
 | `CameraComponent` | Camera | Works | Blocked | Works: perspective and orthographic | |
 | `CameraRigComponent` | Camera Rig | Works | Blocked | Works: moved and turned after physics (TD-064) | |
 | `DirectionalLightComponent` | Directional Light | Works | Blocked | Works: with shadows | |
 | `PointLightComponent` | Point Light | Works | Blocked | Unchecked: built by the player, not seen in a bundled sample | |
+| `SpotLightComponent` | Spot Light | Works | Blocked | Works: cone angles, range, attenuation (`SceneBuilder`, V04) | V04, TD-113 |
 | `SkyLightComponent` | Sky Light | Works | Blocked | Works | |
 | `ToneMappingComponent` | Tone Mapping | Works | Blocked | Works: ACES | Colours close to the desktop, not identical |
-| `AtmosphereComponent` | Atmosphere (sky, fog, weather) | Works | Blocked | No: reported as unsupported | M3.9, TD-090 |
-| `WaterBodyComponent` | Water Body | Works | Blocked | No: reported as unsupported | M3.9, TD-090 |
+| `AtmosphereComponent` | Atmosphere (sky, fog, weather) | Works | Blocked | Partial (V08): zenith-to-horizon sky gradient and linear distance fog in perspective views; weather, height fog and time of day are not drawn and are reported by name (`AtmosphereComponent height fog`, ...) | M3.9, TD-090; V08 TD-113 |
+| `WaterBodyComponent` | Water Body | Works | Blocked | Partial: translucent animated plane; over a terrain (V08) tinted shallow to deep by depth with foam and a soft edge at the shore. No ripples normal map, reflections or caustics | M3.9 TD-090; V05, V08 TD-113 |
+| `WaterfallComponent` | Waterfall (visual-only) | Works | Blocked | Partial: graceful translucent fallback ribbon (width, height, colour, opacity); V08 did not add the curtain shader, splash particles or mist | V05 TD-113 (visual-only) |
 | `PostProcessVolumeComponent` | Post Process Volume | Works | Blocked | No: reported as unsupported | M6.2, TD-091 |
 | `Terrain` | Terrain | Works | Blocked | Works: shape, paint layers, holes and water (M3.11) | Babylon: `action-rpg-valley-3d` terrain drawn (2026-11-18) |
 | `TerrainPath` | Terrain Path (roads, rivers) | Works | Blocked | No: reported as unsupported | M3.6 |
@@ -72,6 +76,7 @@ Until one of those is repaired or the backend is retired, the TeaVM column says 
 | `PlayerComponent` | Player (genre profiles) | Works: genre profiles walk it (TD-088) | Blocked | No: reported as unsupported; profile samples load without gameplay | Babylon: `action-rpg-valley-3d` status bar "unsupported: PlayerComponent x1" ([screenshot](reports/m9-4/babylon-action-rpg-valley-3d.png), 2026-11-18) |
 | `SpawnPointComponent` | Spawn Point | Works | Blocked | No: reported as unsupported | |
 | `OwnerComponent` | Owner (scenario player) | Works: saved, duplicated with its entity and in prefabs; checked by `ScenarioValidator` (TD-106) | Blocked | Works: kept as data, nothing to draw (`SceneBuilder`); preserved through web saves (`contract.test.ts`, `interop.test.ts`) | Edited in the World layout's Players category (A04, TD-108); `enterArea` rules match a scenario player through it (A05, TD-109) |
+| `NpcBehaviourComponent` | NPC Behaviour (TD-117) | Works: idle, wander, patrol, follow and chase in Play; saved and copied by prefabs (`NpcBehaviourComponentTest`) | Blocked | Partial: the same behaviours in web Play, always walking straight (no navigation on the web) and wandering on its own seeded path; settings kept unchanged on save, edited on the desktop only (`npcBehaviour.test.ts`) | Manually Not Verified on both backends |
 | `PrefabInstance` | Prefab link | Works: links the entity to its prefab in the editor; nothing at play | Blocked | Partial: accepts prefab-link metadata on deserialized entities; the player uses the components already present in the scene | |
 | `EntityScriptBindingComponent` | Script binding | Works: Java and Kotlin scripts | Blocked: Java scripts only, compiled into the build | Partial: only hand-ported TypeScript versions run; 4 of the 14 original games' scripts not ported | Section 2, Scripts |
 | `GraphScriptComponent` | Graph Script | Works | Blocked: `NodeRegistry.createDefault` reaches the reflection above | Partial: the web node set; physics, navigation and some Java method nodes refused with the reason | `visualscript.test.ts` |

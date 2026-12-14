@@ -146,7 +146,14 @@ public record GameTestProfile(GameGenre genre, GameMode mode, CameraSetup camera
              * facing; roadmap M3b.7, Third-person Shooter + 3D). The turn keys turn the player, and so the camera; walls in the way
              * pull it in.
              */
-            BEHIND_FACING
+            BEHIND_FACING,
+            /**
+             * A 2D side view of a 3D world (TD-118): an orthographic camera looking straight along -Z that follows the player across
+             * the screen and up and down. It sits {@link CameraSetup#distance} in front of the play plane and draws nothing nearer
+             * than that, so the world in front of the player is cut away instead of hiding it; {@link CameraSetup#height} is how far
+             * above the player's centre it looks. The pitch is not used.
+             */
+            SIDE_ORTHOGRAPHIC
         }
 
         public CameraSetup {
@@ -173,6 +180,9 @@ public record GameTestProfile(GameGenre genre, GameMode mode, CameraSetup camera
      * @param turnDegreesPerSec how fast the turn keys turn the camera, and the player toward its movement
      */
     public record MovementSetup(Kind kind, float speed, float jumpSpeed, float turnDegreesPerSec) {
+        /** The part of {@link #speed()} a 3D movement keeps while {@link InputAction#WALK} is held (TD-121): a walk, not a run. */
+        public static final float WALK_FRACTION = 0.4f;
+
         /** The movement's shape. */
         public enum Kind {
             /** Left and right along x at the player's authored depth; jump. */
@@ -193,6 +203,16 @@ public record GameTestProfile(GameGenre genre, GameMode mode, CameraSetup camera
             positive("speed", speed);
             positive("jumpSpeed", jumpSpeed);
             positive("turnDegreesPerSec", turnDegreesPerSec);
+        }
+
+        /** The speed while {@link InputAction#WALK} is held: {@link #speed()} times {@link #WALK_FRACTION}. */
+        public float walkingSpeed() {
+            return speed * WALK_FRACTION;
+        }
+
+        /** The speed to move at now: {@link #walkingSpeed()} while {@link InputAction#WALK} is held in {@code input}, else {@link #speed()}. */
+        public float speedNow(InputMapping keys, InputSource input) {
+            return keys.isActive(InputAction.WALK, input) ? walkingSpeed() : speed;
         }
     }
 

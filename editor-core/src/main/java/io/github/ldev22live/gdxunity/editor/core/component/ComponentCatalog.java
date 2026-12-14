@@ -12,12 +12,14 @@ import io.github.ldev22live.gdxunity.engine.render.components.MeshPrimitiveCompo
 import io.github.ldev22live.gdxunity.engine.render.components.TerrainComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.TerrainPathComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.ModelComponent;
+import io.github.ldev22live.gdxunity.engine.render.components.CharacterAnimationComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.ShapeRendererComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.SpriteRendererComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Component;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.DirectionalLightComponent;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.PointLightComponent;
+import io.github.ldev22live.gdxunity.engine.scene.lighting.SpotLightComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraRigComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.TextComponent;
@@ -26,6 +28,7 @@ import io.github.ldev22live.gdxunity.engine.scene.environment.PostProcessVolumeC
 import io.github.ldev22live.gdxunity.engine.scene.navigation.NavAgent3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.navigation.NavMeshBoundsComponent;
 import io.github.ldev22live.gdxunity.engine.scene.environment.WaterBodyComponent;
+import io.github.ldev22live.gdxunity.engine.scene.environment.WaterfallComponent;
 import io.github.ldev22live.gdxunity.engine.scene.lighting.SkyLightComponent;
 import io.github.ldev22live.gdxunity.engine.scene.audio.AudioListenerComponent;
 import io.github.ldev22live.gdxunity.engine.scene.audio.AudioSourceComponent;
@@ -46,6 +49,7 @@ import io.github.ldev22live.gdxunity.engine.scene.physics3d.Joint3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.RigidBody3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.SphereCollider3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.play.PlayerComponent;
+import io.github.ldev22live.gdxunity.engine.scene.play.NpcBehaviourComponent;
 import io.github.ldev22live.gdxunity.engine.scene.play.SpawnPointComponent;
 import io.github.ldev22live.gdxunity.engine.scene.scripting.EntityScriptBindingComponent;
 import io.github.ldev22live.gdxunity.engine.scene.scripting.ScriptLanguage;
@@ -257,6 +261,9 @@ public class ComponentCatalog {
         catalog.register(new Entry("Mesh Primitive", "Rendering 3D", MeshPrimitiveComponent.class, false,
             state -> new MeshPrimitiveComponent(MeshPrimitiveComponent.Shape.BOX)));
         catalog.register(new Entry("Model", "Rendering 3D", ModelComponent.class, false, ComponentCatalog::createModel));
+        // TD-121: plays a character model's Idle, Walk, Run, Jump, Fall, Land, Attack and Death clips by how it moves
+        catalog.register(new Entry("Character Animation", "Rendering 3D", CharacterAnimationComponent.class, false,
+            state -> new CharacterAnimationComponent()));
         catalog.register(new Entry("Terrain", "Rendering 3D", TerrainComponent.class, false, state -> new TerrainComponent()));
         // A road, river or cliff on the level's ground (roadmap M3.7); the level editor's Path tool makes and applies them
         catalog.register(new Entry("Terrain Path", "Rendering 3D", TerrainPathComponent.class, false, state -> new TerrainPathComponent()));
@@ -264,6 +271,8 @@ public class ComponentCatalog {
             state -> new DirectionalLightComponent()));
         catalog.register(new Entry("Point Light", "Lighting", PointLightComponent.class, false,
             state -> createPointLight()));
+        catalog.register(new Entry("Spot Light", "Lighting", SpotLightComponent.class, false,
+            state -> new SpotLightComponent()));
         catalog.register(new Entry("Sky Light", "Lighting", SkyLightComponent.class, false,
             state -> new SkyLightComponent()));
         catalog.register(new Entry("Tone Mapping", "Lighting", ToneMappingComponent.class, false,
@@ -271,6 +280,7 @@ public class ComponentCatalog {
         // The sky, fog and weather of the scene, and lakes or seas (roadmap M3.9, TD-090)
         catalog.register(new Entry("Sky and Weather", "Lighting", AtmosphereComponent.class, false, state -> new AtmosphereComponent()));
         catalog.register(new Entry("Water Body", "Rendering 3D", WaterBodyComponent.class, false, state -> new WaterBodyComponent()));
+        catalog.register(new Entry("Waterfall", "Rendering 3D", WaterfallComponent.class, false, state -> new WaterfallComponent()));
         // Effects on the finished frame where the camera is (roadmap M6.2, TD-091); several per scene, one per entity
         catalog.register(new Entry("Post Process Volume", "Rendering 3D", PostProcessVolumeComponent.class, false,
             state -> new PostProcessVolumeComponent()));
@@ -282,6 +292,8 @@ public class ComponentCatalog {
         catalog.register(new Entry("Camera Rig", "Game", CameraRigComponent.class, false, state -> new CameraRigComponent()));
         catalog.register(new Entry("Player", "Game", PlayerComponent.class, false, state -> new PlayerComponent()));
         catalog.register(new Entry("Spawn Point", "Game", SpawnPointComponent.class, false, state -> new SpawnPointComponent()));
+        // A placed character that idles, wanders, patrols, follows or chases the player without a script (TD-117)
+        catalog.register(new Entry("NPC Behaviour", "Game", NpcBehaviourComponent.class, false, state -> new NpcBehaviourComponent()));
         catalog.register(new Entry("Text", "Game", TextComponent.class, false, state -> new TextComponent()));
         catalog.register(new Entry("Audio Source", "Audio", AudioSourceComponent.class, true,
             state -> new AudioSourceComponent()));

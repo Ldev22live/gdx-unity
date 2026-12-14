@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Black Sheep (model)",
+  "rootId": "b1e35ce5-c420-5bbd-ab6e-a8e384ee0e9d",
+  "entities": [
+    {
+      "id": "b1e35ce5-c420-5bbd-ab6e-a8e384ee0e9d",
+      "parentId": null,
+      "name": "Black Sheep (model)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "99bf8b88-67d2-5732-b1f0-1bbbe2e4b91a",
+      "parentId": "b1e35ce5-c420-5bbd-ab6e-a8e384ee0e9d",
+      "name": "Black Sheep",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/gobkit/farm-pack/BlackSheep.glb",
+            "importScale": 29.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0,
+            "animation": "idle"
+          }
+        }
+      ]
+    }
+  ]
+}

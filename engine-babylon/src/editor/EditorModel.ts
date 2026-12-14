@@ -26,8 +26,10 @@ interface Snapshot {
   label: string;
   file: SceneFile;
   selected: string | null;
+  /** The history state that restoring {@link file} returns to (compared with the saved state for {@link EditorModel.isDirty}). */
+  state: number;
   /** A change kept outside the scene file (a terrain stroke): undone and redone by these, the file left as it is. */
-  external?: { undo: () => void; redo: () => void };
+  external?: { undo: () => void; redo: () => void; before: number; after: number };
 }
 
 /**
@@ -44,8 +46,13 @@ export class EditorModel {
   private readonly undoStack: Snapshot[] = [];
   private readonly redoStack: Snapshot[] = [];
   private readonly listeners = new Set<ModelListener>();
-  private savedRevision = 0;
-  private revision = 0;
+  /**
+   * Identifies the current history state. Every new edit makes a new state; undo and redo return to the state they recorded,
+   * so undoing back to the saved state is clean again.
+   */
+  private state = 0;
+  private nextState = 1;
+  private savedState = 0;
   private lastCoalesceKey: string | null = null;
   private lastCoalesceTime = 0;
 
@@ -62,7 +69,7 @@ export class EditorModel {
   }
 
   get isDirty(): boolean {
-    return this.revision !== this.savedRevision;
+    return this.state !== this.savedState;
   }
 
   get canUndo(): boolean {
@@ -135,14 +142,14 @@ export class EditorModel {
       now - this.lastCoalesceTime < COALESCE_MS &&
       this.undoStack.length > 0;
     if (!merges) {
-      this.undoStack.push({ label, file: structuredClone(this.fileData), selected: this.selectedId });
+      this.undoStack.push({ label, file: structuredClone(this.fileData), selected: this.selectedId, state: this.state });
       if (this.undoStack.length > MAX_UNDO_STEPS) this.undoStack.shift();
     }
     this.redoStack.length = 0;
     this.lastCoalesceKey = coalesceKey ?? null;
     this.lastCoalesceTime = now;
     change(this.fileData);
-    this.revision++;
+    this.state = this.nextState++;
     // A selection pointing at an entity the change removed would dangle
     if (this.selectedId !== null && !this.find(this.selectedId)) {
       this.selectedId = null;
@@ -156,11 +163,13 @@ export class EditorModel {
    * Undo and Redo take it back and forth in order with the scene's own edits.
    */
   recordExternal(label: string, undo: () => void, redo: () => void): void {
-    this.undoStack.push({ label, file: this.fileData, selected: this.selectedId, external: { undo, redo } });
+    const before = this.state;
+    this.state = this.nextState++;
+    this.undoStack.push({ label, file: this.fileData, selected: this.selectedId, state: before,
+      external: { undo, redo, before, after: this.state } });
     if (this.undoStack.length > MAX_UNDO_STEPS) this.undoStack.shift();
     this.redoStack.length = 0;
     this.lastCoalesceKey = null;
-    this.revision++;
     this.notify("sculpt");
   }
 
@@ -170,11 +179,11 @@ export class EditorModel {
     if (step.external) {
       step.external.undo();
       this.redoStack.push(step);
-      this.revision++;
+      this.state = step.external.before;
       this.notify("sculpt");
       return;
     }
-    this.redoStack.push({ label: step.label, file: this.fileData, selected: this.selectedId });
+    this.redoStack.push({ label: step.label, file: this.fileData, selected: this.selectedId, state: this.state });
     this.restore(step);
   }
 
@@ -184,18 +193,18 @@ export class EditorModel {
     if (step.external) {
       step.external.redo();
       this.undoStack.push(step);
-      this.revision++;
+      this.state = step.external.after;
       this.notify("sculpt");
       return;
     }
-    this.undoStack.push({ label: step.label, file: this.fileData, selected: this.selectedId });
+    this.undoStack.push({ label: step.label, file: this.fileData, selected: this.selectedId, state: this.state });
     this.restore(step);
   }
 
   private restore(step: Snapshot): void {
     this.fileData = step.file;
     this.selectedId = step.selected !== null && this.find(step.selected) ? step.selected : null;
-    this.revision++;
+    this.state = step.state;
     this.lastCoalesceKey = null;
     this.notify("replaced");
     this.notify("selection");
@@ -207,8 +216,9 @@ export class EditorModel {
     this.selectedId = null;
     this.undoStack.length = 0;
     this.redoStack.length = 0;
-    this.revision = 0;
-    this.savedRevision = 0;
+    this.state = 0;
+    this.nextState = 1;
+    this.savedState = 0;
     this.lastCoalesceKey = null;
     this.notify("replaced");
     this.notify("selection");
@@ -219,8 +229,9 @@ export class EditorModel {
     return JSON.stringify(this.fileData, null, 2);
   }
 
+  /** Records the current state as saved: {@link isDirty} is false here and again whenever undo or redo returns to it. */
   markSaved(): void {
-    this.savedRevision = this.revision;
+    this.savedState = this.state;
   }
 
   // ---- Edits --------------------------------------------------------------------------------------------------

@@ -6,8 +6,10 @@ import io.github.ldev22live.gdxunity.engine.scene.PreservedFields;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -21,7 +23,8 @@ import java.util.regex.Pattern;
  *
  * @param projectId    stable across saves; a new one only for a new project or Save as Copy
  * @param scenes       every scene, with a stable id
- * @param assets       every file a scene reaches, with size and SHA-256
+ * @param assets       every file a scene reaches (the editor's saves: every declared project file, TD-116 G5), with size and SHA-256;
+ *                     paths unique ignoring case (G10)
  * @param required     capabilities without which a client must open the project read-only
  * @param optional     capabilities a client may lack, editing with named limits
  * @param revision     this save's identity and the revision it was saved from
@@ -67,6 +70,8 @@ public record ProjectManifest(String projectId, String name, String startScene, 
         if (assets.size() > MAX_ASSETS) {
             throw new ManifestException("too many assets: " + assets.size() + " (at most " + MAX_ASSETS + ")");
         }
+        uniqueIgnoringCase("scene", scenes.stream().map(SceneEntry::path).toList());
+        uniqueIgnoringCase("asset", assets.stream().map(AssetEntry::path).toList());
         for (String capability : required) {
             capability("required", capability);
         }
@@ -260,6 +265,20 @@ public record ProjectManifest(String projectId, String name, String startScene, 
             }
         } catch (IllegalArgumentException e) {
             throw new ManifestException(what + " must be a lowercase UUID: " + value);
+        }
+    }
+
+    /**
+     * TD-116 G10: project paths must be unique ignoring case ({@link Locale#ROOT}), so a project saved on a case-sensitive system
+     * (Linux, a server, a browser) cannot hold two paths that are one file in a Windows working copy. A repeated path is refused too.
+     */
+    private static void uniqueIgnoringCase(String what, List<String> paths) {
+        Map<String, String> seen = new HashMap<>();
+        for (String path : paths) {
+            String earlier = seen.putIfAbsent(path.toLowerCase(Locale.ROOT), path);
+            if (earlier != null) {
+                throw new ManifestException(what + " paths must be unique ignoring case: '" + earlier + "' and '" + path + "'");
+            }
         }
     }
 

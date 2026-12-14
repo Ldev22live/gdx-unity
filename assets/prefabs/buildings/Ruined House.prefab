@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Ruined House",
+  "rootId": "d6be0cce-4585-5111-9728-c473d702a3be",
+  "entities": [
+    {
+      "id": "d6be0cce-4585-5111-9728-c473d702a3be",
+      "parentId": null,
+      "name": "Ruined House",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "79067a40-41b6-5003-a6a1-8bd7f5831686",
+      "parentId": "d6be0cce-4585-5111-9728-c473d702a3be",
+      "name": "Building",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/neutral/building_destroyed.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 615.7,
+            "sizeY": 397.6,
+            "sizeZ": 522.4,
+            "offsetX": 20.3,
+            "offsetY": 193.2,
+            "offsetZ": -24.2,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

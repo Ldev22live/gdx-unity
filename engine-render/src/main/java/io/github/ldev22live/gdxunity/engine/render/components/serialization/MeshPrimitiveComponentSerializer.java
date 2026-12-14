@@ -38,6 +38,12 @@ public class MeshPrimitiveComponentSerializer implements ComponentSerializer<Mes
         if (!component.getMaterialPath().isEmpty()) {
             json.writeValue("materialPath", component.getMaterialPath());
         }
+        if (!component.isCastShadows()) {
+            json.writeValue("castShadows", false);
+        }
+        if (!component.isReceiveShadows()) {
+            json.writeValue("receiveShadows", false);
+        }
     }
 
     @Override
@@ -55,6 +61,8 @@ public class MeshPrimitiveComponentSerializer implements ComponentSerializer<Mes
             new Color(jsonData.getFloat("colorR", 1f), jsonData.getFloat("colorG", 1f),
                 jsonData.getFloat("colorB", 1f), jsonData.getFloat("colorA", 1f)));
         component.setMaterialPath(jsonData.getString("materialPath", ""));
+        component.setCastShadows(jsonData.getBoolean("castShadows", true));
+        component.setReceiveShadows(jsonData.getBoolean("receiveShadows", true));
         return component;
     }
 }

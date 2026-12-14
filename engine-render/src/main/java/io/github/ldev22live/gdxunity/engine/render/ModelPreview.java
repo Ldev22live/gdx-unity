@@ -4,11 +4,13 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
 import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.ModelBatch;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.model.Animation;
 import com.badlogic.gdx.graphics.g3d.environment.DirectionalLight;
 import com.badlogic.gdx.graphics.g3d.utils.AnimationController;
 import com.badlogic.gdx.math.MathUtils;
@@ -59,6 +61,7 @@ public final class ModelPreview implements Disposable {
     private final ModelBatch batch;
     private final Environment environment = new Environment();
     private final PerspectiveCamera camera = new PerspectiveCamera(FIELD_OF_VIEW, 1f, 1f);
+    private final OrthographicCamera sideCamera = new OrthographicCamera();
     private final BoundingBox bounds = new BoundingBox();
     private final Vector3 center = new Vector3();
     private SceneAsset asset;
@@ -183,6 +186,73 @@ public final class ModelPreview implements Disposable {
         return instance != null;
     }
 
+    /**
+     * Length of an animation of the loaded model in seconds (TD-119, for baking it into sprite frames).
+     *
+     * @throws IllegalArgumentException when the model has no animation of that name
+     */
+    public float animationDuration(String name) {
+        Objects.requireNonNull(name, "name cannot be null");
+        requireLive();
+        if (asset != null) {
+            for (Animation candidate : asset.animations) {
+                if (candidate.id.equals(name)) {
+                    return candidate.duration;
+                }
+            }
+        }
+        throw new IllegalArgumentException("No animation " + name + " in the preview model (it has " + animationNames() + ")");
+    }
+
+    /**
+     * Poses the model as {@code name} is {@code seconds} after its start (looping), or in its rest pose for a null name (TD-119).
+     *
+     * @throws IllegalArgumentException when the model has no animation of that name
+     */
+    public void poseAt(String name, float seconds) {
+        setAnimation(name);
+        if (name != null && seconds > 0f) {
+            controller.update(seconds);
+        }
+    }
+
+    /** The loaded model's bounds in its rest pose, in model units, copied into {@code out} (empty before a model is loaded). */
+    public BoundingBox getBounds(BoundingBox out) {
+        Objects.requireNonNull(out, "out cannot be null");
+        return instance == null ? out.inf() : out.set(bounds);
+    }
+
+    /**
+     * Clears the bound target to transparent and draws the model with an orthographic camera looking at it level from the side
+     * (TD-119, sprite baking): from {@code yawDegrees} around the vertical axis (0 looks from +z at the model's front, -90 from -x,
+     * which shows a model facing +z in profile facing right), centred on {@code centerX}, {@code centerY}, {@code centerZ} and
+     * showing {@code viewWidth} by {@code viewHeight} model units. Does nothing but clear before a model is loaded.
+     */
+    public void renderSide(int width, int height, float yawDegrees, Vector3 center, float viewWidth, float viewHeight) {
+        Objects.requireNonNull(center, "center cannot be null");
+        requireLive();
+        Gdx.gl.glClearColor(0f, 0f, 0f, 0f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT | GL20.GL_DEPTH_BUFFER_BIT);
+        if (instance == null || width <= 0 || height <= 0 || viewWidth <= 0f || viewHeight <= 0f) {
+            return;
+        }
+        float yawRad = yawDegrees * MathUtils.degreesToRadians;
+        float distance = radius * 3f;
+        sideCamera.viewportWidth = viewWidth;
+        sideCamera.viewportHeight = viewHeight;
+        sideCamera.zoom = 1f;
+        sideCamera.position.set(center.x + distance * MathUtils.sin(yawRad), center.y, center.z + distance * MathUtils.cos(yawRad));
+        sideCamera.up.set(Vector3.Y);
+        sideCamera.direction.set(-MathUtils.sin(yawRad), 0f, -MathUtils.cos(yawRad));
+        sideCamera.near = Math.max(0.001f, distance - radius * 2f);
+        sideCamera.far = distance + radius * 2f;
+        sideCamera.update();
+        Gdx.gl.glEnable(GL20.GL_DEPTH_TEST);
+        batch.begin(sideCamera);
+        batch.render(instance, environment);
+        batch.end();
+    }
+
     /** Advances the playing animation. */
     public void update(float deltaSeconds) {
         if (controller != null && animation != null) {
@@ -216,11 +286,66 @@ public final class ModelPreview implements Disposable {
         return zoom;
     }
 
-    /** Back to the starting view. */
+    /** Back to the starting view (fits the loaded model cleanly to bounds). */
     public void resetView() {
         yaw = START_YAW;
         pitch = START_PITCH;
         zoom = 1f;
+    }
+
+    /** Alias for {@link #resetView()} fitting the loaded model cleanly inside the preview viewport (V06). */
+    public void fitToBounds() {
+        if (instance != null) {
+            frame();
+        }
+        resetView();
+    }
+
+    /** Writes the loaded model's axis-aligned bounding dimensions (in model units) into {@code out}. */
+    public Vector3 getBoundsSize(Vector3 out) {
+        Objects.requireNonNull(out, "out cannot be null");
+        if (instance == null) {
+            return out.setZero();
+        }
+        return bounds.getDimensions(out);
+    }
+
+    /** Total triangle count across all mesh parts of the loaded model, or 0 when unloaded (V06). */
+    public int getTriangleCount() {
+        if (asset == null || asset.scene == null || asset.scene.model == null) {
+            return 0;
+        }
+        int tris = 0;
+        for (com.badlogic.gdx.graphics.g3d.model.MeshPart part : asset.scene.model.meshParts) {
+            if (part.primitiveType == GL20.GL_TRIANGLES) {
+                tris += part.size / 3;
+            }
+        }
+        return tris;
+    }
+
+    /** Number of materials in the loaded model, or 0 when unloaded (V06). */
+    public int getMaterialCount() {
+        if (asset == null || asset.scene == null || asset.scene.model == null) {
+            return 0;
+        }
+        return asset.scene.model.materials.size;
+    }
+
+    /** Number of texture attributes referenced by materials of the loaded model, or 0 when unloaded (V06). */
+    public int getTextureCount() {
+        if (asset == null || asset.scene == null || asset.scene.model == null) {
+            return 0;
+        }
+        java.util.Set<Object> unique = new java.util.HashSet<>();
+        for (com.badlogic.gdx.graphics.g3d.Material mat : asset.scene.model.materials) {
+            for (com.badlogic.gdx.graphics.g3d.Attribute attr : mat) {
+                if (attr instanceof com.badlogic.gdx.graphics.g3d.attributes.TextureAttribute ta && ta.textureDescription.texture != null) {
+                    unique.add(ta.textureDescription.texture);
+                }
+            }
+        }
+        return unique.size();
     }
 
     /**

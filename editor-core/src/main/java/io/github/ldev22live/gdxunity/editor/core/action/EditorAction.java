@@ -5,6 +5,7 @@ import io.github.ldev22live.gdxunity.editor.core.input.EditorKeyboardDispatcher;
 
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
 
 /**
  * A named editor operation shared by menus, toolbars, keyboard shortcuts and automation.
@@ -26,6 +27,8 @@ public final class EditorAction {
     private final int modifiers;
     private final Runnable handler;
     private final BooleanSupplier enabledCondition;
+    /** Menu text that changes, such as a recent file's name (EDT-002); null when the label is fixed. */
+    private final Supplier<String> labelSource;
 
     private EditorAction(Builder builder) {
         this.id = builder.id;
@@ -36,6 +39,7 @@ public final class EditorAction {
         this.modifiers = builder.modifiers;
         this.handler = builder.handler;
         this.enabledCondition = builder.enabledCondition;
+        this.labelSource = builder.labelSource;
     }
 
     /**
@@ -53,8 +57,13 @@ public final class EditorAction {
         return id;
     }
 
+    /** The menu text: the {@link Builder#labelFrom changing label} when it has one that is not blank, else the label it was built with. */
     public String getLabel() {
-        return label;
+        if (labelSource == null) {
+            return label;
+        }
+        String current = labelSource.get();
+        return current == null || current.isBlank() ? label : current;
     }
 
     /** Top-level menu this action appears in, or {@code null} if it is not shown in a menu. */
@@ -117,6 +126,7 @@ public final class EditorAction {
         private int keycode = NO_SHORTCUT;
         private int modifiers;
         private BooleanSupplier enabledCondition = () -> true;
+        private Supplier<String> labelSource;
 
         private Builder(String id, String label, Runnable handler) {
             this.id = requireText(id, "id");
@@ -142,6 +152,15 @@ public final class EditorAction {
 
         public Builder enabledWhen(BooleanSupplier condition) {
             this.enabledCondition = Objects.requireNonNull(condition, "condition cannot be null");
+            return this;
+        }
+
+        /**
+         * Reads the menu text each time it is shown, for an entry whose text changes (a recent file, EDT-002). A null or blank result
+         * shows the label given to {@link EditorAction#builder}.
+         */
+        public Builder labelFrom(Supplier<String> source) {
+            this.labelSource = Objects.requireNonNull(source, "source cannot be null");
             return this;
         }
 

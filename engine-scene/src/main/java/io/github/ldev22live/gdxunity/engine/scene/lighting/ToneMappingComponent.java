@@ -51,4 +51,19 @@ public class ToneMappingComponent extends BaseComponent {
     public void setOperator(Operator operator) {
         this.operator = Objects.requireNonNull(operator, "operator cannot be null");
     }
+
+    /** Returns an independent copy of this component's settings (including enabled state). */
+    public ToneMappingComponent copy() {
+        ToneMappingComponent copy = new ToneMappingComponent();
+        copy.set(this);
+        return copy;
+    }
+
+    /** Copies all settings from {@code other}. */
+    public void set(ToneMappingComponent other) {
+        Objects.requireNonNull(other, "other cannot be null");
+        this.exposure = other.exposure;
+        this.operator = other.operator;
+        setEnabled(other.isEnabled());
+    }
 }

@@ -186,6 +186,11 @@ export class Physics3D {
     return this.bodiesByEntity.has(entity.id);
   }
 
+  /** Whether {@code entity} is a character (a Character Controller 3D) that physics walks now. */
+  hasCharacter(entity: GameEntity): boolean {
+    return this.charactersByEntity.has(entity.id);
+  }
+
   /** Advances the simulation by {@code deltaSeconds} in fixed steps (at most {@link MAX_SUB_STEPS} per call), then syncs poses and reports contacts. */
   update(deltaSeconds: number): void {
     if (this.disposed) return;

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "prefab",
+  "name": "Prototype Wall",
+  "rootId": "1557a967-d3fa-53c0-a1c1-01dac0b7d5f7",
+  "entities": [
+    {
+      "id": "1557a967-d3fa-53c0-a1c1-01dac0b7d5f7",
+      "parentId": null,
+      "name": "Prototype Wall",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "5b0a5fa4-dac5-539b-9f4f-ada91a0e3faf",
+      "parentId": "1557a967-d3fa-53c0-a1c1-01dac0b7d5f7",
+      "name": "Wall (KayKit Prototype)",
+      "active": true,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 300.0,
+            "sizeY": 300.0,
+            "sizeZ": 39.8,
+            "offsetX": -0.0,
+            "offsetY": 150.0,
+            "offsetZ": 1.1,
+            "trigger": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import io.github.ldev22live.gdxunity.engine.scene.GameMode;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -230,5 +231,20 @@ class GameGenresTest {
             GameTestProfile.MovementSetup.Kind.GROUND_WALK, 0f, 600f, 360f));
         assertThrows(IllegalArgumentException.class, () -> new GameTestProfile.CameraSetup(
             GameTestProfile.CameraSetup.Kind.THIRD_PERSON, 400f, 100f, 90f, 6f));
+    }
+
+    @Test
+    void shouldMapEachGenreToTheGameModeItIsMadeInWhenChosen() {
+        GameGenres genres = GameGenres.standard();
+
+        assertEquals(Optional.of(GameMode.MODE_2D), genres.defaultMode(GameGenres.PLATFORMER));
+        for (String threeD : List.of(GameGenres.ACTION_RPG, GameGenres.FIRST_PERSON_SHOOTER, GameGenres.THIRD_PERSON_SHOOTER,
+            GameGenres.RACING)) {
+            assertEquals(Optional.of(GameMode.MODE_3D), genres.defaultMode(threeD), threeD);
+        }
+        assertTrue(genres.defaultMode(GameGenres.PUZZLE).isEmpty(), "a genre without a mode keeps the scene's");
+        assertTrue(genres.defaultMode(null).isEmpty());
+        assertTrue(genres.defaultMode("unknown").isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> genres.setDefaultMode("unknown", GameMode.MODE_2D));
     }
 }

@@ -68,7 +68,7 @@ public class FirstPersonMover extends BaseComponent implements RuntimeOnlyCompon
         float right = (keys.isActive(InputAction.MOVE_RIGHT, input) ? 1f : 0f) - (keys.isActive(InputAction.MOVE_LEFT, input) ? 1f : 0f);
         float ahead = (keys.isActive(InputAction.MOVE_FORWARD, input) ? 1f : 0f) - (keys.isActive(InputAction.MOVE_BACK, input) ? 1f : 0f);
         GroundWalkMover.walkDirection(facingYaw, right, ahead, direction);
-        physics.moveCharacter(getEntity(), velocity.set(direction).scl(movement.speed()));
+        physics.moveCharacter(getEntity(), velocity.set(direction).scl(movement.speedNow(keys, input)));
         boolean jumpPressed = keys.isActive(InputAction.JUMP, input);
         // One jump per press: holding the key does not jump again on landing
         if (jumpPressed && !jumpHeld && physics.jumpCharacter(getEntity(), movement.jumpSpeed())) {

@@ -77,14 +77,21 @@ public final class SceneSemanticDiff {
         }
     }
 
-    /** Fields {@code x}, {@code y}, {@code z} are a direction: equal when they point the same way (compared normalised). */
+    /**
+     * Fields {@code x}, optional {@code y} (null for 2D XZ directions), and {@code z} form a direction vector:
+     * equal when they point the same way (compared normalised).
+     */
     public record Direction(String componentType, String x, String y, String z, String reason) implements Normalization {
         public Direction {
             Objects.requireNonNull(componentType, "componentType cannot be null");
             Objects.requireNonNull(x, "x cannot be null");
-            Objects.requireNonNull(y, "y cannot be null");
             Objects.requireNonNull(z, "z cannot be null");
             Objects.requireNonNull(reason, "reason cannot be null");
+        }
+
+        /** Convenience constructor for a 2D horizontal XZ direction vector ({@code y == null}). */
+        public Direction(String componentType, String x, String z, String reason) {
+            this(componentType, x, null, z, reason);
         }
     }
 
@@ -93,11 +100,13 @@ public final class SceneSemanticDiff {
 
     /**
      * The equivalences of today's desktop serializers, each checked in the code it names (A12 round-trip scan of the 56 shipped
-     * samples and the contract fixture, 2026-11-25). Nothing else is normalized.
+     * samples and the contract fixture, 2026-11-25, plus V08-003 WaterBodyComponent 2D flow direction). Nothing else is normalized.
      */
     public static final List<Normalization> DESKTOP = List.of(
         new Direction("DirectionalLightComponent", "directionX", "directionY", "directionZ",
             "DirectionalLightComponent.setDirection normalises the vector, so (-0.4,-1,-0.6) is written back as its unit vector"),
+        new Direction("WaterBodyComponent", "flowDirectionX", "flowDirectionZ",
+            "WaterBodyComponent.setFlowDirection normalises the 2D XZ flow vector"),
         new SixteenBits("BoxCollider2DComponent", "maskBits", "BoxCollider2DComponentSerializer casts to short: 65535 is written as -1"),
         new SixteenBits("BoxCollider2DComponent", "categoryBits", "BoxCollider2DComponentSerializer casts to short"),
         new SixteenBits("CircleCollider2DComponent", "maskBits", "the 2D collider serializers cast to short"),
@@ -191,7 +200,11 @@ public final class SceneSemanticDiff {
                 double[] b = unit(after, d);
                 if (a != null && b != null && Math.abs(a[0] - b[0]) <= DIRECTION_TOLERANCE
                     && Math.abs(a[1] - b[1]) <= DIRECTION_TOLERANCE && Math.abs(a[2] - b[2]) <= DIRECTION_TOLERANCE) {
-                    fields.addAll(List.of(d.x(), d.y(), d.z()));
+                    fields.add(d.x());
+                    if (d.y() != null) {
+                        fields.add(d.y());
+                    }
+                    fields.add(d.z());
                 }
             }
         }
@@ -200,13 +213,20 @@ public final class SceneSemanticDiff {
 
     private static double[] unit(JsonValue data, Direction d) {
         JsonValue x = data.get(d.x());
-        JsonValue y = data.get(d.y());
         JsonValue z = data.get(d.z());
-        if (x == null || y == null || z == null || !x.isNumber() || !y.isNumber() || !z.isNumber()) {
+        if (x == null || z == null || !x.isNumber() || !z.isNumber()) {
             return null;
         }
-        double length = Math.sqrt(x.asDouble() * x.asDouble() + y.asDouble() * y.asDouble() + z.asDouble() * z.asDouble());
-        return length == 0 ? null : new double[] {x.asDouble() / length, y.asDouble() / length, z.asDouble() / length};
+        double yVal = 0.0;
+        if (d.y() != null) {
+            JsonValue y = data.get(d.y());
+            if (y == null || !y.isNumber()) {
+                return null;
+            }
+            yVal = y.asDouble();
+        }
+        double length = Math.sqrt(x.asDouble() * x.asDouble() + yVal * yVal + z.asDouble() * z.asDouble());
+        return length == 0 ? null : new double[] {x.asDouble() / length, yVal / length, z.asDouble() / length};
     }
 
     private boolean normalized(String type, String field, Difference difference) {

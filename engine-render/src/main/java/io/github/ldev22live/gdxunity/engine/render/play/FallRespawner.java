@@ -1,5 +1,6 @@
 package io.github.ldev22live.gdxunity.engine.render.play;
 
+import io.github.ldev22live.gdxunity.engine.render.components.CharacterAnimationComponent;
 import com.badlogic.gdx.math.Quaternion;
 import com.badlogic.gdx.math.Vector3;
 import io.github.ldev22live.gdxunity.engine.scene.BaseComponent;
@@ -15,6 +16,10 @@ import java.util.Objects;
  * it started, with its fall speed cleared ({@link PhysicsSystem3D#teleportCharacter}). It works whether the profile or the author's
  * own script moves the player. Never saved.
  *
+ * <p>When the player has a {@link CharacterAnimationComponent} with a death clip (TD-121), it first dies: the clip plays (at most
+ * {@link CharacterAnimationComponent#MAX_DEATH_WAIT} seconds) with the player held where it fell that deep, then it is put back
+ * and revived.
+ *
  * <p>The start is taken when the profile is applied, after the spawn point has placed the player, not on the first update, so the
  * first physics step cannot move it. The rotation is written as the player's local rotation, so the player is expected at the
  * scene's root, as for {@link GroundWalkMover}.
@@ -24,6 +29,10 @@ public class FallRespawner extends BaseComponent implements RuntimeOnlyComponent
     private final Vector3 start;
     private final Quaternion startRotation;
     private int respawns;
+    /** Seconds left of the death shown before the player is put back; 0 when none is shown. */
+    private float deathLeft;
+    /** Where the player is held while it dies, so the death stays in view instead of falling on. */
+    private final Vector3 diedAt = new Vector3();
 
     /**
      * @param depth         how far below {@code start} the player may fall, in scene units
@@ -56,8 +65,24 @@ public class FallRespawner extends BaseComponent implements RuntimeOnlyComponent
             throw new IllegalStateException("'" + getEntity().getName() + "' is put back after a fall, which needs 3D physics: give it "
                 + "a Character Controller 3D");
         }
-        if (getEntity().getTransform().getWorldPosition().y >= start.y - depth) {
+        CharacterAnimationComponent animation = PlayProfiles.characterAnimationOf(getEntity());
+        if (deathLeft > 0f) {
+            deathLeft -= deltaTime;
+            if (deathLeft > 0f) {
+                physics.teleportCharacter(getEntity(), diedAt);
+                return;
+            }
+            deathLeft = 0f;
+        } else if (getEntity().getTransform().getWorldPosition().y >= start.y - depth) {
             return;
+        } else if (animation != null && !animation.isDead() && animation.die() && animation.getDeathDuration() > 0f) {
+            deathLeft = Math.min(animation.getDeathDuration(), CharacterAnimationComponent.MAX_DEATH_WAIT);
+            diedAt.set(getEntity().getTransform().getWorldPosition());
+            physics.teleportCharacter(getEntity(), diedAt);
+            return;
+        }
+        if (animation != null) {
+            animation.revive();
         }
         physics.teleportCharacter(getEntity(), start);
         getEntity().getTransform().setLocalRotation(startRotation);
@@ -66,6 +91,11 @@ public class FallRespawner extends BaseComponent implements RuntimeOnlyComponent
             mover.faceCurrentRotation();
         }
         respawns++;
+    }
+
+    /** Whether the player is dying before it is put back. */
+    public boolean isShowingDeath() {
+        return deathLeft > 0f;
     }
 
     /** How many times the player was put back since Play began. */

@@ -5,6 +5,8 @@ import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.GdxNativesLoader;
 import io.github.ldev22live.gdxunity.engine.core.asset.AssetSource;
 import io.github.ldev22live.gdxunity.engine.render.components.CameraRigComponent;
+import io.github.ldev22live.gdxunity.engine.render.character.CharacterAnimationStateMachine.State;
+import io.github.ldev22live.gdxunity.engine.render.components.CharacterAnimationComponent;
 import io.github.ldev22live.gdxunity.engine.render.components.ModelComponent;
 import io.github.ldev22live.gdxunity.engine.render.play.FallRespawner;
 import io.github.ldev22live.gdxunity.engine.render.play.GroundWalkMover;
@@ -14,13 +16,14 @@ import io.github.ldev22live.gdxunity.engine.scene.Scene;
 import io.github.ldev22live.gdxunity.engine.scene.physics3d.BoxCollider3DComponent;
 import io.github.ldev22live.gdxunity.engine.scene.play.EntityLogicComponent;
 import io.github.ldev22live.gdxunity.engine.scene.play.GameGenres;
+import io.github.ldev22live.gdxunity.engine.scene.scenario.ScenarioRuntime;
+import io.github.ldev22live.gdxunity.engine.scene.scenario.ScenarioRuntimeComponent;
 import io.github.ldev22live.gdxunity.engine.scene.serialization.ComponentSerializerRegistry;
 import io.github.ldev22live.gdxunity.engine.scene.serialization.SceneSerializationException;
 import io.github.ldev22live.gdxunity.engine.scene.serialization.SceneSerializer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import samples.common.CharacterVisualPlayback;
 
 import java.io.File;
 import java.io.IOException;
@@ -73,8 +76,7 @@ class PlatformerChaseProfileOnJoltTest {
 
     private void start() throws IOException {
         scene = GameSession.loadScene(project, SCENE);
-        var scripts = new ScriptRegistry().register(CharacterVisualPlayback.class.getName(), CharacterVisualPlayback::new);
-        session = new GameSession(project, scene, scripts, GameSession.CONSOLE);
+        session = new GameSession(project, scene, new ScriptRegistry(), GameSession.CONSOLE);
         session.setInput(held::contains);
         assertEquals(List.of(), session.start(), "the sample plays with its genre and mode alone");
         jumper = scene.findEntityByName("Jumper");
@@ -82,20 +84,59 @@ class PlatformerChaseProfileOnJoltTest {
         run(30); // settle on the start platform
     }
 
+    /** The Rogue's look, with the clip lengths of its file (a headless session loads no model, so the test gives them). */
+    private ModelComponent rogue() {
+        ModelComponent look = scene.findEntityByName("Jumper Look").getComponent(ModelComponent.class);
+        look.setModelInfo(new ModelComponent.ModelInfo(Map.of("Idle", 2f, "Walk", 1.07f, "Run", 0.73f, "Jump", 0.73f, "Fall", 0.67f,
+            "Land", 0.53f, "Attack", 1.07f, "Death", 1.6f, "Shoot", 1.2f), null, 23, null));
+        return look;
+    }
+
+    /** TD-121: keys alone take the Rogue through every state, with the physics deciding Jump, Fall and Land. */
     @Test
-    void shouldPlayAuthoredJumpAndReturnToIdleAfterLanding() throws IOException {
+    void shouldPlayTheRoguesClipsForIdleRunWalkJumpFallLandAndAttack() throws IOException {
         start();
-        var visual = scene.findEntityByName("Detective Bunny").getComponent(ModelComponent.class);
-        visual.setModelInfo(new ModelComponent.ModelInfo(Map.of("Idle", 1f, "Walk", 1f, "Jump", 1f), null, 30, null));
+        ModelComponent look = rogue();
+        CharacterAnimationComponent animation = look.getEntity().getComponent(CharacterAnimationComponent.class);
         run(3);
-        assertEquals("Idle", visual.getAnimation());
-        held.add(Keys.SPACE);
-        run(5);
-        assertEquals("Jump", visual.getAnimation());
+        assertEquals(State.IDLE, animation.getState());
+        assertEquals("Idle", look.getAnimation());
+
+        held.add(Keys.W);
+        run(20);
+        assertEquals(State.RUN, animation.getState(), "the profile's 500 is a run");
+        assertEquals("Run", look.getAnimation());
+        assertTrue(look.getSpeed() > 1f, "the run clip keeps up with the speed: " + look.getSpeed());
+        held.add(Keys.SHIFT_LEFT);
+        run(20);
+        assertEquals(State.WALK, animation.getState(), "Shift walks");
+        assertEquals("Walk", look.getAnimation());
         held.clear();
-        run(150);
-        assertEquals("Idle", visual.getAnimation());
-        assertTrue(visual.isLoop());
+        run(30);
+        assertEquals(State.IDLE, animation.getState());
+
+        held.add(Keys.SPACE);
+        run(3);
+        assertEquals(State.JUMP, animation.getState());
+        assertEquals("Jump", look.getAnimation());
+        held.clear();
+        Set<State> seen = new HashSet<>();
+        for (int i = 0; i < 150; i++) {
+            run(1);
+            seen.add(animation.getState());
+        }
+        assertTrue(seen.containsAll(Set.of(State.FALL, State.LAND)), "the jump comes down, then lands: " + seen);
+        assertEquals(State.IDLE, animation.getState(), "and stands again");
+        assertEquals("Idle", look.getAnimation());
+
+        held.add(Keys.F);
+        run(3);
+        assertEquals(State.ATTACK, animation.getState(), "F attacks");
+        assertEquals("Attack", look.getAnimation());
+        held.clear();
+        run(90);
+        assertEquals(State.IDLE, animation.getState(), "the attack plays once");
+        assertEquals(List.of(), session.getRuntimeErrors());
     }
 
     private void run(int frames) {
@@ -207,6 +248,9 @@ class PlatformerChaseProfileOnJoltTest {
         assertEquals(0, respawner.getRespawns(), "never fell off");
         assertEquals(course.size() - 1, on, "reached the goal in " + frames + " frames, last at " + COURSE.get(on) + " " + position());
         assertTrue(course.get(course.size() - 1).holds(position()), "stands on the goal: " + position());
+        ScenarioRuntime rules = scene.findEntityByName(ScenarioRuntimeComponent.ENTITY_NAME).getComponent(ScenarioRuntimeComponent.class)
+            .getRuntime();
+        assertEquals(ScenarioRuntime.Result.VICTORY, rules.getResult(), "reaching the flag wins");
         assertEquals(course.size() - 1, mover.getJumps(), "one jump per gap");
         assertTrue(highestRise > 200f, "jumps rise more than 2 m: " + highestRise);
         assertEquals(List.of(), session.getRuntimeErrors());
@@ -240,6 +284,37 @@ class PlatformerChaseProfileOnJoltTest {
         float view = camera.getTransform().getWorldPosition().dst(position());
         assertTrue(view < GameGenres.CHASE_DISTANCE + 150f, "the camera followed it back: " + view);
         assertEquals(1, respawner.getRespawns(), "standing on the start does not count again");
+        assertEquals(List.of(), session.getRuntimeErrors());
+    }
+
+    /** TD-121: with a death clip, a fall plays Death where the Jumper fell that deep, then puts it back alive. */
+    @Test
+    void shouldPlayDeathAfterAFallBeforePuttingTheJumperBack() throws IOException {
+        start();
+        ModelComponent look = rogue();
+        CharacterAnimationComponent animation = look.getEntity().getComponent(CharacterAnimationComponent.class);
+        FallRespawner respawner = jumper.getComponent(FallRespawner.class);
+        held.add(Keys.A);
+        int frames = 0;
+        while (!respawner.isShowingDeath() && frames < 600) {
+            run(1);
+            frames++;
+        }
+        held.clear();
+        assertTrue(respawner.isShowingDeath(), "dying after " + frames + " frames");
+        run(2);
+        assertEquals(State.DEATH, animation.getState());
+        assertEquals("Death", look.getAnimation());
+        assertEquals(0, respawner.getRespawns(), "not yet put back");
+        float heldAt = position().y;
+        run(30);
+        assertEquals(heldAt, position().y, 1f, "held in view while it dies");
+
+        run(90);
+        assertEquals(1, respawner.getRespawns(), "put back once the death clip has played");
+        run(30);
+        assertEquals(State.IDLE, animation.getState(), "alive again");
+        assertTrue(platform("Start Platform").holds(position()), "on the start platform: " + position());
         assertEquals(List.of(), session.getRuntimeErrors());
     }
 

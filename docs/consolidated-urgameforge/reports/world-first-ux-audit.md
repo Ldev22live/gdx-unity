@@ -65,6 +65,8 @@ Customize opens: World | 3D Modeling | 2D Studio | Animation | Audio & Music | L
 | Sky Light | `create.sky-light` | Create |  | Create dropdown | World > lighting presets (Appendix E2) |
 | Sphere | `create.sphere` | Create |  | Create dropdown | World > Objects strip |
 | Tone Mapping | `create.tone-mapping` | Create |  | Create dropdown | World > lighting presets (Appendix E2) |
+| Water Body | `create.water-body` | Create |  | Create dropdown; World Settings > Water panel | World > Water panel and Create menu (V05) |
+| Waterfall | `create.waterfall` | Create |  | Create dropdown; World Settings > Water panel | World > Water panel and Create menu (V05) |
 | Copy | `edit.copy` | Edit | Ctrl+C | shortcut Ctrl+C | Keyboard (Ctrl+C) and Edit menu (roadmap A03) |
 | Delete | `edit.delete` | Edit | Delete | shortcut Delete; Outliner context menu | Selection context menu and selection strip |
 | Duplicate | `edit.duplicate` | Edit | Ctrl+D | shortcut Ctrl+D; Outliner context menu | Selection context menu and selection strip |
@@ -73,6 +75,7 @@ Customize opens: World | 3D Modeling | 2D Studio | Animation | Audio & Music | L
 | Redo | `edit.redo.ctrl-shift-z` | none | Ctrl+Shift+Z | shortcut Ctrl+Shift+Z | Keyboard only (Ctrl+Shift+Z), unchanged |
 | Rename | `edit.rename` | Edit | F2 | shortcut F2; Outliner context menu | Selection context menu (and F2) |
 | Undo | `edit.undo` | Edit | Ctrl+Z | shortcut Ctrl+Z; header Undo icon | Header: Undo icon (Appendix E1) |
+| Convert to 2D Platformer... | `file.convert-platformer-2d` | File |  | header Project dropdown | Header > Project menu: Convert to 2D Platformer (TD-119) |
 | Exit | `file.exit` | File |  | header Project dropdown; window close button | Header > Project menu |
 | Export Game... | `file.export-game` | File |  | header Project dropdown | Header > Project menu: Export |
 | Export Sculpt as Model | `file.export-sculpt-model` | File |  | header Project dropdown | Customize > 3D Modeling (sculpt tools) |
@@ -83,13 +86,22 @@ Customize opens: World | 3D Modeling | 2D Studio | Animation | Audio & Music | L
 | New 2D Scene | `file.new-scene-2d` | File |  | header Project dropdown | Start screen and template gallery (M1.4) |
 | New 3D Scene | `file.new-scene-3d` | File |  | header Project dropdown | Start screen and template gallery (M1.4) |
 | New Scene... | `file.new-scene-screen` | File |  | header Project dropdown | Start screen and template gallery (M1.4) |
+| Open Original Scene | `file.open-original-scene` | File |  | header Project dropdown | Header > Project menu: Open Original Scene, on a converted scene (TD-119) |
 | Open Sample... | `file.open-sample` | File |  | header Project dropdown | Template gallery: Play Sample (M1.4) |
 | Open Scene... | `file.open-scene` | File | Ctrl+O | header Project dropdown; shortcut Ctrl+O | Header > Project menu (and Ctrl+O) |
+| Recent file 1 | `file.recent.1` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 2 | `file.recent.2` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 3 | `file.recent.3` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 4 | `file.recent.4` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 5 | `file.recent.5` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 6 | `file.recent.6` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 7 | `file.recent.7` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
+| Recent file 8 | `file.recent.8` | none |  | header Project dropdown, Recent files section (once filled) | Header > Project menu |
 | Save Scene | `file.save-scene` | File | Ctrl+S | header Project dropdown; shortcut Ctrl+S; header Save icon | Header: Save icon (Appendix E1, the UI M3b reference) |
 | Save Scene As... | `file.save-scene-as` | File | Ctrl+Shift+S | header Project dropdown; shortcut Ctrl+Shift+S | Header > Project menu (and Ctrl+Shift+S) |
 | Save Sculpts | `file.save-sculpts` | File | Ctrl+Alt+S | header Project dropdown; shortcut Ctrl+Alt+S | Customize > 3D Modeling (and Ctrl+Alt+S) |
 | Use Sample as Template... | `file.use-sample-as-template` | File |  | header Project dropdown | Template gallery: Use as Template (M1.4) |
-| About Forgeroom | `help.about` | Help |  | header Settings dropdown | Header > Settings: about |
+| About urGameForge | `help.about` | Help |  | header Settings dropdown | Header > Settings: about |
 | Apply Prefab Overrides | `prefab.apply` | Edit |  | Outliner context menu | Selection context menu (prefab instances) |
 | Create Prefab | `prefab.create` | Edit |  | Outliner context menu | Selection context menu |
 | Revert Prefab Overrides | `prefab.revert` | Edit |  | Outliner context menu | Selection context menu (prefab instances) |
@@ -118,6 +130,7 @@ Customize opens: World | 3D Modeling | 2D Studio | Animation | Audio & Music | L
 | Sculpt Brush Weaker | `tools.sculpt-weaker` | Tools | - | shortcut - | Customize > 3D Modeling: brush strip (and -) |
 | Sculpt Wireframe | `tools.sculpt-wireframe` | Tools |  | sculpt strip in the viewport | Customize > 3D Modeling: brush strip |
 | Select | `tools.select` | Tools | Q | shortcut Q; tool rail Select icon | Tool rail (and Q) |
+| Fit World | `view.fit-world` | Tools | HOME | shortcut HOME; tab row Fit button | Studio tab bar Fit button (and Home) |
 | Focus Selection | `view.focus-selection` | Tools | F | shortcut F; tool rail Frame icon | Tool rail and selection context menu (and F) |
 | Lighting Quality: High | `view.lighting-quality.high` | Window |  | header Settings dropdown | Header > Settings: graphics |
 | Lighting Quality: Low | `view.lighting-quality.low` | Window |  | header Settings dropdown | Header > Settings: graphics |
@@ -128,10 +141,12 @@ Customize opens: World | 3D Modeling | 2D Studio | Animation | Audio & Music | L
 | Properties | `window.cycle-details` | Window |  | status bar Properties link | Properties panel (auto, on or off) |
 | AI Assistant | `window.toggle-assistant` | Window |  | tab row AI Assistant tab | AI Assistant drawer until R10's Describe your game |
 | Assets | `window.toggle-bottom-panel` | Window |  | tab row Assets tab; status bar link | Assets drawer |
-| Scripts | `window.toggle-console` | Window |  | tab row Scripts tab; status bar link | Scripts drawer (Console and Profiler) |
-| Grid | `window.toggle-grid` | Window |  | tool rail icon | Tool rail |
+| Scripts | `window.toggle-console` | Window |  | status bar Console link | Console drawer (Output Log and Profiler) |
+| Grid | `window.toggle-grid` | Window | G | shortcut G; tool rail icon; tab row Grid toggle | Tool rail and Studio tab bar (and G) |
 | Layers | `window.toggle-outliner` | Window |  | tab row Layers tab; status bar link | Layers drawer (the scene hierarchy) |
 | Physics Debug | `window.toggle-physics-debug` | Window |  | tool rail icon | Tool rail |
+| Visual Scripting | `window.toggle-scripts` | Window |  | tab row Scripts tab | Scripts workspace tab (Visual Scripting graph editor) |
+| Snap | `window.toggle-snap` | Window | X | shortcut X; tab row Snap toggle | Studio tab bar Snap toggle (and X) |
 | Toggle Dark/Light Theme | `window.toggle-theme` | Window |  | header Settings dropdown | Header > Settings: appearance |
 <!-- action-inventory:end -->
 

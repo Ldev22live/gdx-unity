@@ -1,25 +1,31 @@
 package io.github.ldev22live.gdxunity.engine.render;
 
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Matrix4;
+import com.badlogic.gdx.math.Vector3;
 import io.github.ldev22live.gdxunity.engine.scene.environment.WaterBodyComponent;
 
+import java.util.List;
 import java.util.Objects;
 
 /**
- * The geometry of a {@link WaterBodyComponent} (roadmap M3.9, TD-090): a flat grid of {@link #SEGMENTS} by
- * {@link #SEGMENTS} cells centred on the entity, raised and lowered by two crossing sine waves. Pure arrays, testable
- * without a graphics context; {@link #fill} writes into a reused array, so animating the waves does not allocate.
+ * The geometry of a {@link WaterBodyComponent} (roadmap M3.9 TD-090; V05 TD-113): a grid of {@link #SEGMENTS} by
+ * {@link #SEGMENTS} cells centred on the entity.
  *
- * <p>Waves shorter than {@link #CELLS_PER_WAVE} grid cells cannot be shown and would flicker, so their height is scaled
- * down until they fit: on a very large water body short waves flatten out.
+ * <p>Preserves legacy CPU sine-wave helpers ({@link #fill}, {@link #heightAt}, {@link #isAnimated}) for unit tests
+ * while adding V05's {@link #fillWithTerrainDepth} (8 floats per vertex: position3 + normal3 + {@code a_waterData}
+ * signed depth &amp; open-water metadata) so GPU waves run in {@link WaterPbrShader} with zero per-frame CPU mesh
+ * uploads and seamless terrain-aware shoreline depth transitions.
  */
 final class WaterSurfaceBuilder {
     /** Grid cells along each side. */
     static final int SEGMENTS = 64;
     /** Vertices along each side. */
     static final int VERTICES_PER_SIDE = SEGMENTS + 1;
-    /** Floats per vertex: position and normal. */
+    /** Legacy floats per vertex: position and normal. */
     static final int VERTEX_SIZE = 6;
+    /** V05 floats per vertex: position (3), normal (3), waterData (2: signedDepth, edgeMask). */
+    static final int V05_VERTEX_SIZE = 8;
     /** Fewest grid cells a wave needs to look like a wave. */
     static final float CELLS_PER_WAVE = 4f;
     /** Share of the height carried by the second, crossing wave. */
@@ -64,9 +70,10 @@ final class WaterSurfaceBuilder {
         return water.getWaveHeight() * MathUtils.clamp(fit, 0f, 1f);
     }
 
-    /** Whether {@code water}'s surface moves, so it must be rebuilt every frame. */
+    /** Whether {@code water}'s surface moves. */
     static boolean isAnimated(WaterBodyComponent water) {
-        return shownWaveHeight(water) > 0f && water.getWaveSpeed() > 0f;
+        return (shownWaveHeight(water) > 0f && water.getWaveSpeed() > 0f)
+            || water.getFlowSpeed() > 0f;
     }
 
     /** Height of the surface at {@code (px, pz)} in the entity's space, {@code seconds} after the scene started. */
@@ -79,8 +86,8 @@ final class WaterSurfaceBuilder {
     }
 
     /**
-     * Writes the grid's positions and normals {@code seconds} after the scene started into {@code vertices}, which must
-     * hold {@link #vertexCount()} times {@link #VERTEX_SIZE} floats.
+     * Writes the grid's positions and normals {@code seconds} after the scene started into {@code vertices} (legacy
+     * 6-float stride for compatibility tests).
      */
     static void fill(WaterBodyComponent water, float seconds, float[] vertices) {
         Objects.requireNonNull(water, "water cannot be null");
@@ -100,7 +107,6 @@ final class WaterSurfaceBuilder {
                 float nz = 0f;
                 if (amplitude > 0f) {
                     h = amplitude * wave(water, px, pz, seconds);
-                    // The slope of the surface: d/dx and d/dz of the two waves
                     nx = -amplitude * slope(water, px, pz, seconds, true);
                     nz = -amplitude * slope(water, px, pz, seconds, false);
                 }
@@ -111,6 +117,45 @@ final class WaterSurfaceBuilder {
                 vertices[at++] = nx * inverse;
                 vertices[at++] = inverse;
                 vertices[at++] = nz * inverse;
+            }
+        }
+    }
+
+    /**
+     * Fills the V05 GPU water grid ({@link #V05_VERTEX_SIZE} floats/vertex: position3, flat normal3, and
+     * {@code a_waterData} = {signedTerrainDepth, openWaterEdge}) by sampling all active scene terrains in world space.
+     * Rebuilt only when water dimensions, entity transform, or terrain revision changes.
+     */
+    static void fillWithTerrainDepth(float width, float length, float depthTransitionDistance,
+                                     Matrix4 waterWorldTransform,
+                                     List<WaterShorelineMath.TerrainSampleSource> terrains,
+                                     float[] vertices) {
+        Objects.requireNonNull(waterWorldTransform, "waterWorldTransform cannot be null");
+        if (vertices.length < vertexCount() * V05_VERTEX_SIZE) {
+            throw new IllegalArgumentException("vertices holds " + vertices.length + " floats; needs " + vertexCount() * V05_VERTEX_SIZE);
+        }
+        Vector3 worldPos = new Vector3();
+        Vector3 scratchLocal = new Vector3();
+        Vector3 scratchWorld = new Vector3();
+        int at = 0;
+        for (int row = 0; row < VERTICES_PER_SIDE; row++) {
+            float v = (float) row / SEGMENTS;
+            float pz = -length * 0.5f + length * v;
+            for (int col = 0; col < VERTICES_PER_SIDE; col++) {
+                float u = (float) col / SEGMENTS;
+                float px = -width * 0.5f + width * u;
+                worldPos.set(px, 0f, pz).mul(waterWorldTransform);
+                float depth = WaterShorelineMath.sampleDepth(
+                    worldPos.x, worldPos.y, worldPos.z, depthTransitionDistance, terrains, scratchLocal, scratchWorld);
+                float edgeDist = Math.min(Math.min(u, 1f - u), Math.min(v, 1f - v));
+                vertices[at++] = px;
+                vertices[at++] = 0f;
+                vertices[at++] = pz;
+                vertices[at++] = 0f;
+                vertices[at++] = 1f;
+                vertices[at++] = 0f;
+                vertices[at++] = depth;
+                vertices[at++] = edgeDist;
             }
         }
     }

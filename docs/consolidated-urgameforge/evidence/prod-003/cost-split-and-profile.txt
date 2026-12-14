@@ -1,0 +1,12 @@
+PROD-003 verification, 2026-12-10, Windows 11, Temurin 21.0.11, 8 logical CPUs. Project: scratch copy of assets/ (7,542 declared files, 160 MB).
+
+CostSplit.java (two runs), one pass over all 7,542 files:
+run 1: list=174 ms, sha256 all=1098 ms, ProjectPaths.resolve all=7094 ms, toRealPath all=3841 ms
+run 2: list=112 ms, sha256 all=945 ms, ProjectPaths.resolve all=8465 ms, toRealPath all=5014 ms
+
+JFR (settings=profile) of one SaveBench run (open 10,703 ms, save 70,429 ms):
+jdk.ExecutionSample (Java code) on all threads: 77 samples
+jdk.NativeMethodSample on thread "main": 2,316 samples
+  89.9% inside sun.nio.fs.WindowsPath.toRealPath
+  self: 70.2% WindowsNativeDispatcher.FindFirstFile0, 19.7% FindClose, 6.4% GetFileAttributesEx0, 1.7% FileDispatcherImpl.read0 (file reads for hashing)
+toRealPath call sites: ProjectPaths.resolve (project root every call, and the resolved file), AssetInventory.inventory (each file's disk spelling, G5/G10).

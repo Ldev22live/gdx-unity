@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "kind": "palette-unsupported",
+  "note": "Written by tools/cartoon_palette.py from the archive catalogue: models in assets/cartoon-style/ that the palette cannot offer, and why.",
+  "entries": [
+    {
+      "name": "Bestiary - Dungeon Monsters Kit[Standard] (2 characters)",
+      "archive": "cartoon-style/Bestiary - Dungeon Monsters Kit[Standard].zip",
+      "models": [
+        "Imp",
+        "Puglin"
+      ],
+      "reason": "Not imported: the Quaternius Asset License does not allow passing the files on as assets"
+    },
+    {
+      "name": "gobkit-human001-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human001-pack.zip",
+      "models": [
+        "Cashier",
+        "FoodCourier",
+        "GrandmaShopper",
+        "OfficeLady",
+        "Schoolkid",
+        "Shoplifter",
+        "StockClerk",
+        "StoreManager"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human002-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human002-pack.zip",
+      "models": [
+        "Accountant",
+        "CompanyCeo",
+        "ItEngineer",
+        "OfficeIntern",
+        "OfficeManager",
+        "Receptionist",
+        "SalesRep",
+        "SecurityGuard"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human003-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human003-pack.zip",
+      "models": [
+        "Archer",
+        "Footman",
+        "HeavyWarrior",
+        "King",
+        "KnightCaptain",
+        "PeasantMilitia",
+        "Priestess",
+        "Scout"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human004-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human004-pack.zip",
+      "models": [
+        "ArmyGeneral",
+        "ArmyOfficer",
+        "ArmySniper",
+        "CombatEngineer",
+        "CombatMedic",
+        "MachineGunner",
+        "ReconScout",
+        "Rifleman"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human005-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human005-pack.zip",
+      "models": [
+        "ChiefSurgeon",
+        "HospitalDirector",
+        "Paramedic",
+        "Pharmacist",
+        "WardNurse",
+        "WardOrderly",
+        "WardPatient",
+        "WhiteCoatDoctor"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human007-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human007-pack.zip",
+      "models": [
+        "ExtinguisherOperator",
+        "FireChief",
+        "ForcibleEntryFirefighter",
+        "HazmatTech",
+        "LadderFirefighter",
+        "Probie",
+        "RescueCaptain",
+        "WaterRescuer"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human008-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human008-pack.zip",
+      "models": [
+        "AirTraveller",
+        "AirlineCaptain",
+        "BaggageHandler",
+        "CabinAttendant",
+        "CustomsOfficer",
+        "RampAgent",
+        "RampMarshaller",
+        "SecurityScreener"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human009-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human009-pack.zip",
+      "models": [
+        "BlueCampaignManager",
+        "BlueCandidate",
+        "BlueCanvasser",
+        "BlueCornerVolunteer",
+        "GreenCampaignManager",
+        "GreenCandidate",
+        "GreenCornerVolunteer",
+        "GreenSupportersChair"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human011-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human011-pack.zip",
+      "models": [
+        "CleaverButcher",
+        "NightWitch",
+        "PumpkinScarecrow",
+        "SheetGhost",
+        "StitchedBrute",
+        "TombMummy",
+        "VampireCountess",
+        "WerewolfCaptain"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human012-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human012-pack.zip",
+      "models": [
+        "BookedSuspect",
+        "EscapedConvict",
+        "HighwayPatrol",
+        "PatrolConstable",
+        "PoliceChief",
+        "RaidOfficer",
+        "StationDetective",
+        "ToughInmate"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human013-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human013-pack.zip",
+      "models": [
+        "CourtCrossbowman",
+        "CourtJester",
+        "CrownedPrincess",
+        "FairyGodmother",
+        "LadyKnight",
+        "PalaceHalberdier",
+        "Prince",
+        "RoyalHerald"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human014-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human014-pack.zip",
+      "models": [
+        "GongOverlord",
+        "IronFanFighter",
+        "KendoHeavyweight",
+        "RingBoxer",
+        "ShadowKunoichi",
+        "StreetBrawler",
+        "SumoChampion",
+        "TasselSpearMaster"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human015-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human015-pack.zip",
+      "models": [
+        "DeliveryRider",
+        "Firefighter",
+        "HeadChef",
+        "HotDogVendor",
+        "OfficeWorker",
+        "PoliceOfficer",
+        "StreetMime",
+        "Student"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human016-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human016-pack.zip",
+      "models": [
+        "AxeThrower",
+        "Berserker",
+        "BoarHelmSpearman",
+        "ClanSmith",
+        "LongshipCaptain",
+        "MeadMaiden",
+        "TorchRaider",
+        "WolfQueen"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human017-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human017-pack.zip",
+      "models": [
+        "CornHarvester",
+        "FarmHand",
+        "FarmOwner",
+        "MarketVendor",
+        "PumpkinGrower",
+        "Shepherd",
+        "SunflowerGrower",
+        "TractorDriver"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human018-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human018-pack.zip",
+      "models": [
+        "AndroidCommander",
+        "GoatNeckMech",
+        "MonoEyeRacer",
+        "RoboCatHelper",
+        "TinToyRobot",
+        "TreadTrooperBot",
+        "TruckTitan",
+        "WeldArmBot"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human019-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human019-pack.zip",
+      "models": [
+        "ArtTeacher",
+        "BandDrummer",
+        "Cheerleader",
+        "ClassTeacher",
+        "HomeroomTeacher",
+        "SchoolPrincipal",
+        "Schoolboy",
+        "Schoolgirl"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human020-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human020-pack.zip",
+      "models": [
+        "CraneOperator",
+        "LandSurveyor",
+        "SiteBricklayer",
+        "SiteCarpenter",
+        "SiteEngineer",
+        "SiteForeman",
+        "SitePainter",
+        "SiteWelder"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human021-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human021-pack.zip",
+      "models": [
+        "Bartender",
+        "Dishwasher",
+        "ExecutiveChef",
+        "FloorManager",
+        "Pizzaiolo",
+        "RestaurantGuest",
+        "SousChef",
+        "Waitress"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human022-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human022-pack.zip",
+      "models": [
+        "AssaultTeamLeader",
+        "BlackOpsOperator",
+        "ConvictCommando",
+        "DropZoneParatrooper",
+        "FieldRadioOperator",
+        "FrontlineRifleman",
+        "GhillieSniper",
+        "NightReconScout"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human023-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human023-pack.zip",
+      "models": [
+        "BikePatrolCop",
+        "GangKingpin",
+        "HarborPoliceChief",
+        "NeonBiker",
+        "PowerSuitEnforcer",
+        "SkateLookout",
+        "SwatBreacher",
+        "ViceDetective"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human024-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human024-pack.zip",
+      "models": [
+        "BackpackPupil",
+        "BallKid",
+        "BottleBaby",
+        "BugNetGirl",
+        "DinoHoodKid",
+        "PinwheelGirl",
+        "TeddyGirl",
+        "ToyTruckKid"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human025-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human025-pack.zip",
+      "models": [
+        "CocoaStallGirl",
+        "FirTreeSeller",
+        "GiftPileDad",
+        "GingerbreadBaker",
+        "KettleVolunteer",
+        "MarketCaroler",
+        "NutcrackerBusker",
+        "RinkSkater"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human026-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human026-pack.zip",
+      "models": [
+        "ArmsDealer",
+        "CheeseMonger",
+        "FlowerSeller",
+        "GemMerchant",
+        "MarketBaker",
+        "MarketCoachman",
+        "PotionSeller",
+        "QuestGranny"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human027-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human027-pack.zip",
+      "models": [
+        "Bellhop",
+        "FrontDeskClerk",
+        "HotelDoorman",
+        "HotelGuest",
+        "HotelHousekeeper",
+        "HotelManager",
+        "PoolLifeguard",
+        "RoomServiceWaiter"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    },
+    {
+      "name": "gobkit-human028-pack (8 characters)",
+      "archive": "cartoon-style/gobkit-human028-pack.zip",
+      "models": [
+        "BowTieSec_retary",
+        "CallCentreAgent",
+        "FilingClerk",
+        "HrDirector",
+        "ProjectManager",
+        "SuitedColleague",
+        "ToteBagSaleswoman",
+        "WaterJugIntern"
+      ],
+      "reason": "Not supported: its 7 morph targets need more vertex attributes than the 3D renderer's shader has, so drawing it would stop the game (known issue CART-003)"
+    }
+  ]
+}

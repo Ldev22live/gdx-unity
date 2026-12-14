@@ -28,7 +28,7 @@ public final class InputMapping {
         this.keys = copy;
     }
 
-    /** WASD and the arrows move, Space jumps, Q and E turn, F or the left Ctrl key fires. */
+    /** WASD and the arrows move, Space jumps, Q and E turn, F or the left Ctrl key fires (or attacks), Shift walks. */
     public static InputMapping defaults() {
         return DEFAULTS;
     }
@@ -68,6 +68,7 @@ public final class InputMapping {
         keys.put(InputAction.TURN_LEFT, new int[] {Keys.Q});
         keys.put(InputAction.TURN_RIGHT, new int[] {Keys.E});
         keys.put(InputAction.FIRE, new int[] {Keys.F, Keys.CONTROL_LEFT});
+        keys.put(InputAction.WALK, new int[] {Keys.SHIFT_LEFT, Keys.SHIFT_RIGHT});
         return keys;
     }
 

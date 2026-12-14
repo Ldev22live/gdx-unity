@@ -1,7 +1,9 @@
 package io.github.ldev22live.gdxunity.editor.terrain;
 
+import com.badlogic.gdx.math.Vector3;
 import io.github.ldev22live.gdxunity.engine.render.components.TerrainComponent;
 import io.github.ldev22live.gdxunity.engine.scene.Entity;
+import io.github.ldev22live.gdxunity.engine.terrain.Surface;
 import io.github.ldev22live.gdxunity.engine.terrain.Terrain;
 import io.github.ldev22live.gdxunity.engine.terrain.TerrainBrush;
 import io.github.ldev22live.gdxunity.engine.terrain.TerrainLibrary;
@@ -14,10 +16,30 @@ import java.util.function.Supplier;
  * One per editor, shared by the Details panel and the viewport.
  */
 public final class TerrainSession {
+    /**
+     * Live brush preview under the hovered pointer over textured terrain (V03): world-space hit center, local terrain
+     * coordinates, brush radius and falloff, active tool/surface, and target ground entity.
+     */
+    public record BrushPreview(Vector3 worldCenter, float localX, float localZ, float radius, float falloff,
+                               TerrainBrush.Type type, Surface surface, Entity ground) {
+        public BrushPreview {
+            worldCenter = new Vector3(Objects.requireNonNull(worldCenter, "worldCenter cannot be null"));
+            Objects.requireNonNull(type, "type cannot be null");
+            Objects.requireNonNull(surface, "surface cannot be null");
+            Objects.requireNonNull(ground, "ground cannot be null");
+        }
+
+        /** Radius of the full-strength inner plateau inside the brush falloff zone. */
+        public float innerRadius() {
+            return radius * Math.max(0f, 1f - falloff);
+        }
+    }
+
     private final TerrainLibrary library;
     private final TerrainBrush brush = new TerrainBrush();
     private boolean paintMode;
     private Supplier<Entity> levelTarget;
+    private BrushPreview brushPreview;
 
     public TerrainSession(TerrainLibrary library) {
         this.library = Objects.requireNonNull(library, "library cannot be null");
@@ -39,6 +61,24 @@ public final class TerrainSession {
 
     public void setPaintMode(boolean paintMode) {
         this.paintMode = paintMode;
+        if (!paintMode) {
+            brushPreview = null;
+        }
+    }
+
+    /** Current brush hover preview on the terrain, or null when not hovering a terrain in paint/sculpt mode. */
+    public BrushPreview getBrushPreview() {
+        return brushPreview;
+    }
+
+    /** Sets the live brush hover preview (null clears it). */
+    public void setBrushPreview(BrushPreview brushPreview) {
+        this.brushPreview = brushPreview;
+    }
+
+    /** Clears the brush hover preview (for example when the pointer leaves the viewport into UI chrome). */
+    public void clearBrushPreview() {
+        this.brushPreview = null;
     }
 
     /**

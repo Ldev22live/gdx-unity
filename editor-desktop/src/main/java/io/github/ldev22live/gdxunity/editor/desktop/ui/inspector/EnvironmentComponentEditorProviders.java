@@ -15,6 +15,7 @@ import io.github.ldev22live.gdxunity.engine.scene.environment.PostProcessPreset;
 import io.github.ldev22live.gdxunity.engine.scene.environment.PostProcessVolumeComponent;
 import io.github.ldev22live.gdxunity.engine.scene.environment.WaterBodyComponent;
 import io.github.ldev22live.gdxunity.engine.scene.environment.WaterPreset;
+import io.github.ldev22live.gdxunity.engine.scene.environment.WaterfallComponent;
 
 import java.util.Arrays;
 import java.util.function.Consumer;
@@ -68,10 +69,33 @@ public final class EnvironmentComponentEditorProviders {
                 intensity -> change(editorState, entity, sky, s -> s.setWeatherIntensity(intensity), "Change Weather Intensity"));
             InspectorFieldRows.floatRow(container, skin, "Sunlight", sky.getSunlight(),
                 sunlight -> change(editorState, entity, sky, s -> s.setSunlight(sunlight), "Change Sunlight"));
+            InspectorFieldRows.floatRow(container, skin, "Ambient", sky.getAmbientIntensity(),
+                ambient -> change(editorState, entity, sky, s -> s.setAmbientIntensity(ambient), "Change Ambient Intensity"));
+            InspectorFieldRows.toggleRow(container, skin, "Height Fog", sky.isHeightFogEnabled(),
+                on -> change(editorState, entity, sky, s -> s.setHeightFogEnabled(on), on ? "Turn Height Fog On" : "Turn Height Fog Off"));
+            if (sky.isHeightFogEnabled()) {
+                InspectorFieldRows.floatRow(container, skin, "Fog Base Y", sky.getHeightFogBase(),
+                    base -> change(editorState, entity, sky, s -> s.setHeightFogBase(base), "Change Height Fog Base"));
+                InspectorFieldRows.floatRow(container, skin, "Fog Falloff", sky.getHeightFogFalloff(),
+                    falloff -> change(editorState, entity, sky, s -> s.setHeightFogFalloff(falloff), "Change Height Fog Falloff"));
+            }
+            InspectorFieldRows.toggleRow(container, skin, "Day/Night", sky.isTimeOfDayEnabled(),
+                on -> change(editorState, entity, sky, s -> s.setTimeOfDayEnabled(on), on ? "Enable Time of Day" : "Disable Time of Day"));
+            if (sky.isTimeOfDayEnabled()) {
+                InspectorFieldRows.floatRow(container, skin, "Time (h)", sky.getTimeOfDayHours(),
+                    hrs -> change(editorState, entity, sky, s -> s.setTimeOfDayHours(hrs), "Change Time of Day"));
+                InspectorFieldRows.toggleRow(container, skin, "Auto Cycle", sky.isTimeOfDayPlaying(),
+                    playing -> change(editorState, entity, sky, s -> s.setTimeOfDayPlaying(playing),
+                        playing ? "Play Time of Day" : "Pause Time of Day"));
+                InspectorFieldRows.floatRow(container, skin, "Cycle Speed", sky.getTimeOfDaySpeed(),
+                    speed -> change(editorState, entity, sky, s -> s.setTimeOfDaySpeed(speed), "Change Time Speed"));
+                InspectorFieldRows.floatRow(container, skin, "Sun Azimuth", sky.getSunAzimuthDegrees(),
+                    az -> change(editorState, entity, sky, s -> s.setSunAzimuthDegrees(az), "Change Sun Azimuth"));
+            }
         }
     }
 
-    /** Preset, size, colour, opacity, roughness and waves of a {@link WaterBodyComponent}. */
+    /** Preset, size, colours, shoreline depth, roughness, waves, flow, foam and reflection of a {@link WaterBodyComponent}. */
     public static class Water implements ComponentEditorProvider<WaterBodyComponent, Table> {
         @Override
         public Class<WaterBodyComponent> getComponentClass() {
@@ -95,26 +119,80 @@ public final class EnvironmentComponentEditorProviders {
                 width -> changeWater(editorState, entity, water, w -> w.setSize(width, w.getLength()), "Change Water Width"));
             InspectorFieldRows.floatRow(container, skin, "Length", water.getLength(),
                 length -> changeWater(editorState, entity, water, w -> w.setSize(w.getWidth(), length), "Change Water Length"));
-            InspectorFieldRows.colorRow(container, skin, "Colour", water.getColor(),
-                color -> changeWater(editorState, entity, water, w -> w.setColor(color), "Change Water Colour"));
-            InspectorFieldRows.floatRow(container, skin, "Opacity", water.getColor().a, opacity -> {
-                if (!(opacity >= 0f && opacity <= 1f)) {
-                    throw new IllegalArgumentException("Opacity must be within 0 and 1: " + opacity);
-                }
-                changeWater(editorState, entity, water, w -> {
-                    Color color = w.getColor();
-                    color.a = opacity;
-                    w.setColor(color);
-                }, "Change Water Opacity");
-            });
+            InspectorFieldRows.colorRow(container, skin, "Deep Colour", water.getColor(),
+                color -> changeWater(editorState, entity, water, w -> w.setDeepColor(color), "Change Water Colour"));
+            InspectorFieldRows.colorRow(container, skin, "Shallow", water.getShallowColor(),
+                color -> changeWater(editorState, entity, water, w -> w.setShallowColor(color), "Change Shallow Water Colour"));
+            InspectorFieldRows.floatRow(container, skin, "Opacity", water.getOpacity(), opacity ->
+                changeWater(editorState, entity, water, w -> w.setOpacity(opacity), "Change Water Opacity"));
+            InspectorFieldRows.floatRow(container, skin, "Depth Blend", water.getDepthTransitionDistance(),
+                dist -> changeWater(editorState, entity, water, w -> w.setDepthTransitionDistance(dist), "Change Depth Transition"));
             InspectorFieldRows.floatRow(container, skin, "Roughness", water.getRoughness(),
                 roughness -> changeWater(editorState, entity, water, w -> w.setRoughness(roughness), "Change Water Roughness"));
+            InspectorFieldRows.floatRow(container, skin, "Normals", water.getNormalStrength(),
+                n -> changeWater(editorState, entity, water, w -> w.setNormalStrength(n), "Change Water Normal Strength"));
             InspectorFieldRows.floatRow(container, skin, "Waves", water.getWaveHeight(),
                 height -> changeWater(editorState, entity, water, w -> w.setWaves(height, w.getWaveLength(), w.getWaveSpeed()), "Change Waves"));
             InspectorFieldRows.floatRow(container, skin, "Spacing", water.getWaveLength(),
                 length -> changeWater(editorState, entity, water, w -> w.setWaves(w.getWaveHeight(), length, w.getWaveSpeed()), "Change Waves"));
-            InspectorFieldRows.floatRow(container, skin, "Speed", water.getWaveSpeed(),
+            InspectorFieldRows.floatRow(container, skin, "Wave Speed", water.getWaveSpeed(),
                 speed -> changeWater(editorState, entity, water, w -> w.setWaves(w.getWaveHeight(), w.getWaveLength(), speed), "Change Waves"));
+            InspectorFieldRows.floatRow(container, skin, "Flow X", water.getFlowDirectionX(),
+                fx -> changeWater(editorState, entity, water, w -> w.setFlowDirection(fx, w.getFlowDirectionZ()), "Change Flow Direction"));
+            InspectorFieldRows.floatRow(container, skin, "Flow Z", water.getFlowDirectionZ(),
+                fz -> changeWater(editorState, entity, water, w -> w.setFlowDirection(w.getFlowDirectionX(), fz), "Change Flow Direction"));
+            InspectorFieldRows.floatRow(container, skin, "Flow Speed", water.getFlowSpeed(),
+                speed -> changeWater(editorState, entity, water, w -> w.setFlowSpeed(speed), "Change Flow Speed"));
+            InspectorFieldRows.floatRow(container, skin, "Foam", water.getFoamIntensity(),
+                foam -> changeWater(editorState, entity, water, w -> w.setFoamIntensity(foam), "Change Shoreline Foam"));
+            InspectorFieldRows.floatRow(container, skin, "Reflection", water.getReflectionStrength(),
+                refl -> changeWater(editorState, entity, water, w -> w.setReflectionStrength(refl), "Change Water Reflection"));
+            InspectorFieldRows.toggleRow(container, skin, "Planar Refl", water.isPlanarReflection(),
+                on -> changeWater(editorState, entity, water, w -> w.setPlanarReflection(on), "Toggle Planar Reflection"));
+        }
+    }
+
+    /** Bounded visual-only waterfall settings ({@link WaterfallComponent}, V05-006). */
+    public static class Waterfall implements ComponentEditorProvider<WaterfallComponent, Table> {
+        @Override
+        public Class<WaterfallComponent> getComponentClass() {
+            return WaterfallComponent.class;
+        }
+
+        @Override
+        public String getDisplayName() {
+            return "Waterfall";
+        }
+
+        @Override
+        public void buildEditor(Table container, Entity entity, WaterfallComponent wf, EditorState editorState, Object skinObj) {
+            Skin skin = (Skin) skinObj;
+            container.left();
+            InspectorFieldRows.floatRow(container, skin, "Width", wf.getWidth(),
+                width -> changeWaterfall(editorState, entity, wf, w -> w.setDimensions(width, w.getHeight()), "Change Waterfall Width"));
+            InspectorFieldRows.floatRow(container, skin, "Height", wf.getHeight(),
+                height -> changeWaterfall(editorState, entity, wf, w -> w.setDimensions(w.getWidth(), height), "Change Waterfall Height"));
+            InspectorFieldRows.floatRow(container, skin, "Flow X", wf.getFlowDirectionX(),
+                fx -> changeWaterfall(editorState, entity, wf, w -> w.setFlowDirection(fx, w.getFlowDirectionZ()), "Change Waterfall Flow"));
+            InspectorFieldRows.floatRow(container, skin, "Flow Z", wf.getFlowDirectionZ(),
+                fz -> changeWaterfall(editorState, entity, wf, w -> w.setFlowDirection(w.getFlowDirectionX(), fz), "Change Waterfall Flow"));
+            InspectorFieldRows.floatRow(container, skin, "Flow Speed", wf.getFlowSpeed(),
+                speed -> changeWaterfall(editorState, entity, wf, w -> w.setFlowSpeed(speed), "Change Waterfall Speed"));
+            InspectorFieldRows.colorRow(container, skin, "Colour", wf.getColor(),
+                color -> changeWaterfall(editorState, entity, wf, w -> {
+                    color.a = w.getOpacity();
+                    w.setColor(color);
+                }, "Change Waterfall Colour"));
+            InspectorFieldRows.floatRow(container, skin, "Opacity", wf.getOpacity(),
+                opacity -> changeWaterfall(editorState, entity, wf, w -> w.setOpacity(opacity), "Change Waterfall Opacity"));
+            InspectorFieldRows.floatRow(container, skin, "Foam", wf.getFoamIntensity(),
+                foam -> changeWaterfall(editorState, entity, wf, w -> w.setFoamIntensity(foam), "Change Waterfall Foam"));
+            InspectorFieldRows.floatRow(container, skin, "Mist", wf.getMistIntensity(),
+                mist -> changeWaterfall(editorState, entity, wf, w -> w.setMistIntensity(mist), "Change Waterfall Mist"));
+            InspectorFieldRows.floatRow(container, skin, "Splash", wf.getSplashIntensity(),
+                splash -> changeWaterfall(editorState, entity, wf, w -> w.setSplashIntensity(splash), "Change Waterfall Splash"));
+            InspectorFieldRows.intRow(container, skin, "Max Spray", wf.getMaxParticles(),
+                max -> changeWaterfall(editorState, entity, wf, w -> w.setMaxParticles(max), "Change Waterfall Max Spray"));
         }
     }
 
@@ -230,6 +308,14 @@ public final class EnvironmentComponentEditorProviders {
         edit.accept(after);
         editorState.executeCommand(new ModifyComponentPropertyCommand<WaterBodyComponent, WaterBodyComponent>(editorState,
             entity.getId(), water, water.copy(), after, water::set, description));
+    }
+
+    private static void changeWaterfall(EditorState editorState, Entity entity, WaterfallComponent wf, Consumer<WaterfallComponent> edit,
+                                        String description) {
+        WaterfallComponent after = wf.copy();
+        edit.accept(after);
+        editorState.executeCommand(new ModifyComponentPropertyCommand<WaterfallComponent, WaterfallComponent>(editorState,
+            entity.getId(), wf, wf.copy(), after, wf::set, description));
     }
 
     /** "Custom" followed by the presets' display names. */
