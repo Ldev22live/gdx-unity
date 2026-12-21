@@ -40,7 +40,7 @@ After `:editor-desktop:installDist`, launch directly via JDK 21 with working dir
 
 ```powershell
 $java = "<path-to-jdk21>\bin\java.exe"
-$cp = "C:\Users\lorean.devries\Documents\playground\gdx-unity\editor-desktop\build\install\ForgeroomEditor\lib\*"
+$cp = "C:\Users\lorean.devries\Documents\playground\gdx-unity\editor-desktop\build\install\urGameForgeEditor\lib\*"
 Push-Location assets
 & $java --enable-native-access=ALL-UNNAMED -cp $cp io.github.ldev22live.gdxunity.editor.desktop.EditorLauncher --project . --scene samples/landscape-cc0-terrain-3d.json --smoke-test=45
 Pop-Location

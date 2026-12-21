@@ -1,5 +1,5 @@
 ---
-description: Inspect, plan, implement, verify and report one milestone or feature in Forgeroom
+description: Inspect, plan, implement, verify and report one milestone or feature in urGameForge
 ---
 
 # Implement a milestone or feature

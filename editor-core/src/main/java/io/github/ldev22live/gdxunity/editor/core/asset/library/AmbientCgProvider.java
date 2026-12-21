@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 
 /**
  * ambientCG (TD-095, UI M6) through its API v3 ({@code https://ambientcg.com/api/v3/assets}); every asset is CC0. Only materials are
- * offered: its 3D models are OBJ or FBX and its HDRIs EXR or HDR, which ForgeRoom does not read. The catalogue is fetched in pages,
+ * offered: its 3D models are OBJ or FBX and its HDRIs EXR or HDR, which urGameForge does not read. The catalogue is fetched in pages,
  * most popular first, kept for the session and on disk, and searched here like Poly Haven's. A download is a zip of maps per
  * resolution (JPEG only offered); ambientCG states its size but gives no hash, so the SHA-256 of what arrived is what is recorded.
  * The zip is unpacked with the pack importer's rules; the colour, OpenGL normal, roughness and ambient occlusion maps feed the
@@ -159,7 +159,7 @@ public final class AmbientCgProvider implements AssetProvider {
 
     @Override
     public String retrievedWith(DownloadOption option) {
-        return "ForgeRoom Asset Library: ambientCG API v3, " + option.resolution() + " zip (no source hash; SHA-256 recorded)";
+        return "urGameForge Asset Library: ambientCG API v3, " + option.resolution() + " zip (no source hash; SHA-256 recorded)";
     }
 
     @Override

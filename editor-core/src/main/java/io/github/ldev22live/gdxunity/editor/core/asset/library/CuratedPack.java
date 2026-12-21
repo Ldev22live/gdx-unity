@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 /**
  * An asset pack the Asset Library offers to import from a file a person downloaded (UI M4): who made it, where its page is, and the
- * licence its provider states. ForgeRoom never downloads such a pack itself (TD-095: Kenney has no API and disallows automated
+ * licence its provider states. urGameForge never downloads such a pack itself (TD-095: Kenney has no API and disallows automated
  * agents), so the page is opened in the browser and the downloaded archive is imported by {@link PackImporter}.
  *
  * @param provider        the provider's id, a lowercase word ("kenney"); the pack is imported under {@code thirdparty/<provider>/}

@@ -113,7 +113,7 @@ public final class PerformanceBaseline {
 
     /** Plays one scene in a new JVM with the same class path and returns what it recorded. */
     private static PerformanceRecord playOnce(String scene, int frames, String project, String scripts) throws IOException {
-        Path report = Files.createTempFile("forgeroom-perf", ".tsv");
+        Path report = Files.createTempFile("urgameforge-perf", ".tsv");
         try {
             List<String> command = new ArrayList<>();
             command.add(ProcessHandle.current().info().command().orElseThrow(
@@ -244,7 +244,7 @@ public final class PerformanceBaseline {
     /** What a reader needs to judge the numbers: the machine, the Java, and how they were taken. */
     private static List<String> comment(int runs, int frames) {
         return List.of(
-            "Forgeroom performance baseline (roadmap M9.5); medians of " + runs + " run(s) per scene, " + frames + " frames each, the first "
+            "urGameForge performance baseline (roadmap M9.5); medians of " + runs + " run(s) per scene, " + frames + " frames each, the first "
                 + GameRenderer.STATS_WARMUP_FRAMES + " not measured",
             "Machine: " + System.getProperty("os.name") + " " + System.getProperty("os.version") + " " + System.getProperty("os.arch")
                 + ", " + Runtime.getRuntime().availableProcessors() + " processors; Java " + System.getProperty("java.version")

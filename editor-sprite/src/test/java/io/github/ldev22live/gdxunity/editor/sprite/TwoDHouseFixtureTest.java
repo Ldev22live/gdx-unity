@@ -23,10 +23,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * The MC.3 2D house fixture ({@code fixtures/2d-sources/house}), a ForgeRoom original: {@code house.vector} is the source, drawn by
+ * The MC.3 2D house fixture ({@code fixtures/2d-sources/house}), a urGameForge original: {@code house.vector} is the source, drawn by
  * hand as path data; {@code house.sprite} is made from it here, one layer per part (Wall with its door, Roof, Window), each linked to
  * its shapes. The test fails when the committed files are not what this code makes from the drawing. Set the environment variable
- * {@code FORGEROOM_WRITE_FIXTURES=1} to write them (and the manifest's checksums) instead.
+ * {@code URGAMEFORGE_WRITE_FIXTURES=1} to write them (and the manifest's checksums) instead.
  */
 class TwoDHouseFixtureTest {
     /** Tests run in the module folder. */
@@ -72,7 +72,7 @@ class TwoDHouseFixtureTest {
         }
         String spriteText = SpriteFile.write(doc);
 
-        if ("1".equals(System.getenv("FORGEROOM_WRITE_FIXTURES"))) {
+        if ("1".equals(System.getenv("URGAMEFORGE_WRITE_FIXTURES"))) {
             Files.writeString(FIXTURE.resolve("house.vector"), vectorText, StandardCharsets.UTF_8);
             Files.writeString(FIXTURE.resolve("house.sprite"), spriteText, StandardCharsets.UTF_8);
             Files.writeString(FIXTURE.resolve("manifest.json"), manifest(vectorText, spriteText), StandardCharsets.UTF_8);
@@ -89,7 +89,7 @@ class TwoDHouseFixtureTest {
     private static String manifest(String vectorText, String spriteText) throws NoSuchAlgorithmException {
         return "{\n"
             + "  \"schemaVersion\": 1,\n"
-            + "  \"origin\": \"ForgeRoom original, made in this repository for roadmap MC.3 (TD-104)\",\n"
+            + "  \"origin\": \"urGameForge original, made in this repository for roadmap MC.3 (TD-104)\",\n"
             + "  \"licence\": \"Apache-2.0\",\n"
             + "  \"madeWith\": {\n"
             + "    \"house.vector\": \"by hand: SVG path data in the .vector format\",\n"

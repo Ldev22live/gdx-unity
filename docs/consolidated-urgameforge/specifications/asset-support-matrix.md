@@ -40,8 +40,8 @@ Nothing else reaches the web.
 | `characters/` | 2 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `characters/` | 9 | Works | Not applicable | varies (see the per-file table) |
 | `characters/` | 4 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
-| `converted/` | 50 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
-| `converted/` | 2 | Works | Not applicable | varies (see the per-file table) |
+| `converted/` | 91 | Works | No | not copied into the web build (engine-babylon/scripts/sync-samples.mjs) |
+| `converted/` | 4 | Works | Not applicable | varies (see the per-file table) |
 | `graphs/` | 1 | Works | Not applicable | editor data: the Examples menu's list |
 | `graphs/` | 20 | Works | Partial | the web node set; physics, navigation and some Java method nodes refused |
 | `kenney_building-kit/` | 158 | No | No | source format, not served; the web loads glTF and GLB |
@@ -59,7 +59,7 @@ Nothing else reaches the web.
 | `models/thirdparty/` | 99 | Works | Unchecked | varies (see the per-file table) |
 | `models/thirdparty/` | 8 | Works | Works | loaded by the web tests (modelFiles.test.ts) |
 | `music/` | 7 | Works | Partial | sampled, sfxr and SoundFont instruments silent |
-| `prefabs/` | 852 | Works | Not applicable | varies (see the per-file table) |
+| `prefabs/` | 1084 | Works | Not applicable | varies (see the per-file table) |
 | `samples/` | 1 | Not applicable | Not applicable | documentation, licence text, link or archive |
 | `samples/` | 26 | Works | Partial | varies (see the per-file table) |
 | `samples/` | 22 | Works | Unchecked | components supported; not marked web in the gallery |

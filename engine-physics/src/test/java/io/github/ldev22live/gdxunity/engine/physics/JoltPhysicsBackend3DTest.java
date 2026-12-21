@@ -308,6 +308,7 @@ class JoltPhysicsBackend3DTest {
     void shouldNameUnsupportedPlatforms() {
         assertEquals("windows/x86-64/com/github/stephengold/joltjni.dll", JoltNatives.resourceFor("Windows 11", "amd64"));
         assertEquals("linux/x86-64/com/github/stephengold/libjoltjni.so", JoltNatives.resourceFor("Linux", "x86_64"));
+        assertEquals("linux/aarch64/com/github/stephengold/libjoltjni.so", JoltNatives.resourceFor("Linux", "aarch64"));
         assertEquals("osx/aarch64/com/github/stephengold/libjoltjni.dylib", JoltNatives.resourceFor("Mac OS X", "aarch64"));
         IllegalStateException error = assertThrows(IllegalStateException.class, () -> JoltNatives.resourceFor("Windows 11", "aarch64"));
         assertTrue(error.getMessage().contains("aarch64"), error.getMessage());

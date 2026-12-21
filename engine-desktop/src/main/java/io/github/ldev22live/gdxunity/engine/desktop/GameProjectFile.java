@@ -15,7 +15,7 @@ import java.util.Properties;
  *
  * @param name       title of the game, or an empty string when the file has none
  * @param startScene scene played when no {@code --scene} is given, relative to the project, or an empty string
- * @param windowIcon PNG inside the project used as the window icon, or an empty string for the Forgeroom icon
+ * @param windowIcon PNG inside the project used as the window icon, or an empty string for the urGameForge icon
  */
 public record GameProjectFile(String name, String startScene, String windowIcon) {
     /** Name of the project file, the marker the editor looks for. */

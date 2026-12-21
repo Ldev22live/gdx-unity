@@ -86,7 +86,7 @@ class PackImporterTest {
         assertEquals(List.of("Kenney"), entry.authors());
         assertEquals("2026-11-19", entry.retrieved());
         assertEquals("glb, png", entry.format());
-        assertTrue(entry.importStatus().contains("left out 1 file(s) ForgeRoom cannot read (.fbx)"), entry.importStatus());
+        assertTrue(entry.importStatus().contains("left out 1 file(s) urGameForge cannot read (.fbx)"), entry.importStatus());
         assertTrue(entry.retrievedWith().contains("pack.zip"), "the archive's name, never a folder of the person's machine");
         assertEquals(sha256("glb"), manifest.find("thirdparty/kenney/nature-kit/Models/GLTF format/tree.glb").orElseThrow()
             .files().stream().filter(f -> f.original().equals("tree.glb")).findFirst().orElseThrow().sha256());

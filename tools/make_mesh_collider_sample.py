@@ -82,7 +82,7 @@ def build_model():
     lows = [min(p[k] for p in positions) for k in range(3)]
     highs = [max(p[k] for p in positions) for k in range(3)]
     return {
-        "asset": {"version": "2.0", "generator": "Forgeroom mesh collider sample (tools/make_mesh_collider_sample.py)"},
+        "asset": {"version": "2.0", "generator": "urGameForge mesh collider sample (tools/make_mesh_collider_sample.py)"},
         "scene": 0,
         "scenes": [{"nodes": [0]}],
         "nodes": [{"name": "terrain", "mesh": 0}],

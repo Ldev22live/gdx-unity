@@ -19,14 +19,14 @@ import java.util.Locale;
  * artifact of the host platform), so it is copied to a temporary folder named after the file's hash and loaded from there:
  * a changed library never meets a stale copy, and two game processes share one copy instead of fighting over a file lock.
  * <p>
- * Supported: Windows x64, Linux x64 and macOS arm64 (the artifacts the build bundles). Anything else fails with a message
+ * Supported: Windows x64, Linux x64, Linux arm64 and macOS arm64 (the artifacts the build bundles). Anything else fails with a message
  * naming the platform.
  */
 public final class JoltNatives {
     /** Characters of the library's SHA-256 used in the folder name: enough to tell two builds apart. */
     private static final int HASH_CHARS = 16;
     /** Prefix of the temporary folder that holds the extracted library. */
-    private static final String FOLDER_PREFIX = "forgeroom-jolt-";
+    private static final String FOLDER_PREFIX = "urgameforge-jolt-";
 
     private static boolean loaded;
 
@@ -72,11 +72,14 @@ public final class JoltNatives {
         if (os.contains("linux") && x64) {
             return "linux/x86-64/com/github/stephengold/libjoltjni.so";
         }
+        if (os.contains("linux") && arm64) {
+            return "linux/aarch64/com/github/stephengold/libjoltjni.so";
+        }
         if (os.contains("mac") && arm64) {
             return "osx/aarch64/com/github/stephengold/libjoltjni.dylib";
         }
         throw new IllegalStateException("3D physics has no native library for " + osName + " on " + arch
-            + " (supported: Windows x64, Linux x64, macOS arm64)");
+            + " (supported: Windows x64, Linux x64, Linux arm64, macOS arm64)");
     }
 
     private static Path extract(String resource) throws IOException {

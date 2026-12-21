@@ -58,7 +58,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * Roadmap MC.3, the 2D Studio slice (Appendix C4), its done-when: "the user changes the roof colour and window shape of a 2D house,
  * edits an animated character frame, returns to the world, plays, stops, saves and reopens with the changes intact." The house is the
- * ForgeRoom-original fixture ({@code fixtures/2d-sources/house}): a {@code .vector} drawing and a layered sprite whose Wall, Roof and
+ * urGameForge-original fixture ({@code fixtures/2d-sources/house}): a {@code .vector} drawing and a layered sprite whose Wall, Roof and
  * Window layers are drawn from it (TD-104). The character is the shipped hero sprite of the Sprite Animation sample.
  *
  * <p>Play runs the 2D scene without a genre: Platformer + 2D is a planned pair that Play refuses (roadmap M3c.7), and the done-when

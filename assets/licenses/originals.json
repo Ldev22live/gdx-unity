@@ -4,6 +4,404 @@
  "note": "Written by tools/record_original_assets.py (TD-099); licence of the repository: LICENSE",
  "files": [
   {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-30_00.sprite",
+   "bytes": 726,
+   "sha256": "5aa688d2f25317c425b909d9b80a851145d76d7421450985196bd83c071ed601",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-boulder"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-36_00.sprite",
+   "bytes": 818,
+   "sha256": "57eca4958c38f7a1982ea2df7ae8200a4df3af8dce42b802a72f02970183151e",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-boulder"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-44_00.sprite",
+   "bytes": 990,
+   "sha256": "04a178b3d941a1a2fe7961c936d3d42bc7df330be56b6ad765ea22bb3b6f0f6f",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-boulder"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/box-large-80_00.sprite",
+   "bytes": 746,
+   "sha256": "4618048e027a80130634cc7a55c2a3d07c206e148472ec2f545a180071f3fa7c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-270_00-near.sprite",
+   "bytes": 602,
+   "sha256": "80850da06b064d22d329e9a5c9288a074a7ea32e8c2b5ce182d12922dd16e721",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-300_00-near.sprite",
+   "bytes": 606,
+   "sha256": "bddc4937ad1a1e3a989bdf2e88c4306fe27a488689aef1792ebdc1d91700f3fa",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-330_00-near.sprite",
+   "bytes": 642,
+   "sha256": "9a2ca03c8b18a48fa47dc740d0dbff60b586a927e88b19e9035198feef36df15",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-360_00-near.sprite",
+   "bytes": 674,
+   "sha256": "cc9f9a174b76a7b8ddd8b5fceab5d8536e8b67ee4b45feb07ba4f9fe11e7ce3f",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-390_00-near.sprite",
+   "bytes": 690,
+   "sha256": "682c5d526a00e52de64d8768a08ca209aef6097655b733376d9a59af5f29f3e5",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-150_00-near.sprite",
+   "bytes": 714,
+   "sha256": "a178575976b4355ac2210e0adbff2cc42ce1ffae281f86e50b8d98d9a4665fe1",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-168_75-near.sprite",
+   "bytes": 746,
+   "sha256": "d1d7eaa8fb02695448f58cf92b87cf588e398b4dd1687b1786673706e86552cb",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-225_00-near.sprite",
+   "bytes": 874,
+   "sha256": "731fa79260ecafa523a0665816cad84a611a1c647febf0ba774a75614bf72074",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/chest-gold-37_50-near.sprite",
+   "bytes": 530,
+   "sha256": "e39857aeeb353409708f8668b85aae15d869f6d09c93eba68cf9f569d9b4c58a",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-dungeon-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/doe-22_50-near.sprite",
+   "bytes": 801,
+   "sha256": "d48f2299ddc4df8786568822e3ace4dd916ce64187028635f9fb723b2a52fd8c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/fox-5_00.sprite",
+   "bytes": 1276,
+   "sha256": "ee55a0c12679b0900c944acc79bd97bf11d555d2a7a1ed8ce826512978461ae2",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-fox"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/ground-tiles.sprite",
+   "bytes": 5658,
+   "sha256": "794eca5f8fa0d05c33cb75c02cf5eb5fe0085141ddff9496d4603d0a40ae7f74",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/hare-11_25-near.sprite",
+   "bytes": 561,
+   "sha256": "3ac869012967679829cccd26fcd2e1695624f43a80a6dd0bd8a7547f0c8d97cf",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/hills-far.sprite",
+   "bytes": 4075,
+   "sha256": "616299d2f2324b343ce442b1e79a77910ba2113fda20526fce27474a0d87f231",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/hills-near.sprite",
+   "bytes": 5139,
+   "sha256": "1f9caf0dfee2d12d817523e87928781dcea4923dd874cf33e08dbbe7af535e3d",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/knight-60_00.sprite",
+   "bytes": 9925,
+   "sha256": "7b83c1422d194e2a3bf3e9ca7c21945d515e512aef2b17aa1c4575013a7f6563",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rabbit-2_25-near.sprite",
+   "bytes": 482,
+   "sha256": "c3ffcf78bf5c77369539ec9d17862b0d50f5974f687062572edee9314aea4adc",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "opengameart-rabbit"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-112_50-near.sprite",
+   "bytes": 710,
+   "sha256": "4fffe0903fd60d79e6ab5c805eec9c6c9c992108bda708ce06a6d1b7ac9674aa",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-123_75-near.sprite",
+   "bytes": 746,
+   "sha256": "710ac820cb9342fbd582f67cf5e39cd7d715fab753df803e4a4eecd4ae14d02c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-135_00-near.sprite",
+   "bytes": 810,
+   "sha256": "1b9e953febd51d66486368eab2ce49716627932a3a5ab896844af3ca19baf461",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-157_50-near.sprite",
+   "bytes": 886,
+   "sha256": "f963680d01e8533a76dbde695ec51116eb83665c6c7b526bd8320f0fc5510cd0",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/sky.sprite",
+   "bytes": 727,
+   "sha256": "31becd0b3f223c1306c4d67c926c884992bb92f9e7b5cb8ef2ec4ba478d11e8a",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which"
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/squirrel-9_00-near.sprite",
+   "bytes": 533,
+   "sha256": "7181d2bdda5e534be60661dd2ab569bdf0a89a42bdb7e14004ac25a90238b7f9",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-105_00-near.sprite",
+   "bytes": 2299,
+   "sha256": "19300fb1dfb9b8a6ee37fdc482cab978c046bfd5bc6ea79a376091b5f5faaecf",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-82_50-near.sprite",
+   "bytes": 1850,
+   "sha256": "322ce464e419478e16a5728df159d2741c02a9ec28d34b431db8f5bc52e74d51",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-90_00-near.sprite",
+   "bytes": 2006,
+   "sha256": "83973ead89cfaea0d7258dd617e45169deb57c04c8d156a79f34250d779065e7",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-97_50-near.sprite",
+   "bytes": 2171,
+   "sha256": "220440e59845a602c59f1abde20079417152cab86e0104c6e7339dbbb0f77a33",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-75_00-near.sprite",
+   "bytes": 1374,
+   "sha256": "d09bba53b7f6d21965b83587026f4bb2b5cad6a2d3f4cc290b002716540cde8f",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-82_50-near.sprite",
+   "bytes": 1494,
+   "sha256": "f1ab65f7bd793f34984f9da61a6e9282a6eaeaf0ae980679f6885f4f4f698c50",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-90_00-near.sprite",
+   "bytes": 1638,
+   "sha256": "7639dec35476a5cdaf34def3f3373d6cd4a03e78ed3c121e808752c5603f7389",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-97_50-near.sprite",
+   "bytes": 1778,
+   "sha256": "425720f76026f0a644591d0be5b5077343cbe897594a5eabb723145e722b0900",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-105_00-near.sprite",
+   "bytes": 1943,
+   "sha256": "c36ef925d4144e0e3783437cb39b23b666fb9e1dd16126b3e3a41e1be61da450",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-75_00-near.sprite",
+   "bytes": 1435,
+   "sha256": "19c8fd4a86a26601a36a27d57ed3c013fd1d9b66261364d90fab5b2f22377d26",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-90_00-near.sprite",
+   "bytes": 1687,
+   "sha256": "7da3c7f9dae2961a17a23c845af52bc64b36f45078b8a329901db5006e469c21",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-97_50-near.sprite",
+   "bytes": 1831,
+   "sha256": "d9da76c800962c704a8e764b01b02faad5001036ac1dc018163b7c14e7954317",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-bare-1-a-color1-82_50-near.sprite",
+   "bytes": 826,
+   "sha256": "d5e31714d76b056c82333f837f88a311e1a246217496b324688b0936b78580ef",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
+   "path": "converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-bare-1-a-color1-90_00-near.sprite",
+   "bytes": 854,
+   "sha256": "c11a2acf89860fa3a82dd013e244d7983e3207e12e43a174858f216f9158607c",
+   "licence": "Apache-2.0",
+   "madeWith": "the editor's Project > Convert to 2D Platformer (TD-119): drawn side-on from the source scene's models, or drawn from its terrain, or generated (sky, ground tiles); conversion.json beside the scene says which",
+   "derivedFrom": [
+    "kaykit-forest-nature-pack"
+   ]
+  },
+  {
    "path": "converted/action-rpg-valley-3d-platformer-2d/sprites/bloodironknight-60_00.sprite",
    "bytes": 13981,
    "sha256": "81a60eef879c7d100d16bd48a5386328cedf50251d8658dece54de9c4d4adad9",
@@ -1426,6 +1824,16 @@
    ]
   },
   {
+   "path": "prefabs/buildings/Medieval Windmill (Yellow).png",
+   "bytes": 13631,
+   "sha256": "8da2e11a85db5e5961feebc4c83b2bbb3b9f2fa1a02a489b502ab628d13bec50",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
    "path": "prefabs/buildings/Prototype Wall.png",
    "bytes": 6712,
    "sha256": "adec9212d4032666d6cfb6e104fb91d36a4109eb2fad82224ab411de8bb471bd",
@@ -1436,11 +1844,101 @@
    ]
   },
   {
+   "path": "prefabs/buildings/Ruined House.png",
+   "bytes": 13614,
+   "sha256": "acb8e16e352e479860cf2c1403ef6cc94fab338c61e28f327d15c9183233ccb6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Scaffolding.png",
+   "bytes": 15050,
+   "sha256": "622b9451810d2b99dda83520a8a51227c38863fceab36f9e67a789e9ddc0b37e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Stone Bridge A.png",
+   "bytes": 2877,
+   "sha256": "0ea24704b8113f14391a5527288a4e3e1d64c259b002dd79f752e69cbafcc4cd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Stone Bridge B.png",
+   "bytes": 7623,
+   "sha256": "e95ca05cbdd66e1d8efd5a97b0cf637311d836eafa3b0b0747e36f9711e947a6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Stone Fence Gate.png",
+   "bytes": 8706,
+   "sha256": "703714036efbbabe6836d2a7259e7405dead88036c499d532923a3449fc1f92c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Stone Fence.png",
+   "bytes": 8405,
+   "sha256": "cb08ca03d367e1f79d30986384d535dc9bf57b722ecfd25bf596450566e254c3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
    "path": "prefabs/buildings/Watchtower.png",
    "bytes": 5140,
    "sha256": "3b61763df36695947c06db7c2b4d02494cd659e3989bb0e2140de0fff616b7fe",
    "licence": "Apache-2.0",
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)"
+  },
+  {
+   "path": "prefabs/buildings/Water Tower.png",
+   "bytes": 7254,
+   "sha256": "13c8ca6ab052183de1ec0043ec87769d027d88e4e54a8153c32d86e7be0e4103",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-city-builder-bits"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Wooden Fence Gate.png",
+   "bytes": 11676,
+   "sha256": "7f62341393712262e224d96f728b64a3759c1100706076d16d51652f371e9ea8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Wooden Fence Section.png",
+   "bytes": 10775,
+   "sha256": "42b6fa95268d1e8f508b0610a82039214ab44462a5148d2a327547edc8d8b23b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
   },
   {
    "path": "prefabs/buildings/Wooden Fence.png",
@@ -1450,6 +1948,296 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
    "derivedFrom": [
     "kenney-nature-kit"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Wooden Stage A.png",
+   "bytes": 11155,
+   "sha256": "be59ae3991ab638dd8c7a37c51cbf1ef5681320590cb887124358d82f41fb424",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Wooden Stage B.png",
+   "bytes": 13539,
+   "sha256": "dbe83eb96bb75ec94a281042013176406779c3d6b7b1032b09882a42b9e54177",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/buildings/Wooden Stage C.png",
+   "bytes": 13147,
+   "sha256": "78e0bd44f4a8a7e928b4dea9ff773bd7e586f699a2880c0970c2511c3b15523e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-medieval-hexagon-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Acornweevil (model).png",
+   "bytes": 9401,
+   "sha256": "ecd4e2cdd52763d4f971dcbee6f61ac6b94003893632590c931826cecfbd6a0b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Agentowl (model).png",
+   "bytes": 13082,
+   "sha256": "b4f476402d7cfef64e0c26e0d0649aa765857fe28986f558ec502d1528661414",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Anglerfish (model).png",
+   "bytes": 8664,
+   "sha256": "74ff2c1f5764465cfb5b4da62e9aba107c7ef00ff628c44ec7c18868b6605898",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Ankylosaurus (model).png",
+   "bytes": 12095,
+   "sha256": "1b0003715f3d51377531678ddf9a5274eb7b517bb9dd07158ec76ff9ea835aa7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Antlion Larva (model).png",
+   "bytes": 7864,
+   "sha256": "a300c7a64aa1168bdb49d7f4bcb1123be661fe6ed6d4253f2affde53bd2e017e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Aphid (model).png",
+   "bytes": 10396,
+   "sha256": "7967e1e83e57a1d6fce3c1d741ec6e41d352e8307b6d0350b0877b82f2ab8e0b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Archerfish (model).png",
+   "bytes": 13798,
+   "sha256": "464485576530e5483da2e537b27d2645cb3d8ff514db5437f4743523f7035a71",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Asian Elephant (model).png",
+   "bytes": 13527,
+   "sha256": "92b68851691ea1ef8c7f98fc09fdacccdb96b0f8af80e4564ad50fe3c534de58",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Asian Long Horned Beetle (model).png",
+   "bytes": 6757,
+   "sha256": "54774f71ac3a8ed25b9a31b4327a9445bd5feb0d1609f0ecf55cc37a629f932d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Asianladybeetle (model).png",
+   "bytes": 11542,
+   "sha256": "38f9e1fb3f842c68d4def4646344e5c6287a63815853c1fba36bf29f6e3dc07a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Atlas Beetle (model).png",
+   "bytes": 8580,
+   "sha256": "fda42e4aae25968867976ddd9ee8040098999d3e4df15583d5b035928fb53140",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Axolotl (model).png",
+   "bytes": 12791,
+   "sha256": "2ca0f9b5bf254053376acd7e15de38b0e70f0c357c90614610ea567d700172e7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Aye Aye (model).png",
+   "bytes": 10080,
+   "sha256": "a34ed3003864c48636e0b2711cae8dcba60c7935e4a5dc0f4527749e0e41904a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Baby Gorilla (model).png",
+   "bytes": 12265,
+   "sha256": "1bde58b407232df5dbcae3d04e927923bd190654a4863faa108483f66d3566bf",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Barbarian (model).png",
+   "bytes": 11728,
+   "sha256": "9d34da5b0b4f42157766bd5bdb06910354cc772e8c322bd2c8752a26486c5979",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Barn Owl (model).png",
+   "bytes": 16714,
+   "sha256": "8b378b67baf9b84c6c7f8538abcd661d879cf2d6b42e695a3bab0e22a938e02f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bat (model).png",
+   "bytes": 8282,
+   "sha256": "6c7669f02a26862e1fb2e5fcd8d5fb3121f46ccb558213879daad124e25d492a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Beaver (model).png",
+   "bytes": 11874,
+   "sha256": "91dd820e56797eb2a23de459536889f1bcdd7c57e371096cd5f891b39b745786",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bee (model).png",
+   "bytes": 7793,
+   "sha256": "540bd7cf661bc13fdbc8a5d1a8d40721629b6dd3bbd4a294b8297e4741dd1f05",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Beetle Grub (model).png",
+   "bytes": 10799,
+   "sha256": "904bd62144aaae25824e89ad6f5bd1e8ac19e14caea9fc5e170f59cae5440aeb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bird Of Paradise (model).png",
+   "bytes": 13004,
+   "sha256": "298c8ac7d9a436a5fb1524781975409a66adc04c0a2e25c22a1308b60e9c7a08",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Black Sheep (model).png",
+   "bytes": 12928,
+   "sha256": "94efccbaf5cdd43a3eccb2dcd72c71ca2e77d1da0784e038803cf051bff0a2ab",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Black Wolf (model).png",
+   "bytes": 10599,
+   "sha256": "95f8bddb0a2176f60e50e3016d35985b749d2dc51abb7af0dce3c8edb341c689",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bloodiron Grunt (model).png",
+   "bytes": 13148,
+   "sha256": "8b40f537b20010ad5b0a04bc79b88d2b90424a305ec45e895724545ed3914343",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bloodiron Halberdier (model).png",
+   "bytes": 12411,
+   "sha256": "56952f73c4e81582eb1deac3500f91f1e513b58123fab0481464377eb473ce08",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bloodiron Juggernaut (model).png",
+   "bytes": 17534,
+   "sha256": "c528d827313659bcc08662960a564f3a88f0f52c3a07b2ada71f1f24e9f3f165",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
    ]
   },
   {
@@ -1463,6 +2251,286 @@
    ]
   },
   {
+   "path": "prefabs/characters/Bloodiron Shieldwall (model).png",
+   "bytes": 10195,
+   "sha256": "132a1b5b5736097920420709dafb41441094322b70ccea9d689b6edf545c1f2a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bloodiron Smith (model).png",
+   "bytes": 12290,
+   "sha256": "48c9b0ee640b721bc3e8319d0b663acef930e8737d2df6c8e9952fc573972f89",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Blue (model).png",
+   "bytes": 13482,
+   "sha256": "9b49967378a933451de72dc0be1d0e3306cda30c23c0a138c73f19518c8ac8a7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Blue Swan (model).png",
+   "bytes": 10503,
+   "sha256": "ca3cd7ca759b939464d351d16d63c0e9e1ba426ba236fe11dd0701f9f5cd2cbc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Blue Tang (model).png",
+   "bytes": 13087,
+   "sha256": "c6f47ae718d3d6c69d778c01d750e80a8e3ac5032bcc578509ae17cae87d4c38",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Boar (model).png",
+   "bytes": 11856,
+   "sha256": "de561264a134660d99178dc48c75e94a8080ea09be6ff03d5bb82e5e823d7854",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Brahma Chicken (model).png",
+   "bytes": 12837,
+   "sha256": "4255b94163170e0efabd841837372511ea0da50bd11454f69e0eb8ef8254b01e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Budgie (model).png",
+   "bytes": 13506,
+   "sha256": "70b0b2f857a026d36e6dff3bd1868f0885b436aba4dea4d8084f654b242bdd2d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bull (model).png",
+   "bytes": 14598,
+   "sha256": "5046b59b8f67b581a20fad50a2df681834c7a132ae1db4cdccdb61d526f19eb8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Bunnykit (model).png",
+   "bytes": 12683,
+   "sha256": "f11757ae903a0493cf395468d1e0ee56a4ef98ffab29f6fb69da97f8e078d11a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Calf (model).png",
+   "bytes": 13938,
+   "sha256": "706cd7616a41b876983a4cfdea6eb6069e60fc75ec487c1dbefc23e37a4736ed",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Capegroundsquirrel (model).png",
+   "bytes": 10622,
+   "sha256": "bf28f84c223901e9e3f8edebe8f494987e3635ff8ac5ab37b2699bc23d4c7771",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Cardinal Beetle (model).png",
+   "bytes": 6360,
+   "sha256": "f715fca1470509afb636f01beb4955cde0244bd9146bf21d4b5d9ab70a569b48",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Carnotaurus (model).png",
+   "bytes": 11809,
+   "sha256": "846a37f74494adeceb15d6f1b0ebcd057349b2847ed249b85a6592f37a8ee0a6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Caucasus Beetle (model).png",
+   "bytes": 8399,
+   "sha256": "7c437e823237ec074c253c828aef336c567f2f168dfa4eb830dce8b3c615e3c2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Chick (model).png",
+   "bytes": 12141,
+   "sha256": "b99ddecd3293d102ccb0f4a34d10585d0bc7442bf4274e3e6554ad8f230b590c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Chihuahua (model).png",
+   "bytes": 12019,
+   "sha256": "1f9b27925de53aa87a7ac7748f7ed53affc9cf3b505c7037171002406eb2b51b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Chimaera (model).png",
+   "bytes": 11187,
+   "sha256": "de247d994d0da01ed363b0514f5c11dcb4fdc9086282bb3f6641c1320ad68e04",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Chimpanzee (model).png",
+   "bytes": 11544,
+   "sha256": "d894881be116a7cee955f15c41bdfadc24d677c3ceec73a2bf40879fc9963f33",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Chinchilla (model).png",
+   "bytes": 11979,
+   "sha256": "e0226f66b354bd604de0ad579c0b48e66ab4a638380dce183e3c4fa2bbd1bddd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Chubby Beaver (model).png",
+   "bytes": 13387,
+   "sha256": "7b70b59837812582f2e611bc5e27bd22df7cd98013e0844226e34b48a31fc162",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Click Beetle (model).png",
+   "bytes": 8339,
+   "sha256": "1656cb1c1341ebb5a55f21773492feb4e3f8b0c77e67cbc05162b143685c2cf5",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Cockroach (model).png",
+   "bytes": 7430,
+   "sha256": "4603efffdf8b193c9f3f50a8792617c142abc9708d8abe3f5360dc026bf6cecd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Corgi (model).png",
+   "bytes": 9441,
+   "sha256": "7f51c99abf04d8b20036828b05c67ae14e32acd93cb4c528f1aefda0c9b9f3b8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Crane Fly (model).png",
+   "bytes": 7086,
+   "sha256": "818ae908ab49a56f9f5096422d359a5f5cc6f3709180177e4aa1033e37e0efd2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Deer Horned Flower Beetle (model).png",
+   "bytes": 11140,
+   "sha256": "9d40a6dbdc80b170771030be340f738513b74fa18e31f68c1c5a46e381c25032",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Dingo (model).png",
+   "bytes": 13041,
+   "sha256": "abf67fac72ad42036c3bcc184b671cfb75b915b2ce9ef14d5418ac6bad75bed1",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Diving Beetle (model).png",
+   "bytes": 6340,
+   "sha256": "3a2d08530c3ca9bd8e23907f5aa003610ad5f944678e9f55022a7077a378d596",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
    "path": "prefabs/characters/Doe (model).png",
    "bytes": 12677,
    "sha256": "b20bae58536501e8e16b959d72ef9f83b7541bbfb0a5d69aba43a237431d3d44",
@@ -1470,6 +2538,136 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
    "derivedFrom": [
     "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Duck (model).png",
+   "bytes": 10380,
+   "sha256": "d4c01cbc055bedfd95ef1f13a227ab9af799fc085524f9516e57ee98d5529841",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Dung Beetle (model).png",
+   "bytes": 9058,
+   "sha256": "aad8f8fff3ad5f9860ff180017d7283c74223ba751792433492818859fb7d240",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Eagle (model).png",
+   "bytes": 11891,
+   "sha256": "51f9499a62e490afbf02c1f0103b5021406bc2dc5ab4d4b5877ec285541a02a7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Earwig (model).png",
+   "bytes": 7244,
+   "sha256": "fbc1865c17556eebf44b0190368aaf8b49af6ad1e8c97736ed56bd1ee60c2545",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Eland (model).png",
+   "bytes": 9824,
+   "sha256": "6c29af1107bf8aca890f12ccb67d39136c95b84cf7279f7c78b7b3f713498c35",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Elephant (model).png",
+   "bytes": 13877,
+   "sha256": "e329a535637733663f3064846ff1e381c971aab2cdc482d248ec3325a3babc54",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Elephant Beetle (model).png",
+   "bytes": 10256,
+   "sha256": "569b7792ea137284dd4e89340d8cf07e0dc68b32cf0b2d48f1571d108d6bb2de",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Elephantnose Fish (model).png",
+   "bytes": 9924,
+   "sha256": "1dfc363e7c5c6b5c1bd75077017ed61f72410aa914afb9b23f8b8b1493592b94",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Eyed Click Beetle (model).png",
+   "bytes": 9203,
+   "sha256": "1e2f41e42a13380897dc8293a302be76775972fde8ec966df199b3db8197ef0d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Five Horned Rhinoceros Beetle (model).png",
+   "bytes": 10059,
+   "sha256": "1f2f736684e857ca7193931c702147fdf4feb193d86f2baa86a562cfa98ceaab",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Flamingo (model).png",
+   "bytes": 11049,
+   "sha256": "1254acf5640bbf131e40fd1868a031c19c4a24b7ad038c30c0bcdc765d6839ac",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Flea (model).png",
+   "bytes": 10259,
+   "sha256": "7a2433b8c1eb797859d7d16864af1809fc5b98ad9a48018aa2e7fb90e4cf868b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Flower Chafer (model).png",
+   "bytes": 10782,
+   "sha256": "b35eac149489d8ca6f6a854c64bec5c2a02093c6a6c42c6a97758ecc06b96e32",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
    ]
   },
   {
@@ -1483,6 +2681,166 @@
    ]
   },
   {
+   "path": "prefabs/characters/Frigatebird (model).png",
+   "bytes": 11029,
+   "sha256": "6d1d5c672ca28cc771c9dc1c0952e5902dcb061ea6cae3fc9c549d9b874c3da6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Fugu (model).png",
+   "bytes": 10104,
+   "sha256": "5db25382e19fe1c179bbe0211197c70a23846adad4290bdb6b7e48b033a10c91",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Giant Water Bug (model).png",
+   "bytes": 9829,
+   "sha256": "00b110dff84728f95d9d0a8b057ad76f432ad8b401d803ae4d37b10492cb68fa",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Giraffe Stag Beetle (model).png",
+   "bytes": 7308,
+   "sha256": "2deae17d075f4d321888f3efd0a42d8019d47b5d9b2b42a1b499d5d821e95de1",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Giraffe Weevil (model).png",
+   "bytes": 8093,
+   "sha256": "d0399950ab7d32495417b8d82389a0c9a010e7810e3dfa3df4cc6341a4539fcc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Glass Frog (model).png",
+   "bytes": 12863,
+   "sha256": "e7cefcd31c13efeda901030a4ca691a37ead6d3af62337f4510b7ef535ddb99c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Goat (model).png",
+   "bytes": 12548,
+   "sha256": "9efefb0edda4df1c2af1cb490950399c7a55f8445cd2696cd0523ecb61b8f49f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Gobkit Fox (model).png",
+   "bytes": 12537,
+   "sha256": "f5c9e98407b729cfbd3e759152dba46dc672b11e63380b0522b97d3bc7c756a6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Golden Stag Beetle (model).png",
+   "bytes": 9510,
+   "sha256": "a81b2906a017ba950d06492a596bd6edecc4b46b94068c9685c63f2fcbef11a9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Goldenpheasant (model).png",
+   "bytes": 9658,
+   "sha256": "51860851efb6b4247e23ac9ac635edab6267f290d86a922af90c1958bdcdb24a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Goldfish (model).png",
+   "bytes": 11734,
+   "sha256": "1db5a68ac6777f8d68d1c56be8134c92d0bb037251b65f114fd601217b904572",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Golofa Beetle (model).png",
+   "bytes": 8464,
+   "sha256": "1ea67fedb790774ba2853f31bc9090405a05a8fa88b8ef4bbae8325530068b0c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Goose (model).png",
+   "bytes": 11890,
+   "sha256": "462b348dc3279ba76fcfb53054d14de46abf2d9931074f17f448a2443059fc1f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Gouldian Finch (model).png",
+   "bytes": 12711,
+   "sha256": "8bbcabdca341ace910555b7f8d1ad9b1de69cc4e6de5daf0fd1c910d23bdd82f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Greathornbill (model).png",
+   "bytes": 11131,
+   "sha256": "639cf5b6169c94c3ae2aea3214c91c7ed8052ab28b1445d605b80faef456ffdb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Grunt Sculpin (model).png",
+   "bytes": 12479,
+   "sha256": "f81849a8b9616660e047a9ad89058a7f6e35ac633150788ee9c49d60239180a4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
    "path": "prefabs/characters/Hare (model).png",
    "bytes": 10185,
    "sha256": "b0c4d94b435ed1318acdf3c41c8082a92aab4f0744f9a84918dc5a9f0d8ddc85",
@@ -1490,6 +2848,496 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
    "derivedFrom": [
     "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Harlequin Beetle (model).png",
+   "bytes": 10868,
+   "sha256": "e25f0acb8c90d57aceb0260735c2a75c5fe6ae3ab47759ba5579daa7fffa0642",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hawk Moth (model).png",
+   "bytes": 7464,
+   "sha256": "4376b93aef9e53f9a597d744577dc7febbfd73ffb8005f1d6ba597db5c1bcf9c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hedgehog (model).png",
+   "bytes": 12210,
+   "sha256": "9c33955efacbf15d90ae600d4aff2ccecf94c31dff4a0ad838723e073a3ec5c7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hercules Beetle (model).png",
+   "bytes": 9298,
+   "sha256": "d3f7c5cea2dd3204a8d504653d8d4f7dfa95f37b764d600f93149d61bfcb8065",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Highland Cow (model).png",
+   "bytes": 14548,
+   "sha256": "24f3033e0e0f3f93486eb4e6948b146ee04a73ef2214856390cfa559a3c7b37d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hippo (model).png",
+   "bytes": 8474,
+   "sha256": "76709f71321c42bec0b69401332f02fb7fd4f3246b02534f518ee7d0b1da544c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Holstein Cow (model).png",
+   "bytes": 13557,
+   "sha256": "b94b526c0d1198462236d6f9344d04a49aa7578814adf1e2c58c40b7b6b4d81f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hoopoe (model).png",
+   "bytes": 10108,
+   "sha256": "b85d8427192707e9dfd87d198dd1bc2947b5010af4b0dd125d5c2414d3d82975",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hoverfly (model).png",
+   "bytes": 8467,
+   "sha256": "ff32e07839d30ac11b795a84582712522f84d968dc560ec8064020768560f89a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Hummingbird (model).png",
+   "bytes": 9716,
+   "sha256": "41567a5ff68f6d7090618b24cff823fa664c99538a216adcbccca0f59484ece2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Jellyfish (model).png",
+   "bytes": 6770,
+   "sha256": "c7226f1718e6f3223c0974b8f3ba7a6f0e11de7a4cc7fb0b576c61b8e059592a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Jewelbeetle (model).png",
+   "bytes": 10467,
+   "sha256": "ee6418166c4510b36e231e7d6eae97070460de9bc05d5628696ae947636e3b23",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Katydid (model).png",
+   "bytes": 10210,
+   "sha256": "af42f0728dba81aeefca48baae95cef308122e60717ca391134598b8170f1042",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Kingfisher (model).png",
+   "bytes": 11800,
+   "sha256": "66bccc6487960b07b5b5233d962b3cbd7bd5796a03d3d6e4702c73e246d4f6cd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Kiwi (model).png",
+   "bytes": 10636,
+   "sha256": "a544a4d34a7e65a76588c7e0a88f3c0aef8b2c4655cb8860caa2a1ecbe68ede4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Knight (model).png",
+   "bytes": 10996,
+   "sha256": "9974dabd73b905a2ebab24d8ecf7f6d55a861ea22def46a1a48480296b0c3c35",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Koala (model).png",
+   "bytes": 13155,
+   "sha256": "635feb32686f988afee8a59ab79434c1bd9c8a6ad26e512d50a429f5aeaf392a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Lacewing (model).png",
+   "bytes": 9036,
+   "sha256": "aa9b7acf5964a99f5e60f9c857e5202fa006c9e9e3084bba5be69469ffad477d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Lamb (model).png",
+   "bytes": 14637,
+   "sha256": "c9d41aa3f4ab899eccff21afd2874b89be47016f3eacfaf0f779f876b8502133",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Largemouth Bass (model).png",
+   "bytes": 10821,
+   "sha256": "0be53b80da658a05c573a9dd99bc5dc2b80a8c02828def8c9ea5604a83b97ac9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Leaf Insect (model).png",
+   "bytes": 9744,
+   "sha256": "d77bbf5f3e8ed8a9a4acec7ab93c2c2daac5f40cf682e5bfaa255ba24f8daaf5",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Leaf Rolling Weevil (model).png",
+   "bytes": 7735,
+   "sha256": "970d9b763896b409244bd4bf4f2c6d20f3a04aca453bbc25ebb3d9571114b41b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Leafbeetle (model).png",
+   "bytes": 8255,
+   "sha256": "971640c69bca9b532fb5448ea559120ee1ff7edc2f7650e7ff244079885795da",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Leafcutter Ant (model).png",
+   "bytes": 10306,
+   "sha256": "892d17b863ca2bf5c86698708e268ebcd7e66986c4284530ec204180bf5a48c9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Lesser Stag Beetle (model).png",
+   "bytes": 7594,
+   "sha256": "190de3ca9217bf651db0c43946776fbc34280c5c0718bdb9c3ac0505bf265916",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Lion (model).png",
+   "bytes": 14311,
+   "sha256": "b4bd417fa8339adcec302e1bcdca6cd4392cd3d5e8df7da3229a782d27d85431",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Macaw (model).png",
+   "bytes": 11396,
+   "sha256": "f9b120501a06b0ae9dde63d7d1453a7397f23c5640234d326a358f4df454ba76",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Mage (model).png",
+   "bytes": 10398,
+   "sha256": "e85ab02893988f9b2d5e062d3eae1ad56e35daa0847a6d9eccb6f8d4ac36e216",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Manatee (model).png",
+   "bytes": 11608,
+   "sha256": "6adf7ed65772d8477551c6bf669ddaae58662a9b95f227f1259e2946f58bbd8f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Manticora (model).png",
+   "bytes": 7417,
+   "sha256": "2f97bd8764b217a0190ff00a7ab8ea8e33c70996fc214a348a0b590487694082",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Marmot (model).png",
+   "bytes": 11981,
+   "sha256": "665103b35878ffc054fdbe063bf48c31bca926942bbecf32f496603c868e3433",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Mayfly (model).png",
+   "bytes": 10134,
+   "sha256": "4a307010e73233fd5124e1feae24e6ce9819b448075db9eb3d18877c29b9b50a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Merino Ram (model).png",
+   "bytes": 15983,
+   "sha256": "1748499693ad9994af858a4af4f72b199e481b88f7511109cfcdee3bfebd8a55",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion A01 (model).png",
+   "bytes": 12344,
+   "sha256": "e7a732c4d866cc08bd9b68a39965a95dbc5742dbc9e79f5454926aa23bcbd147",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion A02 (model).png",
+   "bytes": 12126,
+   "sha256": "bfcf6fd09d87fb806be7d5a6d83075dadbc70260397a02774f859b251a118d52",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion B01 (model).png",
+   "bytes": 14342,
+   "sha256": "dd48bb775c2711faf1c689a3c0029eeffa73745899f8577c2fd0af4e8fe93124",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion B02 (model).png",
+   "bytes": 14298,
+   "sha256": "26ca616fd57fde8ab3f8eab2b163cc8cf33f90693405ed0b60e37e83580c1d20",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion C01 (model).png",
+   "bytes": 10890,
+   "sha256": "a57f104fbeb8b95cce511319453a2eec9bfdd427c1fbcd2c657892f73e4e1c8e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion C02 (model).png",
+   "bytes": 10109,
+   "sha256": "c83c5accb8422e46596baad6dff805c77b37446daf49b18556bb18b97a58e746",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion D01 (model).png",
+   "bytes": 10680,
+   "sha256": "61585822ee6ac16ef1c104fb04d24246058cef455470d963fcbd1e70228b4384",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minion D02 (model).png",
+   "bytes": 10296,
+   "sha256": "fe6075818ba19012afaba3bd81ab0e53ae568375b69ab693091ffba69e5db384",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-free-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Minotaurbeetle (model).png",
+   "bytes": 8474,
+   "sha256": "35fc7ea14978e23915821cedd885fd641de0c831af3e3a66178c81407f5779f0",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Mole (model).png",
+   "bytes": 11004,
+   "sha256": "d886f1d3d49dcb7923fcf6d236d91182b64f2c84b04438387d627f43a7c73481",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Mole Cricket (model).png",
+   "bytes": 10320,
+   "sha256": "64da639ee4758bb7d535a0ddc632d63dc959c299f9e565617d730e62f12a9efb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Moon Horned Dung Beetle (model).png",
+   "bytes": 7880,
+   "sha256": "9af395f6acbd1fbb700a3d09e73b42f61f83c13e576a5542568846282caa275d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Moorishidol (model).png",
+   "bytes": 11237,
+   "sha256": "3795cd1a04f8dd38eab27251e70d6b57b5cc05a5a7a4cf3c8329cb5e02f2a3f6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Mouflon (model).png",
+   "bytes": 12283,
+   "sha256": "3fa26af9aaac27d2059695d68960ffa41384f5e24408d8e13eeeb29bbc47e969",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Narwhal (model).png",
+   "bytes": 8485,
+   "sha256": "3c2f2ed8f77d37a0c39111500e2ee1e945281f68f402211f8627345d0e438fd7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Neptune Beetle (model).png",
+   "bytes": 9463,
+   "sha256": "5c77e89ed1fd23cacd62ff5a811034ff7069b4677cff4eba4ad2a0c5278e4177",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
    ]
   },
   {
@@ -1503,6 +3351,16 @@
    ]
   },
   {
+   "path": "prefabs/characters/Orc Chain Brute (model).png",
+   "bytes": 14354,
+   "sha256": "9852f20de2dd8ba760720ae335c660b80376a67a9cfebae27f22820f144fc92b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
    "path": "prefabs/characters/Orc Iron Guard (model).png",
    "bytes": 12155,
    "sha256": "6d5c80cfdf45a1dccb63f6ac24d335e7d44b802239e210e7fe5865db614441b8",
@@ -1510,6 +3368,283 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
    "derivedFrom": [
     "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Legion Commander (model).png",
+   "bytes": 13306,
+   "sha256": "50e5ed14a878355fb4b8c36e92cef3a13c16d9f05da399a035ab1f2bcc6c47f6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Legionary (model).png",
+   "bytes": 14756,
+   "sha256": "6c64d3052feac3dd16aba2dd5151094b3b1d0ad47c60a442629fd7154ab66cad",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Pyromancer (model).png",
+   "bytes": 14538,
+   "sha256": "4d2772b29eea5574b26fa075298c5fc5a0553cb8c2f258b3812ed407f14e60c7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Shield Bearer (model).png",
+   "bytes": 11479,
+   "sha256": "9f2d5a65e0053a762628ac0e79f3e4f591f983ba197187d048e8cbe20390017f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc War Drummer (model).png",
+   "bytes": 16724,
+   "sha256": "e2b31b5ce4ed19ef9d36cc845c58cdb468ee9b1d50d269d9d74e034d129e6aaf",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc War Shaman (model).png",
+   "bytes": 11744,
+   "sha256": "c53a5ffc9bc120063147d79a6cfebff71dd4ccfdceb6260f5c5f3fe1b4c5b5d9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orc Warband Champion (model).png",
+   "bytes": 12099,
+   "sha256": "5e3ae599303552653bb39f43bee1636194536b17db6cace6a51562c678c22ee1",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-human006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Orchid Mantis (model).png",
+   "bytes": 12189,
+   "sha256": "5f4bdc88399262658f05908c3668eaee0374849146d018b761eaa7042c9bfd5d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Ostrich (model).png",
+   "bytes": 11942,
+   "sha256": "d7e4ee47976aedfde9ca08300b70f59cfbc55a1079b80837113435cc6d4786b0",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Oviraptor (model).png",
+   "bytes": 11726,
+   "sha256": "6e4f34c246a3c21a215ca359c772b85a9fd80ccc7773f191be9c77a41db163dc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Owl (model).png",
+   "bytes": 14259,
+   "sha256": "3fd2ae889c0b65818dd5fc51dab09734736b11e2e470292dfd32ac29bb15868f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Pachycephalosaurus (model).png",
+   "bytes": 13735,
+   "sha256": "9130ec7f3865fe2f0bf0e2fb16b85f57b72f2d3bebc9be8a78a6feda33244128",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Palomino Horse (model).png",
+   "bytes": 12512,
+   "sha256": "b52000d3fc334a97c20716b387217d9fb5e21c78f9262c0515e88f70a001153a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Parrotfish (model).png",
+   "bytes": 12968,
+   "sha256": "c3193eb3140f7279b696a5a94302d029aff51aa921405221aa7e6c8657339272",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Peacock (model).png",
+   "bytes": 14670,
+   "sha256": "bb965d788ec3989e37088b6f90d36de9d4701e635f879e66d5759da7ba14fa48",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Pelican (model).png",
+   "bytes": 11020,
+   "sha256": "e2e0e7a0945cbadde32c814d22fb3401f0496e0a6f1e5cbd0a0cfe9013f8d12a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Penguin (model).png",
+   "bytes": 13080,
+   "sha256": "4ef331d6e0a7ba38b78524fc0786feba92b34abbd1871481027cc742041f09b2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Pig (model).png",
+   "bytes": 13176,
+   "sha256": "d55031d065031b4dfb4eaf5b71d793421bd9422cdca0d5a3f6820c622a0c87b4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Pigeon (model).png",
+   "bytes": 12285,
+   "sha256": "eb5eb8f00fb761fb78648fdf33c4ea937546ed50f48528eb79af42075571a15b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Piglet (model).png",
+   "bytes": 12946,
+   "sha256": "cab40be77fb7b82348c51413b22600ca980cf76110428e14d51838527a745e7f",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Platypus (model).png",
+   "bytes": 7342,
+   "sha256": "ca64420bad200b5176d2398535e28c2f7a465ce356ad8aa67b48e82731a0406e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Player.png",
+   "bytes": 5871,
+   "sha256": "39edc0fe2adfca687b4da364dc3443dfcd6d4c9bf196e253e53257f4740e1868",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)"
+  },
+  {
+   "path": "prefabs/characters/Plesiosaurus (model).png",
+   "bytes": 8178,
+   "sha256": "1f29605f6c35008978d95aaffa4c87fa10fb748b9d43487cf7dc44ef322cc1ff",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Poitoudonkey (model).png",
+   "bytes": 11839,
+   "sha256": "6cac8a33424962346b3e40322c9a63727ef9ec6ec65ea768c437547c61b211f3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Proboscismonkey (model).png",
+   "bytes": 11758,
+   "sha256": "d4a3b6d85393572251ac8662da3d4015b57d515f968b2d5d573682ff9e46e525",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Pterodactylus (model).png",
+   "bytes": 8463,
+   "sha256": "1212a6eea2dcb55ba680974a53d946c4c800b891ff3ac12728488a720cac4c58",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Puffin (model).png",
+   "bytes": 12077,
+   "sha256": "cce0c51b286e2e265a054de4246ebbe55ce02dbf2972f1674550a753c565c108",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Quail (model).png",
+   "bytes": 10176,
+   "sha256": "7284d7fc9c52224de8df8f6f28d1edc855e8ea5601ff20e018ffb8cbba7efba0",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
    ]
   },
   {
@@ -1523,6 +3658,336 @@
    ]
   },
   {
+   "path": "prefabs/characters/Rainbow Scarab (model).png",
+   "bytes": 10490,
+   "sha256": "b900d9ffadb5a560e04d3fbd91d2d353e7146eaaf8c12301ba2d60b9c0446ed6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Ranger (model).png",
+   "bytes": 11493,
+   "sha256": "93d76f4bb3d499e4178b5c093f185b6100e01da074503a0258e999a184624300",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rat (model).png",
+   "bytes": 10762,
+   "sha256": "ec0e134e0951054ce313b68cadc1c63565d6465d6e434067cd596f1aa1da1fee",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Razorbill (model).png",
+   "bytes": 10704,
+   "sha256": "9ce53911688e62cc9f8a00f03ec12d623f0d0cea9c3877d124fe7ee7ac45a069",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Red (model).png",
+   "bytes": 10086,
+   "sha256": "8d3eb00aa8cfeaff22eadecf307dfcbc26236196a7d3e08ad3fa55c089db8dc2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Redhornedowl (model).png",
+   "bytes": 13273,
+   "sha256": "0aa7c1e381c957aa5eb269ae2c43bcbadb8afbba327c816e5e502e4c55cde629",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rhino (model).png",
+   "bytes": 10237,
+   "sha256": "49398e0c75e501dda4b5319dc2b7d027509ed36f094c527b90a89928749c95e3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rockhopper Penguin (model).png",
+   "bytes": 13352,
+   "sha256": "f72a98cd504ef066dff4ccf65786cdc6ef2d7a05fda06040764772690d9df30b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rogue (model).png",
+   "bytes": 12291,
+   "sha256": "48972c81184e92419611818d2efd597d6acdeec4d9cce60c1051cba79cb34407",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rogue Hooded (model).png",
+   "bytes": 10790,
+   "sha256": "dd09866e24809652fea3db1c298640415f0b75d67050561b5a4848c1e1879900",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-adventurers-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rooster (model).png",
+   "bytes": 11800,
+   "sha256": "c9ea0904d1d7db32cc545b7cf7be2b735f5c131556ea7fc79a30817a7d471bcf",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rosalia Longhorn (model).png",
+   "bytes": 12813,
+   "sha256": "5ff951d85c0553946c956260eec578b1a6f540e5da9282b6e202e1b2e954e55a",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Rose Chafer (model).png",
+   "bytes": 11438,
+   "sha256": "92bb43870164a090cd825c8273734d920677e253a4f3435db28f97afdf77e4da",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sacred Ibis (model).png",
+   "bytes": 11010,
+   "sha256": "0bc7eac34277d43cc034607f7950e7d0d3820146f5d13a009ec8f4d4a8ff0f42",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sacred Scarab (model).png",
+   "bytes": 9457,
+   "sha256": "7f2d21315334e14a2fbc3612809fe01f72e5c67ca93b932f965b939da7680d04",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sawfish (model).png",
+   "bytes": 10982,
+   "sha256": "10aaa036bf56843f202ccdc4dfd71820eb3d5e29974110452a4420230f7af2bd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Scorpion (model).png",
+   "bytes": 11804,
+   "sha256": "3d8eccb1a3ef9b74fcede7d9da927c819e47209261e0abf075881de868bcf287",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sea Otter (model).png",
+   "bytes": 11370,
+   "sha256": "bf8099017d371d6306cd97460b5b75769058b8c23474cbe43dc00e3daa605ddb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Seagull (model).png",
+   "bytes": 11236,
+   "sha256": "2e65741af4e82cc1c213104cbef459414fcee2bacbe84cd53843e4ab94f4adac",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Seal (model).png",
+   "bytes": 12146,
+   "sha256": "200875ede58594172f3d48e5ad10540170ace757997702edf16e4079c7e258dd",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sebright Bantam (model).png",
+   "bytes": 12067,
+   "sha256": "a5939439dc2b14877fe714e4b89f99d6c4d8d494d41d2d7c26e401c017bd14fc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Shark (model).png",
+   "bytes": 7206,
+   "sha256": "f3d991380adc9d883953dcea66fdb520cd44e8ab52b2bf97485df65b8677e2c7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sheep (model).png",
+   "bytes": 14219,
+   "sha256": "3aadc5f4026fedcb8bf73a3bf2aec91a104238dc21c46ba76a48a459e94021a2",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Silverfish (model).png",
+   "bytes": 5439,
+   "sha256": "b7c133508e913f94285dc791d5ecf0deabad42d0c4272faa5cde24696cccfe38",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Skeleton Mage (model).png",
+   "bytes": 9452,
+   "sha256": "2682ed6271a6f34e880ea72bd93975791f1006605c57444751e60cca5bddf2a6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-skeletons-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Skeleton Minion (model).png",
+   "bytes": 11388,
+   "sha256": "118e1433754f65b0e5df89ee10a1d763b26bfb047eebc2be6ac8ba91cb193be7",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-skeletons-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Skeleton Rogue (model).png",
+   "bytes": 10959,
+   "sha256": "52b28596c0b27634f00308945aeee0420c3ea00c079e7160c30b8a3e2ff2e383",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-skeletons-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Skeleton Warrior (model).png",
+   "bytes": 11636,
+   "sha256": "0372620539b2cf8a92cc45d965ed27d3e40b5f219e7b4c1c10e6fb99eaa11181",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "kaykit-skeletons-animated"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Skull Deer (model).png",
+   "bytes": 12517,
+   "sha256": "d9df41f1e12ddf1c410093924d76800139b4a4f286f8764b0854947a387fd82c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Soldier Termite (model).png",
+   "bytes": 10141,
+   "sha256": "24253794a9c298d85553334303b92633463e2ae459d5e5ff9f5c31f4fdb023c3",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Spinosaurus (model).png",
+   "bytes": 12105,
+   "sha256": "0e65b8d2765c3b20a3630aa26019c6286dcd2aee30dd9de5926e402bf2661ee8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Spotted Cucumber Beetle (model).png",
+   "bytes": 6865,
+   "sha256": "e52cc8290bbb942d110681c246385bf331b788796634bdc5aa863448592f2ed9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Spotted Pig (model).png",
+   "bytes": 13012,
+   "sha256": "e086779e50e83ffefc0ce983e7dc0c22df42e961f0ecfa2868b706d25b3d700c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-farm-pack"
+   ]
+  },
+  {
    "path": "prefabs/characters/Squirrel (model).png",
    "bytes": 11008,
    "sha256": "4964048c34a37f0154c7c707630e938bdb294dff6ec870c29f66e00abae1ea43",
@@ -1530,6 +3995,106 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
    "derivedFrom": [
     "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Stegosaurus (model).png",
+   "bytes": 14014,
+   "sha256": "7bda4df423d87d2c0bdeb4fc5e81d866aa0a204adb2215658647b93f09b2d0f8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Steller's Sea Eagle (model).png",
+   "bytes": 10993,
+   "sha256": "af4d6ece50370363eaa4b2ac0357bcf2818bd2e1e9b7bdea4b12719ea2bf4100",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Stick Insect (model).png",
+   "bytes": 7585,
+   "sha256": "323cd3379056eca159880f981bcbe5c5fed4792b90ca458dd31ccb7d3a4729f6",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sturgeon (model).png",
+   "bytes": 12012,
+   "sha256": "18dafa8ce97f00f2af5c830ab9f0667bb39e5e764b8d0bf6d8d0b9b036b69f22",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sumatran Tiger (model).png",
+   "bytes": 12507,
+   "sha256": "efd02ba4109fcee5eae04e8c319a2a362dd946d493ab2e4638e9bf5063349154",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sun Bear (model).png",
+   "bytes": 12552,
+   "sha256": "2214ddc3963c3fb94f069bb7993ffb7359f4e7b87eb6dd83482f8dbc7c24d679",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal010-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Swallowtail (model).png",
+   "bytes": 6570,
+   "sha256": "e46e5e8badd1340b22640570ff21f55509d7969ba73d8f3b4924de45147f7642",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Sweetlips (model).png",
+   "bytes": 11337,
+   "sha256": "dd1e221e8d05da6a6ee36110dade6eaf9a3f9ef06148008247349753250340cb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal011-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Tarsier (model).png",
+   "bytes": 13528,
+   "sha256": "7a6202100ec67bd9c8b399c9675a338cec29ed58d22ec1b01fc5704a01b8230b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Tasmanian Devil (model).png",
+   "bytes": 12741,
+   "sha256": "dcc9206d300de6418d8d64ef91854b7199f96b32ebc8dbd374a259bc8eb4a9bc",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal007-pack"
    ]
   },
   {
@@ -1543,6 +4108,106 @@
    ]
   },
   {
+   "path": "prefabs/characters/Tiger (model).png",
+   "bytes": 12752,
+   "sha256": "afb977bc8be8a92f1fcc95fd502f6865cc96dede56d38330fb1ddab5f7403f3d",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal008-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Tiger Beetle (model).png",
+   "bytes": 8745,
+   "sha256": "595c69eb0b48573231814457de07d238c02c22c4c8efe422dd9d6f2b44a1f174",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Titan Beetle (model).png",
+   "bytes": 9465,
+   "sha256": "0d7bbebc9457a800d9c1d5c25272fd0a942c3c727c982eaf82847679969771b8",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Tortoise Beetle (model).png",
+   "bytes": 8486,
+   "sha256": "5fa06eba052689798e0cb9a8f1cda05c402cccc56958faf59cc8b0e20a4432c4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Toucan (model).png",
+   "bytes": 10768,
+   "sha256": "16c21e2e6f0a3811e69aa60822fd8ed3e48137bfdd92438f59f7c87fd97510d4",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-birds-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Treehopper (model).png",
+   "bytes": 10773,
+   "sha256": "646e3bd4b79987dbec0b843e80d38b50886e0e179ba8b33588bd4a4033b96854",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Trex (model).png",
+   "bytes": 12212,
+   "sha256": "3e5823d28cb5c987cbf7fb03610785ee8e6bc2096597c49af4a3465c5c1a3c7c",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Triceratops (model).png",
+   "bytes": 11447,
+   "sha256": "17392b580552320081a753eb9a188e25530670679024f00c916a70dfce163068",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-dino-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Turaco (model).png",
+   "bytes": 11628,
+   "sha256": "769340043ca75e4fa3a11ce91e72b68382b3ed6eb126bf552805f9c738295661",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal013-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Twentyeightspotladybird (model).png",
+   "bytes": 10798,
+   "sha256": "a1ed0a3be7b9b646015306523bb3422410a7e0c95d1dcd9cbe32722b23f2c4b9",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect002-pack"
+   ]
+  },
+  {
    "path": "prefabs/characters/Warrior (model).png",
    "bytes": 4170,
    "sha256": "2999cc08d44c243d14ef336756f71e8316d6430a3dcd7492f7e1d8fda30b6edf",
@@ -1550,6 +4215,56 @@
    "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
    "derivedFrom": [
     "opengameart-warrior-low-poly"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Water Strider (model).png",
+   "bytes": 5171,
+   "sha256": "ca4b9fccaddb788d158fbc15047c068f02a86b4e362aaa53816823af84e54458",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-insect001-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Whale (model).png",
+   "bytes": 10177,
+   "sha256": "41c5c65581553ed30ad84bd78fd2d813a16874a2af6f6e55530bbbc020477f30",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animalb-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Wild Boar (model).png",
+   "bytes": 12806,
+   "sha256": "7946fd76bd3171a825db15a7ca312f91d19069687cbdd6d2c1c78f4b034cfc1e",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal012-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Zebra (model).png",
+   "bytes": 13005,
+   "sha256": "acc18b1cef882190dbb0a4511490187f2134d3530c7b1739999bcd845250d85b",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal006-pack"
+   ]
+  },
+  {
+   "path": "prefabs/characters/Zebrafoal (model).png",
+   "bytes": 12730,
+   "sha256": "87b2e16832db9477538e4761d35915cdeb2da8d7e386eb74b27eb00ebfb3ebeb",
+   "licence": "Apache-2.0",
+   "madeWith": "tools/make_palette_thumbnails.py (the game runtime's drawing of the prefab)",
+   "derivedFrom": [
+    "gobkit-animal009-pack"
    ]
   },
   {
@@ -1918,6 +4633,7 @@
     "kaykit-adventurers-animated",
     "kaykit-dungeon-pack",
     "kaykit-forest-nature-pack",
+    "kaykit-medieval-hexagon-pack",
     "opengameart-boulder",
     "opengameart-fox",
     "opengameart-rabbit",
@@ -1994,6 +4710,9 @@
    "licence": "Apache-2.0",
    "madeWith": "tools/make_template_previews.py (the game runtime's drawing of the sample)",
    "derivedFrom": [
+    "kaykit-city-builder-bits",
+    "kaykit-dungeon-pack",
+    "kaykit-prototype-bits",
     "opengameart-hex-paver-b",
     "opengameart-horror-sci-fi-map-kit",
     "opengameart-thin-zombie",

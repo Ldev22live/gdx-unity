@@ -66,7 +66,7 @@ public final class MeshFixtureImport {
             Files.writeString(exchange, mesh.modelJson());
             JsonValue record = object();
             record.addChild("schemaVersion", new JsonValue(1));
-            put(record, "importer", "Forgeroom static mesh importer / .mesh v1");
+            put(record, "importer", "urGameForge static mesh importer / .mesh v1");
             put(record, "sourcePath", mesh.sourcePath());
             record.addChild("inputs", inputs);
             JsonValue outputs = object();

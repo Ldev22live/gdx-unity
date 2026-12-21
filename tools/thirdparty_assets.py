@@ -9,7 +9,7 @@ Run from the repository root:
   python tools/thirdparty_assets.py install <fetch_json> <download_dir> <category> <dest_folder> <format> <date>
       Copies a fetched asset into assets/<dest_folder>/ and writes its entry in assets/licenses/manifest.json (replacing an
       entry with the same id): source, licence and its evidence, authors, retrieval date and tool, and every file's original
-      name, size and SHA-256. The manifest is what ForgeRoom reads for a file's licence (ThirdPartyManifest).
+      name, size and SHA-256. The manifest is what urGameForge reads for a file's licence (ThirdPartyManifest).
   python tools/thirdparty_assets.py check-archive <zip>
       Lists a downloaded archive (for example a Kenney pack fetched by a person in a browser) and refuses it when an entry
       has an absolute path, "..", a link, or an executable or script extension.
@@ -25,11 +25,11 @@ import sys
 import urllib.request
 import zipfile
 
-USER_AGENT = "ForgeRoom-asset-import/1.0"
+USER_AGENT = "urGameForge-asset-import/1.0"
 API = "https://api.polyhaven.com"
 RESOLUTION = "1k"
 TEXTURE_MAPS = ("Diffuse", "nor_gl", "arm")
-# What ForgeRoom can read (AssetType): anything else in a download is reported, never imported
+# What urGameForge can read (AssetType): anything else in a download is reported, never imported
 SUPPORTED = {".gltf", ".glb", ".bin", ".png", ".jpg", ".jpeg", ".wav", ".ogg", ".txt", ".md"}
 REFUSED = {".exe", ".dll", ".so", ".dylib", ".bat", ".cmd", ".ps1", ".sh", ".com", ".msi", ".jar", ".js", ".vbs", ".py",
            ".scr", ".app", ".apk", ".lnk"}

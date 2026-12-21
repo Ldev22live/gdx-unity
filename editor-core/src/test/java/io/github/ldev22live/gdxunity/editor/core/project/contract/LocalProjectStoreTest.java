@@ -182,4 +182,30 @@ class LocalProjectStoreTest {
 
         assertTrue(paths(copy.manifest()).contains("graphs/Helper.graph"), "Save Mine as a Copy also lists every declared file");
     }
+
+    @Test
+    void shouldSaveAndReopenManyDeclaredJsonFilesAccuratelyAndQuickly() throws IOException {
+        Path root = copyFixture("many-files");
+        for (int dir = 0; dir < 20; dir++) {
+            for (int i = 0; i < 20; i++) {
+                write(root, "prefabs/group" + dir + "/item_" + i + ".prefab",
+                    "{\"name\": \"Item " + i + "\", \"tag\": \"TransformComponent\", \"note\": \"Quest: test\", \"mat\": \"" + MATERIAL + "\"}");
+            }
+        }
+        LocalProjectStore store = editorStore(root, null);
+
+        long saveStart = System.nanoTime();
+        ProjectManifest saved = saveScene(store, root, Map.of());
+        long saveMs = (System.nanoTime() - saveStart) / 1_000_000L;
+
+        long openStart = System.nanoTime();
+        ProjectStore.OpenResult reopened = store.open();
+        long openMs = (System.nanoTime() - openStart) / 1_000_000L;
+
+        assertEquals(402, saved.assets().size(), "400 prefabs + scene + material");
+        assertEquals(List.of(), AssetInventory.verify(root, saved));
+        assertEquals(List.of(), reopened.notes(), "reopen verifies every declared file cleanly");
+        assertTrue(saveMs < 10_000L, "402-file save should complete well under 10s, took " + saveMs + " ms");
+        assertTrue(openMs < 10_000L, "402-file reopen should complete well under 10s, took " + openMs + " ms");
+    }
 }

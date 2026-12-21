@@ -13,9 +13,9 @@ class EditorRelaunchTest {
 
     @Test
     void shouldStartThePackagedLauncherOnTheProjectAndSceneWhenThereIsOne() {
-        EditorRelaunch.Origin packaged = new EditorRelaunch.Origin("C:/Forgeroom/ForgeroomEditor.exe", "C:/Forgeroom/runtime",
-            List.of("-Xmx2g"), "C:/Forgeroom/app/editor.jar", true);
-        assertEquals(List.of("C:/Forgeroom/ForgeroomEditor.exe", "--project", PROJECT.getPath(), "--scene", "scenes/Main.json"),
+        EditorRelaunch.Origin packaged = new EditorRelaunch.Origin("C:/urGameForge/urGameForgeEditor.exe", "C:/urGameForge/runtime",
+            List.of("-Xmx2g"), "C:/urGameForge/app/editor.jar", true);
+        assertEquals(List.of("C:/urGameForge/urGameForgeEditor.exe", "--project", PROJECT.getPath(), "--scene", "scenes/Main.json"),
             EditorRelaunch.command(packaged, PROJECT, "scenes/Main.json"));
     }
 

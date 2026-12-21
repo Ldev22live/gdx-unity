@@ -32,7 +32,7 @@ import java.util.TreeSet;
  * boulder, stone or cliff a rock; bush, plant, flower, fern, grass, shrub or mushroom a plant; anything else Other.
  * <b>Thumbnails</b> are the {@code .png} beside the prefab with the same name ({@code tools/make_palette_thumbnails.py} renders them).
  * <b>Licences</b> come from the project's {@code licenses/manifest.json} for the files the prefab uses (TD-094); a prefab that uses no
- * recorded file is made in ForgeRoom.
+ * recorded file is made in urGameForge.
  *
  * <p><b>Palette entries</b> (CART-006): a prefab may have a {@code <Name>.palette.json} beside it, written by
  * {@code tools/make_library_prefabs.py} from the files it places: its group within Characters (Players, NPCs, Enemies, Animals,
@@ -42,8 +42,8 @@ import java.util.TreeSet;
  * with the reason ({@code unsupported.json}, {@link #unsupported}), so the palette names them instead of hiding them.
  */
 public final class ObjectPalette {
-    /** What a prefab made only of ForgeRoom's own shapes and files says about its licence. */
-    public static final String MADE_IN_FORGEROOM = "Made in ForgeRoom (no third-party files)";
+    /** What a prefab made only of urGameForge's own shapes and files says about its licence. */
+    public static final String MADE_IN_URGAMEFORGE = "Made in urGameForge (no third-party files)";
     private static final String PREFAB_EXTENSION = ".prefab";
     private static final String THUMBNAIL_EXTENSION = ".png";
     /** The palette entry beside a prefab, with the prefab's name (CART-006). */
@@ -381,14 +381,14 @@ public final class ObjectPalette {
         return Category.OTHER;
     }
 
-    /** "CC0 1.0 · Nature Kit by Kenney (kenney.nl)" for the recorded files among {@code files}, or {@link #MADE_IN_FORGEROOM}. */
+    /** "CC0 1.0 · Nature Kit by Kenney (kenney.nl)" for the recorded files among {@code files}, or {@link #MADE_IN_URGAMEFORGE}. */
     static String licenceOf(ThirdPartyManifest manifest, Iterable<String> files) {
         Map<String, ThirdPartyManifest.Entry> sources = new LinkedHashMap<>();
         for (String file : files) {
             manifest.find(file).ifPresent(entry -> sources.putIfAbsent(entry.id(), entry));
         }
         if (sources.isEmpty()) {
-            return MADE_IN_FORGEROOM;
+            return MADE_IN_URGAMEFORGE;
         }
         List<String> parts = new ArrayList<>();
         Set<String> licences = new TreeSet<>();

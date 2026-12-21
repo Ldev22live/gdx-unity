@@ -298,4 +298,31 @@ class ProjectContractTest {
         List<String> required = CapabilityPolicy.requiredAfterSave(List.of("scene/1", "preserve-unknown/1"), reversed);
         assertEquals(List.of("scene/1", "preserve-unknown/1", "ownership/1", "scenario/1"), required);
     }
+
+    @Test
+    void shouldResolveNestedPathsWithResolverWhilePreservingSymlinkContainment() throws IOException {
+        Path root = copyFixture("resolver");
+        ProjectPaths.Resolver resolver = ProjectPaths.resolver(root);
+
+        Path existing = resolver.resolveExistingRegularFile(SCENE);
+        assertEquals(root.toRealPath().resolve(SCENE), existing);
+        assertNull(resolver.resolveExistingRegularFile("nonexistent/missing.txt"));
+        assertNull(resolver.resolveExistingRegularFile("scenes"), "a directory is not a regular file");
+        assertEquals(root.toRealPath().resolve("newdir/newscene.json"), resolver.resolve("newdir/newscene.json"));
+
+        Path outside = Files.createDirectories(temp.resolve("outside-resolver"));
+        Path outsideFile = Files.writeString(outside.resolve("secret.txt"), "secret");
+        try {
+            Files.createSymbolicLink(root.resolve("escape-dir"), outside);
+            Files.createSymbolicLink(root.resolve("escape-file.txt"), outsideFile);
+        } catch (IOException | UnsupportedOperationException e) {
+            return; // creating symbolic links needs a privilege on Windows; non-symlink checks above still ran
+        }
+        assertTrue(assertThrows(ProjectPaths.UnsafePathException.class, () -> resolver.resolve("escape-dir/secret.txt"))
+            .getMessage().contains("symbolic link"));
+        assertTrue(assertThrows(ProjectPaths.UnsafePathException.class, () -> resolver.resolveExistingRegularFile("escape-dir/secret.txt"))
+            .getMessage().contains("symbolic link"));
+        assertTrue(assertThrows(ProjectPaths.UnsafePathException.class, () -> resolver.resolveExistingRegularFile("escape-file.txt"))
+            .getMessage().contains("symbolic link"));
+    }
 }

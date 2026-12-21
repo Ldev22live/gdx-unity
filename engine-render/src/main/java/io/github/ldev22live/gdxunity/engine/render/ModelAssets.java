@@ -1,6 +1,9 @@
 package io.github.ldev22live.gdxunity.engine.render;
 
 import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.Mesh;
+import com.badlogic.gdx.graphics.VertexAttribute;
+import com.badlogic.gdx.graphics.VertexAttributes;
 import com.badlogic.gdx.graphics.g3d.Model;
 import com.badlogic.gdx.graphics.g3d.ModelInstance;
 import com.badlogic.gdx.graphics.g3d.model.Animation;
@@ -12,6 +15,7 @@ import io.github.ldev22live.gdxunity.engine.core.resource.ResourceDisposalExcept
 import io.github.ldev22live.gdxunity.engine.render.components.ModelComponent.ModelInfo;
 import net.mgsx.gltf.loaders.glb.GLBLoader;
 import net.mgsx.gltf.loaders.gltf.GLTFLoader;
+import net.mgsx.gltf.scene3d.attributes.PBRVertexAttributes;
 import net.mgsx.gltf.scene3d.scene.SceneAsset;
 
 import java.io.File;
@@ -32,6 +36,10 @@ public class ModelAssets implements Disposable {
 
     /** Bones the skinning shader is configured for; models with more are refused with a clear message. */
     public static final int MAX_BONES = 64;
+    /** Morph-target vertex attributes supported by gdx-gltf's PBR shader (e.g. 4 position+normal targets or 8 position-only targets). */
+    public static final int MAX_MORPH_TARGET_ATTRIBUTES = 8;
+    /** Total vertex attributes per mesh guaranteed by OpenGL (GL_MAX_VERTEX_ATTRIBS); more cannot bind to the PBR shader. */
+    public static final int MAX_VERTEX_ATTRIBUTES = 16;
 
     /** A loaded model: shared by every entity showing the same file. */
     public record LoadedModel(Model model, ModelInfo info) {}
@@ -104,14 +112,67 @@ public class ModelAssets implements Disposable {
             infos.put(key, ModelInfo.failed("Cannot load " + key + ": " + rootMessage(e)));
             return;
         }
-        if (asset.maxBones > MAX_BONES) {
+        String compatibilityError = validateRenderCompatibility(key, asset);
+        if (compatibilityError != null) {
             asset.dispose();
-            infos.put(key, ModelInfo.failed(key + " has " + asset.maxBones + " bones per mesh; up to "
-                + MAX_BONES + " are supported"));
+            infos.put(key, ModelInfo.failed(compatibilityError));
             return;
         }
         loaded.put(key, asset);
         infos.put(key, describe(asset.scene.model, asset.maxBones));
+    }
+
+    /**
+     * Verifies that a loaded glTF/GLB asset fits the 3D PBR shader's bone, morph-target and vertex-attribute limits (CART-003).
+     * Valid morph targets within the shader limits are preserved; models that would fail shader creation at render time are
+     * rejected here with a clear diagnostic so they never crash {@code ModelBatch.flush()}.
+     *
+     * @return null when compatible, or a user-facing diagnostic explaining why the model cannot be rendered
+     */
+    static String validateRenderCompatibility(String label, SceneAsset asset) {
+        if (asset == null || asset.scene == null || asset.scene.model == null) {
+            return label + " contains no renderable scene model";
+        }
+        if (asset.maxBones > MAX_BONES) {
+            return label + " has " + asset.maxBones + " bones per mesh; up to " + MAX_BONES + " are supported";
+        }
+        int maxMorphAttributes = 0;
+        int maxTotalAttributes = 0;
+        for (Mesh mesh : asset.scene.model.meshes) {
+            VertexAttributes attributes = mesh.getVertexAttributes();
+            if (attributes == null) {
+                continue;
+            }
+            int totalAttributes = attributes.size();
+            int morphAttributes = 0;
+            for (int i = 0; i < totalAttributes; i++) {
+                VertexAttribute attribute = attributes.get(i);
+                if (isMorphTargetAttribute(attribute)) {
+                    if (attribute.unit < 0 || attribute.numComponents <= 0) {
+                        return label + " has malformed morph-target vertex attribute " + attribute.alias;
+                    }
+                    morphAttributes++;
+                }
+            }
+            maxMorphAttributes = Math.max(maxMorphAttributes, morphAttributes);
+            maxTotalAttributes = Math.max(maxTotalAttributes, totalAttributes);
+        }
+        if (maxMorphAttributes > MAX_MORPH_TARGET_ATTRIBUTES) {
+            return label + " has " + maxMorphAttributes + " morph-target vertex attributes per mesh; up to "
+                + MAX_MORPH_TARGET_ATTRIBUTES + " are supported (CART-003)";
+        }
+        if (maxTotalAttributes > MAX_VERTEX_ATTRIBUTES) {
+            return label + " has " + maxTotalAttributes + " vertex attributes per mesh; up to "
+                + MAX_VERTEX_ATTRIBUTES + " are supported";
+        }
+        return null;
+    }
+
+    private static boolean isMorphTargetAttribute(VertexAttribute attribute) {
+        int usage = attribute.usage;
+        return usage == PBRVertexAttributes.Usage.PositionTarget
+            || usage == PBRVertexAttributes.Usage.NormalTarget
+            || usage == PBRVertexAttributes.Usage.TangentTarget;
     }
 
     /** Clip lengths, rest-pose bounds and bone count of a loaded model. */

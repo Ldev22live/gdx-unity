@@ -174,7 +174,7 @@ public final class GraphTypeScriptGenerator {
             lines.add("import { ScriptComponent } from \"../runtime/ScriptComponent\";");
             lines.add("");
             lines.add("/**");
-            lines.add(" * Generated from the graph \"" + graph.getName().replace("*/", "* /") + "\" by Forgeroom (Visual Scripting > Generate TypeScript).");
+            lines.add(" * Generated from the graph \"" + graph.getName().replace("*/", "* /") + "\" by urGameForge (Visual Scripting > Generate TypeScript).");
             lines.add(" * Save it as " + WEB_SCRIPT_FOLDER + "/" + name + ".ts and register it in the script registry, for example");
             lines.add(" * registry.register(\"generated." + name + "\", () => new " + name + "()), then bind it to an entity with an Entity Script");
             lines.add(" * Binding component named generated." + name + ". Edit it freely; generating again writes the text anew.");

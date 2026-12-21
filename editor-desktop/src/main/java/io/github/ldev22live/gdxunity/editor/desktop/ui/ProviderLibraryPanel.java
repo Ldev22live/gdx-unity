@@ -83,7 +83,7 @@ public class ProviderLibraryPanel extends Table {
     private final EditorLog log;
     private final Runnable onImported;
     private final ExecutorService worker = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "forgeroom-asset-library");
+        Thread thread = new Thread(runnable, "urgameforge-asset-library");
         thread.setDaemon(true);
         return thread;
     });
@@ -379,7 +379,7 @@ public class ProviderLibraryPanel extends Table {
         options = loaded;
         if (loaded.isEmpty()) {
             resolutionBox.setItems("none");
-            downloadStatus.setText("No resolution in a format ForgeRoom reads (glTF, or JPEG texture maps).");
+            downloadStatus.setText("No resolution in a format urGameForge reads (glTF, or JPEG texture maps).");
             return;
         }
         Array<String> items = new Array<>();
@@ -462,7 +462,7 @@ public class ProviderLibraryPanel extends Table {
         String message = "Downloaded " + asset.name() + " (" + option.label() + ", " + DownloadOption.formatBytes(option.totalBytes())
             + ") into " + asset.folder() + (result.materialPath().isEmpty() ? "" : "; material " + result.materialPath());
         if (!result.leftOut().isEmpty()) {
-            message += "; left out " + result.leftOut().size() + " file(s) ForgeRoom cannot read (see the Console)";
+            message += "; left out " + result.leftOut().size() + " file(s) urGameForge cannot read (see the Console)";
         }
         editorState.setStatusMessage(message, false);
         log.info(LOG_SOURCE, message);

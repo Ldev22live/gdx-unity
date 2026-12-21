@@ -22,7 +22,7 @@ import java.util.TreeSet;
  * Poly Haven (TD-095) through its public API ({@code https://api.polyhaven.com}): every asset is CC0. The API has no text search,
  * so the catalogue of a type is fetched whole (about a megabyte), kept for the session and on disk, and searched here. Models come as
  * glTF with their buffer and textures; textures as the base colour, OpenGL normal and ARM (occlusion, roughness, metalness) maps in
- * JPEG, the three a ForgeRoom material uses.
+ * JPEG, the three a urGameForge material uses.
  */
 public final class PolyHavenProvider implements AssetProvider {
     /** The API's address. */
@@ -143,7 +143,7 @@ public final class PolyHavenProvider implements AssetProvider {
 
     @Override
     public String retrievedWith(DownloadOption option) {
-        return "ForgeRoom Asset Library: Poly Haven public API, " + option.label() + ", MD5 checked";
+        return "urGameForge Asset Library: Poly Haven public API, " + option.label() + ", MD5 checked";
     }
 
     /** The catalogue's assets of {@code type} from the API's {@code /assets} answer; assets of another type are skipped. */

@@ -41,6 +41,7 @@ public final class MeshSaveSession {
 
     /** Canonical project location for models created by the modeling workspace. */
     private static final String DIRECTORY = "models/edited";
+    /** glTF {@code asset.extras} key naming the source mesh. Kept from the Forgeroom name: it is stored in users' files, so renaming it would break them. */
     private static final String ORIGIN = "forgeroomMeshSource";
     private final Path root;
     private final Entity part;

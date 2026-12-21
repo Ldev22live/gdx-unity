@@ -105,7 +105,7 @@ export class StudioLayout {
   // ---- Header -------------------------------------------------------------------------------------------------------------
 
   private buildHeader(): void {
-    const logo = h("span", { class: "studio-logo", "aria-hidden": "true" }, "F");
+    const logo = h("img", { class: "studio-logo", src: "./urgameforge-logo.svg", alt: "", "aria-hidden": "true" });
     const brand = h("div", { class: "studio-brand" }, logo, h("strong", {}, "urGameForge"), h("span", { class: "studio-sep" }, "/"), this.worldName,
       byId("dirty"));
     const add = byId<HTMLSelectElement>("add");

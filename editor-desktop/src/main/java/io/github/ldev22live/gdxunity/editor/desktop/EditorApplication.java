@@ -266,8 +266,8 @@ public class EditorApplication extends ApplicationAdapter {
     /** The reference layout's header and tab row heights (UI M3b). */
     private static final float HEADER_HEIGHT = 44f;
     private static final float TAB_ROW_HEIGHT = 46f;
-    /** The logo before "ForgeRoom" in the header: the window icon, from the classpath. */
-    private static final String LOGO_RESOURCE = "forgeroom-icon-64.png";
+    /** The logo before "urGameForge" in the header: the window icon, from the classpath. */
+    private static final String LOGO_RESOURCE = "urgameforge-icon-64.png";
     private static final float LOGO_SIZE = 26f;
     /** Size of the header's Save, Undo and Redo icon buttons. */
     private static final float HEADER_ICON_SIZE = 32f;
@@ -1563,7 +1563,7 @@ public class EditorApplication extends ApplicationAdapter {
             polyHavenPanel.dispose();
         }
         io.github.ldev22live.gdxunity.editor.core.asset.library.JdkHttpSource http =
-            new io.github.ldev22live.gdxunity.editor.core.asset.library.JdkHttpSource(forgeRoomVersion(),
+            new io.github.ldev22live.gdxunity.editor.core.asset.library.JdkHttpSource(urGameForgeVersion(),
                 io.github.ldev22live.gdxunity.editor.core.asset.library.PolyHavenProvider.HOSTS);
         // UI M7: previews come from the same cache folder; downloads are placed on the ground or applied to the selection
         io.github.ldev22live.gdxunity.editor.desktop.ui.ProviderLibraryPanel.Placement placement =
@@ -1588,7 +1588,7 @@ public class EditorApplication extends ApplicationAdapter {
             ambientCgPanel.dispose();
         }
         io.github.ldev22live.gdxunity.editor.core.asset.library.JdkHttpSource ambientHttp =
-            new io.github.ldev22live.gdxunity.editor.core.asset.library.JdkHttpSource(forgeRoomVersion(),
+            new io.github.ldev22live.gdxunity.editor.core.asset.library.JdkHttpSource(urGameForgeVersion(),
                 io.github.ldev22live.gdxunity.editor.core.asset.library.AmbientCgProvider.HOSTS);
         this.ambientCgPanel = new io.github.ldev22live.gdxunity.editor.desktop.ui.ProviderLibraryPanel(skin,
             new io.github.ldev22live.gdxunity.editor.core.asset.library.AmbientCgProvider(ambientHttp, assetLibraryCacheDir), ambientHttp,
@@ -2672,7 +2672,7 @@ public class EditorApplication extends ApplicationAdapter {
         }
         File template = GameExporter.locateTemplate();
         if (template == null) {
-            editorState.setStatusMessage("Export Game works from the packaged editor (ForgeroomEditor.exe); this is a development run", true);
+            editorState.setStatusMessage("Export Game works from the packaged editor (urGameForgeEditor.exe); this is a development run", true);
             return;
         }
         String startScene = project.getRoot().toPath().relativize(scene.toPath().toAbsolutePath()).toString();
@@ -2863,10 +2863,10 @@ public class EditorApplication extends ApplicationAdapter {
     }
 
     /**
-     * ForgeRoom's version for the Asset Library's User-Agent (TD-095): the packaged launcher's {@code jpackage.app-version}, or
+     * urGameForge's version for the Asset Library's User-Agent (TD-095): the packaged launcher's {@code jpackage.app-version}, or
      * {@value #DEVELOPMENT_VERSION} in a development run.
      */
-    static String forgeRoomVersion() {
+    static String urGameForgeVersion() {
         return System.getProperty("jpackage.app-version", DEVELOPMENT_VERSION);
     }
 
@@ -3859,7 +3859,7 @@ public class EditorApplication extends ApplicationAdapter {
                 }
             } catch (RuntimeException e) {
                 if (Gdx.app != null) {
-                    Gdx.app.error("ForgeroomEditor", "Workspace layout save failed", e);
+                    Gdx.app.error("urGameForgeEditor", "Workspace layout save failed", e);
                 }
             }
 
@@ -3881,7 +3881,7 @@ public class EditorApplication extends ApplicationAdapter {
             } catch (RuntimeException e) {
                 // Keep shutting down; the failures are listed in the exception (TD-008)
                 if (Gdx.app != null) {
-                    Gdx.app.error("ForgeroomEditor", "Model disposal failed", e);
+                    Gdx.app.error("urGameForgeEditor", "Model disposal failed", e);
                 }
             }
             if (assetBrowserPanel != null) {
@@ -3910,7 +3910,7 @@ public class EditorApplication extends ApplicationAdapter {
                 } catch (RuntimeException e) {
                     // Keep shutting down; the failures are listed in the exception (TD-008)
                     if (Gdx.app != null) {
-                        Gdx.app.error("ForgeroomEditor", "Placement preview disposal failed", e);
+                        Gdx.app.error("urGameForgeEditor", "Placement preview disposal failed", e);
                     }
                 }
                 placementGhostRenderer = null;

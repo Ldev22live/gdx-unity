@@ -103,7 +103,7 @@ public final class PlayProfiles {
         Optional<GameGenre> genre = genres.find(genreId);
         if (genre.isEmpty()) {
             return new ProfileResolution(ProfileResolution.Outcome.REFUSED, "This scene's genre '" + genreId + "' is not known to this "
-                + "version of ForgeRoom. Choose another Game Genre, or none.", null);
+                + "version of urGameForge. Choose another Game Genre, or none.", null);
         }
         GenreSupport pair = genres.support(genreId, mode);
         if (!pair.isPlayable()) {
@@ -125,7 +125,7 @@ public final class PlayProfiles {
         Optional<GameGenre> genre = genres.find(playAs.genreId());
         if (genre.isEmpty()) {
             return new ProfileResolution(ProfileResolution.Outcome.REFUSED, "This scene is tested as '" + playAs.genreId() + "', a "
-                + "genre this version of ForgeRoom does not know. Choose another Test As.", null);
+                + "genre this version of urGameForge does not know. Choose another Test As.", null);
         }
         String label = genre.get().label();
         GameMode played = playAs.mode();

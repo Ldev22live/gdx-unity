@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 CATALOG = ASSETS / "templates" / "gallery.json"
 PREVIEWS = ASSETS / "templates" / "previews"
-LIBRARIES = ROOT / "engine-desktop" / "build" / "install" / "Forgeroom" / "lib"
+LIBRARIES = ROOT / "engine-desktop" / "build" / "install" / "urGameForge" / "lib"
 MAIN_CLASS = "io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher"
 SCRIPTS = ROOT / "engine-desktop" / "build" / "classes" / "java" / "gameScripts"
 # About two seconds at 60 frames per second: past the first frame, before most games end on their own

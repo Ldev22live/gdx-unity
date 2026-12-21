@@ -2,6 +2,7 @@
 html, body { margin: 0; height: 100%; background: #14161c; color: #e6e8ee; }
 body { display: flex; flex-direction: column; }
 #bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #1d2029; border-bottom: 1px solid #2a2e3a; }
+.brand-logo { flex: none; display: block; }
 .brand { color: #5aa0ff; margin-right: 8px; }
 button, select { background: #2a2e3a; color: inherit; border: 1px solid #3a3f4e; border-radius: 4px; padding: 4px 10px; }
 button:hover:not(:disabled) { background: #343949; }

@@ -6,8 +6,14 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.LinkOption;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -73,27 +79,140 @@ public final class ProjectPaths {
      * @throws IOException when the project folder cannot be read
      */
     public static Path resolve(Path projectRoot, String path) throws IOException {
+        return resolver(projectRoot).resolve(path);
+    }
+
+    /**
+     * A per-operation resolver that resolves {@code projectRoot.toRealPath()} once and caches verified real directories inside it,
+     * keeping the same symbolic-link and junction containment checks as {@link #resolve(Path, String)} without repeating
+     * {@code toRealPath()} for every file in a large project.
+     */
+    static Resolver resolver(Path projectRoot) throws IOException {
         Objects.requireNonNull(projectRoot, "projectRoot cannot be null");
-        checkText(path);
-        Path root = projectRoot.toRealPath();
-        Path resolved;
-        try {
-            resolved = root.resolve(path).normalize();
-        } catch (InvalidPathException e) {
-            // Text this file system cannot name, e.g. "Quest: find the key" on Windows (V10): unsafe here, never a crash
-            throw new UnsafePathException(path, "it is not a valid file name on this system (" + e.getReason() + ")");
+        return new Resolver(projectRoot.toRealPath(), Set.of());
+    }
+
+    /** A {@link Resolver} pre-seeded with real directories already verified inside {@code realRoot}. */
+    static Resolver resolver(Path realRoot, Set<Path> verifiedRealDirs) {
+        return new Resolver(Objects.requireNonNull(realRoot, "realRoot cannot be null"),
+            Objects.requireNonNull(verifiedRealDirs, "verifiedRealDirs cannot be null"));
+    }
+
+    /** Per-operation path resolver bound to a single canonical {@code realRoot}. */
+    static final class Resolver {
+        private final Path realRoot;
+        private final Set<Path> verifiedRealDirs;
+
+        private Resolver(Path realRoot, Set<Path> preverifiedDirs) {
+            this.realRoot = realRoot;
+            this.verifiedRealDirs = new HashSet<>(preverifiedDirs);
+            this.verifiedRealDirs.add(realRoot);
         }
-        if (!resolved.startsWith(root)) {
-            throw new UnsafePathException(path, "it resolves outside the project folder");
+
+        Path realRoot() {
+            return realRoot;
         }
-        Path existing = resolved;
-        while (existing != null && !Files.exists(existing, LinkOption.NOFOLLOW_LINKS)) {
-            existing = existing.getParent();
+
+        Path resolve(String path) throws IOException {
+            Path resolved = resolveLexical(path);
+            Path existing = resolved;
+            BasicFileAttributes attrs = null;
+            while (existing != null) {
+                if (verifiedRealDirs.contains(existing)) {
+                    return resolved;
+                }
+                attrs = readAttributesIfExists(existing);
+                if (attrs != null) {
+                    break;
+                }
+                existing = existing.getParent();
+            }
+            if (existing != null) {
+                verifyInsideRoot(path, existing, attrs);
+            }
+            return resolved;
         }
-        if (existing != null && !existing.toRealPath().startsWith(root)) {
-            throw new UnsafePathException(path, "a symbolic link takes it outside the project folder");
+
+        /**
+         * Resolves {@code path} only when it names an existing regular file inside {@code realRoot}; returns {@code null} when the
+         * path does not exist or is not a regular file, without walking missing ancestors.
+         */
+        Path resolveExistingRegularFile(String path) throws IOException {
+            Path resolved = resolveLexical(path);
+            BasicFileAttributes attrs = readAttributesIfExists(resolved);
+            if (attrs == null) {
+                return null;
+            }
+            verifyInsideRoot(path, resolved, attrs);
+            if (attrs.isSymbolicLink() || attrs.isOther()) {
+                return Files.isRegularFile(resolved) ? resolved : null;
+            }
+            return attrs.isRegularFile() ? resolved : null;
         }
-        return resolved;
+
+        private Path resolveLexical(String path) {
+            checkText(path);
+            Path resolved;
+            try {
+                resolved = realRoot.resolve(path).normalize();
+            } catch (InvalidPathException e) {
+                // Text this file system cannot name, e.g. "Quest: find the key" on Windows (V10): unsafe here, never a crash
+                throw new UnsafePathException(path, "it is not a valid file name on this system (" + e.getReason() + ")");
+            }
+            if (!resolved.startsWith(realRoot)) {
+                throw new UnsafePathException(path, "it resolves outside the project folder");
+            }
+            return resolved;
+        }
+
+        private void verifyInsideRoot(String path, Path existing, BasicFileAttributes existingAttrs) throws IOException {
+            if (verifiedRealDirs.contains(existing)) {
+                return;
+            }
+            if (existingAttrs.isSymbolicLink() || existingAttrs.isOther()) {
+                if (!existing.toRealPath().startsWith(realRoot)) {
+                    throw new UnsafePathException(path, "a symbolic link takes it outside the project folder");
+                }
+                return;
+            }
+            // Walk ancestors up to the first already-verified real directory. If every ancestor is a real directory (not a symlink or
+            // junction), then existing cannot escape realRoot without needing toRealPath().
+            List<Path> dirsToCache = new ArrayList<>();
+            if (existingAttrs.isDirectory()) {
+                dirsToCache.add(existing);
+            }
+            Path parent = existing.getParent();
+            while (parent != null && !verifiedRealDirs.contains(parent)) {
+                BasicFileAttributes parentAttrs = readAttributesIfExists(parent);
+                if (parentAttrs == null || parentAttrs.isSymbolicLink() || parentAttrs.isOther() || !parentAttrs.isDirectory()) {
+                    if (!existing.toRealPath().startsWith(realRoot)) {
+                        throw new UnsafePathException(path, "a symbolic link takes it outside the project folder");
+                    }
+                    return;
+                }
+                dirsToCache.add(parent);
+                parent = parent.getParent();
+            }
+            if (parent == null) {
+                if (!existing.toRealPath().startsWith(realRoot)) {
+                    throw new UnsafePathException(path, "a symbolic link takes it outside the project folder");
+                }
+                return;
+            }
+            verifiedRealDirs.addAll(dirsToCache);
+        }
+
+        private static BasicFileAttributes readAttributesIfExists(Path path) throws IOException {
+            try {
+                return Files.readAttributes(path, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+            } catch (NoSuchFileException e) {
+                return null;
+            } catch (IOException e) {
+                return Files.exists(path, LinkOption.NOFOLLOW_LINKS)
+                    ? Files.readAttributes(path, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS)
+                    : null;
+            }
+        }
     }
 
     /** A project path refused for a stated reason. */

@@ -98,7 +98,7 @@ runtime, 3D physics simulation, sound, scene switching from scripts. Packaging a
 |---|---|---|
 | 1 — start scene | `startScene` and `name` in `gdxunity.project`; `GameProjectFile`; `GameLaunchOptions` plays the start scene when no `--scene` is given and takes the project from `-Dgdxunity.project` | Precedence of command line, property and project file; clear message when no scene can be found |
 | 2 — crash log | `GameFailureReporter`: log in the player's own folder, native message box (not in smoke tests) | Log folder per OS, file contents, never overwrites |
-| 3 — launcher | Second jpackage launcher `ForgeroomGame` in the editor's app image | Build run, image inspected |
+| 3 — launcher | Second jpackage launcher `urGameForgeGame` in the editor's app image | Build run, image inspected |
 | 4 — exporter | `GameExporter`, `GameExportCommand` (compile scripts, then export) in editor-core | 17 headless tests with a fake app image |
 | 5 — editor | File > Export Game..., `--export-game <folder>` | Packaged run, see report |
 
@@ -115,7 +115,7 @@ runtime, 3D physics simulation, sound, scene switching from scripts. Packaging a
 
 ### Manual E2E checklist (user, on the Windows executable)
 
-1. Open a project in `ForgeroomEditor.exe`, save a scene, choose File > Export Game..., name a new folder.
+1. Open a project in `urGameForgeEditor.exe`, save a scene, choose File > Export Game..., name a new folder.
 2. Double-click `<Name>.exe` in that folder, on a machine without Java if you can: the scene plays and the keys work.
 3. Rename the scene file inside `app\game` and start again: a message box names the problem and the crash log.
 

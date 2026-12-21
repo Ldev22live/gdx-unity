@@ -99,7 +99,7 @@ public final class ModelPreview implements Disposable {
     public void load(String gltfJson) throws IOException {
         Objects.requireNonNull(gltfJson, "gltfJson cannot be null");
         requireLive();
-        Path file = Files.createTempFile("forgeroom-preview", ".gltf");
+        Path file = Files.createTempFile("urgameforge-preview", ".gltf");
         try {
             Files.writeString(file, gltfJson, StandardCharsets.UTF_8);
             SceneAsset loaded;
@@ -107,6 +107,11 @@ public final class ModelPreview implements Disposable {
                 loaded = new GLTFLoader().load(Gdx.files.absolute(file.toString()));
             } catch (RuntimeException e) {
                 throw new IOException("Cannot read the preview model: " + e.getMessage(), e);
+            }
+            String compatibilityError = ModelAssets.validateRenderCompatibility("preview model", loaded);
+            if (compatibilityError != null) {
+                loaded.dispose();
+                throw new IOException(compatibilityError);
             }
             adopt(loaded);
         } finally {
@@ -131,6 +136,11 @@ public final class ModelPreview implements Disposable {
             loaded = "glb".equalsIgnoreCase(file.extension()) ? new GLBLoader().load(file) : new GLTFLoader().load(file);
         } catch (RuntimeException e) {
             throw new IOException("Cannot read the model " + file.name() + ": " + e.getMessage(), e);
+        }
+        String compatibilityError = ModelAssets.validateRenderCompatibility(file.name(), loaded);
+        if (compatibilityError != null) {
+            loaded.dispose();
+            throw new IOException(compatibilityError);
         }
         adopt(loaded);
     }

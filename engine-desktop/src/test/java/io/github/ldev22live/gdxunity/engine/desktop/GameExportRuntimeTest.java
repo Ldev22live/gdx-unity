@@ -144,7 +144,7 @@ class GameExportRuntimeTest {
     @Test
     void shouldUseTheProjectsWindowIconOnlyWhenTheFileExists(@TempDir Path project) throws IOException {
         writeProjectFile(project, "name=G\nwindowIcon=art/icon.png\n");
-        assertEquals(null, DesktopLauncher.windowIcon(project.toFile()), "named but missing: fall back to the Forgeroom icon");
+        assertEquals(null, DesktopLauncher.windowIcon(project.toFile()), "named but missing: fall back to the urGameForge icon");
 
         Files.createDirectories(project.resolve("art"));
         Files.writeString(project.resolve("art/icon.png"), "png");
@@ -156,9 +156,9 @@ class GameExportRuntimeTest {
     }
 
     @Test
-    void shouldBundleTheForgeroomIconInTheSizesTheWindowSystemPicksFrom() {
+    void shouldBundleTheUrGameForgeIconInTheSizesTheWindowSystemPicksFrom() {
         for (int size : new int[] {32, 64, 128, 256}) {
-            assertTrue(getClass().getClassLoader().getResource("forgeroom-icon-" + size + ".png") != null, "forgeroom-icon-" + size + ".png");
+            assertTrue(getClass().getClassLoader().getResource("urgameforge-icon-" + size + ".png") != null, "urgameforge-icon-" + size + ".png");
         }
     }
 }

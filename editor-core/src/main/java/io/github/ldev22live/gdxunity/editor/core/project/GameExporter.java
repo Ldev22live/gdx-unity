@@ -41,9 +41,9 @@ import java.util.stream.Stream;
  */
 public final class GameExporter {
     /** Name of the game launcher inside the packaged editor's app image, without extension. */
-    public static final String LAUNCHER_NAME = "ForgeroomGame";
+    public static final String LAUNCHER_NAME = "urGameForgeGame";
     /** Name of the editor launcher in the same image; not copied. */
-    public static final String EDITOR_LAUNCHER_NAME = "ForgeroomEditor";
+    public static final String EDITOR_LAUNCHER_NAME = "urGameForgeEditor";
     /** Folder inside the app folder that holds the project. The launcher's {@code gdxunity.project} property points at it. */
     public static final String GAME_FOLDER = "game";
     /** System property that names an app image to export from instead of the running editor's own (tests, development). */
@@ -55,11 +55,11 @@ public final class GameExporter {
 
     /** The three app image layouts jpackage produces. */
     public enum Layout {
-        /** {@code ForgeroomGame.exe}, {@code app/}, {@code runtime/} side by side. */
+        /** {@code urGameForgeGame.exe}, {@code app/}, {@code runtime/} side by side. */
         WINDOWS,
-        /** {@code bin/ForgeroomGame}, {@code lib/app/}, {@code lib/runtime/}. */
+        /** {@code bin/urGameForgeGame}, {@code lib/app/}, {@code lib/runtime/}. */
         LINUX,
-        /** A {@code .app} bundle: {@code Contents/MacOS/ForgeroomGame}, {@code Contents/app/}, {@code Contents/runtime/}. */
+        /** A {@code .app} bundle: {@code Contents/MacOS/urGameForgeGame}, {@code Contents/app/}, {@code Contents/runtime/}. */
         MACOS
     }
 
@@ -176,7 +176,7 @@ public final class GameExporter {
      * @param project    the project to export; its scripts must already be compiled
      * @param startScene scene the game starts with, relative to the project (forward or back slashes)
      * @param gameName   title of the game; also the launcher's name (symbols removed)
-     * @param windowIcon PNG inside the project used as the game window's icon, or an empty string for the Forgeroom icon
+     * @param windowIcon PNG inside the project used as the game window's icon, or an empty string for the urGameForge icon
      * @param template   app image of the packaged editor, see {@link #locateTemplate()}
      * @param outputDir  folder to create; it may exist only if it is empty, and must not be inside the project
      * @throws IOException if anything is missing or wrong; the message says what and where. Nothing is overwritten.
@@ -277,7 +277,7 @@ public final class GameExporter {
     static Image requireTemplate(File template) throws IOException {
         if (template == null) {
             throw new IOException("This editor has no game runtime to copy. Export from the packaged editor "
-                + "(ForgeroomEditor), not from a development run.");
+                + "(urGameForgeEditor), not from a development run.");
         }
         for (Layout layout : Layout.values()) {
             Image candidate = new Image(layout, template);
@@ -367,7 +367,7 @@ public final class GameExporter {
      * follow the game. Each is a {@code <key>} followed by a {@code <string>}; keys the file lacks are left alone.
      */
     static String rewriteInfoPlist(String plist, String name) {
-        String identifier = "forgeroom.game." + name.replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT);
+        String identifier = "urgameforge.game." + name.replaceAll("[^A-Za-z0-9]", "").toLowerCase(Locale.ROOT);
         String result = setPlistString(plist, "CFBundleExecutable", name);
         result = setPlistString(result, "CFBundleName", name);
         result = setPlistString(result, "CFBundleDisplayName", name);

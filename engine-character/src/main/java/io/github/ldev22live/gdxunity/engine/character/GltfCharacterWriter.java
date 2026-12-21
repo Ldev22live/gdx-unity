@@ -113,7 +113,7 @@ public final class GltfCharacterWriter {
         }
 
         StringBuilder json = new StringBuilder(1 << 16);
-        json.append("{\"asset\":{\"version\":\"2.0\",\"generator\":\"Forgeroom character creator (TD-053), body data from MakeHuman, CC0\"},");
+        json.append("{\"asset\":{\"version\":\"2.0\",\"generator\":\"urGameForge character creator (TD-053), body data from MakeHuman, CC0\"},");
         json.append("\"scene\":0,\"scenes\":[{\"nodes\":[0,").append(bones).append("]}],");
         json.append("\"nodes\":[");
         for (int b = 0; b < bones; b++) {

@@ -84,7 +84,7 @@ public final class HouseEditReplayGraphicsSmoke extends ApplicationAdapter {
 
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        config.setTitle("Forgeroom house-edit replay");
+        config.setTitle("urGameForge house-edit replay");
         config.setWindowedMode(WIDTH, HEIGHT);
         config.setResizable(false);
         new Lwjgl3Application(new HouseEditReplayGraphicsSmoke(), config);

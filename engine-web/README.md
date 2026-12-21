@@ -1,6 +1,6 @@
 # engine-web — Web Game Runtime (TD-036)
 
-Plays a Forgeroom scene file in the browser. The engine's Java code is compiled to JavaScript with
+Plays a urGameForge scene file in the browser. The engine's Java code is compiled to JavaScript with
 [gdx-teavm](https://github.com/xpenatan/gdx-teavm) (TeaVM). The output is a static site, so any web server can
 host it. It plays scenes with the same `GameSession` and `GameRenderer` as the desktop runtime
 (`:engine-desktop:run`). The editor is **not** part of the web build (see TD-036).

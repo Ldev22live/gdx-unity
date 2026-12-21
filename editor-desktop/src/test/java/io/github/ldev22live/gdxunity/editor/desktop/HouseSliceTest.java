@@ -62,7 +62,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Roadmap MC.2, the 3D house slice (Appendix C3): the CC0 Kenney house from the Buildings palette, its roof changed entirely in
- * ForgeRoom by the slice's deterministic operation script ({@code fixtures/mesh-sources/derived/kenney-house-roof}), with the three
+ * urGameForge by the slice's deterministic operation script ({@code fixtures/mesh-sources/derived/kenney-house-roof}), with the three
  * scopes kept distinct. <b>Create Unique Mesh</b> changes one placed house and leaves the prefab file alone. <b>Edit Shared
  * Prefab</b> warns with the instance count, then changes the prefab and every house that has not overridden the roof, including
  * houses placed afterwards. <b>Edit Instance</b> (a placed house's own overrides) wins over the shared prefab. Then Action RPG +

@@ -1,6 +1,6 @@
-# Installing Forgeroom Web on a VPS
+# Installing urGameForge Web on a VPS
 
-This package is the **Forgeroom web player and editor**, built. It is plain static files (HTML, JavaScript, models, songs),
+This package is the **urGameForge web player and editor**, built. It is plain static files (HTML, JavaScript, models, songs),
 so the server only has to hand them out: there is no database, no Java, no Node and no background process.
 
 | Page | What it is |
@@ -12,7 +12,7 @@ What is in the package:
 
 ```
 site/        the files to serve (both pages, scripts, samples/, models/, music/)
-deploy/      nginx-forgeroom.conf, Dockerfile, container-nginx.conf, docker-compose.yml
+deploy/      nginx-urgameforge.conf, Dockerfile, container-nginx.conf, docker-compose.yml
 INSTALL.md   this file
 BUILD-INFO.txt   version, build date, commit
 ```
@@ -37,45 +37,45 @@ studio ran in a real browser. The nginx and Docker files were **not** run (no ng
 From your own computer (replace `user@vps`):
 
 ```bash
-scp forgeroom-web-0.1.0.tar.gz forgeroom-web-0.1.0.tar.gz.sha256 user@vps:/tmp/
+scp urgameforge-web-0.1.0.tar.gz urgameforge-web-0.1.0.tar.gz.sha256 user@vps:/tmp/
 ssh user@vps
-cd /tmp && sha256sum -c forgeroom-web-0.1.0.tar.gz.sha256      # must say: OK
-tar -xzf forgeroom-web-0.1.0.tar.gz
-cat forgeroom-web-0.1.0/BUILD-INFO.txt
+cd /tmp && sha256sum -c urgameforge-web-0.1.0.tar.gz.sha256      # must say: OK
+tar -xzf urgameforge-web-0.1.0.tar.gz
+cat urgameforge-web-0.1.0/BUILD-INFO.txt
 ```
 
 ### 2. Put the site where nginx will serve it
 
 ```bash
-sudo mkdir -p /var/www/forgeroom
-sudo rsync -a --delete /tmp/forgeroom-web-0.1.0/site/ /var/www/forgeroom/
-sudo chown -R root:root /var/www/forgeroom
-sudo find /var/www/forgeroom -type d -exec chmod 755 {} + && sudo find /var/www/forgeroom -type f -exec chmod 644 {} +
+sudo mkdir -p /var/www/urgameforge
+sudo rsync -a --delete /tmp/urgameforge-web-0.1.0/site/ /var/www/urgameforge/
+sudo chown -R root:root /var/www/urgameforge
+sudo find /var/www/urgameforge -type d -exec chmod 755 {} + && sudo find /var/www/urgameforge -type f -exec chmod 644 {} +
 ```
 
 ### 3a. Its own domain
 
 ```bash
 sudo apt install -y nginx certbot python3-certbot-nginx        # skip what is already installed
-sudo cp /tmp/forgeroom-web-0.1.0/deploy/nginx-forgeroom.conf /etc/nginx/sites-available/forgeroom
-sudo nano /etc/nginx/sites-available/forgeroom                  # change server_name to your domain
-sudo ln -s /etc/nginx/sites-available/forgeroom /etc/nginx/sites-enabled/forgeroom
+sudo cp /tmp/urgameforge-web-0.1.0/deploy/nginx-urgameforge.conf /etc/nginx/sites-available/urgameforge
+sudo nano /etc/nginx/sites-available/urgameforge                  # change server_name to your domain
+sudo ln -s /etc/nginx/sites-available/urgameforge /etc/nginx/sites-enabled/urgameforge
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d forgeroom.example.com                   # adds https and renews it automatically
+sudo certbot --nginx -d urgameforge.example.com                   # adds https and renews it automatically
 ```
 
-### 3b. A folder of a site you already serve (for example `https://example.com/forgeroom/`)
+### 3b. A folder of a site you already serve (for example `https://example.com/urgameforge/`)
 
 The site uses relative links, so it works from any folder. In the `server { ... }` block of your existing site add:
 
 ```nginx
-location /forgeroom/ {
-    alias /var/www/forgeroom/;
+location /urgameforge/ {
+    alias /var/www/urgameforge/;
     index index.html;
     autoindex off;
 }
-location ~* ^/forgeroom/.*\.gltf$ { alias /var/www/forgeroom/; default_type model/gltf+json; }
-location ~* ^/forgeroom/.*\.song$ { alias /var/www/forgeroom/; default_type application/json; }
+location ~* ^/urgameforge/.*\.gltf$ { alias /var/www/urgameforge/; default_type model/gltf+json; }
+location ~* ^/urgameforge/.*\.song$ { alias /var/www/urgameforge/; default_type application/json; }
 ```
 
 and, if your site does not already compress JSON, add `gzip_types application/json model/gltf+json;` to the http block.
@@ -86,19 +86,19 @@ does not allow in this short form on every version: if `nginx -t` complains, dro
 ### 4. Check it
 
 ```bash
-curl -sI https://forgeroom.example.com/ | head -3                                  # HTTP/2 200
-curl -sI https://forgeroom.example.com/editor.html | grep -i "^HTTP\|content-type"
-curl -sI https://forgeroom.example.com/models/landscape/terrain-hills.gltf | grep -i "^HTTP\|content-type"   # model/gltf+json
-curl -s  https://forgeroom.example.com/samples/index.json | head -c 200
+curl -sI https://urgameforge.example.com/ | head -3                                  # HTTP/2 200
+curl -sI https://urgameforge.example.com/editor.html | grep -i "^HTTP\|content-type"
+curl -sI https://urgameforge.example.com/models/landscape/terrain-hills.gltf | grep -i "^HTTP\|content-type"   # model/gltf+json
+curl -s  https://urgameforge.example.com/samples/index.json | head -c 200
 ```
 
-Then open `https://forgeroom.example.com/editor.html?scene=landscape-3d.json` in a browser: you should see the valley with
+Then open `https://urgameforge.example.com/editor.html?scene=landscape-3d.json` in a browser: you should see the valley with
 trees and a lake. Open the **Music** tab, press **Play**: sound starts after that click.
 
 ## B. Docker
 
 ```bash
-cd /tmp/forgeroom-web-0.1.0
+cd /tmp/urgameforge-web-0.1.0
 docker compose -f deploy/docker-compose.yml up -d --build      # serves http on 127.0.0.1:8080 (only this machine)
 curl -sI http://127.0.0.1:8080/ | head -1
 ```
@@ -107,19 +107,19 @@ The container speaks plain http. Put your reverse proxy (nginx, Caddy, Traefik) 
 
 ```nginx
 server {
-    server_name forgeroom.example.com;
+    server_name urgameforge.example.com;
     location / { proxy_pass http://127.0.0.1:8080; proxy_set_header Host $host; }
 }
 ```
 
-then `sudo certbot --nginx -d forgeroom.example.com`. With Caddy: `forgeroom.example.com { reverse_proxy 127.0.0.1:8080 }`.
+then `sudo certbot --nginx -d urgameforge.example.com`. With Caddy: `urgameforge.example.com { reverse_proxy 127.0.0.1:8080 }`.
 
 ## Updating and rolling back
 
-New release: repeat step 1, then `sudo rsync -a --delete /tmp/forgeroom-web-<new>/site/ /var/www/forgeroom/` (Docker: run the
+New release: repeat step 1, then `sudo rsync -a --delete /tmp/urgameforge-web-<new>/site/ /var/www/urgameforge/` (Docker: run the
 `docker compose ... up -d --build` command again). Pages are never cached (`no-cache`) and scripts have a hash in their name, so
 visitors get the new version on their next visit. To keep a way back, sync into a dated folder instead
-(`/var/www/forgeroom-2026-11-05/`), point the nginx `root` at it, and reload; to roll back, point it at the old folder.
+(`/var/www/urgameforge-2026-11-05/`), point the nginx `root` at it, and reload; to roll back, point it at the old folder.
 
 ## If something is wrong
 
@@ -129,7 +129,7 @@ visitors get the new version on their next visit. To keep a way back, sync into 
 | A scene opens but models are missing (status bar: "Could not load N model(s)") | `.gltf` is served as `text/plain` or blocked: check the `models/` request in the browser's network tab, and the `default_type` lines |
 | Music tab: Play does nothing, console mentions `audioWorklet` | the page is on `http://` (not https), or the browser blocked sound until you click: click Play once |
 | 404 for `/samples/index.json` | `site/` was not copied whole (the `samples`, `models` and `music` folders are part of it) |
-| Works at `/` but not under `/forgeroom/` | the `location` block is missing the trailing slash or `alias` path: they must both end in `/` |
+| Works at `/` but not under `/urgameforge/` | the `location` block is missing the trailing slash or `alias` path: they must both end in `/` |
 
 ## Notes
 

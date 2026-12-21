@@ -93,7 +93,7 @@ class RemoteAssetInstallerTest {
         assertEquals("CC0-1.0", entry.licence());
         assertEquals(PolyHavenProvider.LICENCE, entry.licenceEvidence());
         assertEquals("2026-11-19", entry.retrieved());
-        assertEquals("ForgeRoom Asset Library: Poly Haven public API, 2K, MD5 checked", entry.retrievedWith());
+        assertEquals("urGameForge Asset Library: Poly Haven public API, 2K, MD5 checked", entry.retrievedWith());
         assertEquals(List.of("Rob Tuytel"), entry.authors());
         assertEquals(sha256("binary".getBytes(StandardCharsets.UTF_8)), entry.files().get(1).sha256());
         assertEquals("stone_fire_pit_diff_2k.jpg", entry.files().get(2).original());
@@ -199,7 +199,7 @@ class RemoteAssetInstallerTest {
     }
 
     @Test
-    void shouldRefuseUnsafePathsAndFormatsForgeRoomDoesNotRead() {
+    void shouldRefuseUnsafePathsAndFormatsUrGameForgeDoesNotRead() {
         DownloadOption option = new DownloadOption("1k", List.of(
             new DownloadOption.RemoteFile("../escape.jpg", "https://dl.polyhaven.org/a", 1, "", DownloadOption.Role.OTHER),
             new DownloadOption.RemoteFile("model.fbx", "https://dl.polyhaven.org/b", 1, "", DownloadOption.Role.OTHER),
@@ -290,7 +290,7 @@ class RemoteAssetInstallerTest {
         assertEquals(List.of("Ground111_1K-JPG.blend", "Ground111_1K-JPG.mtlx", "Ground111_1K-JPG.usdc", "Ground111_1K-JPG.tres"),
             result.leftOut());
         ThirdPartyManifest.Entry entry = ThirdPartyManifest.read(assets).entry("ambientcg-ground111").orElseThrow();
-        assertEquals("imported; left out 4 file(s) ForgeRoom cannot read (.blend, .mtlx, .tres, .usdc)", entry.importStatus());
+        assertEquals("imported; left out 4 file(s) urGameForge cannot read (.blend, .mtlx, .tres, .usdc)", entry.importStatus());
         assertEquals(AmbientCgProvider.LICENCE, entry.licenceEvidence());
         assertEquals(sha256("map Color".getBytes(StandardCharsets.UTF_8)),
             entry.files().stream().filter(f -> f.original().endsWith("_Color.jpg")).findFirst().orElseThrow().sha256());

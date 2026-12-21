@@ -81,7 +81,7 @@ public final class GenreChoices {
             choices.add(new Choice(genre.id(), genre.label(), pair.status(), pair.reason()));
         }
         if (currentId != null && genres.find(currentId).isEmpty()) {
-            choices.add(new Choice(currentId, "'" + currentId + "'", null, "This version of ForgeRoom does not know this genre."));
+            choices.add(new Choice(currentId, "'" + currentId + "'", null, "This version of urGameForge does not know this genre."));
         }
         return choices;
     }
@@ -167,7 +167,7 @@ public final class GenreChoices {
         }
         Optional<GameGenre> genre = genres.find(genreId);
         if (genre.isEmpty()) {
-            return new Choice(genreId, "'" + genreId + "'", null, "This version of ForgeRoom does not know this genre.");
+            return new Choice(genreId, "'" + genreId + "'", null, "This version of urGameForge does not know this genre.");
         }
         GenreSupport pair = genres.support(genreId, mode);
         return new Choice(genreId, genre.get().label(), pair.status(), pair.reason());

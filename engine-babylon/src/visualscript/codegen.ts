@@ -180,7 +180,7 @@ class Generation {
       ...imports,
       "",
       "/**",
-      ` * Generated from the graph "${this.graph.name.replace("*/", "* /")}" by Forgeroom (Visual Scripting > Generate TypeScript).`,
+      ` * Generated from the graph "${this.graph.name.replace("*/", "* /")}" by urGameForge (Visual Scripting > Generate TypeScript).`,
       ` * Save it as ${GENERATED_SCRIPT_FOLDER}/${this.name}.ts and register it in the script registry, for example`,
       ` * registry.register("generated.${this.name}", () => new ${this.name}()), then bind it to an entity with an Entity Script`,
       " * Binding component named generated." + this.name + ". Edit it freely; generating again writes the text anew.",

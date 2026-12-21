@@ -31,16 +31,16 @@ class GameExporterTest {
     @BeforeEach
     void setUp() throws IOException {
         template = temp.resolve("image");
-        write(template.resolve("ForgeroomEditor.exe"), "editor exe");
-        write(template.resolve("ForgeroomGame.exe"), "game exe");
+        write(template.resolve("urGameForgeEditor.exe"), "editor exe");
+        write(template.resolve("urGameForgeGame.exe"), "game exe");
         write(template.resolve("runtime/bin/java.dll"), "jvm");
         write(template.resolve("app/engine-desktop-1.0.0.jar"), "engine");
         write(template.resolve("app/gdx-1.14.2.jar"), "gdx");
         write(template.resolve("app/editor-core-1.0.0.jar"), "editor");
         write(template.resolve("app/kotlin-compiler-embeddable-2.0.21.jar"), "compiler");
         write(template.resolve("app/kotlin-stdlib-2.0.21.jar"), "stdlib");
-        write(template.resolve("app/ForgeroomEditor.cfg"), "editor cfg");
-        write(template.resolve("app/ForgeroomGame.cfg"), "game cfg");
+        write(template.resolve("app/urGameForgeEditor.cfg"), "editor cfg");
+        write(template.resolve("app/urGameForgeGame.cfg"), "game cfg");
         write(template.resolve("app/sample-project/gdxunity.project"), "sample");
 
         projectDir = temp.resolve("project");
@@ -84,12 +84,12 @@ class GameExporterTest {
 
         export("scenes/level one.json", "G", out);
 
-        assertFalse(Files.exists(out.resolve("ForgeroomEditor.exe")));
+        assertFalse(Files.exists(out.resolve("urGameForgeEditor.exe")));
         assertFalse(Files.exists(out.resolve("app/editor-core-1.0.0.jar")));
         assertFalse(Files.exists(out.resolve("app/kotlin-compiler-embeddable-2.0.21.jar")), "the compiler is for the editor");
         assertTrue(Files.isRegularFile(out.resolve("app/kotlin-stdlib-2.0.21.jar")), "Kotlin scripts still need the standard library");
-        assertFalse(Files.exists(out.resolve("app/ForgeroomEditor.cfg")));
-        assertFalse(Files.exists(out.resolve("app/ForgeroomGame.cfg")), "only the renamed config remains");
+        assertFalse(Files.exists(out.resolve("app/urGameForgeEditor.cfg")));
+        assertFalse(Files.exists(out.resolve("app/urGameForgeGame.cfg")), "only the renamed config remains");
         assertFalse(Files.exists(out.resolve("app/sample-project")));
     }
 
@@ -204,7 +204,7 @@ class GameExporterTest {
             System.clearProperty(GameExporter.LAUNCHER_PATH_PROPERTY);
             assertNull(GameExporter.locateTemplate(), "a development run has no packaged runtime");
 
-            File launcher = template.resolve("ForgeroomEditor.exe").toFile();
+            File launcher = template.resolve("urGameForgeEditor.exe").toFile();
             System.setProperty(GameExporter.LAUNCHER_PATH_PROPERTY, launcher.getPath());
             assertEquals(template.toAbsolutePath().toFile(), GameExporter.locateTemplate());
 
@@ -277,41 +277,41 @@ class GameExporterTest {
 
     private Path linuxTemplate() throws IOException {
         Path root = temp.resolve("linux-image");
-        write(root.resolve("bin/ForgeroomEditor"), "editor launcher");
-        write(root.resolve("bin/ForgeroomGame"), "game launcher");
+        write(root.resolve("bin/urGameForgeEditor"), "editor launcher");
+        write(root.resolve("bin/urGameForgeGame"), "game launcher");
         write(root.resolve("lib/runtime/bin/java"), "jvm");
         write(root.resolve("lib/app/engine-desktop-1.0.0.jar"), "engine");
         write(root.resolve("lib/app/editor-core-1.0.0.jar"), "editor");
-        write(root.resolve("lib/app/ForgeroomEditor.cfg"), "editor cfg");
-        write(root.resolve("lib/app/ForgeroomGame.cfg"), "game cfg");
+        write(root.resolve("lib/app/urGameForgeEditor.cfg"), "editor cfg");
+        write(root.resolve("lib/app/urGameForgeGame.cfg"), "game cfg");
         write(root.resolve("lib/libapplauncher.so"), "launcher library");
-        write(root.resolve("lib/ForgeroomEditor.png"), "editor icon");
-        write(root.resolve("lib/ForgeroomGame.png"), "game icon");
+        write(root.resolve("lib/urGameForgeEditor.png"), "editor icon");
+        write(root.resolve("lib/urGameForgeGame.png"), "game icon");
         return root;
     }
 
     private Path macTemplate() throws IOException {
-        Path root = temp.resolve("ForgeroomEditor.app");
-        write(root.resolve("Contents/MacOS/ForgeroomEditor"), "editor launcher");
-        write(root.resolve("Contents/MacOS/ForgeroomGame"), "game launcher");
+        Path root = temp.resolve("urGameForgeEditor.app");
+        write(root.resolve("Contents/MacOS/urGameForgeEditor"), "editor launcher");
+        write(root.resolve("Contents/MacOS/urGameForgeGame"), "game launcher");
         write(root.resolve("Contents/runtime/Contents/Home/bin/java"), "jvm");
         write(root.resolve("Contents/app/engine-desktop-1.0.0.jar"), "engine");
         write(root.resolve("Contents/app/editor-core-1.0.0.jar"), "editor");
-        write(root.resolve("Contents/app/ForgeroomEditor.cfg"), "editor cfg");
-        write(root.resolve("Contents/app/ForgeroomGame.cfg"), "game cfg");
+        write(root.resolve("Contents/app/urGameForgeEditor.cfg"), "editor cfg");
+        write(root.resolve("Contents/app/urGameForgeGame.cfg"), "game cfg");
         write(root.resolve("Contents/PkgInfo"), "APPL????");
-        write(root.resolve("Contents/Resources/ForgeroomEditor.icns"), "editor icon");
-        write(root.resolve("Contents/Resources/ForgeroomGame.icns"), "game icon");
+        write(root.resolve("Contents/Resources/urGameForgeEditor.icns"), "editor icon");
+        write(root.resolve("Contents/Resources/urGameForgeGame.icns"), "game icon");
         write(root.resolve("Contents/Info.plist"), """
             <plist version="1.0"><dict>
               <key>CFBundleExecutable</key>
-              <string>ForgeroomEditor</string>
+              <string>urGameForgeEditor</string>
               <key>CFBundleName</key>
-              <string>ForgeroomEditor</string>
+              <string>urGameForgeEditor</string>
               <key>CFBundleIdentifier</key>
-              <string>forgeroom.ForgeroomEditor</string>
+              <string>urgameforge.urGameForgeEditor</string>
               <key>CFBundleIconFile</key>
-              <string>ForgeroomEditor.icns</string>
+              <string>urGameForgeEditor.icns</string>
               <key>CFBundleVersion</key>
               <string>1.0.0</string>
             </dict></plist>
@@ -333,18 +333,18 @@ class GameExporterTest {
         assertTrue(Files.isRegularFile(out.resolve("lib/runtime/bin/java")));
         assertTrue(Files.isRegularFile(out.resolve("lib/app/engine-desktop-1.0.0.jar")));
         assertTrue(Files.isRegularFile(out.resolve("lib/app/game/scenes/level one.json")));
-        assertFalse(Files.exists(out.resolve("bin/ForgeroomEditor")));
-        assertFalse(Files.exists(out.resolve("lib/ForgeroomEditor.png")));
+        assertFalse(Files.exists(out.resolve("bin/urGameForgeEditor")));
+        assertFalse(Files.exists(out.resolve("lib/urGameForgeEditor.png")));
         assertFalse(Files.exists(out.resolve("lib/app/editor-core-1.0.0.jar")));
-        assertFalse(Files.exists(out.resolve("lib/app/ForgeroomEditor.cfg")));
-        assertFalse(Files.exists(out.resolve("lib/app/ForgeroomGame.cfg")));
+        assertFalse(Files.exists(out.resolve("lib/app/urGameForgeEditor.cfg")));
+        assertFalse(Files.exists(out.resolve("lib/app/urGameForgeGame.cfg")));
     }
 
     @Test
     void shouldKeepTheLauncherExecutableOnALinuxImage() throws IOException {
         org.junit.jupiter.api.Assumptions.assumeTrue(java.nio.file.FileSystems.getDefault().supportedFileAttributeViews().contains("posix"));
         Path template = linuxTemplate();
-        Files.setPosixFilePermissions(template.resolve("bin/ForgeroomGame"), java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
+        Files.setPosixFilePermissions(template.resolve("bin/urGameForgeGame"), java.nio.file.attribute.PosixFilePermissions.fromString("rwxr-xr-x"));
         Path out = temp.resolve("linux-game");
 
         GameExporter.export(project, "scenes/level one.json", "G", template.toFile(), out.toFile());
@@ -366,8 +366,8 @@ class GameExporterTest {
         assertEquals("APPL????", Files.readString(bundle.resolve("Contents/PkgInfo")));
         assertTrue(Files.isRegularFile(bundle.resolve("Contents/runtime/Contents/Home/bin/java")));
         assertTrue(Files.isRegularFile(bundle.resolve("Contents/app/game/gdxunity.project")));
-        assertFalse(Files.exists(bundle.resolve("Contents/MacOS/ForgeroomEditor")));
-        assertFalse(Files.exists(bundle.resolve("Contents/Resources/ForgeroomEditor.icns")));
+        assertFalse(Files.exists(bundle.resolve("Contents/MacOS/urGameForgeEditor")));
+        assertFalse(Files.exists(bundle.resolve("Contents/Resources/urGameForgeEditor.icns")));
         assertFalse(Files.exists(bundle.resolve("Contents/app/editor-core-1.0.0.jar")));
     }
 
@@ -380,10 +380,10 @@ class GameExporterTest {
         String plist = Files.readString(out.resolve("Space Hopper.app/Contents/Info.plist"));
         assertTrue(plist.matches("(?s).*<key>CFBundleExecutable</key>\\s*<string>Space Hopper</string>.*"), plist);
         assertTrue(plist.matches("(?s).*<key>CFBundleName</key>\\s*<string>Space Hopper</string>.*"), plist);
-        assertTrue(plist.matches("(?s).*<key>CFBundleIdentifier</key>\\s*<string>forgeroom\\.game\\.spacehopper</string>.*"), plist);
+        assertTrue(plist.matches("(?s).*<key>CFBundleIdentifier</key>\\s*<string>urgameforge\\.game\\.spacehopper</string>.*"), plist);
         assertTrue(plist.matches("(?s).*<key>CFBundleIconFile</key>\\s*<string>Space Hopper\\.icns</string>.*"), plist);
         assertTrue(plist.contains("<string>1.0.0</string>"), "keys that are not about the name stay: " + plist);
-        assertFalse(plist.contains("ForgeroomEditor"), plist);
+        assertFalse(plist.contains("urGameForgeEditor"), plist);
     }
 
     @Test
@@ -395,10 +395,10 @@ class GameExporterTest {
 
     @Test
     void shouldFindTheImageRootFromTheLauncherPathOfEachOperatingSystem() {
-        assertEquals(new File("C:/Apps/Forgeroom"), GameExporter.imageRootOf(new File("C:/Apps/Forgeroom/ForgeroomEditor.exe")));
-        assertEquals(new File("/opt/forgeroom"), GameExporter.imageRootOf(new File("/opt/forgeroom/bin/ForgeroomEditor")));
-        assertEquals(new File("/Applications/ForgeroomEditor.app"),
-            GameExporter.imageRootOf(new File("/Applications/ForgeroomEditor.app/Contents/MacOS/ForgeroomEditor")));
+        assertEquals(new File("C:/Apps/urGameForge"), GameExporter.imageRootOf(new File("C:/Apps/urGameForge/urGameForgeEditor.exe")));
+        assertEquals(new File("/opt/urgameforge"), GameExporter.imageRootOf(new File("/opt/urgameforge/bin/urGameForgeEditor")));
+        assertEquals(new File("/Applications/urGameForgeEditor.app"),
+            GameExporter.imageRootOf(new File("/Applications/urGameForgeEditor.app/Contents/MacOS/urGameForgeEditor")));
     }
 
     @Test

@@ -4,7 +4,7 @@ assets/samples/platformer-profile-3d.json (roadmap M3b.7, slice 2) and assets/sa
 slice 3).
 
 It also writes assets/samples/hybrid-side-scroller-25d.json (roadmap MC.4): Platformer + 2.5D with Kenney 3D scenery (CC0) and
-ForgeRoom's 2D sprites in front of, on and behind the play plane; the player is a sprite with a Character Controller 3D.
+urGameForge's 2D sprites in front of, on and behind the play plane; the player is a sprite with a Character Controller 3D.
 And assets/samples/third-person-yard-3d.json (roadmap M3b.7, slice 4): Third-person Shooter + 3D in a walled yard with crates on
 the floor that the Gunner knocks over with level shots.
 
@@ -285,7 +285,7 @@ def third_person_yard():
     write_with_genre(scene, "third-person-yard-3d.json", "third-person-shooter")
 
 
-# The 2.5D hybrid (roadmap MC.4): 3D scenery from the Kenney kits (CC0), 2D sprites (ForgeRoom originals) on and off the play plane
+# The 2.5D hybrid (roadmap MC.4): 3D scenery from the Kenney kits (CC0), 2D sprites (urGameForge originals) on and off the play plane
 KENNEY_BUILDING = "thirdparty/kenney/building-kit/Models/GLB format/"
 KENNEY_NATURE = "thirdparty/kenney/nature-kit/Models/GLTF format/"
 # The kits are in metres: 100 units to the metre, as the Buildings palette imports them

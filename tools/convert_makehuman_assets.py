@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Converts a subset of MakeHuman's CC0 data into the compact files of Forgeroom's character creator (TD-053).
+"""Converts a subset of MakeHuman's CC0 data into the compact files of urGameForge's character creator (TD-053).
 
 Reads (read-only) from a MakeHuman 1.x installation: data/3dobjs/base.npz, data/targets.npz, data/modifiers/modeling_modifiers.json,
 data/rigs/game_engine.mhskel and data/rigs/default_weights.mhw. Writes assets/characters/makehuman/ (mesh.bin, targets.bin,

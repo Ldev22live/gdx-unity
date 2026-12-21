@@ -70,7 +70,7 @@ public final class HouseSliceGraphicsSmoke extends ApplicationAdapter {
 
     public static void main(String[] args) {
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        config.setTitle("Forgeroom house slice: shared prefab");
+        config.setTitle("urGameForge house slice: shared prefab");
         config.setWindowedMode(WIDTH, HEIGHT);
         config.setResizable(false);
         new Lwjgl3Application(new HouseSliceGraphicsSmoke(), config);

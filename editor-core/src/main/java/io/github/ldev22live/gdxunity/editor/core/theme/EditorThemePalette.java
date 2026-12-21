@@ -81,7 +81,7 @@ public final class EditorThemePalette {
     }
 
     public static EditorThemePalette createDarkPalette() {
-        // The same colours as the Forgeroom web editor's stylesheet, so both editors look alike
+        // The same colours as the urGameForge web editor's stylesheet, so both editors look alike
         return new Builder()
             .background(new Color(0.078f, 0.086f, 0.110f, 1f))     // #14161C page
             .surface(new Color(0.102f, 0.114f, 0.145f, 1f))        // #1A1D25 side panels

@@ -9,7 +9,7 @@ import java.util.Optional;
  * TD-099). TD-094 accepts CC0 only, and the chart puts every new source behind the owner's Legal gate: a source is
  * {@link Approval#APPROVED} only when the owner approved it (the CC0 shortlist of 2026-11-19), and only approved sources may be
  * offered for import ({@link KenneyPacks}). Kenney and OpenGameArt disallow automated agents in their {@code robots.txt}, so a person
- * downloads from them; ForgeRoom only opens the page.
+ * downloads from them; urGameForge only opens the page.
  */
 public final class SpriteSources {
     /** How a source's licence is checked. */

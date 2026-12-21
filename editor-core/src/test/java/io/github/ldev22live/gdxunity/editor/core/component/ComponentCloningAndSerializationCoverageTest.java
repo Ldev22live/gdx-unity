@@ -32,7 +32,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Systematically tests cloning, serialization, and deserialization coverage
- * for every registered component type in Forgeroom.
+ * for every registered component type in urGameForge.
  */
 class ComponentCloningAndSerializationCoverageTest {
     private EditorState editorState;

@@ -12,15 +12,15 @@ import { Builder, readSampleGraph } from "./graphSupport";
  * Scripts travel between the web and the desktop editor (TD-045). The desktop's `GraphSourceInterchangeTest` does the
  * same checks against the same files: `test/golden/<Name>.<ext>` is written by the web generators, `test/golden/desktop/`
  * by the desktop's. Each side must produce, for the sample graphs, the code the other side wrote, and must read the
- * graph out of the other side's file. Set FORGEROOM_UPDATE_GOLDEN=1 to rewrite this side's files.
+ * graph out of the other side's file. Set URGAMEFORGE_UPDATE_GOLDEN=1 to rewrite this side's files.
  */
 
 const REGISTRY = createDefaultRegistry();
 const SAMPLES = ["Greeter", "Hop", "Spinner"];
 const GOLDEN = join(import.meta.dirname, "golden");
 const DESKTOP_GOLDEN = join(GOLDEN, "desktop");
-const UPDATE = process.env["FORGEROOM_UPDATE_GOLDEN"] === "1";
-const BLOCK_NOTE = "\n// The block below lets Forgeroom";
+const UPDATE = process.env["URGAMEFORGE_UPDATE_GOLDEN"] === "1";
+const BLOCK_NOTE = "\n// The block below lets urGameForge";
 
 const LANGUAGES: { name: string; extension: string; generate: (graph: Graph) => string }[] = [
   { name: "TypeScript", extension: ".ts", generate: (graph) => generateTypeScript(graph, REGISTRY) },
@@ -95,8 +95,8 @@ describe("scripts shared with the desktop editor", () => {
           writeFileSync(own, source);
         }
         const desktop = join(DESKTOP_GOLDEN, `${name}${language.extension}`);
-        expect(existsSync(own), `${own} is missing: run with FORGEROOM_UPDATE_GOLDEN=1`).toBe(true);
-        expect(existsSync(desktop), `${desktop} is missing: run the desktop test with FORGEROOM_UPDATE_GOLDEN=1`).toBe(true);
+        expect(existsSync(own), `${own} is missing: run with URGAMEFORGE_UPDATE_GOLDEN=1`).toBe(true);
+        expect(existsSync(desktop), `${desktop} is missing: run the desktop test with URGAMEFORGE_UPDATE_GOLDEN=1`).toBe(true);
         expect(codeOf(source)).toBe(codeOf(readFileSync(own, "utf8")));
         expect(codeOf(source)).toBe(codeOf(readFileSync(desktop, "utf8")));
         sameGraph(extractGraph(readFileSync(desktop, "utf8")), graph);

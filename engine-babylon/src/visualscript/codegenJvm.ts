@@ -151,7 +151,7 @@ class Generation {
 
     let out = `package ${JVM_PACKAGE}${this.kotlin ? "\n\n" : ";\n\n"}`;
     out += this.imports();
-    out += `/**\n * Generated from the graph "${this.graph.name.replace("*/", "* /")}" by Forgeroom (Visual Scripting > Generate ${this.kotlin ? "Kotlin" : "Java"}).\n`;
+    out += `/**\n * Generated from the graph "${this.graph.name.replace("*/", "* /")}" by urGameForge (Visual Scripting > Generate ${this.kotlin ? "Kotlin" : "Java"}).\n`;
     out += " * Edit it freely; generating again writes the file anew. Bind it to an entity with an Entity Script Binding\n";
     out += ` * component named ${JVM_PACKAGE}.${this.name}.\n */\n`;
     out += this.kotlin ? `class ${this.name} : ScriptComponent() {\n` : `public class ${this.name} extends ScriptComponent {\n`;

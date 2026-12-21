@@ -186,7 +186,7 @@ class ScenarioB2DPlatformerTest {
         heroSprite.load(new FileHandle(new File(root, HERO))); // the World has drawn it once
         assertTrue(editor.executeCommand(new AddComponentCommand(editor, hero.getId(), new PlayerComponent())));
         pass("3", "A sprite character", "`" + HERO + "` imported and dragged in; Player added (Add Component > Game)");
-        blocked("3", "A CC0 sprite character", "The hero is a ForgeRoom original (Apache-2.0); the repository has no CC0 2D character "
+        blocked("3", "A CC0 sprite character", "The hero is a urGameForge original (Apache-2.0); the repository has no CC0 2D character "
             + "yet (CC0 sets are M2b.5 and MP.2)");
 
         // 4. Platformer + 2D; Play names what is missing and offers each fix as a button

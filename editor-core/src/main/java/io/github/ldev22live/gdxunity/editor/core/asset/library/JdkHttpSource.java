@@ -13,7 +13,7 @@ import java.util.Objects;
 
 /**
  * {@link HttpSource} on the JDK's own HTTP client (no new dependency). Every request carries the User-Agent
- * {@code ForgeRoom/<version>} and nothing personal (TD-095), and only HTTPS addresses of the hosts the provider names are allowed.
+ * {@code urGameForge/<version>} and nothing personal (TD-095), and only HTTPS addresses of the hosts the provider names are allowed.
  */
 public final class JdkHttpSource implements HttpSource {
     /** How long connecting may take before the provider counts as unreachable. */
@@ -28,12 +28,12 @@ public final class JdkHttpSource implements HttpSource {
     private final HttpClient client;
 
     /**
-     * @param version      ForgeRoom's version, for the User-Agent
+     * @param version      urGameForge's version, for the User-Agent
      * @param allowedHosts the hosts (and their sub-domains) requests may go to
      */
     public JdkHttpSource(String version, List<String> allowedHosts) {
         Objects.requireNonNull(version, "version cannot be null");
-        this.userAgent = "ForgeRoom/" + version;
+        this.userAgent = "urGameForge/" + version;
         this.allowedHosts = List.copyOf(allowedHosts);
         this.client = HttpClient.newBuilder()
             .connectTimeout(CONNECT_TIMEOUT)

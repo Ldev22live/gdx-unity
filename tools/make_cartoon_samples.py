@@ -54,7 +54,7 @@ BUNNY = "Detective Bunny"
 SCALE_OVERRIDES = ["transform/scale/x", "transform/scale/y", "transform/scale/z"]
 CREDIT = "Cartoon models: KayKit by Kay Lousberg and Gobkit (CC0)"
 # The kinds of placed prefab (their keys are prefab/<kind>/<index>), and the most of one kind or of one wall's pieces in a sample
-PREFAB_KINDS = ("tree", "bush", "rock", "animal", "prop", "tower")
+PREFAB_KINDS = ("tree", "bush", "rock", "animal", "prop", "tower", "building")
 MAX_PER_KIND = 200
 
 
@@ -273,6 +273,16 @@ def valley(scene):
         p = by_name(scene, name)["transform"]["position"]
         keep.append((p["x"], p["z"], 220.0))
     path = [(0.0, z, 260.0) for z in range(-2400, 1800, 150)]
+    # Medieval village buildings on the valley slopes (clear of the hero's start, camera and central path)
+    buildings = [
+        ("Medieval House A (Blue)", "Valley Cottage 1", (-1180.0, -420.0), 35.0),
+        ("Medieval Tavern (Blue)", "Valley Tavern", (1120.0, -760.0), -40.0),
+        ("Medieval Tower A (Blue)", "Valley Watchtower", (-1040.0, -1480.0), 20.0),
+        ("Medieval Windmill (Blue)", "Valley Windmill", (1260.0, -1580.0), -25.0),
+    ]
+    for i, (prefab, name, (x, z), turn) in enumerate(buildings):
+        keep.append((x, z, 360.0))
+        up.prefab(f"building/{i}", f"prefabs/buildings/{prefab}.prefab", name, (x, terrain.height(x, z) - 10.0, z), turn=turn)
     random = Random(20261211)
     taken = []
     trees = scatter(random, 26, (-2300, 2300, -2400, 1900), 330.0, keep + path, taken)
@@ -445,11 +455,47 @@ def platformer(scene):
     return up
 
 
+def first_person_range(scene):
+    up = Upgrade("first-person-range-3d")
+    # Walls 300 high and 100 thick: KayKit's 4 m prototype wall at 75 units per metre, matching third-person-yard-3d
+    wall = PROTOTYPE + "Wall.gltf"
+    wall_run(up, by_name(scene, "North Wall"), wall, 75.0, True, 2400.0, 300.0, 20.0, 1, 300.0)
+    wall_run(up, by_name(scene, "South Wall"), wall, 75.0, True, 2400.0, 300.0, 20.0, -1, 300.0)
+    wall_run(up, by_name(scene, "East Wall"), wall, 75.0, False, 2500.0, 300.0, 20.0, -1, 300.0)
+    wall_run(up, by_name(scene, "West Wall"), wall, 75.0, False, 2500.0, 300.0, 20.0, 1, 300.0)
+    # The three 80x80x80 dynamic crates on the shelf: KayKit's 1.5 m crate at 53.3 units per metre, base at -40
+    for name in ("Crate Left", "Crate Middle", "Crate Right"):
+        up.look(by_name(scene, name), DUNGEON + "box_large.gltf", 53.3, offset=(0.0, -40.0, 0.0))
+    # Linked library props along the flanks (clear of the shelf and firing lane) and city buildings beyond the perimeter
+    props = [
+        ("prefabs/level/Training Target.prefab", "Range Target Left", (-760.0, 0.0, -780.0), 155.0),
+        ("prefabs/level/Training Target.prefab", "Range Target Right", (760.0, 0.0, -780.0), 205.0),
+        ("prefabs/level/Barrel.prefab", "Range Barrel 1", (-1020.0, 0.0, -420.0), 25.0),
+        ("prefabs/level/Barrel.prefab", "Range Barrel 2", (-1020.0, 0.0, -280.0), 80.0),
+        ("prefabs/level/Stacked Crates.prefab", "Range Supply Crates 1", (1000.0, 0.0, -340.0), 0.0),
+        ("prefabs/level/Stacked Crates.prefab", "Range Supply Crates 2", (-1000.0, 0.0, 420.0), 90.0),
+        ("prefabs/level/Standing Torch.prefab", "Range Lamp 1", (-1080.0, 40.0, 0.0), 0.0),
+        ("prefabs/level/Standing Torch.prefab", "Range Lamp 2", (1080.0, 40.0, 0.0), 0.0),
+    ]
+    for i, (prefab, name, position, turn) in enumerate(props):
+        up.prefab(f"prop/{i}", prefab, name, position, turn=turn)
+    buildings = [
+        ("City Building A", "Skyline Building West", (-1900.0, 0.0, -1800.0), 15.0),
+        ("City Building B", "Skyline Building East", (1850.0, 0.0, -1950.0), -20.0),
+        ("Water Tower", "Skyline Water Tower", (-1750.0, 0.0, -500.0), 0.0),
+    ]
+    for i, (prefab, name, position, turn) in enumerate(buildings):
+        up.prefab(f"building/{i}", f"prefabs/buildings/{prefab}.prefab", name, position, turn=turn)
+    up.group_scenery()
+    return up
+
+
 SAMPLES_TO_UPGRADE = {
     "action-rpg-valley-3d.json": valley,
     "action-rpg-iso-25d.json": courtyard,
     "third-person-yard-3d.json": yard,
     "platformer-profile-3d.json": platformer,
+    "first-person-range-3d.json": first_person_range,
 }
 
 

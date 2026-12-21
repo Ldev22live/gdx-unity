@@ -1,8 +1,8 @@
 # Embedding the web runtime in a website (urconnex.com/games)
 
-This guide puts the Forgeroom sample games under `https://urconnex.com/games`. The site's Next.js app shows the
+This guide puts the urGameForge sample games under `https://urconnex.com/games`. The site's Next.js app shows the
 pages, and the game itself runs in an iframe. The snippets below belong in the **UrConnex** repository. This
-repository's rules (AGENTS.md §2) keep Forgeroom agents out of UrConnex, so they were written here and not tested
+repository's rules (AGENTS.md §2) keep urGameForge agents out of UrConnex, so they were written here and not tested
 against the UrConnex code.
 
 ## Layout

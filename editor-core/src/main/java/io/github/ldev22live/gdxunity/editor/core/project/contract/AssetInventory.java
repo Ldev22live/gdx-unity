@@ -17,6 +17,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
@@ -64,9 +65,12 @@ public final class AssetInventory {
 
     /** The SHA-256 of {@code file}, lowercase hex. */
     public static String sha256(Path file) throws IOException {
-        MessageDigest digest = sha256Digest();
+        return sha256(file, sha256Digest(), new byte[BUFFER_BYTES]);
+    }
+
+    private static String sha256(Path file, MessageDigest digest, byte[] buffer) throws IOException {
+        digest.reset();
         try (InputStream in = Files.newInputStream(file)) {
-            byte[] buffer = new byte[BUFFER_BYTES];
             for (int n; (n = in.read(buffer)) > 0; ) {
                 digest.update(buffer, 0, n);
             }
@@ -86,7 +90,7 @@ public final class AssetInventory {
 
     static List<ProjectManifest.AssetEntry> inventory(Path projectRoot, List<String> scenePaths, Map<String, String> licences,
                                                       Map<String, Path> stagedScenes) throws IOException {
-        return inventory(projectRoot, scenePaths, licences, stagedScenes, false);
+        return inventory(projectRoot, scenePaths, licences, stagedScenes, false, null);
     }
 
     /**
@@ -99,16 +103,19 @@ public final class AssetInventory {
      */
     static List<ProjectManifest.AssetEntry> declaredInventory(Path projectRoot, List<String> scenePaths, Map<String, String> licences,
                                                               Map<String, Path> stagedScenes) throws IOException {
+        Path realRoot = Objects.requireNonNull(projectRoot, "projectRoot cannot be null").toRealPath();
+        DeclaredWalk walk = walkDeclaredFiles(realRoot);
         Set<String> staged = new HashSet<>();
         stagedScenes.keySet().forEach(path -> staged.add(path.toLowerCase(Locale.ROOT)));
-        List<String> seeds = new ArrayList<>(scenePaths);
-        for (String path : declaredFiles(projectRoot)) {
+        List<String> seeds = new ArrayList<>(scenePaths.size() + walk.paths.size());
+        seeds.addAll(scenePaths);
+        for (String path : walk.paths) {
             // A scene being saved is listed under the path it is saved as, whatever its old file's spelling
             if (!staged.contains(path.toLowerCase(Locale.ROOT))) {
                 seeds.add(path);
             }
         }
-        return inventory(projectRoot, seeds, licences, stagedScenes, true);
+        return inventory(realRoot, seeds, licences, stagedScenes, true, walk);
     }
 
     /**
@@ -121,83 +128,133 @@ public final class AssetInventory {
      */
     public static List<String> declaredFiles(Path projectRoot) throws IOException {
         Path root = Objects.requireNonNull(projectRoot, "projectRoot cannot be null").toRealPath();
+        return walkDeclaredFiles(root).paths;
+    }
+
+    private record DeclaredWalk(List<String> paths, Map<String, Path> byExactPath, Map<String, Long> sizeByExactPath,
+                                Set<Path> verifiedRealDirs) {
+    }
+
+    private static DeclaredWalk walkDeclaredFiles(Path realRoot) throws IOException {
         List<String> out = new ArrayList<>();
-        Files.walkFileTree(root, new SimpleFileVisitor<>() {
+        Map<String, Path> byExactPath = new HashMap<>();
+        Map<String, Long> sizeByExactPath = new HashMap<>();
+        Set<Path> verifiedRealDirs = new HashSet<>();
+        verifiedRealDirs.add(realRoot);
+        Files.walkFileTree(realRoot, new SimpleFileVisitor<>() {
             @Override
             public FileVisitResult preVisitDirectory(Path dir, BasicFileAttributes attrs) {
+                if (dir.equals(realRoot)) {
+                    return FileVisitResult.CONTINUE;
+                }
                 String name = dir.getFileName() == null ? "" : dir.getFileName().toString();
-                return dir.equals(root) || !(name.equals(BUILD_FOLDER) || name.startsWith(".")) ? FileVisitResult.CONTINUE
-                    : FileVisitResult.SKIP_SUBTREE;
+                if (attrs.isSymbolicLink() || attrs.isOther() || name.equals(BUILD_FOLDER) || name.startsWith(".")) {
+                    return FileVisitResult.SKIP_SUBTREE;
+                }
+                verifiedRealDirs.add(dir);
+                return FileVisitResult.CONTINUE;
             }
 
             @Override
             public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
                 String name = file.getFileName().toString();
-                boolean contractFile = file.getParent().equals(root)
+                boolean contractFile = file.getParent().equals(realRoot)
                     && (name.equals(ProjectManifest.FILE_NAME) || name.equals(EditorProject.MARKER_FILE));
-                if (attrs.isRegularFile() && !contractFile && !name.startsWith(".") && !name.contains(LocalProjectStore.PENDING)
+                if (attrs.isRegularFile() && !attrs.isSymbolicLink() && !attrs.isOther() && !contractFile
+                    && !name.startsWith(".") && !name.contains(LocalProjectStore.PENDING)
                     && !SYSTEM_FILES.contains(name.toLowerCase(Locale.ROOT))) {
-                    out.add(root.relativize(file).toString().replace(File.separatorChar, '/'));
+                    String relative = realRoot.relativize(file).toString().replace(File.separatorChar, '/');
+                    out.add(relative);
+                    byExactPath.put(relative, file);
+                    sizeByExactPath.put(relative, attrs.size());
                 }
                 return FileVisitResult.CONTINUE;
             }
         });
         out.sort(null);
-        return out;
+        return new DeclaredWalk(out, byExactPath, sizeByExactPath, verifiedRealDirs);
     }
 
     private static List<ProjectManifest.AssetEntry> inventory(Path projectRoot, List<String> scenePaths, Map<String, String> licences,
-                                                              Map<String, Path> stagedScenes, boolean diskSpelling) throws IOException {
+                                                              Map<String, Path> stagedScenes, boolean diskSpelling,
+                                                              DeclaredWalk declared) throws IOException {
         Objects.requireNonNull(licences, "licences cannot be null");
+        Path realRoot = declared != null ? projectRoot : projectRoot.toRealPath();
+        ProjectPaths.Resolver resolver = declared != null
+            ? ProjectPaths.resolver(realRoot, declared.verifiedRealDirs)
+            : ProjectPaths.resolver(realRoot, Set.of());
         Map<String, ProjectManifest.AssetEntry> found = new TreeMap<>();
         Deque<String> queue = new ArrayDeque<>(scenePaths);
-        Path realRoot = diskSpelling ? projectRoot.toRealPath() : null;
+        Set<String> seenCandidates = new HashSet<>();
+        MessageDigest digest = sha256Digest();
+        byte[] buffer = new byte[BUFFER_BYTES];
         while (!queue.isEmpty()) {
             String path = queue.poll();
             if (found.containsKey(path)) {
                 continue;
             }
-            Path file = stagedScenes.getOrDefault(path, ProjectPaths.resolve(projectRoot, path));
-            if (!Files.isRegularFile(file)) {
-                continue;
-            }
-            if (diskSpelling && !stagedScenes.containsKey(path)) {
-                path = realRoot.relativize(file.toRealPath()).toString().replace(File.separatorChar, '/');
-                if (found.containsKey(path)) {
+            boolean isStaged = stagedScenes.containsKey(path);
+            Path file;
+            long size;
+            if (isStaged) {
+                file = stagedScenes.get(path);
+                if (!Files.isRegularFile(file)) {
                     continue;
                 }
+                size = Files.size(file);
+            } else if (declared != null && declared.byExactPath.containsKey(path)) {
+                file = declared.byExactPath.get(path);
+                size = declared.sizeByExactPath.get(path);
+            } else {
+                file = resolver.resolve(path);
+                if (!Files.isRegularFile(file)) {
+                    continue;
+                }
+                if (diskSpelling) {
+                    path = realRoot.relativize(file.toRealPath()).toString().replace(File.separatorChar, '/');
+                    if (found.containsKey(path)) {
+                        continue;
+                    }
+                }
+                size = Files.size(file);
             }
-            found.put(path, new ProjectManifest.AssetEntry(path, stagedScenes.containsKey(path) ? "scene" : kindOf(path), Files.size(file), sha256(file), licences.get(path)));
+            found.put(path, new ProjectManifest.AssetEntry(path, isStaged ? "scene" : kindOf(path), size,
+                sha256(file, digest, buffer), licences.get(path)));
             String lower = path.toLowerCase(Locale.ROOT);
             if (lower.endsWith(".gltf")) {
                 String folder = path.contains("/") ? path.substring(0, path.lastIndexOf('/') + 1) : "";
                 for (String uri : strings(file, "uri")) {
                     if (!uri.regionMatches(true, 0, "data:", 0, 5)) {
-                        enqueue(projectRoot, folder + uri, queue);
+                        enqueue(resolver, folder + uri, queue, seenCandidates, declared);
                     }
                 }
-            } else if (stagedScenes.containsKey(path) || lower.endsWith(".json") || lower.endsWith(".material") || lower.endsWith(".prefab") || lower.endsWith(".sprite")
+            } else if (isStaged || lower.endsWith(".json") || lower.endsWith(".material") || lower.endsWith(".prefab") || lower.endsWith(".sprite")
                 || lower.endsWith(".anim") || lower.endsWith(".graph") || lower.endsWith(".song")) {
                 for (String value : strings(file, null)) {
-                    enqueue(projectRoot, value, queue);
+                    enqueue(resolver, value, queue, seenCandidates, declared);
                 }
             }
         }
         return new ArrayList<>(found.values());
     }
 
-    private static void enqueue(Path projectRoot, String candidate, Deque<String> queue) throws IOException {
-        if (candidate.isEmpty() || candidate.length() > ProjectPaths.MAX_LENGTH || candidate.startsWith("data:")) {
+    private static void enqueue(ProjectPaths.Resolver resolver, String candidate, Deque<String> queue, Set<String> seenCandidates,
+                                DeclaredWalk declared) throws IOException {
+        if (candidate.isEmpty() || candidate.length() > ProjectPaths.MAX_LENGTH || candidate.startsWith("data:")
+            || !seenCandidates.add(candidate)) {
+            return;
+        }
+        if (declared != null && declared.byExactPath.containsKey(candidate)) {
             return;
         }
         Path file;
         try {
-            file = ProjectPaths.resolve(projectRoot, candidate);
+            file = resolver.resolveExistingRegularFile(candidate);
         } catch (ProjectPaths.UnsafePathException e) {
             // Not a project path (text such as a rule message, an absolute path, a name this file system cannot hold): never followed
             return;
         }
-        if (Files.isRegularFile(file)) {
+        if (file != null) {
             queue.add(candidate);
         }
     }
@@ -261,17 +318,20 @@ public final class AssetInventory {
      */
     public static List<Finding> verify(Path projectRoot, ProjectManifest manifest) throws IOException {
         List<Finding> findings = new ArrayList<>();
+        ProjectPaths.Resolver resolver = ProjectPaths.resolver(projectRoot);
+        MessageDigest digest = sha256Digest();
+        byte[] buffer = new byte[BUFFER_BYTES];
         for (ProjectManifest.AssetEntry asset : manifest.assets()) {
             Path file;
             try {
-                file = ProjectPaths.resolve(projectRoot, asset.path());
+                file = resolver.resolve(asset.path());
             } catch (ProjectPaths.UnsafePathException e) {
                 findings.add(new Finding(asset.path(), Issue.UNSAFE_PATH, e.getMessage()));
                 continue;
             }
             if (!Files.isRegularFile(file)) {
                 findings.add(new Finding(asset.path(), Issue.MISSING, "not in the project"));
-            } else if (Files.size(file) != asset.size() || !sha256(file).equals(asset.sha256())) {
+            } else if (Files.size(file) != asset.size() || !sha256(file, digest, buffer).equals(asset.sha256())) {
                 findings.add(new Finding(asset.path(), Issue.MODIFIED, "its contents differ from the manifest's SHA-256"));
             }
         }

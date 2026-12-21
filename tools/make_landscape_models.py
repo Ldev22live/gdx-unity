@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the landscape sample models and scene for Forgeroom.
+"""Generates the landscape sample models and scene for urGameForge.
 
 Writes glTF 2.0 files (with their buffers embedded, so each model is one file) to assets/models/landscape/ and the sample
 scene assets/samples/landscape-3d.json that places them. Everything is deterministic: running the script again gives the
@@ -243,7 +243,7 @@ def write_gltf(path, name, mesh, alpha=None, roughness=0.95):
         material["alphaMode"] = "BLEND"
         material["doubleSided"] = True
     document = {
-        "asset": {"version": "2.0", "generator": "Forgeroom landscape generator (tools/make_landscape_models.py)"},
+        "asset": {"version": "2.0", "generator": "urGameForge landscape generator (tools/make_landscape_models.py)"},
         "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}],
         "materials": [material],
         "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": position, "NORMAL": normal, "COLOR_0": color},

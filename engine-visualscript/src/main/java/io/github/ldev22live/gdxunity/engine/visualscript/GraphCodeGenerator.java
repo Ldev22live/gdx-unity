@@ -210,7 +210,7 @@ public final class GraphCodeGenerator {
             out.append("package ").append(PACKAGE).append(kotlin ? "\n\n" : ";\n\n");
             appendImports(out);
             out.append("/**\n * Generated from the graph \"").append(graph.getName().replace("*/", "* /"))
-                .append("\" by Forgeroom (Visual Scripting > Generate ").append(kotlin ? "Kotlin" : "Java").append(").\n")
+                .append("\" by urGameForge (Visual Scripting > Generate ").append(kotlin ? "Kotlin" : "Java").append(").\n")
                 .append(" * Edit it freely; generating again writes the file anew. Bind it to an entity with an Entity Script Binding\n")
                 .append(" * component named ").append(PACKAGE).append('.').append(className).append(".\n */\n");
             out.append(kotlin ? "class " + className + " : ScriptComponent() {\n" : "public class " + className + " extends ScriptComponent {\n");

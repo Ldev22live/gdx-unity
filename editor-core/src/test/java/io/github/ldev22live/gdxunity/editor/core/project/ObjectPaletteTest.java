@@ -81,7 +81,7 @@ class ObjectPaletteTest {
 
         assertEquals("CC0 1.0 · Nature Kit by Kenney (kenney.nl)", licences.get("CC0 Oak Tree"));
         assertEquals("CC0 1.0 · Building Kit by Kenney (kenney.nl)", licences.get("CC0 House"));
-        assertEquals(ObjectPalette.MADE_IN_FORGEROOM, licences.get("Oak Tree"), "built from ForgeRoom's own shapes");
+        assertEquals(ObjectPalette.MADE_IN_URGAMEFORGE, licences.get("Oak Tree"), "built from urGameForge's own shapes");
     }
 
     @Test
@@ -105,7 +105,7 @@ class ObjectPaletteTest {
 
         assertEquals("", lamp.thumbnail());
         assertEquals(ObjectPalette.Category.OTHER, lamp.category());
-        assertEquals(ObjectPalette.MADE_IN_FORGEROOM, lamp.licence(), "no licence manifest at all");
+        assertEquals(ObjectPalette.MADE_IN_URGAMEFORGE, lamp.licence(), "no licence manifest at all");
     }
 
     @Test

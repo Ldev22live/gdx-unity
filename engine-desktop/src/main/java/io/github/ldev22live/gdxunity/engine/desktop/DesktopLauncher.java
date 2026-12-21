@@ -38,9 +38,9 @@ public final class DesktopLauncher {
     static final int MIN_WINDOW_WIDTH = 320;
     static final int MIN_WINDOW_HEIGHT = 240;
     private static final Pattern WINDOW_SIZE = Pattern.compile("(\\d+)[xX](\\d+)");
-    /** Forgeroom's icon in the sizes the window system picks from, bundled in this module's resources. */
+    /** urGameForge's icon in the sizes the window system picks from, bundled in this module's resources. */
     private static final String[] DEFAULT_ICONS = {
-        "forgeroom-icon-256.png", "forgeroom-icon-128.png", "forgeroom-icon-64.png", "forgeroom-icon-32.png"};
+        "urgameforge-icon-256.png", "urgameforge-icon-128.png", "urgameforge-icon-64.png", "urgameforge-icon-32.png"};
     /**
      * Testing aid (roadmap M9.5): a file to append this run's {@link PerformanceRecord} to at the end of a {@code --smoke-test} run;
      * switches the render statistics on.
@@ -252,7 +252,7 @@ public final class DesktopLauncher {
         }
     }
 
-    /** The project's own window icon when its project file names a PNG that exists; null for the Forgeroom icon. */
+    /** The project's own window icon when its project file names a PNG that exists; null for the urGameForge icon. */
     static File windowIcon(File project) {
         try {
             String icon = GameProjectFile.read(project).windowIcon();

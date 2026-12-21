@@ -182,7 +182,7 @@ gdxTeaVM {
 
   webDefaults {
     mainClass = 'io.github.ldev22live.gdxunity.engine.web.WebLauncher'
-    htmlTitle = 'Forgeroom'
+    htmlTitle = 'urGameForge'
     obfuscated = false
     // Our own page (src/web/index.html) is copied in below
     generateIndexHtml = false

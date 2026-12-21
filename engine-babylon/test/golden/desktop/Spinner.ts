@@ -3,7 +3,7 @@ import type { GameEntity } from "../runtime/GameEntity";
 import { ScriptComponent } from "../runtime/ScriptComponent";
 
 /**
- * Generated from the graph "Spinner" by Forgeroom (Visual Scripting > Generate TypeScript).
+ * Generated from the graph "Spinner" by urGameForge (Visual Scripting > Generate TypeScript).
  * Save it as src/scripts/Spinner.ts and register it in the script registry, for example
  * registry.register("generated.Spinner", () => new Spinner()), then bind it to an entity with an Entity Script
  * Binding component named generated.Spinner. Edit it freely; generating again writes the text anew.
@@ -26,7 +26,7 @@ export class Spinner extends ScriptComponent {
   }
 }
 
-// The block below lets Forgeroom (desktop or web) turn this script back into a graph. Keep it to be able to
+// The block below lets urGameForge (desktop or web) turn this script back into a graph. Keep it to be able to
 // import the script into the other editor; changes made to the code above are not read back.
 // forgeroom-graph:begin v1
 // ewoic2NoZW1hVmVyc2lvbiI6IDEsCiJraW5kIjogImdyYXBoIiwKIm5hbWUiOiAiU3Bpbm5lciIsCiJ2YXJpYWJsZXMiOiBbXSwK

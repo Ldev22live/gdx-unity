@@ -17,7 +17,7 @@ import java.util.Optional;
  * {@value #MARKER_FILE} file. Asset paths in scenes are relative to {@link #getRoot()}.
  */
 public final class EditorProject {
-    /** File whose presence makes a folder a Forgeroom project. */
+    /** File whose presence makes a folder a urGameForge project. */
     public static final String MARKER_FILE = "gdxunity.project";
     /** Script sources, relative to the project root. */
     static final String SCRIPTS_FOLDER = "scripts";

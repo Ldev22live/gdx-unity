@@ -528,7 +528,7 @@ public final class EditorSkinFactory implements Disposable {
         PLAY(false), PAUSE(false), STOP(false),
         SELECT(true), MOVE(true), ROTATE(true), SCALE(true), VIEW_MODE(true), FOCUS(true), GRID(true),
         PHYSICS(true), RESET_VIEW(true), SCULPT(true),
-        // The reference layout (UI M3b): drawer tabs, the tool rail and the header; drawn here, original to ForgeRoom
+        // The reference layout (UI M3b): drawer tabs, the tool rail and the header; drawn here, original to urGameForge
         TERRAIN(true), OBJECTS(true), BUILDINGS(true), CHARACTERS(true), TILES(true), SPRITES(true), ASSETS(true), LAYERS(true),
         SCRIPTS(true), ASSISTANT(true), SAVE(true), SETTINGS(true), UNDO(true), REDO(true), LEVEL(true), ERASE(true),
         // The outline's visibility toggle (UI-MD3): an open eye, and one struck through for a hidden entity

@@ -51,7 +51,9 @@ class CartoonSampleUpgradeTest {
         "samples/third-person-yard-3d.json", new Upgraded(Set.of("Gunner", "Crate Left", "Crate Middle", "Crate Right", "North Wall",
             "South Wall", "East Wall", "West Wall"), "Gunner", "thirdparty/kaykit/adventurers-animated/Ranger.glb"),
         "samples/platformer-profile-3d.json", new Upgraded(Set.of("Start Platform", "Stone 1", "Stone 2", "Stone 3", "Goal Platform",
-            "Flag Pole", "Flag"), "Jumper", "thirdparty/kaykit/adventurers-animated/Rogue.glb"));
+            "Flag Pole", "Flag"), "Jumper", "thirdparty/kaykit/adventurers-animated/Rogue.glb"),
+        "samples/first-person-range-3d.json", new Upgraded(Set.of("Crate Left", "Crate Middle", "Crate Right", "North Wall",
+            "South Wall", "East Wall", "West Wall"), null, null));
     /** The flag's cloth is drawn by the one flag model under its pole. */
     private static final Map<String, String> DRAWN_BY = Map.of("Flag", "Flag Pole");
     private static final Set<String> LICENCES = Set.of("CC0-1.0", "CC-BY-3.0");

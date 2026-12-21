@@ -2,7 +2,7 @@ import type { GameEntity } from "../runtime/GameEntity";
 import { ScriptComponent } from "../runtime/ScriptComponent";
 
 /**
- * Generated from the graph "Greeter" by Forgeroom (Visual Scripting > Generate TypeScript).
+ * Generated from the graph "Greeter" by urGameForge (Visual Scripting > Generate TypeScript).
  * Save it as src/scripts/Greeter.ts and register it in the script registry, for example
  * registry.register("generated.Greeter", () => new Greeter()), then bind it to an entity with an Entity Script
  * Binding component named generated.Greeter. Edit it freely; generating again writes the text anew.
@@ -23,7 +23,7 @@ export class Greeter extends ScriptComponent {
   }
 }
 
-// The block below lets Forgeroom (desktop or web) turn this script back into a graph. Keep it to be able to
+// The block below lets urGameForge (desktop or web) turn this script back into a graph. Keep it to be able to
 // import the script into the other editor; changes made to the code above are not read back.
 // forgeroom-graph:begin v1
 // ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAia2luZCI6ICJncmFwaCIsCiAgIm5hbWUiOiAiR3JlZXRlciIsCiAgInZhcmlhYmxl

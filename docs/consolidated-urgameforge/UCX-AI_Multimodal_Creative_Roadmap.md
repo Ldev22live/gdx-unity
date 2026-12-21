@@ -28,9 +28,9 @@ Preserve the existing project separation:
 - **UrConnex:** User-facing platform and creative workspaces.
 - **UCX-AI:** Shared AI assistant and intelligence layer.
 - **TrueForge:** Multi-agent orchestration and execution harness.
-- **ForgeRoom:** Separate creative/game development product.
+- **urGameForge:** Separate creative/game development product.
 
-Do not merge UrConnex and ForgeRoom. Shared AI infrastructure does not make them the same product.
+Do not merge UrConnex and urGameForge. Shared AI infrastructure does not make them the same product.
 
 ---
 
@@ -533,9 +533,9 @@ UCX-AI must orchestrate specialist creative agents through TrueForge and expose 
 - UrConnex: Next.js frontend and Spring Boot backend.
 - UCX-AI: Shared AI assistant and intelligence layer.
 - TrueForge: Multi-agent orchestration and execution harness.
-- ForgeRoom: Separate creative/game development product.
+- urGameForge: Separate creative/game development product.
 
-Do not merge UrConnex and ForgeRoom.
+Do not merge UrConnex and urGameForge.
 
 **Phase 1 — Audit existing implementation**
 

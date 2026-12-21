@@ -210,7 +210,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 2400.0,
@@ -263,7 +263,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 2400.0,
@@ -316,7 +316,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 100.0,
@@ -369,7 +369,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 100.0,
@@ -476,7 +476,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 80.0,
@@ -545,7 +545,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 80.0,
@@ -614,7 +614,7 @@
       "components": [
         {
           "type": "MeshPrimitiveComponent",
-          "enabled": true,
+          "enabled": false,
           "data": {
             "shape": "BOX",
             "sizeX": 80.0,
@@ -903,7 +903,7 @@
           "type": "TextComponent",
           "enabled": true,
           "data": {
-            "text": "Sci-fi map kit and Thin Zombie by Rosswet Mobile (CC BY 3.0)\nF1 for full asset credits in the desktop game",
+            "text": "Sci-fi map kit and Thin Zombie by Rosswet Mobile (CC BY 3.0)\nCartoon models: KayKit by Kay Lousberg and Gobkit (CC0)\nF1 for full asset credits in the desktop game",
             "colorR": 0.93,
             "colorG": 0.95,
             "colorB": 1.0,
@@ -1064,6 +1064,2400 @@
             "colorA": 1.0,
             "intensity": 5.0,
             "range": 1600.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "name": "Scenery",
+      "active": true,
+      "parentId": null,
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": []
+    },
+    {
+      "id": "7e55c6a1-6a1d-532d-973f-9b794f21d927",
+      "name": "North Wall Piece 1",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": -1050.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "af261d7b-af3e-5cca-bcb9-7cc5d95cc43a",
+      "name": "North Wall Piece 2",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": -750.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c3762c04-5273-57f9-9248-88a70c5efa28",
+      "name": "North Wall Piece 3",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": -450.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ad343265-02e2-58cd-89d2-38f3b7cbc71b",
+      "name": "North Wall Piece 4",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": -150.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "9934115a-0d05-5313-b349-571575e1e8d2",
+      "name": "North Wall Piece 5",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": 150.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "09d5af80-78f8-5e70-ba28-4bcb3dffc4d4",
+      "name": "North Wall Piece 6",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": 450.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2d578ae1-5ed7-51b7-b3dc-6910c7ed3c39",
+      "name": "North Wall Piece 7",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": 750.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "4f84118b-0881-5b6a-96e7-eceb69c35c44",
+      "name": "North Wall Piece 8",
+      "active": true,
+      "parentId": "9da68a87-f773-522c-9d1f-3a8605af3ac8",
+      "transform": {
+        "position": {
+          "x": 1050.0,
+          "y": -150.0,
+          "z": 20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "20e13978-0bc2-5266-a933-91b803f43e5e",
+      "name": "South Wall Piece 1",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": -1050.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f6ee0e09-3d2d-500f-afaa-eb2e5f6bc6b5",
+      "name": "South Wall Piece 2",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": -750.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "27ad4ad7-90d1-51a4-8d1c-1cf5d021f75f",
+      "name": "South Wall Piece 3",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": -450.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc4952e0-ac29-5f04-a4c4-e01f4043f745",
+      "name": "South Wall Piece 4",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": -150.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "89a6c1bb-4dd4-53ee-965e-5479ca1c25e8",
+      "name": "South Wall Piece 5",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": 150.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "364f7f52-38e6-5808-a15e-438659a03f39",
+      "name": "South Wall Piece 6",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": 450.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "e44f0b07-50be-5daf-8ceb-b3f7277d0d44",
+      "name": "South Wall Piece 7",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": 750.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "ab938e6e-b7ff-5510-aea4-ef7085b1113a",
+      "name": "South Wall Piece 8",
+      "active": true,
+      "parentId": "9d2c897e-d3f2-5681-b68d-e3411125f458",
+      "transform": {
+        "position": {
+          "x": 1050.0,
+          "y": -150.0,
+          "z": -20.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "6562482b-ab9a-5b73-b583-924724778b95",
+      "name": "East Wall Piece 1",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": -1093.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "8e620290-af9d-5327-aec7-5c8b4a62d121",
+      "name": "East Wall Piece 2",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": -781.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "363ffc90-b676-5eef-88cd-e4352522cd9b",
+      "name": "East Wall Piece 3",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": -468.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "2bef1f72-a339-5498-af4b-a39d736f74f2",
+      "name": "East Wall Piece 4",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": -156.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f6b67072-d6e9-5655-b23b-df927e5a6bc9",
+      "name": "East Wall Piece 5",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": 156.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "9b04e5e3-fdf6-5345-b17a-ab0505a27786",
+      "name": "East Wall Piece 6",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": 468.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "cdaefae4-77d5-5973-991a-b074d64999a7",
+      "name": "East Wall Piece 7",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": 781.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b9ac5b97-6e24-56dc-a345-c968236f1c4d",
+      "name": "East Wall Piece 8",
+      "active": true,
+      "parentId": "ac6f07c0-d569-5147-a78e-9c58085c079f",
+      "transform": {
+        "position": {
+          "x": -20.0,
+          "y": -150.0,
+          "z": 1093.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "76ad2316-ac42-58f0-86fd-c2269c4cffe4",
+      "name": "West Wall Piece 1",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": -1093.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "0458fcce-40ac-5feb-a39c-d5404f250bef",
+      "name": "West Wall Piece 2",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": -781.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "30d0cf28-f00d-5e4a-beae-3f9dc10af3ba",
+      "name": "West Wall Piece 3",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": -468.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "c7da6712-06df-5c97-ad4d-caf887720ce1",
+      "name": "West Wall Piece 4",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": -156.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "49f15978-4d53-5e4f-9c5e-3046ffd6078b",
+      "name": "West Wall Piece 5",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": 156.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "62cf56ca-af4d-54e9-bb1f-b5ec69248a07",
+      "name": "West Wall Piece 6",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": 468.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b079a3ad-1f04-55d2-a868-1719a9b3f3b8",
+      "name": "West Wall Piece 7",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": 781.25
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "611096de-1854-5282-be26-552725709b98",
+      "name": "West Wall Piece 8",
+      "active": true,
+      "parentId": "b9d78924-acf3-5ba8-bf23-1d0fce110ba3",
+      "transform": {
+        "position": {
+          "x": 20.0,
+          "y": -150.0,
+          "z": 1093.75
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0416666666666667,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/Wall.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "8a8a09a8-cf8d-535e-8a65-c6b34e0160f3",
+      "name": "Crate Left Look",
+      "active": true,
+      "parentId": "096e0a63-bd84-5ff0-8b0b-bd005d384ba1",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/box_large.gltf",
+            "importScale": 53.3,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "f69a82fd-bf91-5789-85a1-a45da46cf5bc",
+      "name": "Crate Middle Look",
+      "active": true,
+      "parentId": "caa64aea-c130-58b6-8167-85d21a82ba51",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/box_large.gltf",
+            "importScale": 53.3,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3a1b168-a61b-5e43-bc3c-d435e3935ce2",
+      "name": "Crate Right Look",
+      "active": true,
+      "parentId": "81df5a0f-fdc6-5a89-9eab-1e10b497d636",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": -40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/box_large.gltf",
+            "importScale": 53.3,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "id": "d760f8f0-213b-5b5f-8098-30c80359ca30",
+      "name": "Range Target Left",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -760.0,
+          "y": 0.0,
+          "z": -780.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9762960071199334,
+          "z": 0.0,
+          "w": 0.2164396139381029
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+              "ef33c2d6-981c-522c-b162-d26342c01570"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "6dabb7b2-6562-5fa8-ad68-3a009155f61d",
+      "name": "Target stand (KayKit Prototype)",
+      "active": true,
+      "parentId": "d760f8f0-213b-5b5f-8098-30c80359ca30",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/target_stand_A.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 75.0,
+            "sizeY": 150.0,
+            "sizeZ": 112.5,
+            "offsetX": 0.0,
+            "offsetY": 75.0,
+            "offsetZ": -26.3,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "ef33c2d6-981c-522c-b162-d26342c01570",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "3cabe47d-5e80-5183-b9d5-224332fe2d8a",
+      "name": "Range Target Right",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": 760.0,
+          "y": 0.0,
+          "z": -780.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.9762960071199334,
+          "z": 0.0,
+          "w": -0.2164396139381028
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "e66a620e-21f6-5047-ba4d-dd76d8f903aa",
+              "ef33c2d6-981c-522c-b162-d26342c01570"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "7686a9f8-1c17-5528-9c64-e7d3e78fe4da",
+      "name": "Target stand (KayKit Prototype)",
+      "active": true,
+      "parentId": "3cabe47d-5e80-5183-b9d5-224332fe2d8a",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/prototype-bits/KayKit_Prototype_Bits_1.1_FREE/Assets/gltf/target_stand_A.gltf",
+            "importScale": 75.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 75.0,
+            "sizeY": 150.0,
+            "sizeZ": 112.5,
+            "offsetX": 0.0,
+            "offsetY": 75.0,
+            "offsetZ": -26.3,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Training Target.prefab",
+            "sourceId": "ef33c2d6-981c-522c-b162-d26342c01570",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bc6d7369-ad7a-52c8-a8b8-984b68230289",
+      "name": "Range Barrel 1",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -1020.0,
+          "y": 0.0,
+          "z": -420.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.21643961393810288,
+          "z": 0.0,
+          "w": 0.9762960071199334
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+              "554a243f-9070-5143-a454-2e9d22baca08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc9f828a-e460-55b7-ae5b-c605f7da4db9",
+      "name": "Barrel (KayKit Dungeon)",
+      "active": true,
+      "parentId": "bc6d7369-ad7a-52c8-a8b8-984b68230289",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/barrel_large.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 90.0,
+            "sizeY": 100.0,
+            "sizeZ": 90.0,
+            "offsetX": -0.0,
+            "offsetY": 50.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "554a243f-9070-5143-a454-2e9d22baca08",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "0f0f9d9c-255d-5ef2-b920-081f6a91d843",
+      "name": "Range Barrel 2",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -1020.0,
+          "y": 0.0,
+          "z": -280.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.6427876096865393,
+          "z": 0.0,
+          "w": 0.766044443118978
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "74b7a7fe-ecb7-5cc6-8183-5fa3b95394df",
+              "554a243f-9070-5143-a454-2e9d22baca08"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "9645def1-e9bf-558a-946e-b43d91b744c5",
+      "name": "Barrel (KayKit Dungeon)",
+      "active": true,
+      "parentId": "0f0f9d9c-255d-5ef2-b920-081f6a91d843",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/barrel_large.gltf",
+            "importScale": 50.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 90.0,
+            "sizeY": 100.0,
+            "sizeZ": 90.0,
+            "offsetX": -0.0,
+            "offsetY": 50.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Barrel.prefab",
+            "sourceId": "554a243f-9070-5143-a454-2e9d22baca08",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "99e33490-5eed-5a67-9d73-036e6da69d1e",
+      "name": "Range Supply Crates 1",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": 1000.0,
+          "y": 0.0,
+          "z": -340.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+              "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "d87de6a9-2da7-5c6e-935b-c40cc1cd8fc0",
+      "name": "Stacked crates (KayKit Dungeon)",
+      "active": true,
+      "parentId": "99e33490-5eed-5a67-9d73-036e6da69d1e",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/crates_stacked.gltf",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 125.4,
+            "sizeY": 128.5,
+            "sizeZ": 135.0,
+            "offsetX": -2.7,
+            "offsetY": 64.3,
+            "offsetZ": -2.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "7aca1964-d2f8-5ad7-9d5d-5aaabe5e60ad",
+      "name": "Range Supply Crates 2",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -1000.0,
+          "y": 0.0,
+          "z": 420.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.7071067811865476,
+          "z": 0.0,
+          "w": 0.7071067811865476
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "126b2788-e966-57f1-8c2a-17f16bbe5e42",
+              "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "af8f0076-998d-5510-996c-76198d2247b8",
+      "name": "Stacked crates (KayKit Dungeon)",
+      "active": true,
+      "parentId": "7aca1964-d2f8-5ad7-9d5d-5aaabe5e60ad",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/crates_stacked.gltf",
+            "importScale": 60.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 125.4,
+            "sizeY": 128.5,
+            "sizeZ": 135.0,
+            "offsetX": -2.7,
+            "offsetY": 64.3,
+            "offsetZ": -2.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Stacked Crates.prefab",
+            "sourceId": "a6fdbbac-2a29-50f0-b8b8-8f70ef97cbc4",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "67b992a8-f201-54b6-b233-a0ef872cf82e",
+      "name": "Range Lamp 1",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -1080.0,
+          "y": 40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+              "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b53fb5e1-0c76-5fe3-acfa-322fb1084852",
+      "name": "Lit torch (KayKit Dungeon)",
+      "active": true,
+      "parentId": "67b992a8-f201-54b6-b233-a0ef872cf82e",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_lit.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "362af8e9-4351-5c28-88e0-7ba38dfa9d01",
+      "name": "Range Lamp 2",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": 1080.0,
+          "y": 40.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0a0b349a-6145-56b3-b3e4-88fcf115e9ce",
+              "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "f39153a5-e0a6-5de0-854a-02b71dcd4242",
+      "name": "Lit torch (KayKit Dungeon)",
+      "active": true,
+      "parentId": "362af8e9-4351-5c28-88e0-7ba38dfa9d01",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/dungeon-pack/KayKit_Dungeon_Pack_1.1_FREE/Assets/gltf/torch_lit.gltf",
+            "importScale": 100.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/level/Standing Torch.prefab",
+            "sourceId": "9ba95194-def2-5d9b-b7bb-e2e4c8fa60d8",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "36e84fa1-de98-5471-b01c-ec112815b12e",
+      "name": "Skyline Building West",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -1900.0,
+          "y": 0.0,
+          "z": -1800.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.13052619222005157,
+          "z": 0.0,
+          "w": 0.9914448613738104
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/City Building A.prefab",
+            "sourceId": "d68855aa-f5aa-5ea6-9b1f-063689d5629b",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "d68855aa-f5aa-5ea6-9b1f-063689d5629b",
+              "9a9a501a-e917-5525-8ea5-6d26996a7b74"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4c73bf09-07cb-5457-aa06-964ced6d78e0",
+      "name": "Building",
+      "active": true,
+      "parentId": "36e84fa1-de98-5471-b01c-ec112815b12e",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A_withoutBase.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 482.7,
+            "sizeY": 620.0,
+            "sizeZ": 580.0,
+            "offsetX": 0.0,
+            "offsetY": 350.0,
+            "offsetZ": 30.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/City Building A.prefab",
+            "sourceId": "9a9a501a-e917-5525-8ea5-6d26996a7b74",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "004675fb-d950-54ca-886d-887693b3de16",
+      "name": "Skyline Building East",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": 1850.0,
+          "y": 0.0,
+          "z": -1950.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -0.17364817766693033,
+          "z": 0.0,
+          "w": 0.984807753012208
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/City Building B.prefab",
+            "sourceId": "0e1d9092-0e33-5a50-a896-b5a8c491a14f",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "0e1d9092-0e33-5a50-a896-b5a8c491a14f",
+              "e94beae8-9c7f-582c-bf3a-f9e951560873"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "5a4f7d29-20c8-52c2-b249-bdcd124f77f1",
+      "name": "Building",
+      "active": true,
+      "parentId": "004675fb-d950-54ca-886d-887693b3de16",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B_withoutBase.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 642.7,
+            "sizeY": 620.0,
+            "sizeZ": 520.0,
+            "offsetX": 0.0,
+            "offsetY": 350.0,
+            "offsetZ": 0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/City Building B.prefab",
+            "sourceId": "e94beae8-9c7f-582c-bf3a-f9e951560873",
+            "root": false,
+            "overrides": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "4507959d-dd3e-5ae8-b907-bf66788e5136",
+      "name": "Skyline Water Tower",
+      "active": true,
+      "parentId": "d5dc4ab3-0cfb-5606-bf46-480f2de12ea2",
+      "transform": {
+        "position": {
+          "x": -1750.0,
+          "y": 0.0,
+          "z": -500.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Water Tower.prefab",
+            "sourceId": "4af052fc-eaf3-5ae8-869d-4bd55ae6d18a",
+            "root": true,
+            "overrides": [],
+            "knownSourceIds": [
+              "4af052fc-eaf3-5ae8-869d-4bd55ae6d18a",
+              "6137bd69-26b4-5580-a608-7f346e802f65"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b70e0f17-3cdd-5bf5-9d16-af9dea54af96",
+      "name": "Building",
+      "active": true,
+      "parentId": "4507959d-dd3e-5ae8-b907-bf66788e5136",
+      "transform": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 1.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "enabled": true,
+          "data": {
+            "model": "thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/watertower.gltf",
+            "importScale": 400.0,
+            "loop": true,
+            "playOnStart": true,
+            "speed": 1.0
+          }
+        },
+        {
+          "type": "BoxCollider3DComponent",
+          "enabled": true,
+          "data": {
+            "sizeX": 199.6,
+            "sizeY": 268.0,
+            "sizeZ": 199.6,
+            "offsetX": -0.0,
+            "offsetY": 134.0,
+            "offsetZ": -0.0,
+            "trigger": false
+          }
+        },
+        {
+          "type": "PrefabInstance",
+          "enabled": true,
+          "data": {
+            "prefab": "prefabs/buildings/Water Tower.prefab",
+            "sourceId": "6137bd69-26b4-5580-a608-7f346e802f65",
+            "root": false,
+            "overrides": []
           }
         }
       ]

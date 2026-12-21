@@ -52,7 +52,7 @@ public final class ModelReturnGraphicsSmoke extends ApplicationAdapter {
 
     public static void main(String[] args) {
         var config = new Lwjgl3ApplicationConfiguration();
-        config.setTitle("Forgeroom mesh return verification");
+        config.setTitle("urGameForge mesh return verification");
         new Lwjgl3Application(new ModelReturnGraphicsSmoke(), config);
     }
 

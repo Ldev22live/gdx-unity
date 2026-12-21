@@ -5,7 +5,7 @@
 - **Git Branch:** `phase-12-3d-foundation`
 - **Git HEAD:** `460ada3` (`Interrupted`, child of owner commits `739c8db` `Consolidated documents` and `dd39218` `New Version work`) — uncommitted technical-debt fixes (`BUG-001`–`BUG-004`, `DEBT-001`, `DEBT-002`), V02–V08 implementation/regression coverage, Editor View Repairs (`EDT-003`), verified CC0 assets, demonstration scenes, visual evidence, and documentation updates exist in the working tree (no commits made without owner authorization)
 - **Active Track & Strategy:** Production-First Development Strategy (`TD-116`, Approved 2026-12-08: Phase 1 Desktop → Phase 2 Web → Phase 3 UrConnex `A16` → Phase 4 Production Verification → Phase 5 Future AI `A18`/`A19`); Visual Transformation Track (`V00`–`V09`, mandatory before Unified Alpha `A20`)
-- **Current Checkpoint (2026-12-08):** **V09 agent part PARTIAL (`MANUALLY NOT VERIFIED`)**, **A15 READY FOR OWNER REVIEW (`D-W1` open)**, **V10 APPROVED by the owner 2026-12-07** ([`reports/v09-v10-human-acceptance.md`](reports/v09-v10-human-acceptance.md)), **`TD-115` performance baseline approved 2026-12-07**, and **`TD-116` Production-First & UrConnex/UCX-AI Risk Architecture approved 2026-12-08**; V08, V09, and A15 still await owner walkthrough acceptance; `WORLD` layout kept
+- **Current Checkpoint (2026-12-14):** **V09 agent part PARTIAL (`MANUALLY NOT VERIFIED`)**, **A15 READY FOR OWNER REVIEW (`D-W1` open)** — consolidated owner acceptance walkthrough prepared in [`v09-a15-owner-acceptance-walkthrough.md`](v09-a15-owner-acceptance-walkthrough.md) (**owner acceptance still pending**); **V10 APPROVED by the owner 2026-12-07** ([`reports/v09-v10-human-acceptance.md`](reports/v09-v10-human-acceptance.md)), **`TD-115` performance baseline approved 2026-12-07**, and **`TD-116` Production-First & UrConnex/UCX-AI Risk Architecture approved 2026-12-08**; V08, V09, and A15 still await owner walkthrough acceptance; `WORLD` layout kept
 - **Unified Alpha Release Readiness (`A20`):** **NOT READY**
 
 ---
@@ -24,6 +24,33 @@
 | **SUPERSEDED** | Replaced by a later owner-approved decision or milestone |
 
 ---
+
+## 1a0000000. Latest Work (2026-12-21): Installers for Windows and Debian-based Linux; Android plan (`TD-123`)
+
+- **Implemented, not built on this machine (Manually Not Verified):** `:editor-desktop:installerEditor` now makes a per-user `.msi` with a Start menu group and licence page (WiX 3, or WiX 4+ with JDK 24+), and on Linux a `.deb` (`urgameforge`, `/opt/urgameforge`, menu entry, library dependencies) for x64 or arm64. `tools/installers/build-deb-wsl.ps1`/`.sh` build the `.deb` from Windows in WSL. Linux arm64 3D physics added (`jolt-jni-Linux_ARM64`). This PC has no WiX and no WSL distribution yet.
+- **Android:** the owner chose an Android player for exported games; the plan (`AND-1`–`AND-5`) is in `TD-123` and awaits approval and the Android SDK.
+
+## 1a000000. Latest Work (2026-12-21): Full urGameForge rebrand and new logo (`TD-122`)
+
+- **Implemented (automated tests); new logo in the running editor and packaged build Manually Not Verified.** Packaged launchers are now `urGameForgeEditor` / `urGameForgeGame` (vendor `urGameForge`, zip `urGameForgeEditor-<version>-<os>-<arch>.zip`, game install folder `urGameForge`), signing variable `URGAMEFORGE_SIGN_PASSWORD`, web package `urgameforge-web` with `deploy/nginx-urgameforge.conf`, User-Agent `urGameForge/<version>`, and every editor, runtime and web message says urGameForge.
+- **Logo:** anvil and spark on the editor blue, drawn by `tools/make_icons.py` into `editor-desktop/packaging/icons/urgameforge.{ico,png,icns,svg}`, `urgameforge-icon-{32,64,128,256}.png` (editor header and window, game window) and `engine-babylon/public/urgameforge-logo.svg` (web favicon and header). The old `forgeroom*` icon files were removed.
+- **Kept for compatibility:** format identifiers stored in users' files (`forgeroom-graph` markers, `.forgeroom-save-journal.json`/`.forgeroom-save.lock`, `forgeroomMeshSource`, `forgeroom.heightRange`), sample uuid5 namespaces, checksummed asset files and historical reports.
+- **Tests:** `ProductNameTest` 5/0 (now forbids the old name in any spelling and checks launchers and logo resources), `GraphEditorHintsTest` 5/0, `EditorRelaunchTest` 3/0, `GameExporterTest` 28/0 (1 skipped, POSIX), `ObjectPaletteTest` 12/0, `RemoteAssetInstallerTest` 14/0, `PackImporterTest` 6/0, `GameExportRuntimeTest` 13/0, `GraphSourceInterchangeTest` 10/0, `GraphPhysics3DCodeTest` 4/0, `TwoDHouseFixtureTest` 1/0, `MeshSaveSessionTest` 5/0; web `sourceInterchange.test.ts` 15/0, `tsc --noEmit` clean.
+
+## 1a00000. Latest Work (2026-12-14): `PROD-003` Criterion 8 Large-Project Save/Reopen Performance Fix
+
+- **Implemented & Verified (Automated + Benchmark); Criterion 7 UI Save & `V09`/`A15` Remain Open (`MANUALLY NOT VERIFIED`)** ([`reports/prod-003-criterion-8-performance-fix.md`](reports/prod-003-criterion-8-performance-fix.md)):
+  - Eliminated redundant `WindowsPath.toRealPath` calls via per-operation `ProjectPaths.Resolver` (preserving full symlink & NTFS junction containment checks), single-pass `AssetInventory.walkDeclaredFiles` + JSON candidate deduplication, and skipping the discarded `AssetInventory.verify()` pass inside `LocalProjectStore.save()` (public `open()` unchanged).
+  - **Benchmark (`SaveBench.java`, 5 runs):** P1 (21 files) save `466–897 ms` → **`74–393 ms`** (`74–237 ms` warm); P2 (`assets/` excl. `cartoon-style/`, **11,288 files** — +50% larger than 2026-12-10's 7,542 files) save `61.2–95.5 s` → **`5.74–8.74 s`** (~16× faster per file) and reopen `11.7–15.8 s` → **`5.86–8.75 s`** (~3× faster per file) with full SHA-256 verification intact.
+  - **Tests:** `:editor-core:test` **765/0** (1 expected Windows POSIX skip; `+2` new tests in `LocalProjectStoreTest` & `ProjectContractTest`), `:editor-desktop:test` interop classes **8/0** (`JourneyInteropTest`, `ValleyJourneyInteropTest`, `CrossPlatformInteropTest`, `ValleyRoundTripInteropTest`). Actual HEAD `aa37a5b` (`UI advances`, child of `460ada3`), nothing committed; `V09`/`A15` remain OPEN.
+
+## 1a0000. Latest Work (2026-12-14): Cartoon Asset Completion (`CART-003` + Thumbnail Recovery + Sample Upgrades)
+
+- **PASS WITH KNOWN LIMITATIONS — Implemented & Integrated; Interactive Human Walkthrough Not Tested** ([`docs/cartoon-asset-recovery-final-acceptance-report.md`](../../docs/cartoon-asset-recovery-final-acceptance-report.md)):
+  - **`CART-003` fixed:** `ModelAssets.validateRenderCompatibility` and `ModelPreview` now reject meshes exceeding `MAX_MORPH_TARGET_ATTRIBUTES` (8) or `MAX_VERTEX_ATTRIBUTES` (16) cleanly with diagnostics and immediate disposal, preserving valid morph targets (`bow_withString.gltf`). Verified by `MorphTargetCompatibilityTest` (4/0, testing all 208 affected Gobkit human models from 26 ZIPs) and a 60-frame live GPU smoke test of `OfficeLady.glb` (0 crashes, exact diagnostic).
+  - **Thumbnails recovered:** **232 / 233** missing thumbnails generated (`371 / 372` prefabs now have real thumbnails; `Player.png` fixed via staging-only physics strip in `tools/make_palette_thumbnails.py`; `Spawn Point.prefab` documented as the sole non-drawable marker exception). `python tools/record_original_assets.py --check` exit `0` (`525` originals).
+  - **Samples upgraded (5 total):** added `first-person-range-3d.json` (Prototype Bits walls, Dungeon crates, range props, City Builder skyline; CC-BY-3.0 service bay & credits preserved) and 4 Medieval Hexagon buildings to `action-rpg-valley-3d.json` in `tools/make_cartoon_samples.py` (deterministic). All 5 samples passed 90-frame live GPU smoke tests with 0 runtime errors and visually inspected captures in `evidence/cartoon-assets/after-*-2026-12-14.png`.
+  - **Tests:** `engine-render` 277/0, `editor-core` 763 (`TemplateProjectTest` rerun 6/0), `editor-terrain` 102/0, `engine-desktop` 187/0, `editor-desktop` 310 (3 audit tables refreshed & verified 24/0 in normal mode); `engine-babylon` `tsc` 0 errors, Vitest 669/672 (3 verified pre-existing failures from `TD-121` and `Valley.terrain`; 0 regressions). HEAD `460ada3`, nothing committed; `V09`/`A15` gates untouched.
 
 ## 1a000. Latest Work (2026-12-13): Character animation by movement; four samples simplified (`TD-121`)
 

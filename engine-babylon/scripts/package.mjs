@@ -1,9 +1,9 @@
-// Builds the Forgeroom web player and editor and packs them for a server:
+// Builds the urGameForge web player and editor and packs them for a server:
 //
 //   npm run package              build, then pack
 //   npm run package -- --skip-build   pack the existing dist/ (when you just built it)
 //
-// Output: package/forgeroom-web-<version>.tar.gz (and a .sha256 file next to it). The archive holds
+// Output: package/urgameforge-web-<version>.tar.gz (and a .sha256 file next to it). The archive holds
 //   site/       the built player (index.html) and editor (editor.html), with scenes, models and songs
 //   deploy/     nginx configuration, Dockerfile and docker-compose.yml
 //   INSTALL.md  step-by-step install on a VPS
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const skipBuild = process.argv.includes("--skip-build");
 const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
-const name = `forgeroom-web-${version}`;
+const name = `urgameforge-web-${version}`;
 const outDir = join(root, "package");
 const staging = join(outDir, name);
 const archive = join(outDir, `${name}.tar.gz`);
@@ -63,7 +63,7 @@ const siteBytes = folderSize(join(staging, "site"));
 writeFileSync(
   join(staging, "BUILD-INFO.txt"),
   [
-    `Forgeroom web ${version}`,
+    `urGameForge web ${version}`,
     `Built:   ${new Date().toISOString()}`,
     `Commit:  ${git(["rev-parse", "--short", "HEAD"])}${git(["status", "--porcelain"]) ? " (with uncommitted changes)" : ""}`,
     `Node:    ${process.version}`,

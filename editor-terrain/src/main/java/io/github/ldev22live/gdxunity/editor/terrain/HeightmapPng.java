@@ -14,14 +14,14 @@ import java.util.zip.Inflater;
 
 /**
  * A heightmap as a PNG image (roadmap M3.5): written as 16-bit grayscale, one pixel per grid point, so heights keep 65,536 steps
- * between the lowest and the highest. The writer stores that range in a text chunk ({@value #RANGE_KEY}), so a Forgeroom heightmap
+ * between the lowest and the highest. The writer stores that range in a text chunk ({@value #RANGE_KEY}), so a urGameForge heightmap
  * comes back at the heights it left with. The reader takes the grayscale or colour images other tools write, 8 or 16 bits per channel
  * (the red channel of a colour image; alpha is ignored), every PNG row filter, and the range chunk when there is one; it refuses
  * interlaced and palette images with the reason. Written here rather than with {@code javax.imageio}, which has no place in a portable
  * engine and offers no 16-bit text-chunk round trip.
  */
 public final class HeightmapPng {
-    /** The text chunk keyword that holds "lowest highest" as written. */
+    /** The text chunk keyword that holds "lowest highest" as written. Kept from the Forgeroom name: it is stored in users' files, so renaming it would break them. */
     public static final String RANGE_KEY = "forgeroom.heightRange";
     /** Largest 16-bit sample. */
     public static final int MAX_SAMPLE = 65_535;

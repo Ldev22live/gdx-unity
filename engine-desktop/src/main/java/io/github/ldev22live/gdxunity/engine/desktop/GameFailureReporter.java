@@ -23,7 +23,7 @@ import java.util.Objects;
  */
 final class GameFailureReporter {
     /** Game name used for the log folder when the project has none. */
-    static final String DEFAULT_GAME_NAME = "Forgeroom Game";
+    static final String DEFAULT_GAME_NAME = "urGameForge Game";
     /** File name timestamp; sortable and valid on every desktop file system. */
     private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
     /** Upper bound on numbered names tried when several crashes happen within one second. */
@@ -75,7 +75,7 @@ final class GameFailureReporter {
         Files.createDirectories(logDir.toPath());
         StringWriter text = new StringWriter();
         PrintWriter out = new PrintWriter(text);
-        out.println("Forgeroom game crash report");
+        out.println("urGameForge game crash report");
         out.println("time: " + time);
         for (String key : REPORTED_PROPERTIES) {
             out.println(key + ": " + properties.get(key));

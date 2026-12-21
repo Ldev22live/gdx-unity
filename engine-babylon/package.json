@@ -1,8 +1,8 @@
 {
-  "name": "forgeroom-web",
+  "name": "urgameforge-web",
   "private": true,
   "version": "0.1.0",
-  "description": "Forgeroom web player and editor, built on Babylon.js",
+  "description": "urGameForge web player and editor, built on Babylon.js",
   "type": "module",
   "scripts": {
     "sync-samples": "node scripts/sync-samples.mjs",

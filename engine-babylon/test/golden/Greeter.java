@@ -6,7 +6,7 @@ import io.github.ldev22live.gdxunity.engine.scene.Entity;
 import io.github.ldev22live.gdxunity.engine.scene.scripting.ScriptComponent;
 
 /**
- * Generated from the graph "Greeter" by Forgeroom (Visual Scripting > Generate Java).
+ * Generated from the graph "Greeter" by urGameForge (Visual Scripting > Generate Java).
  * Edit it freely; generating again writes the file anew. Bind it to an entity with an Entity Script Binding
  * component named generated.Greeter.
  */
@@ -28,7 +28,7 @@ public class Greeter extends ScriptComponent {
     }
 }
 
-// The block below lets Forgeroom (desktop or web) turn this script back into a graph. Keep it to be able to
+// The block below lets urGameForge (desktop or web) turn this script back into a graph. Keep it to be able to
 // import the script into the other editor; changes made to the code above are not read back.
 // forgeroom-graph:begin v1
 // ewogICJzY2hlbWFWZXJzaW9uIjogMSwKICAia2luZCI6ICJncmFwaCIsCiAgIm5hbWUiOiAiR3JlZXRlciIsCiAgInZhcmlhYmxl

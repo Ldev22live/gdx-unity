@@ -1,6 +1,6 @@
 # World Editor and Asset Library Guide
 
-How to use ForgeRoom's full-map World editor, its tool drawers and the Asset Library (the brief "Full-Map UI, Tool Drawers and Open Asset APIs", UI M1 to M8; TD-094, TD-095). It describes the desktop editor as built on 2026-11-20.
+How to use urGameForge's full-map World editor, its tool drawers and the Asset Library (the brief "Full-Map UI, Tool Drawers and Open Asset APIs", UI M1 to M8; TD-094, TD-095). It describes the desktop editor as built on 2026-11-20.
 
 ## 1. The World screen
 
@@ -8,7 +8,7 @@ The map fills the window. Around it:
 
 | Area | What it holds |
 |---|---|
-| **Header** (top) | The logo and "ForgeRoom / <world>", Create, Save, Undo, Redo, Compile Scripts, Play, Pause, Stop, Project and Settings |
+| **Header** (top) | The logo and "urGameForge / <world>", Create, Save, Undo, Redo, Compile Scripts, Play, Pause, Stop, Project and Settings |
 | **Tab row** | The drawers: Terrain, Objects, Buildings and Characters (map tools), and Assets, Layers, Scripts and AI Assistant (panels). The view menu (Isometric, Perspective, axis views) is at the right |
 | **Tool rail** (left) | Select, Move, Rotate, Scale, Frame, Sculpt, Level and the other view tools; hover for the name and shortcut |
 | **Properties** (right) | The open map drawer's settings, or the selection's details. **World Settings** at the bottom holds Game Genre, Game Mode and Customize |
@@ -76,11 +76,11 @@ Dragging the file from **Project** still works too, and places under the mouse.
 
 1. On **Import**, press **Open page** for the pack and download its zip in your browser.
 2. Press **Import...** and choose the zip.
-3. ForgeRoom checks the whole archive first. It refuses it, and writes nothing, if it holds:
+3. urGameForge checks the whole archive first. It refuses it, and writes nothing, if it holds:
    - an unsafe path;
    - an executable or script;
    - no CC0 licence file.
-4. Files of a format ForgeRoom reads (glTF, GLB, PNG, JPEG, WAV, OGG) are copied to `thirdparty/kenney/<pack>/`.
+4. Files of a format urGameForge reads (glTF, GLB, PNG, JPEG, WAV, OGG) are copied to `thirdparty/kenney/<pack>/`.
 5. Everything else (FBX, OBJ and so on) is left out and listed in the Console.
 
 ## 3. Licences and the manifest
@@ -97,7 +97,7 @@ Downloading the same asset again replaces only its own earlier files, and keeps 
 
 **When it goes online:**
 - The editor goes online only when you open a provider tab, search or download. Nothing happens at start-up.
-- Requests carry the User-Agent `ForgeRoom/<version>` and nothing personal.
+- Requests carry the User-Agent `urGameForge/<version>` and nothing personal.
 - Only HTTPS to the provider's own hosts is allowed.
 - Network work never runs on the drawing thread.
 
@@ -109,7 +109,7 @@ Downloading the same asset again replaces only its own earlier files, and keeps 
 ## 5. What is not supported yet
 
 **Providers:**
-- ambientCG's 3D models (OBJ and FBX) and HDRIs, and Poly Haven's HDRIs: ForgeRoom does not read those formats.
+- ambientCG's 3D models (OBJ and FBX) and HDRIs, and Poly Haven's HDRIs: urGameForge does not read those formats.
 - ambientCG metalness and opacity maps are not used. Metal materials come in non-metal, and leaves come in opaque.
 
 **Library screens:**

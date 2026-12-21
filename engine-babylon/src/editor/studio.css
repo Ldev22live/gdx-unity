@@ -13,8 +13,8 @@ body.editor.layout-studio { display: flex; flex-direction: column; height: 100vh
   background: #1a1d25; border-bottom: 1px solid #262a36; position: relative; z-index: 30; }
 .studio-brand { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
 .studio-brand strong { font-size: 15px; letter-spacing: 0.01em; }
-.studio-logo { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 6px;
-  background: linear-gradient(135deg, #3d7bff, #2a4fb8); color: #fff; font-weight: 800; font-size: 15px; }
+/* The urGameForge logo (public/urgameforge-logo.svg, drawn by tools/make_icons.py) */
+.studio-logo { display: block; flex: none; width: 26px; height: 26px; }
 .studio-world { opacity: 0.75; overflow: hidden; text-overflow: ellipsis; max-width: 36vw; }
 .studio-sep { opacity: 0.4; }
 .studio-header-actions { display: flex; align-items: center; gap: 6px; flex: none; }

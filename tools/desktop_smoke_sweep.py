@@ -23,8 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-RUNTIME_LIB = ROOT / "engine-desktop" / "build" / "install" / "Forgeroom" / "lib"
-EDITOR_LIB = ROOT / "editor-desktop" / "build" / "install" / "ForgeroomEditor" / "lib"
+RUNTIME_LIB = ROOT / "engine-desktop" / "build" / "install" / "urGameForge" / "lib"
+EDITOR_LIB = ROOT / "editor-desktop" / "build" / "install" / "urGameForgeEditor" / "lib"
 GAME_SCRIPTS = ROOT / "engine-desktop" / "build" / "classes" / "java" / "gameScripts"
 RUNTIME_MAIN = "io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher"
 EDITOR_MAIN = "io.github.ldev22live.gdxunity.editor.desktop.EditorLauncher"

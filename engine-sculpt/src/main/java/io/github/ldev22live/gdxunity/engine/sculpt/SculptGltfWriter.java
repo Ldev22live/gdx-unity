@@ -115,7 +115,7 @@ public final class SculptGltfWriter {
         }
 
         String json = String.format(Locale.ROOT,
-            "{\"asset\":{\"version\":\"2.0\",\"generator\":\"Forgeroom sculpt export\"},"
+            "{\"asset\":{\"version\":\"2.0\",\"generator\":\"urGameForge sculpt export\"},"
                 + "\"scene\":0,\"scenes\":[{\"nodes\":[0]}],\"nodes\":[{\"name\":%s,\"mesh\":0}],"
                 + "\"meshes\":[{\"name\":%s,\"primitives\":[%s]}],"
                 + "\"materials\":[{\"name\":\"Sculpt\",\"pbrMetallicRoughness\":{\"baseColorFactor\":[%s,%s,%s,%s],"

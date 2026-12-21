@@ -1,6 +1,6 @@
 # engine-babylon
 
-Forgeroom for the web on [Babylon.js](https://www.babylonjs.com/), written in TypeScript (decision
+urGameForge for the web on [Babylon.js](https://www.babylonjs.com/), written in TypeScript (decision
 [TD-041](../docs/TECHNICAL_DECISIONS.md), proposed). It is not a Gradle module: it uses npm and is not listed in
 `settings.gradle`.
 
@@ -194,7 +194,7 @@ test/                      Vitest; reads the real sample files
 
 ## Deploying to a server
 
-`npm run package` builds the site and packs it into `package/forgeroom-web-<version>.tar.gz` (with a `.sha256` file): the
+`npm run package` builds the site and packs it into `package/urgameforge-web-<version>.tar.gz` (with a `.sha256` file): the
 built player and editor (`site/`), an nginx configuration, a Dockerfile and compose file, and `INSTALL.md` with the
 steps for an Ubuntu VPS. It is static files only: no Node, Java or database on the server. Use `npm run package -- --skip-build`
 to pack the `dist/` you just built. The install guide is [`deploy/INSTALL.md`](deploy/INSTALL.md). **Serve it over HTTPS**: the

@@ -96,7 +96,7 @@ export function resolveProfile(file: SceneFile): ProfileResolution {
   }
   const genreLabel = GENRE_LABELS[genre];
   if (genreLabel === undefined) {
-    return { outcome: "REFUSED", message: `This scene's genre '${genre}' is not known to this version of ForgeRoom. Choose another Game Genre, or none.` };
+    return { outcome: "REFUSED", message: `This scene's genre '${genre}' is not known to this version of urGameForge. Choose another Game Genre, or none.` };
   }
   const key = `${genre}|${mode}`;
   const modeLabel = MODE_LABELS[mode] ?? mode;

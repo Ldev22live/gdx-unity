@@ -36,13 +36,13 @@ import java.util.zip.ZipFile;
 
 /**
  * Downloads a provider's asset into the open project (TD-094, TD-095). Everything is checked before the project is touched: the
- * stated size (at most {@link #MAX_BYTES}), free disk space, safe paths, formats ForgeRoom reads, the provider's MD5, and the size
+ * stated size (at most {@link #MAX_BYTES}), free disk space, safe paths, formats urGameForge reads, the provider's MD5, and the size
  * again while reading. Files are downloaded to a staging folder first, so a failed or cancelled download leaves the project as it was.
  * The files go to {@link RemoteAsset#folder()}, are recorded with their SHA-256 in {@code licenses/manifest.json}, and replace an
  * earlier download of the same asset (only the files that download recorded). A texture set also gets a {@code .material} that uses
  * it, named after the asset; an existing one keeps the person's settings and only has its texture paths moved to the new files.
  * A provider that packs an asset in a zip (ambientCG, UI M6) is unpacked with the pack importer's rules: safe paths only, an executable
- * or script refuses the whole download, and only formats ForgeRoom reads are kept; the rest are listed, never imported silently.
+ * or script refuses the whole download, and only formats urGameForge reads are kept; the rest are listed, never imported silently.
  */
 public final class RemoteAssetInstaller {
     /** The largest download (TD-095): 4 GB, the same as a pack import. */
@@ -54,7 +54,7 @@ public final class RemoteAssetInstaller {
     /** Read buffer size. */
     private static final int BUFFER_BYTES = 64 * 1024;
     /** The staging folder's name prefix in the system's temporary folder. */
-    private static final String STAGING_PREFIX = "forgeroom-download-";
+    private static final String STAGING_PREFIX = "urgameforge-download-";
     /** The folder inside staging that keeps an earlier download's files until the new ones are in place. */
     private static final String PREVIOUS_FOLDER = ".previous";
     /** The folder inside staging the asset's files are gathered in, laid out as in the project's asset folder. */
@@ -103,7 +103,7 @@ public final class RemoteAssetInstaller {
      * @param entry        the manifest entry written
      * @param files        the project-relative paths written
      * @param materialPath the {@code .material} made or updated for a texture set, or an empty string
-     * @param leftOut      files of an archive ForgeRoom does not read, left out (paths inside the archive)
+     * @param leftOut      files of an archive urGameForge does not read, left out (paths inside the archive)
      */
     public record Result(ThirdPartyManifest.Entry entry, List<String> files, String materialPath, List<String> leftOut) {
         public Result {
@@ -167,7 +167,7 @@ public final class RemoteAssetInstaller {
             List<String> leftOut = new ArrayList<>();
             List<Staged> staged = download(provider, option, http, progress, cancelled, staging, leftOut);
             if (staged.isEmpty()) {
-                throw new RefusedException(List.of("no file of a format ForgeRoom reads (" + String.join(", ", new TreeSet<>(PackImporter.SUPPORTED))
+                throw new RefusedException(List.of("no file of a format urGameForge reads (" + String.join(", ", new TreeSet<>(PackImporter.SUPPORTED))
                     + ")"));
             }
             List<ThirdPartyManifest.FileRecord> records = new ArrayList<>();
@@ -180,7 +180,7 @@ public final class RemoteAssetInstaller {
             if (asset.type() == AssetType.MODEL && formats.contains("gltf")) {
                 formats = Set.of("gltf");
             }
-            String status = "imported" + (leftOut.isEmpty() ? "" : "; left out " + leftOut.size() + " file(s) ForgeRoom cannot read ("
+            String status = "imported" + (leftOut.isEmpty() ? "" : "; left out " + leftOut.size() + " file(s) urGameForge cannot read ("
                 + String.join(", ", leftOutFormats(leftOut)) + ")");
             ThirdPartyManifest.Entry entry = new ThirdPartyManifest.Entry(asset.manifestId(), asset.name(), asset.type().category(),
                 asset.page(), "CC0-1.0", provider.licenceEvidence(), asset.authors(), today.toString(), provider.retrievedWith(option),
@@ -222,7 +222,7 @@ public final class RemoteAssetInstaller {
                 problems.add("unsafe path: " + file.path());
             } else if (file.role() == DownloadOption.Role.ARCHIVE ? !ARCHIVE_EXTENSION.equals(extension(file.path()))
                 : !PackImporter.SUPPORTED.contains(extension(file.path()))) {
-                problems.add("a format ForgeRoom does not read: " + file.path());
+                problems.add("a format urGameForge does not read: " + file.path());
             } else if (!seen.add(file.path().toLowerCase(Locale.ROOT))) {
                 problems.add("listed twice: " + file.path());
             }
@@ -307,7 +307,7 @@ public final class RemoteAssetInstaller {
 
     /**
      * Unpacks a provider's zip into {@code filesRoot} with the pack importer's rules: the whole archive is checked first (safe paths, no
-     * executable or script, at most {@link PackImporter#MAX_ENTRIES} entries and {@link #MAX_BYTES}), then only formats ForgeRoom reads
+     * executable or script, at most {@link PackImporter#MAX_ENTRIES} entries and {@link #MAX_BYTES}), then only formats urGameForge reads
      * are written; the others are added to {@code leftOut}.
      */
     private static List<Staged> unpack(AssetProvider provider, Path archive, Path filesRoot, BooleanSupplier cancelled,

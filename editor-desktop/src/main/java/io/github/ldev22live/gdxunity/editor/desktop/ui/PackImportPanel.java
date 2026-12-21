@@ -43,7 +43,7 @@ public class PackImportPanel extends Table {
     private final EditorDialogService dialogs;
     private final Runnable onImported;
     private final ExecutorService worker = Executors.newSingleThreadExecutor(runnable -> {
-        Thread thread = new Thread(runnable, "forgeroom-pack-import");
+        Thread thread = new Thread(runnable, "urgameforge-pack-import");
         thread.setDaemon(true);
         return thread;
     });
@@ -65,7 +65,7 @@ public class PackImportPanel extends Table {
         this.onImported = Objects.requireNonNull(onImported, "onImported cannot be null");
         top().left();
         Label intro = new Label("Kenney packs (CC0). Download a pack from its page in your browser, then Import the zip. Only formats "
-            + "ForgeRoom reads are copied; a pack needs a CC0 licence file. Poly Haven and ambientCG search come next.", skin, "muted");
+            + "urGameForge reads are copied; a pack needs a CC0 licence file. Poly Haven and ambientCG search come next.", skin, "muted");
         intro.setWrap(true);
         Table rows = new Table(skin);
         rows.top().left();
@@ -124,7 +124,7 @@ public class PackImportPanel extends Table {
     private void finished(CuratedPack pack, PackImporter.Result result) {
         importing = null;
         String message = "Imported " + pack.name() + ": " + result.imported().size() + " file(s) into " + pack.folder()
-            + (result.leftOut().isEmpty() ? "" : "; left out " + result.leftOut().size() + " file(s) ForgeRoom cannot read (see the Console)");
+            + (result.leftOut().isEmpty() ? "" : "; left out " + result.leftOut().size() + " file(s) urGameForge cannot read (see the Console)");
         editorState.setStatusMessage(message, false);
         log.info(LOG_SOURCE, message);
         for (String path : result.leftOut()) {

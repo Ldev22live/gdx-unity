@@ -50,9 +50,9 @@ import java.util.stream.Stream;
  * on one machine cannot both save from the same base.
  */
 public final class LocalProjectStore implements ProjectStore {
-    /** The save journal at the project root. */
+    /** The save journal at the project root. Kept from the Forgeroom name: it is stored in users' files, so renaming it would break them. */
     public static final String JOURNAL = ".forgeroom-save-journal.json";
-    /** The lock file at the project root. */
+    /** The lock file at the project root. Kept from the Forgeroom name: it is stored in users' files, so renaming it would break them. */
     public static final String LOCK = ".forgeroom-save.lock";
     /** The infix of a file written but not yet moved into place. */
     public static final String PENDING = ".pending-";
@@ -141,6 +141,10 @@ public final class LocalProjectStore implements ProjectStore {
 
     @Override
     public OpenResult open() throws IOException {
+        return open(true);
+    }
+
+    private OpenResult open(boolean verifyAssets) throws IOException {
         List<String> notes = new ArrayList<>(recover());
         if (!Files.isRegularFile(root.resolve(EditorProject.MARKER_FILE))) {
             throw new IOException("Not a project (no " + EditorProject.MARKER_FILE + "): " + root);
@@ -162,8 +166,10 @@ public final class LocalProjectStore implements ProjectStore {
             notes.add("The marker disagrees with the manifest (" + difference + "); the manifest is used, and the marker is rewritten "
                 + "on the next save.");
         }
-        for (AssetInventory.Finding finding : AssetInventory.verify(root, manifest)) {
-            notes.add("Asset " + finding.path() + ": " + finding.issue() + " (" + finding.detail() + "). Nothing was substituted.");
+        if (verifyAssets) {
+            for (AssetInventory.Finding finding : AssetInventory.verify(root, manifest)) {
+                notes.add("Asset " + finding.path() + ": " + finding.issue() + " (" + finding.detail() + "). Nothing was substituted.");
+            }
         }
         CapabilityPolicy.Evaluation evaluation = policy.evaluate(manifest);
         notes.addAll(evaluation.explanations());
@@ -177,7 +183,8 @@ public final class LocalProjectStore implements ProjectStore {
         Objects.requireNonNull(addedRequired, "addedRequired cannot be null");
         try (FileChannel channel = FileChannel.open(root.resolve(LOCK), StandardOpenOption.CREATE, StandardOpenOption.WRITE);
              FileLock ignored = channel.lock()) {
-            OpenResult current = open();
+            // Skip AssetInventory.verify during save: notes are discarded here and nextManifest re-hashes every saved asset fresh.
+            OpenResult current = open(false);
             if (current.evaluation().readOnly()) {
                 return new SaveResult.ReadOnly(current.evaluation().explanations());
             }
@@ -224,7 +231,7 @@ public final class LocalProjectStore implements ProjectStore {
 
     private NextSave nextManifest(ProjectManifest manifest, Map<String, String> sceneTexts, Set<String> addedRequired)
         throws IOException {
-        Path staging = Files.createTempDirectory("forgeroom-save");
+        Path staging = Files.createTempDirectory("urgameforge-save");
         try {
             // Hash the scene texts as they will be written, and every other reached file as it is on disk
             List<String> scenePaths = new ArrayList<>();
@@ -315,9 +322,10 @@ public final class LocalProjectStore implements ProjectStore {
         Map<String, String> files = new LinkedHashMap<>(savedFiles);
         files.put(ProjectManifest.FILE_NAME, next.toJson());
         files.put(EditorProject.MARKER_FILE, ProjectMarker.of(next).toText());
+        ProjectPaths.Resolver resolver = ProjectPaths.resolver(root);
         Map<Path, Path> moves = new LinkedHashMap<>();
         for (Map.Entry<String, String> file : files.entrySet()) {
-            Path target = ProjectPaths.resolve(root, file.getKey());
+            Path target = resolver.resolve(file.getKey());
             Path pending = target.resolveSibling(target.getFileName() + PENDING + revision);
             Files.createDirectories(target.getParent());
             Files.writeString(pending, file.getValue(), StandardCharsets.UTF_8);
@@ -358,9 +366,10 @@ public final class LocalProjectStore implements ProjectStore {
         Path journal = root.resolve(JOURNAL);
         if (Files.isRegularFile(journal)) {
             JsonValue moves = new JsonReader().parse(Files.readString(journal, StandardCharsets.UTF_8));
+            ProjectPaths.Resolver resolver = ProjectPaths.resolver(root);
             Map<Path, Path> pending = new LinkedHashMap<>();
             for (JsonValue m = moves.get("moves").child; m != null; m = m.next) {
-                pending.put(ProjectPaths.resolve(root, m.getString("from")), ProjectPaths.resolve(root, m.getString("to")));
+                pending.put(resolver.resolve(m.getString("from")), resolver.resolve(m.getString("to")));
             }
             finishMoves(pending);
             Files.delete(journal);

@@ -1740,6 +1740,49 @@ characters/makehuman/rig.json	json	none	-	Works: Character Creator body data	Not
 characters/makehuman/sliders.json	json	none	-	Works: Character Creator body data	Not applicable: editor data: Character Creator body data
 characters/makehuman/targets.bin	bin	none	-	Works: data of the glTF or character beside it	Not applicable: Character Creator data; the web plays the baked character
 characters/makehuman/weights.bin	bin	none	-	Works: data of the glTF or character beside it	Not applicable: Character Creator data; the web plays the baked character
+converted/action-rpg-valley-3d-platformer-2d-2/action-rpg-valley-3d-platformer-2d.json	json	none	-	Works: a scene made by Convert to 2D Platformer (TD-119)	Not applicable: editor data: a scene made by Convert to 2D Platformer (TD-119)
+converted/action-rpg-valley-3d-platformer-2d-2/conversion.json	json	none	-	Works: a genre conversion's record (TD-119)	Not applicable: editor data: a genre conversion's record (TD-119)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-30_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-36_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/boulder-44_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/box-large-80_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-270_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-300_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-330_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-360_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-1-a-color1-390_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-150_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-168_75-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/bush-3-a-color1-225_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/chest-gold-37_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/doe-22_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/fox-5_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/ground-tiles.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/hare-11_25-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/hills-far.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/hills-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/knight-60_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/rabbit-2_25-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-112_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-123_75-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-135_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/rock-3-a-color1-157_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/sky.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/squirrel-9_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-105_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-82_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-90_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-1-a-color1-97_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-75_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-82_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-90_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-3-a-color1-97_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-105_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-75_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-90_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-4-a-color1-97_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-bare-1-a-color1-82_50-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
+converted/action-rpg-valley-3d-platformer-2d-2/sprites/tree-bare-1-a-color1-90_00-near.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
 converted/action-rpg-valley-3d-platformer-2d/action-rpg-valley-3d-platformer-2d.json	json	none	-	Works: a scene made by Convert to 2D Platformer (TD-119)	Not applicable: editor data: a scene made by Convert to 2D Platformer (TD-119)
 converted/action-rpg-valley-3d-platformer-2d/conversion.json	json	none	-	Works: a genre conversion's record (TD-119)	Not applicable: editor data: a genre conversion's record (TD-119)
 converted/action-rpg-valley-3d-platformer-2d/sprites/bloodironknight-60_00.sprite	sprite	original, Apache-2.0	-	Works: sprite	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
@@ -5296,10 +5339,10 @@ prefabs/buildings/Chain-link Fence.png	png	original, Apache-2.0	-	Works: image	N
 prefabs/buildings/Chain-link Fence.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/City Building A.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/City Building A.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
-prefabs/buildings/City Building A.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/City Building A.prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/City Building B.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/City Building B.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
-prefabs/buildings/City Building B.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/City Building B.prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/City Building C.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/City Building C.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/City Building C.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
@@ -5407,7 +5450,7 @@ prefabs/buildings/Medieval Church (Yellow).png	png	original, Apache-2.0	-	Works:
 prefabs/buildings/Medieval Church (Yellow).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval House A (Blue).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval House A (Blue).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
-prefabs/buildings/Medieval House A (Blue).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/Medieval House A (Blue).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval House A (Green).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval House A (Green).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Medieval House A (Green).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
@@ -5467,7 +5510,7 @@ prefabs/buildings/Medieval Mine (Yellow).png	png	original, Apache-2.0	-	Works: i
 prefabs/buildings/Medieval Mine (Yellow).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Tavern (Blue).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval Tavern (Blue).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
-prefabs/buildings/Medieval Tavern (Blue).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/Medieval Tavern (Blue).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Tavern (Green).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval Tavern (Green).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Medieval Tavern (Green).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
@@ -5479,7 +5522,7 @@ prefabs/buildings/Medieval Tavern (Yellow).png	png	original, Apache-2.0	-	Works:
 prefabs/buildings/Medieval Tavern (Yellow).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Tower A (Blue).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval Tower A (Blue).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
-prefabs/buildings/Medieval Tower A (Blue).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/Medieval Tower A (Blue).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Tower A (Green).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval Tower A (Green).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Medieval Tower A (Green).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
@@ -5539,7 +5582,7 @@ prefabs/buildings/Medieval Well (Yellow).png	png	original, Apache-2.0	-	Works: i
 prefabs/buildings/Medieval Well (Yellow).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Windmill (Blue).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval Windmill (Blue).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
-prefabs/buildings/Medieval Windmill (Blue).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/Medieval Windmill (Blue).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Windmill (Green).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Medieval Windmill (Green).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Medieval Windmill (Green).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
@@ -5547,509 +5590,741 @@ prefabs/buildings/Medieval Windmill (Red).palette.json	json	none	-	Works: a pale
 prefabs/buildings/Medieval Windmill (Red).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Medieval Windmill (Red).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Medieval Windmill (Yellow).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Medieval Windmill (Yellow).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Medieval Windmill (Yellow).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Prototype Wall.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Prototype Wall.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Prototype Wall.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Ruined House.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Ruined House.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Ruined House.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Scaffolding.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Scaffolding.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Scaffolding.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Stone Bridge A.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Stone Bridge A.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Stone Bridge A.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Stone Bridge B.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Stone Bridge B.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Stone Bridge B.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Stone Fence Gate.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Stone Fence Gate.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Stone Fence Gate.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Stone Fence.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Stone Fence.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Stone Fence.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Watchtower.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Watchtower.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Watchtower.prefab	prefab	none	palette	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Water Tower.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
-prefabs/buildings/Water Tower.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
+prefabs/buildings/Water Tower.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
+prefabs/buildings/Water Tower.prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Wooden Fence Gate.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Wooden Fence Gate.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Wooden Fence Gate.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Wooden Fence Section.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Wooden Fence Section.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Wooden Fence Section.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Wooden Fence.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/buildings/Wooden Fence.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Wooden Fence.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Wooden Stage A.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Wooden Stage A.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Wooden Stage A.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Wooden Stage B.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Wooden Stage B.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Wooden Stage B.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/buildings/Wooden Stage C.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/buildings/Wooden Stage C.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/buildings/Wooden Stage C.prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Acornweevil (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Acornweevil (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Acornweevil (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Agentowl (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Agentowl (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Agentowl (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Anglerfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Anglerfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Anglerfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Ankylosaurus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Ankylosaurus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Ankylosaurus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Antlion Larva (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Antlion Larva (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Antlion Larva (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Aphid (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Aphid (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Aphid (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Archerfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Archerfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Archerfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Asian Elephant (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Asian Elephant (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Asian Elephant (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Asian Long Horned Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Asian Long Horned Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Asian Long Horned Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Asianladybeetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Asianladybeetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Asianladybeetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Atlas Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Atlas Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Atlas Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Axolotl (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Axolotl (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Axolotl (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Aye Aye (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Aye Aye (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Aye Aye (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Baby Gorilla (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Baby Gorilla (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Baby Gorilla (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Barbarian (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Barbarian (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Barbarian (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Barn Owl (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Barn Owl (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Barn Owl (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bat (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bat (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bat (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Beaver (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Beaver (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Beaver (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bee (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bee (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bee (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Beetle Grub (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Beetle Grub (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Beetle Grub (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bird Of Paradise (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bird Of Paradise (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bird Of Paradise (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Black Sheep (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Black Sheep (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Black Sheep (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Black Wolf (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Black Wolf (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Black Wolf (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bloodiron Grunt (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bloodiron Grunt (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bloodiron Grunt (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bloodiron Halberdier (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bloodiron Halberdier (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bloodiron Halberdier (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bloodiron Juggernaut (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bloodiron Juggernaut (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bloodiron Juggernaut (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bloodiron Knight (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Bloodiron Knight (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bloodiron Knight (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bloodiron Shieldwall (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bloodiron Shieldwall (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bloodiron Shieldwall (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bloodiron Smith (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bloodiron Smith (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bloodiron Smith (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Blue (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Blue (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Blue (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Blue Swan (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Blue Swan (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Blue Swan (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Blue Tang (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Blue Tang (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Blue Tang (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Boar (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Boar (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Boar (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Brahma Chicken (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Brahma Chicken (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Brahma Chicken (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Budgie (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Budgie (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Budgie (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bull (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bull (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bull (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Bunnykit (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Bunnykit (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Bunnykit (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Calf (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Calf (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Calf (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Capegroundsquirrel (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Capegroundsquirrel (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Capegroundsquirrel (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Cardinal Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Cardinal Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Cardinal Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Carnotaurus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Carnotaurus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Carnotaurus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Caucasus Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Caucasus Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Caucasus Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Chick (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Chick (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Chick (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Chihuahua (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Chihuahua (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Chihuahua (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Chimaera (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Chimaera (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Chimaera (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Chimpanzee (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Chimpanzee (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Chimpanzee (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Chinchilla (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Chinchilla (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Chinchilla (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Chubby Beaver (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Chubby Beaver (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Chubby Beaver (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Click Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Click Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Click Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Cockroach (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Cockroach (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Cockroach (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Corgi (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Corgi (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Corgi (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Crane Fly (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Crane Fly (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Crane Fly (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Deer Horned Flower Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Deer Horned Flower Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Deer Horned Flower Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Dingo (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Dingo (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Dingo (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Diving Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Diving Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Diving Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Doe (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Doe (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Doe (model).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Duck (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Duck (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Duck (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Dung Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Dung Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Dung Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Eagle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Eagle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Eagle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Earwig (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Earwig (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Earwig (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Eland (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Eland (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Eland (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Elephant (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Elephant (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Elephant (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Elephant Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Elephant Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Elephant Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Elephantnose Fish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Elephantnose Fish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Elephantnose Fish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Eyed Click Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Eyed Click Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Eyed Click Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Five Horned Rhinoceros Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Five Horned Rhinoceros Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Five Horned Rhinoceros Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Flamingo (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Flamingo (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Flamingo (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Flea (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Flea (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Flea (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Flower Chafer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Flower Chafer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Flower Chafer (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Fox (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Fox (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Fox (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Frigatebird (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Frigatebird (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Frigatebird (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Fugu (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Fugu (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Fugu (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Giant Water Bug (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Giant Water Bug (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Giant Water Bug (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Giraffe Stag Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Giraffe Stag Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Giraffe Stag Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Giraffe Weevil (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Giraffe Weevil (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Giraffe Weevil (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Glass Frog (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Glass Frog (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Glass Frog (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Goat (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Goat (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Goat (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Gobkit Fox (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Gobkit Fox (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Gobkit Fox (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Golden Stag Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Golden Stag Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Golden Stag Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Goldenpheasant (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Goldenpheasant (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Goldenpheasant (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Goldfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Goldfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Goldfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Golofa Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Golofa Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Golofa Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Goose (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Goose (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Goose (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Gouldian Finch (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Gouldian Finch (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Gouldian Finch (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Greathornbill (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Greathornbill (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Greathornbill (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Grunt Sculpin (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Grunt Sculpin (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Grunt Sculpin (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hare (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Hare (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hare (model).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Harlequin Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Harlequin Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Harlequin Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hawk Moth (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hawk Moth (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hawk Moth (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hedgehog (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hedgehog (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hedgehog (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hercules Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hercules Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hercules Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Highland Cow (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Highland Cow (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Highland Cow (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hippo (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hippo (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hippo (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Holstein Cow (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Holstein Cow (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Holstein Cow (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hoopoe (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hoopoe (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hoopoe (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hoverfly (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hoverfly (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hoverfly (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Hummingbird (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Hummingbird (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Hummingbird (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Jellyfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Jellyfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Jellyfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Jewelbeetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Jewelbeetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Jewelbeetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Katydid (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Katydid (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Katydid (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Kingfisher (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Kingfisher (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Kingfisher (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Kiwi (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Kiwi (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Kiwi (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Knight (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Knight (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Knight (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Koala (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Koala (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Koala (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Lacewing (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Lacewing (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Lacewing (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Lamb (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Lamb (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Lamb (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Largemouth Bass (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Largemouth Bass (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Largemouth Bass (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Leaf Insect (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Leaf Insect (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Leaf Insect (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Leaf Rolling Weevil (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Leaf Rolling Weevil (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Leaf Rolling Weevil (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Leafbeetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Leafbeetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Leafbeetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Leafcutter Ant (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Leafcutter Ant (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Leafcutter Ant (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Lesser Stag Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Lesser Stag Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Lesser Stag Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Lion (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Lion (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Lion (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Macaw (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Macaw (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Macaw (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Mage (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Mage (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Mage (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Manatee (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Manatee (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Manatee (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Manticora (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Manticora (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Manticora (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Marmot (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Marmot (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Marmot (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Mayfly (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Mayfly (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Mayfly (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Merino Ram (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Merino Ram (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Merino Ram (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion A01 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion A01 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion A01 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion A02 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion A02 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion A02 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion B01 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion B01 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion B01 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion B02 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion B02 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion B02 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion C01 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion C01 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion C01 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion C02 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion C02 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion C02 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion D01 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion D01 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion D01 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minion D02 (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minion D02 (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minion D02 (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Minotaurbeetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Minotaurbeetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Minotaurbeetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Mole (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Mole (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Mole (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Mole Cricket (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Mole Cricket (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Mole Cricket (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Moon Horned Dung Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Moon Horned Dung Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Moon Horned Dung Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Moorishidol (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Moorishidol (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Moorishidol (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Mouflon (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Mouflon (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Mouflon (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Narwhal (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Narwhal (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Narwhal (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Neptune Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Neptune Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Neptune Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Archer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Orc Archer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Archer (model).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Chain Brute (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc Chain Brute (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Chain Brute (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Iron Guard (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Orc Iron Guard (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Iron Guard (model).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Legion Commander (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc Legion Commander (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Legion Commander (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Legionary (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc Legionary (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Legionary (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Pyromancer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc Pyromancer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Pyromancer (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Shield Bearer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc Shield Bearer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Shield Bearer (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc War Drummer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc War Drummer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc War Drummer (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc War Shaman (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc War Shaman (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc War Shaman (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orc Warband Champion (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orc Warband Champion (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orc Warband Champion (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Orchid Mantis (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Orchid Mantis (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Orchid Mantis (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Ostrich (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Ostrich (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Ostrich (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Oviraptor (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Oviraptor (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Oviraptor (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Owl (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Owl (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Owl (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Pachycephalosaurus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Pachycephalosaurus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Pachycephalosaurus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Palomino Horse (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Palomino Horse (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Palomino Horse (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Parrotfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Parrotfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Parrotfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Peacock (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Peacock (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Peacock (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Pelican (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Pelican (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Pelican (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Penguin (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Penguin (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Penguin (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Pig (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Pig (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Pig (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Pigeon (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Pigeon (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Pigeon (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Piglet (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Piglet (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Piglet (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Platypus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Platypus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Platypus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Player.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Player.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Player.prefab	prefab	none	palette	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Plesiosaurus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Plesiosaurus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Plesiosaurus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Poitoudonkey (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Poitoudonkey (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Poitoudonkey (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Proboscismonkey (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Proboscismonkey (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Proboscismonkey (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Pterodactylus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Pterodactylus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Pterodactylus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Puffin (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Puffin (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Puffin (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Quail (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Quail (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Quail (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rabbit (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Rabbit (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rabbit (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rainbow Scarab (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rainbow Scarab (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rainbow Scarab (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Ranger (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Ranger (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Ranger (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rat (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rat (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rat (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Razorbill (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Razorbill (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Razorbill (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Red (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Red (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Red (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Redhornedowl (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Redhornedowl (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Redhornedowl (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rhino (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rhino (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rhino (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rockhopper Penguin (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rockhopper Penguin (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rockhopper Penguin (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rogue (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rogue (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rogue (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rogue Hooded (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rogue Hooded (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rogue Hooded (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rooster (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rooster (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rooster (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rosalia Longhorn (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rosalia Longhorn (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rosalia Longhorn (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Rose Chafer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Rose Chafer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Rose Chafer (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sacred Ibis (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sacred Ibis (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sacred Ibis (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sacred Scarab (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sacred Scarab (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sacred Scarab (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sawfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sawfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sawfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Scorpion (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Scorpion (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Scorpion (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sea Otter (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sea Otter (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sea Otter (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Seagull (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Seagull (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Seagull (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Seal (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Seal (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Seal (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sebright Bantam (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sebright Bantam (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sebright Bantam (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Shark (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Shark (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Shark (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sheep (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sheep (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sheep (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Silverfish (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Silverfish (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Silverfish (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Skeleton Mage (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Skeleton Mage (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Skeleton Mage (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Skeleton Minion (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Skeleton Minion (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Skeleton Minion (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Skeleton Rogue (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Skeleton Rogue (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Skeleton Rogue (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Skeleton Warrior (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Skeleton Warrior (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Skeleton Warrior (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Skull Deer (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Skull Deer (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Skull Deer (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Soldier Termite (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Soldier Termite (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Soldier Termite (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Spawn Point.palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Spawn Point.prefab	prefab	none	palette	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Spinosaurus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Spinosaurus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Spinosaurus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Spotted Cucumber Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Spotted Cucumber Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Spotted Cucumber Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Spotted Pig (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Spotted Pig (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Spotted Pig (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Squirrel (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Squirrel (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Squirrel (model).prefab	prefab	none	samples	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Stegosaurus (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Stegosaurus (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Stegosaurus (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Steller's Sea Eagle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Steller's Sea Eagle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Steller's Sea Eagle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Stick Insect (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Stick Insect (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Stick Insect (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sturgeon (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sturgeon (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sturgeon (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sumatran Tiger (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sumatran Tiger (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sumatran Tiger (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sun Bear (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sun Bear (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sun Bear (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Swallowtail (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Swallowtail (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Swallowtail (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Sweetlips (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Sweetlips (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Sweetlips (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Tarsier (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Tarsier (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Tarsier (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Tasmanian Devil (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Tasmanian Devil (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Tasmanian Devil (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Thin Zombie (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Thin Zombie (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Thin Zombie (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Tiger (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Tiger (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Tiger (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Tiger Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Tiger Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Tiger Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Titan Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Titan Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Titan Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Tortoise Beetle (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Tortoise Beetle (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Tortoise Beetle (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Toucan (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Toucan (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Toucan (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Treehopper (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Treehopper (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Treehopper (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Trex (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Trex (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Trex (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Triceratops (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Triceratops (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Triceratops (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Turaco (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Turaco (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Turaco (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Twentyeightspotladybird (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Twentyeightspotladybird (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Twentyeightspotladybird (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Warrior (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
 prefabs/characters/Warrior (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Warrior (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Water Strider (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Water Strider (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Water Strider (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Whale (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Whale (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Whale (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Wild Boar (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Wild Boar (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Wild Boar (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Zebra (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Zebra (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Zebra (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/Zebrafoal (model).palette.json	json	none	-	Works: a palette tile's group, 2D/3D, clips and size (CART-006)	Not applicable: editor data: a palette tile's group, 2D/3D, clips and size (CART-006)
+prefabs/characters/Zebrafoal (model).png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
 prefabs/characters/Zebrafoal (model).prefab	prefab	none	-	Works: placed from the palette	Not applicable: a scene holds its own copy of each placed prefab, which is what the web reads
 prefabs/characters/unsupported.json	json	none	-	Works: the models a palette folder cannot offer, with the reason (CART-006)	Not applicable: editor data: the models a palette folder cannot offer, with the reason (CART-006)
 prefabs/level/Barrel.png	png	original, Apache-2.0	-	Works: image	Not applicable: an editor picture (palette thumbnail or template preview)
@@ -6724,12 +6999,12 @@ thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/glt
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/box_B.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A_withoutBase.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A_withoutBase.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A_withoutBase.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_A_withoutBase.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B_withoutBase.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B_withoutBase.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B_withoutBase.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_B_withoutBase.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_C.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_C.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/building_C_withoutBase.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
@@ -6766,7 +7041,7 @@ thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/glt
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/car_stationwagon.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/car_taxi.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/car_taxi.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/citybits_texture.png	png	download, CC0-1.0	-	Works: image	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/citybits_texture.png	png	download, CC0-1.0	samples	Works: image	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/dumpster.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/dumpster.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/firehydrant.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
@@ -6795,8 +7070,8 @@ thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/glt
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/trash_A.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/trash_B.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/trash_B.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/watertower.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/watertower.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/watertower.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/gltf/watertower.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/obj/citybits_texture.png	png	download, CC0-1.0	-	Works: image	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/Assets/texture/citybits_texture.png	png	download, CC0-1.0	-	Works: image	No: not copied into the web build (engine-babylon/scripts/sync-samples.mjs)
 thirdparty/kaykit/city-builder-bits/KayKit_City_Builder_Bits_1.0_FREE/License.txt	txt	download, CC0-1.0	-	Not applicable: documentation, licence text, link or archive	Not applicable: documentation, licence text, link or archive
@@ -7502,8 +7777,8 @@ thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/As
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_castle_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_church_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_church_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_A_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_A_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_A_blue.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_A_blue.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_B_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_home_B_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_lumbermill_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
@@ -7512,10 +7787,10 @@ thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/As
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_market_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_mine_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_mine_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tavern_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tavern_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_A_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_A_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tavern_blue.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tavern_blue.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_A_blue.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_A_blue.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_B_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_B_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_tower_base_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
@@ -7526,9 +7801,9 @@ thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/As
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_watermill_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_well_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_well_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_windmill_blue.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_windmill_blue.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
-thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/hexagons_medieval.png	png	download, CC0-1.0	-	Works: image	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_windmill_blue.bin	bin	download, CC0-1.0	samples	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/building_windmill_blue.gltf	gltf	download, CC0-1.0	samples	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
+thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/blue/hexagons_medieval.png	png	download, CC0-1.0	samples	Works: image	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_archeryrange_green.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_archeryrange_green.gltf	gltf	download, CC0-1.0	-	Works: drawn (ModelAssets)	Unchecked: served; names outside files, so the web tests do not load it
 thirdparty/kaykit/medieval-hexagon-pack/KayKit_Medieval_Hexagon_Pack_1.0_FREE/Assets/gltf/buildings/green/building_barracks_green.bin	bin	download, CC0-1.0	-	Works: data of the glTF or character beside it	Unchecked: served beside its model and loaded only through it

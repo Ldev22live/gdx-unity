@@ -35,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The 2.5D hybrid sample (roadmap MC.4) on real Jolt through the game runtime's {@link GameSession}: Kenney 3D scenery (CC0) and
- * ForgeRoom's 2D sprites, played as Platformer + 2.5D with a sprite as the player. It checks the side view (the camera looks along
+ * urGameForge's 2D sprites, played as Platformer + 2.5D with a sprite as the player. It checks the side view (the camera looks along
  * the play plane's normal and follows), the physics (the sprite player stands, runs, jumps onto a 3D model's collider and is stopped
  * by a wall, and never leaves the plane) and the depth order of the sprites seen from that camera, which the scene lists the other
  * way round on purpose.

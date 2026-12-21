@@ -36,7 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * the same checks against the same files: {@code engine-babylon/test/golden/desktop} is written by this side's
  * generators, {@code engine-babylon/test/golden} by the web's. Each side must produce, for the sample graphs, the code the
  * other side wrote, and read the graph out of the other side's file. Set the environment variable
- * {@code FORGEROOM_UPDATE_GOLDEN=1} to rewrite this side's files.
+ * {@code URGAMEFORGE_UPDATE_GOLDEN=1} to rewrite this side's files.
  */
 class GraphSourceInterchangeTest {
 
@@ -45,8 +45,8 @@ class GraphSourceInterchangeTest {
     private static final File WEB_GOLDEN = new File("../engine-babylon/test/golden");
     private static final File DESKTOP_GOLDEN = new File(WEB_GOLDEN, "desktop");
     private static final List<String> SAMPLES = List.of("Greeter", "Hop", "Spinner");
-    private static final String BLOCK_NOTE = "\n// The block below lets Forgeroom";
-    private static final boolean UPDATE = "1".equals(System.getenv("FORGEROOM_UPDATE_GOLDEN"));
+    private static final String BLOCK_NOTE = "\n// The block below lets urGameForge";
+    private static final boolean UPDATE = "1".equals(System.getenv("URGAMEFORGE_UPDATE_GOLDEN"));
 
     @BeforeAll
     static void init() {
@@ -136,8 +136,8 @@ class GraphSourceInterchangeTest {
                     Files.createDirectories(DESKTOP_GOLDEN.toPath());
                     Files.writeString(own.toPath(), source);
                 }
-                assertTrue(own.isFile(), own + " is missing: run with FORGEROOM_UPDATE_GOLDEN=1");
-                assertTrue(web.isFile(), web + " is missing: run the web test with FORGEROOM_UPDATE_GOLDEN=1");
+                assertTrue(own.isFile(), own + " is missing: run with URGAMEFORGE_UPDATE_GOLDEN=1");
+                assertTrue(web.isFile(), web + " is missing: run the web test with URGAMEFORGE_UPDATE_GOLDEN=1");
                 assertEquals(codeOf(Files.readString(own.toPath())), codeOf(source), name + output.extension() + " changed");
                 assertEquals(codeOf(Files.readString(web.toPath())), codeOf(source),
                     name + output.extension() + " differs from the web editor's");

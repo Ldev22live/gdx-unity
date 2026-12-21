@@ -222,7 +222,7 @@ class AssetLibraryJourneyTest {
         RemoteAssetInstaller.Result model = download(polyHaven, crate);
         String gltf = model.mainModel().orElseThrow();
 
-        // ambientCG: search, download the zip, keep what ForgeRoom reads, make the material
+        // ambientCG: search, download the zip, keep what urGameForge reads, make the material
         AmbientCgProvider ambient = new AmbientCgProvider(http, cache.toFile());
         RemoteAsset ground = ambient.catalog(AssetType.TEXTURE).search("gravel").get(0);
         RemoteAssetInstaller.Result material = download(ambient, ground);

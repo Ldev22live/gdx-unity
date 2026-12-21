@@ -37,7 +37,7 @@ Authoritative testing standards, commands, and verification gates for desktop (`
 - Always pass `--max-workers=1` to Gradle (`org.gradle.daemon=false` is set in `gradle.properties`).
 - **Never run Gradle and Node/Chromium concurrently** on a 16 GB machine.
 - `DEBT-001` resolved (2026-11-30): `:generateAssetList` now runs once at execution time (`doLast`) with up-to-date tracking, so `-x generateAssetList` is no longer required.
-- Prefer invoking JDK 21 directly against `editor-desktop/build/install/ForgeroomEditor/lib/*` for fast ~5s desktop smoke captures (Windows `.bat` wrapper hits the 8,192-char command line limit).
+- Prefer invoking JDK 21 directly against `editor-desktop/build/install/urGameForgeEditor/lib/*` for fast ~5s desktop smoke captures (Windows `.bat` wrapper hits the 8,192-char command line limit).
 
 ### Java Commands (Repository Root)
 

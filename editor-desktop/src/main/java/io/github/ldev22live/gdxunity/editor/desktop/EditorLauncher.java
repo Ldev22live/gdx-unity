@@ -21,7 +21,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Launcher for the desktop Forgeroom Editor application.
+ * Launcher for the desktop urGameForge Editor application.
  *
  * <p>Arguments are described in {@link EditorLaunchOptions}. The project is chosen by {@link EditorProjectLocator}
  * (TD-033). A failure that ends the editor is written to a crash log in {@link PlatformDirectories#logDir()} and,
@@ -42,9 +42,9 @@ public class EditorLauncher {
      * (see {@code editor-desktop/build.gradle}). Absent in development runs.
      */
     static final String SAMPLE_PROJECT_PROPERTY = "gdxunity.sampleProject";
-    /** Forgeroom's icon in the sizes the window system picks from, bundled in this module's resources. */
+    /** urGameForge's icon in the sizes the window system picks from, bundled in this module's resources. */
     private static final String[] WINDOW_ICONS = {
-        "forgeroom-icon-256.png", "forgeroom-icon-128.png", "forgeroom-icon-64.png", "forgeroom-icon-32.png"};
+        "urgameforge-icon-256.png", "urgameforge-icon-128.png", "urgameforge-icon-64.png", "urgameforge-icon-32.png"};
     /** Process exit code for startup failures, crashes and failed smoke tests. */
     static final int EXIT_FAILURE = 1;
 

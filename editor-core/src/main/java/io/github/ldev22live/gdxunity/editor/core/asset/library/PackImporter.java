@@ -26,12 +26,12 @@ import java.util.zip.ZipFile;
 
 /**
  * Imports an asset pack a person downloaded (UI M4, TD-094 and TD-095): a zip archive is checked whole before anything is written, the
- * files ForgeRoom can read are copied into the project under {@link CuratedPack#folder()} keeping the archive's layout (so a glTF
+ * files urGameForge can read are copied into the project under {@link CuratedPack#folder()} keeping the archive's layout (so a glTF
  * still finds its buffers and textures), and the pack is recorded in {@code licenses/manifest.json} with every file's SHA-256.
  *
  * <p>An archive is refused, and nothing is written, when an entry's path is absolute or leaves the folder, when it holds an
  * executable or a script, when it has no licence file or its licence file does not say CC0, or when it is larger than
- * {@link #MAX_TOTAL_BYTES}. Files of a format ForgeRoom cannot read are left out and listed, never imported silently. Importing a
+ * {@link #MAX_TOTAL_BYTES}. Files of a format urGameForge cannot read are left out and listed, never imported silently. Importing a
  * pack again replaces the files its earlier import recorded, and only those.
  */
 public final class PackImporter {
@@ -39,7 +39,7 @@ public final class PackImporter {
     public static final long MAX_TOTAL_BYTES = 4L * 1024 * 1024 * 1024;
     /** The most entries an archive may have; more is refused rather than walked. */
     public static final int MAX_ENTRIES = 50_000;
-    /** The formats ForgeRoom reads and imports (AssetType), plus licence and readme text. */
+    /** The formats urGameForge reads and imports (AssetType), plus licence and readme text. */
     public static final Set<String> SUPPORTED = Set.of("gltf", "glb", "bin", "png", "jpg", "jpeg", "wav", "ogg", "txt", "md");
     /** Executables and scripts: an archive holding one is refused whole. */
     public static final Set<String> REFUSED = Set.of("exe", "dll", "so", "dylib", "bat", "cmd", "ps1", "sh", "com", "msi", "jar", "js",
@@ -55,7 +55,7 @@ public final class PackImporter {
      *
      * @param entry    the pack's manifest entry, as written
      * @param imported the files copied, relative to the asset root
-     * @param leftOut  the archive's files of formats ForgeRoom cannot read, by their path in the archive
+     * @param leftOut  the archive's files of formats urGameForge cannot read, by their path in the archive
      */
     public record Result(ThirdPartyManifest.Entry entry, List<String> imported, List<String> leftOut) {
         public Result {
@@ -145,7 +145,7 @@ public final class PackImporter {
                 problems.add("larger than " + (MAX_TOTAL_BYTES >> 30) + " GB uncompressed");
             }
             if (files.isEmpty() && problems.isEmpty()) {
-                problems.add("no file of a format ForgeRoom reads (" + String.join(", ", new TreeSet<>(SUPPORTED)) + ")");
+                problems.add("no file of a format urGameForge reads (" + String.join(", ", new TreeSet<>(SUPPORTED)) + ")");
             }
             if (!problems.isEmpty()) {
                 throw new RefusedException(problems);
@@ -197,11 +197,11 @@ public final class PackImporter {
                 throw e;
             }
             formats.removeAll(Set.of("txt", "md"));
-            String status = "imported" + (leftOut.isEmpty() ? "" : "; left out " + leftOut.size() + " file(s) ForgeRoom cannot read ("
+            String status = "imported" + (leftOut.isEmpty() ? "" : "; left out " + leftOut.size() + " file(s) urGameForge cannot read ("
                 + String.join(", ", leftOutFormats(leftOut)) + ")");
             ThirdPartyManifest.Entry entry = new ThirdPartyManifest.Entry(pack.manifestId(), pack.name(), pack.category(), pack.page(),
                 "CC0-1.0", pack.licenceEvidence(), List.of(pack.author()), today.toString(),
-                "ForgeRoom Asset Library: pack import of " + archive.getName() + " (downloaded by a person)",
+                "urGameForge Asset Library: pack import of " + archive.getName() + " (downloaded by a person)",
                 formats.isEmpty() ? "txt" : String.join(", ", formats), "none", status, records);
             manifest.with(entry).write(assetsRoot);
             return new Result(entry, imported, leftOut);

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Entry point of the editor streaming image (TD-037): a virtual display, a window manager, a VNC server, a noVNC
-# web page and the Forgeroom editor, all in one container.
+# web page and the urGameForge editor, all in one container.
 #
 #   entrypoint session   (default) run a session. The container exits when the editor closes, when any of the
 #                        helper processes dies, or when no browser has been connected for IDLE_TIMEOUT_SECONDS.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates four more landscape samples for Forgeroom: a desert canyon, a snowy alpine valley, a tropical island and an
+"""Generates four more landscape samples for urGameForge: a desert canyon, a snowy alpine valley, a tropical island and an
 autumn forest.
 
 Builds on tools/make_landscape_models.py (the forest valley): it reuses that script's mesh builder, glTF writer and

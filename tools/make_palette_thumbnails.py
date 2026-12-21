@@ -37,7 +37,7 @@ FIELD_OF_VIEW = 40.0
 FILL = 1.1
 FRAMES = 40
 # --installed: the runtime that ./gradlew :engine-desktop:installDist puts here, with the precompiled game scripts
-LIBRARIES = ROOT / "engine-desktop" / "build" / "install" / "Forgeroom" / "lib"
+LIBRARIES = ROOT / "engine-desktop" / "build" / "install" / "urGameForge" / "lib"
 SCRIPTS = ROOT / "engine-desktop" / "build" / "classes" / "java" / "gameScripts"
 MAIN_CLASS = "io.github.ldev22live.gdxunity.engine.desktop.DesktopLauncher"
 # --fit-drawn: how far a pixel's colour must be from the background to count as drawn, and the margin around what was drawn
@@ -245,7 +245,11 @@ def stage(prefab):
             "projection": "PERSPECTIVE", "orthographicHeight": 480.0, "fieldOfView": FIELD_OF_VIEW, "nearPlane": 1.0,
             "farPlane": 50000.0}}]),
     ]
-    entities += [json.loads(json.dumps(e)) for e in prefab["entities"]]
+    staged = [json.loads(json.dumps(e)) for e in prefab["entities"]]
+    for e in staged:
+        e["components"] = [c for c in e.get("components", [])
+                           if c.get("type") not in ("CharacterController3DComponent", "RigidBody3DComponent", "PlayerComponent")]
+    entities += staged
     return {"schemaVersion": 1, "name": "Thumbnail " + prefab["name"], "gameMode": "3d", "active": True, "entities": entities}
 
 
@@ -299,7 +303,7 @@ def main(arguments):
     unknown = options - {"--installed", "--fit-drawn", "--missing"}
     if unknown:
         raise SystemExit(f"Unknown option(s): {sorted(unknown)}")
-    with tempfile.TemporaryDirectory(prefix="forgeroom-thumbnails-") as temp:
+    with tempfile.TemporaryDirectory(prefix="urgameforge-thumbnails-") as temp:
         for folder in FOLDERS:
             for path in sorted((ASSETS / folder).glob("*.prefab")):
                 if names and path.stem not in names:
